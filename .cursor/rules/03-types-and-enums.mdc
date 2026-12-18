@@ -5,104 +5,104 @@ alwaysApply: true
 
 # Types & Enums
 
-This file derives the answer to "which types should I add where when developing a new component" from the repo code[cite: 4].
+This file derives the answer to "which types should I add where when developing a new component" from the repo code.
 
 ## Design tokens & global prop mixins
 
-Common types[cite: 4]:
+Common types:
 
-- `src/libs/infrastructure/types/index.ts`[cite: 4]
-  - `Variants`, `Status`, `Color`, `Sizes`, `BorderRadiuses`[cite: 4]
-  - `Option`, `Icon`, etc[cite: 4].
+- `src/libs/infrastructure/types/index.ts`
+  - `Variants`, `Status`, `Color`, `Sizes`, `BorderRadiuses`
+  - `Option`, `Icon`, etc.
 
-Common prop mixins[cite: 4]:
+Common prop mixins:
 
-- `src/libs/infrastructure/types/IGlobalProps.ts`[cite: 4]
-  - `IVariantProps`[cite: 4]
-  - `IStatusProps`[cite: 4]
-  - `IColorProps`[cite: 4]
-  - `IBorderProps`[cite: 4]
-  - `IIconProps`[cite: 4]
-  - `ISizeProps`[cite: 4]
-  - `IUpperCaseProps`[cite: 4]
-  - also other common props like input[cite: 4]
+- `src/libs/infrastructure/types/IGlobalProps.ts`
+  - `IVariantProps`
+  - `IStatusProps`
+  - `IColorProps`
+  - `IBorderProps`
+  - `IIconProps`
+  - `ISizeProps`
+  - `IUpperCaseProps`
+  - also other common props like input
 
 Rule:
 
-- When adding a new component, do not invent new variant/status/type under the guise of "best practice"[cite: 4].
-- First check if an appropriate type exists in `IGlobalProps` + `types/index.ts`[cite: 4].
+- When adding a new component, do not invent new variant/status/type under the guise of "best practice".
+- First check if an appropriate type exists in `IGlobalProps` + `types/index.ts`.
 
 ## Enums (string/number enums)
 
-The real enum pattern in the repo[cite: 4]:
+The real enum pattern in the repo:
 
-- `export enum FilterOperator`[cite: 4]:
-  - `src/libs/infrastructure/shared/Enums.ts`[cite: 4]
+- `export enum FilterOperator`:
+  - `src/libs/infrastructure/shared/Enums.ts`
 
-This enum is used in filter systems like Table[cite: 4]:
+This enum is used in filter systems like Table:
 
-- `src/components/data-display/table/index.tsx` (`FilterOperator`)[cite: 4]
+- `src/components/data-display/table/index.tsx` (`FilterOperator`)
 
-There are also session/storage token enums in the same file[cite: 4]:
+There are also session/storage token enums in the same file:
 
-- `SessionStorage`[cite: 4]
-- `DispatchEvent`[cite: 4]
-  - `src/libs/infrastructure/shared/Enums.ts`[cite: 4]
+- `SessionStorage`
+- `DispatchEvent`
+  - `src/libs/infrastructure/shared/Enums.ts`
 
 Rule:
 
-- Before considering extending an existing enum, find a similar usage example first[cite: 4].
-- Currently, the only "active" enum set in the repo is inside shared/Enums.ts[cite: 4].
+- Before considering extending an existing enum, find a similar usage example first.
+- Currently, the only "active" enum set in the repo is inside shared/Enums.ts.
 
 ## Discriminated unions / controlled props types
 
-Controlled/uncontrolled in the repo is mostly separated using union types[cite: 4].
+Controlled/uncontrolled in the repo is mostly separated using union types.
 
-Example: `Select`[cite: 4]
+Example: `Select`
 
-- `src/components/form/select/Props.ts`[cite: 4]
-  - `IMultiple`:[cite: 4]
-    - `multiple: true`[cite: 4]
-    - `value: Option[]`[cite: 4]
-  - `ISingle`:[cite: 4]
-    - `multiple?: false`[cite: 4]
-    - `value: Option | undefined`[cite: 4]
+- `src/components/form/select/Props.ts`
+  - `IMultiple`:
+    - `multiple: true`
+    - `value: Option[]`
+  - `ISingle`:
+    - `multiple?: false`
+    - `value: Option | undefined`
 
-Example: Table filter value model[cite: 4]
+Example: Table filter value model
 
-- `src/components/data-display/table/IProps.ts`[cite: 4]
-  - `FilterValue`:[cite: 4]
-    - `value: string | number | boolean | DateRangeValue`[cite: 4]
-    - `operator: FilterOperator`[cite: 4]
+- `src/components/data-display/table/IProps.ts`
+  - `FilterValue`:
+    - `value: string | number | boolean | DateRangeValue`
+    - `operator: FilterOperator`
 
-Example: Upload progress controlled map[cite: 4]
+Example: Upload progress controlled map
 
-- `src/libs/infrastructure/types/index.ts`:[cite: 4]
-  - `UploadProgress = Record<string, UploadProgressItem>`[cite: 4]
-  - `UploadProgressItem { percent; status? }`[cite: 4]
+- `src/libs/infrastructure/types/index.ts`:
+  - `UploadProgress = Record<string, UploadProgressItem>`
+  - `UploadProgressItem { percent; status? }`
 
-Upload component[cite: 4]:
+Upload component:
 
-- `src/components/form/upload/Props.ts`[cite: 4]
+- `src/components/form/upload/Props.ts`
 
 ## Constants pattern
 
-Const patterns in the repo[cite: 4]:
+Const patterns in the repo:
 
-- "constant lists" are kept in helper files[cite: 4]:
+- "constant lists" are kept in helper files:
   - Pagination:
-    - `src/components/navigation/pagination/helpers.ts` (`PER_PAGE_OPTIONS`, `TOOLTIP`, etc.)[cite: 4]
-- Calculation constants like overlay positioning are in separate files[cite: 4]:
+    - `src/components/navigation/pagination/helpers.ts` (`PER_PAGE_OPTIONS`, `TOOLTIP`, etc.)
+- Calculation constants like overlay positioning are in separate files:
   - Tooltip:
-    - `src/components/feedback/tooltip/position.ts` (`TOOLTIP_OFFSET`, `VIEWPORT_PADDING`)[cite: 4]
+    - `src/components/feedback/tooltip/position.ts` (`TOOLTIP_OFFSET`, `VIEWPORT_PADDING`)
 
 ## Shared utility-driven type checks
 
-Utility example[cite: 4]:
+Utility example:
 
-- `Utils.IsNullOrEmpty`[cite: 4]
-  - `src/libs/infrastructure/shared/Utils.ts`[cite: 4]
+- `Utils.IsNullOrEmpty`
+  - `src/libs/infrastructure/shared/Utils.ts`
 
 Rule:
 
-- Most components directly use this in type "exists/does not exist" checks (e.g., `Utils.IsNullOrEmpty(validation?.text)`)[cite: 4].
+- Most components directly use this in type "exists/does not exist" checks (e.g., `Utils.IsNullOrEmpty(validation?.text)`).

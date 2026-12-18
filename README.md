@@ -26,6 +26,19 @@ To inject this package into your user interface layer workspace, execute the com
 npm install @harjs/react-ui
 ```
 
+## Usage
+
+Import the stylesheet once at your app's entry point (for example `app/layout.tsx`, `pages/_app.tsx` or `main.tsx`). Components ship without CSS imports, so they render unstyled without it.
+
+```tsx
+import "@harjs/react-ui/styles.css";
+import { Button } from "@harjs/react-ui";
+
+export default function App() {
+  return <Button>Save</Button>;
+}
+```
+
 ## Documentation
 
 Local docs site (Fumadocs + Next.js):

@@ -5,109 +5,109 @@ alwaysApply: true
 
 # Code Generation Protocol
 
-This rule set forces AI to automatically search for repo patterns and proceed within the correct architecture, even when the user only says[cite: 7]:
+This rule set forces AI to automatically search for repo patterns and proceed within the correct architecture, even when the user only says:
 
-- `Add new component X`[cite: 7]
+- `Add new component X`
 
 ## USER REQUEST -> IMPLEMENTATION flow
 
 ### 1) Clarify requirements
 
-- Component name (exists or not)[cite: 7]
-- Props/API expectations (controlled/uncontrolled, overlay present, compound)[cite: 7]
-- Necessary type/enum/constant needs[cite: 7]
+- Component name (exists or not)
+- Props/API expectations (controlled/uncontrolled, overlay present, compound)
+- Necessary type/enum/constant needs
 
-> Even if API/UX is not clear: do not create a new abstraction without searching for an "existing similar component"[cite: 7].
+> Even if API/UX is not clear: do not create a new abstraction without searching for an "existing similar component".
 
 ### 2) Repo search (mandatory)
 
-Search inside `src/components/**` for the same family/functionality as the new component[cite: 7].
+Search inside `src/components/**` for the same family/functionality as the new component.
 
 Mandatory target:
 
-- Inspect at least 2 similar components[cite: 7].
+- Inspect at least 2 similar components.
 
 Similarity criteria:
 
-- "overlay" behavior (Modal/Popover/Tooltip)[cite: 7]
-- "controlled" type (value/currentStep/open.get/set)[cite: 7]
-- "compound" attachment (Button/Input/Addons)[cite: 7]
-- "filter/table/menu/navigation" domain[cite: 7]
+- "overlay" behavior (Modal/Popover/Tooltip)
+- "controlled" type (value/currentStep/open.get/set)
+- "compound" attachment (Button/Input/Addons)
+- "filter/table/menu/navigation" domain
 
 ### 3) Select architecture from similar references
 
-For each similar component, inspect[cite: 7]:
+For each similar component, inspect:
 
-- `index.tsx` main render flow[cite: 7]
-- `IProps.ts` / `Props.ts` type contract[cite: 7]
-- related `helpers.ts` / `position.ts`[cite: 7]
-- related CSS import pattern[cite: 7]
-- export pattern[cite: 7]
+- `index.tsx` main render flow
+- `IProps.ts` / `Props.ts` type contract
+- related `helpers.ts` / `position.ts`
+- related CSS import pattern
+- export pattern
 
 ### 4) Type/enum/constant selection
 
-- First find suitable types inside `src/libs/infrastructure/types/index.ts` + `IGlobalProps.ts`[cite: 7].
-- If enum is required, follow the pattern inside `src/libs/infrastructure/shared/Enums.ts`[cite: 7].
-- Add a new enum/union only if it is actually missing[cite: 7].
+- First find suitable types inside `src/libs/infrastructure/types/index.ts` + `IGlobalProps.ts`.
+- If enum is required, follow the pattern inside `src/libs/infrastructure/shared/Enums.ts`.
+- Add a new enum/union only if it is actually missing.
 
 ### 5) Export & public API check
 
 - If the new component must be public API:
-  - Update `src/index.ts`[cite: 7].
+  - Update `src/index.ts`.
 - If a component category barrel exists (e.g., `src/components/charts/index.ts`):
-  - Follow repo pattern and add only when necessary[cite: 7].
+  - Follow repo pattern and add only when necessary.
 
 Rule:
 
-- Do not make breaking changes to Public API[cite: 7].
+- Do not make breaking changes to Public API.
 
 ### 6) Styling pattern
 
-- Add related CSS import inside component `index.tsx`[cite: 7]:
-  - `../../../assets/css/components/<...>/styles.css`[cite: 7]
-- Continue to comply with root nesting / token rules[cite: 7].
+- Add related CSS import inside component `index.tsx`:
+  - `../../../assets/css/components/<...>/styles.css`
+- Continue to comply with root nesting / token rules.
 
 ### 7) Test pattern
 
-- No renderer test infrastructure for UI components[cite: 7].
-- If logic helpers exist[cite: 7]:
-  - Add `helpers.ts` + `helpers.test.ts` (node:test + assert/strict)[cite: 7].
+- No renderer test infrastructure for UI components.
+- If logic helpers exist:
+  - Add `helpers.ts` + `helpers.test.ts` (node:test + assert/strict).
 
 ### 8) Build/typecheck verification (mandatory)
 
-Run at least[cite: 7]:
+Run at least:
 
-- `npm run build`[cite: 7]
+- `npm run build`
 
-Additional (if available): package-level smoke test[cite: 7]:
+Additional (if available): package-level smoke test:
 
-- `npm run test:compat`[cite: 7]
+- `npm run test:compat`
 
 ### 9) Architectural consistency & self validation
 
-Apply the following checklist after completing the new component[cite: 7]:
+Apply the following checklist after completing the new component:
 
-- [ ] Existing similar components inspected[cite: 7]
-- [ ] Correct architecture pattern selected[cite: 7]
-- [ ] Correct naming convention used[cite: 7]
-- [ ] Correct types created[cite: 7]
-- [ ] Correct enum/union pattern used[cite: 7]
-- [ ] Correct styling pattern used[cite: 7]
-- [ ] Correct exports updated[cite: 7]
-- [ ] Tests created/updated[cite: 7]
-- [ ] No unnecessary dependencies[cite: 7]
-- [ ] No unnecessary refactor[cite: 7]
-- [ ] Typecheck passes (tsc inside build)[cite: 7]
-- [ ] Lint passes (no eslint script in repo; build/tsc is essential)[cite: 7]
-- [ ] Tests pass (if applicable helper tests + test:compat)[cite: 7]
-- [ ] Build passes[cite: 7]
-- [ ] Public API remains consistent[cite: 7]
+- [ ] Existing similar components inspected
+- [ ] Correct architecture pattern selected
+- [ ] Correct naming convention used
+- [ ] Correct types created
+- [ ] Correct enum/union pattern used
+- [ ] Correct styling pattern used
+- [ ] Correct exports updated
+- [ ] Tests created/updated
+- [ ] No unnecessary dependencies
+- [ ] No unnecessary refactor
+- [ ] Typecheck passes (tsc inside build)
+- [ ] Lint passes (no eslint script in repo; build/tsc is essential)
+- [ ] Tests pass (if applicable helper tests + test:compat)
+- [ ] Build passes
+- [ ] Public API remains consistent
 
 ## What AI must NOT do (hard rules)
 
-- Do not perform unnecessary refactor / architecture rewrite[cite: 7]
-- Do not change naming convention / folder structure[cite: 7]
-- Do not add new dependencies[cite: 7]
-- Do not impose a pattern not present in the repo as "best practice"[cite: 7]
-- Do not break the export system[cite: 7]
-- Do not produce breaking changes (be careful with public API updates)[cite: 7]
+- Do not perform unnecessary refactor / architecture rewrite
+- Do not change naming convention / folder structure
+- Do not add new dependencies
+- Do not impose a pattern not present in the repo as "best practice"
+- Do not break the export system
+- Do not produce breaking changes (be careful with public API updates)
