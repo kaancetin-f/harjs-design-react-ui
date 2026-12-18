@@ -10,13 +10,6 @@
     "rootDir": "./src",
     "moduleResolution": "bundler",
 
-    /* Doğru Path Eşlemeleri (src klasörünü referans almalı ve /* tamamlanmalı) */
-    "paths": {
-      "@config/*": ["./src/libs/core/application/contexts/*"],
-      "@hooks/*": ["./src/libs/core/application/hooks/*"],
-      "@types/*": ["./src/libs/types/*"],
-      "@utils/*": ["./src/libs/infrastructure/shared/*"]
-    },
     "types": ["node"],
 
     /* Emit */
