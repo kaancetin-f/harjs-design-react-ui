@@ -1,38 +1,65 @@
-/* Docs değişkenleri HarJS DS semantic token'larına bağlıdır; light/dark geçişi data-theme ile token katmanından gelir. */
-:root {
-  --ink: var(--color-text-primary);
-  --ink-soft: var(--color-text-secondary);
-  --muted: var(--color-text-tertiary);
-  --line: var(--color-border-subtle);
-  --line-strong: var(--color-border-default);
-  --bg: var(--color-background-subtle);
-  --bg-subtle: var(--color-background-canvas);
-  --bg-muted: var(--color-background-surface);
-  --surface: var(--color-background-canvas);
-  --accent: var(--color-text-brand);
-  --accent-ink: var(--color-text-brand);
-  --accent-soft: var(--color-background-brand-weakest);
-  --logo-tip: var(--color-primary-400);
-  --logo-mid: var(--color-primary-600);
-  --logo-base: var(--color-primary-800);
-  --code-bg: var(--gray-950);
-  --code-ink: var(--gray-100);
-  --header-bg: var(--color-background-canvas);
-  --hover: var(--color-transparent-neutral-8);
-  --kbd-bg: var(--color-background-canvas);
-  --preview-base: var(--color-background-canvas);
-  --preview-panel: var(--color-background-canvas);
-  --tab-active-bg: var(--color-background-canvas);
-  --contrast: var(--color-background-canvas);
-  --radius: var(--radius-8);
+:root,
+html[data-theme="light"] {
+  --ink: #1c1410;
+  --ink-soft: #5c4d42;
+  --muted: #8a7a6e;
+  --line: #eadfd6;
+  --line-strong: #d9cbbf;
+  --bg: #fffdfb;
+  --bg-subtle: #faf6f2;
+  --bg-muted: #f3ece6;
+  --surface: #fffdfb;
+  --accent: #e04a0a;
+  --accent-ink: #c2410c;
+  --accent-soft: #fff4eb;
+  --logo-tip: #f0a020;
+  --logo-mid: #e04a0a;
+  --logo-base: #9b1212;
+  --code-bg: #1c1410;
+  --code-ink: #f4eee8;
+  --header-bg: rgba(255, 253, 251, 0.86);
+  --hover: rgba(28, 20, 16, 0.04);
+  --kbd-bg: #ffffff;
+  --preview-base: #ffffff;
+  --preview-panel: rgba(255, 253, 251, 0.72);
+  --tab-active-bg: #ffffff;
+  --contrast: #ffffff;
+  --radius: 8px;
   --header: 56px;
-  --sidebar: 317px;
-  --options: 357px;
-  --toc: 0px;
-  --content: 930px;
-  --font-display: var(--font-family-interface);
-  --font-body: var(--font-family-interface);
-  --font-mono: var(--font-family-code);
+  --sidebar: 260px;
+  --toc: 280px;
+  --options: 320px;
+  --content: 760px;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html[data-theme="dark"] {
+  --ink: #f4eee8;
+  --ink-soft: #c4b4a8;
+  --muted: #8a7a6e;
+  --line: #3a322c;
+  --line-strong: #524840;
+  --bg: #120e0c;
+  --bg-subtle: #1a1512;
+  --bg-muted: #241e1a;
+  --surface: #1a1512;
+  --accent: #f6ad55;
+  --accent-ink: #fbd38d;
+  --accent-soft: rgba(224, 74, 10, 0.14);
+  --logo-tip: #f6b84a;
+  --logo-mid: #ef5a12;
+  --logo-base: #c53030;
+  --code-bg: #0e0b0a;
+  --code-ink: #f4eee8;
+  --header-bg: rgba(18, 14, 12, 0.86);
+  --hover: rgba(255, 244, 235, 0.06);
+  --kbd-bg: #241e1a;
+  --preview-base: #161210;
+  --preview-panel: rgba(26, 21, 18, 0.85);
+  --tab-active-bg: #241e1a;
+  --contrast: #120e0c;
 }
 
 * {

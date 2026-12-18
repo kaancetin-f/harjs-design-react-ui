@@ -7,6 +7,7 @@ import { Playground } from "@/components/ds/playground";
 import { DesignGuidelines, getDesignEntry } from "@/components/ds/guidelines";
 import { mdxComponents } from "@/components/mdx";
 import {
+  extractToc,
   getDocBySlug,
   getDocCategory,
   getDocSlugs,
@@ -47,12 +48,14 @@ export default async function DocsPage({ params }: PageProps) {
     notFound();
   }
 
+  // TOC ids must match rehypeHeadingIds so in-page links land on the heading.
+  const toc = extractToc(doc.content);
   const href = doc.meta.href;
   const componentSlug = href.replace(/^\/docs\/components\//, "");
   const design = href.startsWith("/docs/components/") ? getDesignEntry(componentSlug) : undefined;
 
   return (
-    <DocsShell currentPath={href} figma={design?.figma ?? undefined}>
+    <DocsShell currentPath={href} toc={toc} figma={design?.figma ?? undefined}>
       <header className="doc-header">
         <div className="doc-kicker">
           {getDocCategory(href) ?? "Documentation"}
