@@ -37,9 +37,17 @@ The default is `variant="surface"` and `status="information"`. `danger` and `war
   <AlertStatus />
 </Example>
 
+### Heading
+
+`heading` adds a Body/md Strong title above the message, as in Figma's Title + Message content. The message then uses the secondary text color.
+
+<Example>
+  <AlertHeading />
+</Example>
+
 ### Variants
 
-Same tokens as Button. `surface` is the default callout: soft wash and a 1px status frame. `filled` is solid. `outlined` and `dashed` keep a frame. `borderless` is copy and icon only.
+`surface` is the Figma Tinted alert: the status Weakest wash with a matching Weakest frame. `outlined` and `dashed` are the Figma Neutral appearance: a neutral surface with a subtle frame, keeping the status icon color. `filled` is the solid banner. `borderless` is copy and icon only.
 
 <Example>
   <AlertVariants />
@@ -97,6 +105,7 @@ Set `border.radius` to any radius token. The default is `"8"`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
+| `heading` | `string` | — |
 | `message` | `string \| AlertMessage[]` | — |
 | `children` | `ReactNode` | — |
 | `emphasize` | `string[]` | — |
@@ -107,4 +116,4 @@ Set `border.radius` to any radius token. The default is `"8"`.
 | `border` | `{ radius: "0" \| "2" \| "4" \| "6" \| "8" \| "12" \| "16" \| "20" \| "40" \| "full" }` | `{ radius: "8" }` |
 | `config.bar` | `true \| { side?: "start" \| "end" \| "top" \| "bottom"; size?: "2" \| "3" \| "4" }` | — |
 
-Also accepts standard `div` HTML attributes (`className`, `style`, `id`, `role`, …). `AlertMessage` is recursive: `string | AlertMessage[]`. Colors use palette tokens, so they follow dark mode.
+Also accepts standard `div` HTML attributes (`className`, `style`, `id`, `role`, …). `AlertMessage` is recursive: `string | AlertMessage[]`. Colors use Figma semantic roles, so they follow dark mode.

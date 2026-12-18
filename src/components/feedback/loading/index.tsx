@@ -2,10 +2,15 @@
 
 import React from "react";
 import "../../../assets/css/components/feedback/loading/loading.css";
+import Spinner from "../spinner";
 
-// Blok seviyesinde yükleme göstergesi.
+// Figma Loading Overlay: Background/Transparent/Overlay üzerinde Lg Spinner (Icon/on-dark).
 const Loading = () => {
-  return <div className="ar-loading"></div>;
+  return (
+    <div className="ar-loading">
+      <Spinner size="lg" />
+    </div>
+  );
 };
 
 Loading.displayName = "Loading";

@@ -262,19 +262,18 @@ const Drawer = function <T extends object>({
       >
         <div className={["header", title ? undefined : "bare"].filter(Boolean).join(" ")}>
           {title ? (
-            <Title id={titleId} size="lg">
+            <Title id={titleId} size="md">
               {title}
             </Title>
           ) : null}
           <Button
             className="close"
             variant="borderless"
-            color="red"
-            size="xs"
-            shape="circle"
-            border={{ radius: "full" }}
+            color="gray"
+            size="sm"
+            shape="square"
             aria-label="Close"
-            icon={{ element: <Icon icon="X" size={16} /> }}
+            icon={{ element: <Icon icon="X" size={20} /> }}
             onClick={close}
           />
         </div>

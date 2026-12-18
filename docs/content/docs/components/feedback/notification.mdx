@@ -106,7 +106,7 @@ Loading uses `information` and stays until the promise settles. The toast shows 
 
 ### Stack
 
-Each `trigger` flip — or each hook call — pushes another toast. They stack with a gap. More than five compact into a pile; the latest stays fully opaque.
+Each `trigger` flip — or each hook call — pushes another toast. Toasts stack in their corner with a 12px gap and grow with their content. At most five stay visible per corner; older ones leave the stack first.
 
 <Example>
   <NotificationStack />

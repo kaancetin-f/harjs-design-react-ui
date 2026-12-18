@@ -221,12 +221,11 @@ const Modal: React.FC<IProps> = ({
     <Button
       className="close"
       variant="borderless"
-      color="red"
-      size="xs"
-      shape="circle"
-      border={{ radius: "full" }}
+      color="gray"
+      size="sm"
+      shape="square"
       aria-label="Close"
-      icon={{ element: <Icon icon="X" size={16} /> }}
+      icon={{ element: <Icon icon="X" size={20} /> }}
       onClick={closePopover ? undefined : close}
     />
   );
@@ -260,12 +259,12 @@ const Modal: React.FC<IProps> = ({
           {title || description ? (
             <div className="heading">
               {title ? (
-                <Title id={titleId} size="lg">
+                <Title id={titleId} size="md">
                   {title}
                 </Title>
               ) : null}
               {description ? (
-                <Paragraph id={descriptionId} color="gray-500">
+                <Paragraph id={descriptionId} size="sm">
                   {description}
                 </Paragraph>
               ) : null}

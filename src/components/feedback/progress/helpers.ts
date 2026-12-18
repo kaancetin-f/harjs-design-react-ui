@@ -1,4 +1,4 @@
-import { Color } from "../../../libs/infrastructure/types";
+import type { Color } from "../../../libs/infrastructure/types";
 
 const MIN = 0;
 const MAX = 100;
@@ -10,12 +10,15 @@ export const normalizeProgressValue = (value: number): number => {
   return value;
 };
 
+// Figma Linear Progress varsayılanı Brand'dir; değere göre renk yalnızca autoColor açıkken çıkarılır.
 export const getProgressColor = (
   value: number,
   explicitColor?: Color,
   reverse = false,
+  autoColor = false,
 ): Color => {
   if (explicitColor) return explicitColor;
+  if (!autoColor) return "primary";
 
   const normalized = normalizeProgressValue(value);
 

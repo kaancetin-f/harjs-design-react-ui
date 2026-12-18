@@ -69,6 +69,7 @@ const MessageList = ({
 
 const Alert: React.FC<IProps> = ({
   children,
+  heading,
   message,
   variant = "surface",
   status = "information",
@@ -84,10 +85,14 @@ const Alert: React.FC<IProps> = ({
   // variables
   const iconPosition = icon?.position ?? "start";
   const iconNode = icon?.element ?? (
-    <Icon icon={STATUS_ICON[status] ?? "Info"} size={18} />
+    <Icon icon={STATUS_ICON[status] ?? "Info"} size={20} />
   );
   const liveRole = role ?? (status === "danger" || status === "warning" ? "alert" : "status");
-  const mark = <span className="icon">{iconNode}</span>;
+  const mark = (
+    <span className="icon" aria-hidden="true">
+      {iconNode}
+    </span>
+  );
   const bar =
     config?.bar === true
       ? { side: "start" as const, size: "3" as const }
@@ -116,9 +121,12 @@ const Alert: React.FC<IProps> = ({
   }
 
   return (
-    <div {...attributes} className={_alertClassName.map((c) => c).join(" ")} style={style} role={liveRole}>
+    <div {...attributes} className={_alertClassName.join(" ")} style={style} role={liveRole}>
       {iconPosition === "start" ? mark : null}
-      <div className="body">{body}</div>
+      <div className="body">
+        {heading && <span className="heading">{heading}</span>}
+        {body}
+      </div>
       {iconPosition === "end" ? mark : null}
     </div>
   );

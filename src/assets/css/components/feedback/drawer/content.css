@@ -4,7 +4,8 @@
       position: relative;
       flex: 1;
       min-height: 0;
-      padding: var(--space-20);
+      padding: 0 var(--space-20) var(--space-20);
+      overscroll-behavior: contain;
       overflow-x: hidden;
       overflow-y: auto;
 

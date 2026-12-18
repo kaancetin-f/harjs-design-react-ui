@@ -1,0 +1,30 @@
+&.__COLOR__ {
+  > .bar,
+  > svg > .bar {
+    background-color: var(__TRACK__);
+    stroke: var(__TRACK__);
+  }
+
+  > .bar::after,
+  > .value,
+  > .value > span:not(.shine) {
+    background-color: var(__FILL__);
+  }
+
+  > .value > span:not(.shine) {
+    color: var(__ON_FILL__);
+
+    &::before {
+      border-top-color: var(__FILL__);
+    }
+  }
+
+  > svg > .value,
+  &.is-idle > svg > .shine {
+    stroke: var(__FILL__);
+  }
+
+  &.type-circle > .percent {
+    color: var(__TEXT__);
+  }
+}

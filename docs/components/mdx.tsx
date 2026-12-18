@@ -177,6 +177,7 @@ import { TourMissing } from '@/components/demos/data-display/tour/missing';
 import { TourScroll } from '@/components/demos/data-display/tour/scroll';
 import { AlertBasic } from '@/components/demos/feedback/alert/basic';
 import { AlertStatus } from '@/components/demos/feedback/alert/status';
+import { AlertHeading } from '@/components/demos/feedback/alert/heading';
 import { AlertVariants } from '@/components/demos/feedback/alert/variants';
 import { AlertEmphasize } from '@/components/demos/feedback/alert/emphasize';
 import { AlertLists } from '@/components/demos/feedback/alert/lists';
@@ -541,6 +542,7 @@ export const mdxComponents = {
   TourScroll,
   AlertBasic,
   AlertStatus,
+  AlertHeading,
   AlertVariants,
   AlertEmphasize,
   AlertLists,

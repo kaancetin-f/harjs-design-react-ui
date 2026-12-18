@@ -230,7 +230,7 @@ const PopupConfirm = ({
         tabIndex={-1}
       >
         <div className={`icon ${visual.kind}`} aria-hidden="true">
-          <Icon icon={visual.icon} size={24} />
+          <Icon icon={visual.icon} size={20} />
         </div>
 
         <div className="content">

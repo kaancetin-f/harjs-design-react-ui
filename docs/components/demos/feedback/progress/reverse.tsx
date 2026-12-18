@@ -13,13 +13,13 @@ export function ProgressReverse() {
       <Flex flexDirection="column" gap="var(--space-16)" width="100%">
         <Paragraph>Default inference</Paragraph>
         {values.map((value) => (
-          <Progress key={`default-${value}`} value={value} isVisibleValue />
+          <Progress key={`default-${value}`} value={value} isVisibleValue config={{ autoColor: true }} />
         ))}
       </Flex>
       <Flex flexDirection="column" gap="var(--space-16)" width="100%">
         <Paragraph>Reversed inference</Paragraph>
         {values.map((value) => (
-          <Progress key={`reverse-${value}`} value={value} reverse isVisibleValue />
+          <Progress key={`reverse-${value}`} value={value} reverse isVisibleValue config={{ autoColor: true }} />
         ))}
       </Flex>
     </Flex>

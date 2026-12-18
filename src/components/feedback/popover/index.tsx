@@ -270,7 +270,7 @@ const Popover: React.FC<IProps> = ({
           >
             {title ? (
               <div className="title">
-                <Title id={titleId} size="md">
+                <Title id={titleId} size="sm">
                   {title}
                 </Title>
               </div>

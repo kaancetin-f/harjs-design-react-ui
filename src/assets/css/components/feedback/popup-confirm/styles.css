@@ -1,3 +1,4 @@
+/* Figma Dialog (onay): Canvas/floating, Border subtle, Radius/8, Shadow/default; başlık Subtitle/md, açıklama Body/md Text/secondary, ikon 20 durum rengi */
 .ar-notification-popup-wrapper {
   position: fixed;
   inset: 0;
@@ -9,7 +10,7 @@
   > .ar-notification-popup-bg {
     position: fixed;
     inset: 0;
-    background-color: var(--black-alpha-50);
+    background-color: var(--color-overlay);
     opacity: 0;
     transition: opacity var(--motion-duration-quick) ease;
   }
@@ -20,7 +21,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     > .ar-notification-popup-bg {
-      transform: none;
       transition: none;
     }
   }
@@ -38,18 +38,19 @@
     "footer footer";
   align-items: start;
   column-gap: var(--space-16);
-  row-gap: var(--space-8);
-  background-color: var(--color-background-floating);
-  width: var(--size-420);
+  width: var(--size-512);
   max-width: 100%;
   max-height: calc(100vh - var(--space-32));
-  padding: var(--space-24);
+  overflow: hidden;
   border: solid var(--stroke-1) var(--color-border-subtle);
   border-radius: var(--radius-8);
+  background-color: var(--color-background-floating);
   box-shadow: var(--shadow-default);
-  overflow: hidden;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
   outline: none;
-  transform: translateY(var(--space-8)) scale(0.98);
+  transform: translate3d(0, var(--space-8), 0) scale(0.98);
   transform-origin: center;
   transition:
     opacity var(--motion-duration-quick) ease,
@@ -63,23 +64,17 @@
   }
 
   &:focus-visible {
-    box-shadow:
-      0 var(--space-12) var(--space-40) calc(var(--space-12) * -1)
-        var(--black-alpha-30),
-      0 0 0 var(--stroke-2)
-        color-mix(in srgb, var(--color-blue-500) 35%, transparent);
+    outline: var(--stroke-2) solid var(--color-border-focus);
+    outline-offset: var(--stroke-2);
   }
 
   > .icon {
     grid-area: icon;
-    position: relative;
     display: flex;
-    justify-content: center;
     align-items: center;
-    flex-shrink: 0;
-    width: var(--space-48);
-    height: var(--space-48);
-    border-radius: var(--radius-full);
+    height: var(--line-height-24);
+    padding: var(--space-20) 0 0 var(--space-20);
+    box-sizing: content-box;
 
     > svg {
       display: block;
@@ -87,48 +82,20 @@
 
     &.success,
     &.save {
-      color: var(--color-green-500);
-      background-color: color-mix(
-        in srgb,
-        var(--color-green-500) 14%,
-        var(--color-background-floating)
-      );
-      box-shadow: 0 0 0 var(--space-4)
-        color-mix(in srgb, var(--color-green-500) 8%, transparent);
+      color: var(--color-icon-success);
     }
 
     &.warning {
-      color: var(--color-orange-500);
-      background-color: color-mix(
-        in srgb,
-        var(--color-orange-500) 14%,
-        var(--color-background-floating)
-      );
-      box-shadow: 0 0 0 var(--space-4)
-        color-mix(in srgb, var(--color-orange-500) 8%, transparent);
+      color: var(--color-icon-warning);
     }
 
     &.information {
-      color: var(--color-blue-500);
-      background-color: color-mix(
-        in srgb,
-        var(--color-blue-500) 14%,
-        var(--color-background-floating)
-      );
-      box-shadow: 0 0 0 var(--space-4)
-        color-mix(in srgb, var(--color-blue-500) 8%, transparent);
+      color: var(--color-icon-info);
     }
 
     &.error,
     &.delete {
-      color: var(--color-red-500);
-      background-color: color-mix(
-        in srgb,
-        var(--color-red-500) 14%,
-        var(--color-background-floating)
-      );
-      box-shadow: 0 0 0 var(--space-4)
-        color-mix(in srgb, var(--color-red-500) 8%, transparent);
+      color: var(--color-icon-danger);
     }
   }
 
@@ -137,20 +104,24 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-8);
+    gap: var(--space-4);
     min-width: 0;
-    padding: var(--space-4) 0 0;
-    color: var(--color-text-secondary);
+    padding: var(--space-20) var(--space-20) var(--space-20) 0;
 
     > .title {
       margin: 0;
       color: var(--color-text-primary);
+      font-size: var(--font-size-16);
+      font-weight: var(--font-weight-strong);
+      line-height: var(--line-height-24);
       text-align: left;
     }
 
     > .message {
       margin: 0;
       color: var(--color-text-secondary);
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-20);
       text-align: left;
       overflow-wrap: anywhere;
     }
@@ -160,24 +131,16 @@
     grid-area: footer;
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: flex-end;
     align-items: center;
-    flex-wrap: wrap;
     gap: var(--space-8);
-    width: 100%;
-    margin-top: var(--space-8);
-    padding-top: var(--space-16);
+    padding: var(--space-16) var(--space-20);
     border-top: solid var(--stroke-1) var(--color-border-subtle);
   }
 
   @media only screen and (max-width: 480px) {
     width: 100%;
-    padding: var(--space-20);
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "icon"
-      "content"
-      "footer";
 
     > .footer {
       flex-direction: column;

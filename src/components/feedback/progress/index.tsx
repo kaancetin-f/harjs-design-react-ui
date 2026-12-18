@@ -11,13 +11,14 @@ const Progress: React.FC<IProps> = ({
   color,
   size = "md",
   type = "line",
+  config,
 }) => {
   // hooks
   const shineGradientId = `har-progress-shine-${useId().replace(/:/g, "")}`;
 
   // variables
   const normalized = normalizeProgressValue(value);
-  const resolvedColor = getProgressColor(value, color, reverse);
+  const resolvedColor = getProgressColor(value, color, reverse, config?.autoColor);
   const percentLabel = `${Math.round(normalized)}%`;
   const colorClassName = Utils.GetClassName(
     undefined,

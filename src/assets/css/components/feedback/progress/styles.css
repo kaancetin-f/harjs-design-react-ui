@@ -1,124 +1,66 @@
+@import url("./color.css");
+
 @property --har-progress-sheen {
   syntax: "<number>";
   inherits: false;
   initial-value: 0;
 }
 
+/* Figma Linear Progress: Radius/full; Sm/Md/Lg yükseklikleri Spacing/4, 8, 12. Renkler color.css'te (şablondan üretilir). */
 .har-progress {
-  --har-progress-value: 0;
-  --har-progress-color: var(--color-blue-500);
-  --har-progress-track: var(--color-blue-100);
-  --har-progress-highlight: var(--color-blue-300);
-  --har-progress-height: var(--space-8);
 
   box-sizing: border-box;
   position: relative;
   display: block;
   overflow: visible;
   width: 100%;
-  height: var(--har-progress-height);
+  height: var(--space-8);
   border-radius: var(--radius-full);
   cursor: default;
 
   &.size-xs {
-    --har-progress-height: var(--space-4);
+    height: var(--space-2);
   }
 
   &.size-sm {
-    --har-progress-height: var(--space-6);
+    height: var(--space-4);
   }
 
   &.size-md {
-    --har-progress-height: var(--space-8);
+    height: var(--space-8);
   }
 
   &.size-lg {
-    --har-progress-height: var(--space-10);
+    height: var(--space-12);
   }
 
   &.size-xl {
-    --har-progress-height: var(--space-12);
+    height: var(--space-16);
   }
 
   &.size-2xl {
-    --har-progress-height: var(--space-16);
+    height: var(--space-20);
   }
 
   &.is-visible-value {
     margin-top: var(--space-24);
   }
 
-  &.blue {
-    --har-progress-color: var(--color-blue-500);
-    --har-progress-track: var(--color-blue-100);
-    --har-progress-highlight: var(--color-blue-300);
-  }
 
-  &.purple {
-    --har-progress-color: var(--color-purple-500);
-    --har-progress-track: var(--color-purple-100);
-    --har-progress-highlight: var(--color-purple-300);
-  }
 
-  &.pink {
-    --har-progress-color: var(--color-pink-500);
-    --har-progress-track: var(--color-pink-100);
-    --har-progress-highlight: var(--color-pink-300);
-  }
 
-  &.red {
-    --har-progress-color: var(--color-red-500);
-    --har-progress-track: var(--color-red-100);
-    --har-progress-highlight: var(--color-red-300);
-  }
 
-  &.orange {
-    --har-progress-color: var(--color-orange-500);
-    --har-progress-track: var(--color-orange-100);
-    --har-progress-highlight: var(--color-orange-300);
-  }
 
-  &.yellow {
-    --har-progress-color: var(--color-yellow-500);
-    --har-progress-track: var(--color-yellow-100);
-    --har-progress-highlight: var(--color-yellow-300);
-  }
 
-  &.green {
-    --har-progress-color: var(--color-green-500);
-    --har-progress-track: var(--color-green-100);
-    --har-progress-highlight: var(--color-green-300);
-  }
 
-  &.teal {
-    --har-progress-color: var(--color-teal-500);
-    --har-progress-track: var(--color-teal-100);
-    --har-progress-highlight: var(--color-teal-300);
-  }
 
-  &.cyan {
-    --har-progress-color: var(--color-cyan-500);
-    --har-progress-track: var(--color-cyan-100);
-    --har-progress-highlight: var(--color-cyan-300);
-  }
 
-  &.gray {
-    --har-progress-color: var(--color-gray-500);
-    --har-progress-track: var(--color-gray-100);
-    --har-progress-highlight: var(--color-gray-300);
-  }
 
-  &.white {
-    --har-progress-color: var(--color-background-surface);
-    --har-progress-track: var(--color-gray-100);
-    --har-progress-highlight: var(--color-gray-400);
-  }
 
   > .bar {
     position: absolute;
     inset: 0;
     overflow: hidden;
-    background-color: var(--har-progress-track);
     border-radius: var(--radius-full);
 
     &::after {
@@ -126,7 +68,6 @@
       position: absolute;
       inset-block: 0;
       width: 32%;
-      background-color: var(--har-progress-color);
       opacity: 0;
       pointer-events: none;
     }
@@ -140,7 +81,6 @@
     max-width: 100%;
     overflow: visible;
     border-radius: var(--radius-full);
-    background-color: var(--har-progress-color);
     transition: width var(--motion-duration-slower)
       var(--motion-ease-emphasized);
 
@@ -174,12 +114,9 @@
       height: var(--space-16);
       padding: 0 var(--space-6);
       border-radius: var(--radius-full);
-      background-color: var(--har-progress-color);
-      color: var(--white);
       font-size: var(--font-size-12);
       font-weight: var(--font-weight-strong);
-      line-height: var(--space-16);
-      letter-spacing: var(--letter-spacing-normal);
+      line-height: var(--line-height-16);
       white-space: nowrap;
       opacity: 0;
       transform: translateY(var(--space-4));
@@ -196,7 +133,6 @@
         left: 50%;
         transform: translateX(-50%);
         border: solid var(--space-2) transparent;
-        border-top-color: var(--har-progress-color);
       }
     }
   }
@@ -233,45 +169,66 @@
   }
 
   &.type-circle {
-    --har-progress-size: var(--space-56);
-    --har-progress-stroke: var(--space-6);
-
     display: inline-flex;
     justify-content: center;
     align-items: center;
     flex-shrink: 0;
-    width: var(--har-progress-size);
-    height: var(--har-progress-size);
+    width: var(--space-56);
+    height: var(--space-56);
     border-radius: 0;
 
     &.size-xs {
-      --har-progress-size: var(--space-32);
-      --har-progress-stroke: var(--space-4);
+      width: var(--space-32);
+      height: var(--space-32);
+
+      > svg > :is(.bar, .value, .shine) {
+        stroke-width: var(--space-4);
+      }
     }
 
     &.size-sm {
-      --har-progress-size: var(--space-40);
-      --har-progress-stroke: var(--space-4);
+      width: var(--space-40);
+      height: var(--space-40);
+
+      > svg > :is(.bar, .value, .shine) {
+        stroke-width: var(--space-4);
+      }
     }
 
     &.size-md {
-      --har-progress-size: var(--space-56);
-      --har-progress-stroke: var(--space-6);
+      width: var(--space-56);
+      height: var(--space-56);
+
+      > svg > :is(.bar, .value, .shine) {
+        stroke-width: var(--space-6);
+      }
     }
 
     &.size-lg {
-      --har-progress-size: var(--space-64);
-      --har-progress-stroke: var(--space-6);
+      width: var(--space-64);
+      height: var(--space-64);
+
+      > svg > :is(.bar, .value, .shine) {
+        stroke-width: var(--space-6);
+      }
     }
 
     &.size-xl {
-      --har-progress-size: var(--space-80);
-      --har-progress-stroke: var(--space-8);
+      width: var(--space-80);
+      height: var(--space-80);
+
+      > svg > :is(.bar, .value, .shine) {
+        stroke-width: var(--space-8);
+      }
     }
 
     &.size-2xl {
-      --har-progress-size: var(--space-120);
-      --har-progress-stroke: var(--space-8);
+      width: var(--space-120);
+      height: var(--space-120);
+
+      > svg > :is(.bar, .value, .shine) {
+        stroke-width: var(--space-8);
+      }
     }
 
     &.is-visible-value {
@@ -290,13 +247,12 @@
       > .value,
       > .shine {
         fill: none;
-        stroke-width: var(--har-progress-stroke);
+        stroke-width: var(--space-6);
         stroke-linecap: round;
       }
 
       > .bar {
         position: static;
-        stroke: var(--har-progress-track);
       }
 
       > .value {
@@ -305,7 +261,6 @@
         max-width: none;
         background-color: transparent;
         box-shadow: none;
-        stroke: var(--har-progress-color);
         stroke-dasharray: 100;
         stroke-dashoffset: calc(100 - var(--har-progress-value));
         transition: stroke-dashoffset var(--motion-duration-slower)
@@ -337,11 +292,9 @@
       padding: 0;
       border-radius: 0;
       background-color: transparent;
-      color: var(--har-progress-color);
       font-size: var(--font-size-12);
       font-weight: var(--font-weight-strong);
-      line-height: var(--line-height-none);
-      letter-spacing: var(--letter-spacing-normal);
+      line-height: var(--line-height-16);
       white-space: nowrap;
       opacity: 0;
       pointer-events: none;
@@ -376,7 +329,6 @@
     }
 
     &.is-idle > svg > .shine {
-      stroke: var(--har-progress-highlight);
       stroke-dasharray: 14 86;
       stroke-dashoffset: 0;
       animation: har-progress-circle-idle 2.8s ease-in-out infinite;
