@@ -28,6 +28,7 @@ html[data-theme="light"] {
   --header: 56px;
   --sidebar: 260px;
   --toc: 280px;
+  --options: 320px;
   --content: 760px;
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-body: "Source Sans 3", system-ui, sans-serif;

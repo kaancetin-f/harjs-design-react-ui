@@ -6,6 +6,16 @@
 import { CodeBlock } from '@/components/copy-button';
 import { Example } from '@/components/example';
 import { Preview, Cards, Card } from '@/components/preview';
+import {
+  EffectTokens,
+  FontTokens,
+  PrimitivePalette,
+  RadiusScale,
+  SemanticColors,
+  SpaceScale,
+  StrokeScale,
+  TypeStyles,
+} from '@/components/ds/foundations';
 import { ButtonBasic } from '@/components/demos/form/button/basic';
 import { ButtonVariants } from '@/components/demos/form/button/variants';
 import { ButtonSizes } from '@/components/demos/form/button/sizes';
@@ -357,6 +367,14 @@ export const mdxComponents = {
   pre: CodeBlock,
   Example,
   Preview,
+  PrimitivePalette,
+  SemanticColors,
+  SpaceScale,
+  RadiusScale,
+  StrokeScale,
+  FontTokens,
+  TypeStyles,
+  EffectTokens,
   Cards,
   Card,
   ButtonBasic,

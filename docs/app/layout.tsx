@@ -4,6 +4,7 @@ import { Plus_Jakarta_Sans, Source_Sans_3, JetBrains_Mono } from "next/font/goog
 import "../../src/assets/css/core/har-core.css";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
+import "./ds.css";
 
 const display = Plus_Jakarta_Sans({
   subsets: ["latin"],
