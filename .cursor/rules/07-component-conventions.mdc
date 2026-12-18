@@ -1,0 +1,20 @@
+---
+description: Canonical component writing conventions (section order, naming, props, CSS, docs)
+alwaysApply: true
+---
+
+# Component Conventions
+
+The canonical, binding rules for writing components live in the repository root `CLAUDE.md`. Every new component must follow them. When older code differs, new code follows `CLAUDE.md`.
+
+@CLAUDE.md
+
+Short version:
+
+- Folder: `src/components/<category>/<component>/` with `index.tsx`, `IProps.ts` or `Props.ts`, `helpers.ts`, `helpers.test.ts`; CSS in `src/assets/css/components/<category>/<component>/styles.css`.
+- `index.tsx` order: `"use client"` → React → `IProps` → CSS → other imports → file-level constants → `const X: React.FC<IProps>` → `X.displayName` → `export default`.
+- Body section comments, always in this order: `// refs` → `// states` → `// hooks` → `// variables` → `// methods` → `// useEffects`.
+- Internal refs/variables use the `_` prefix; root CSS class is `har-<component>`; className built as an array with `Utils.GetClassName(...)` and the user `className` last.
+- Prop file: `IProps.ts` with `interface IProps extends ...` when the contract is pure interface inheritance; `Props.ts` with `type Props = {...} & ...` when it needs intersection/union (single/multiple discriminated union, `Omit<OtherProps>` composition).
+- Shared prop types come from `IGlobalProps.ts`; component-specific settings go under `config`; no `any`.
+- Docs: `docs/content/docs/components/<category>/<name>.mdx` (Import → Usage → Examples) + one demo file per example in `docs/components/demos/<category>/<name>/`.
