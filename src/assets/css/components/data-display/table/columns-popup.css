@@ -4,13 +4,16 @@
   flex-direction: column;
   background-color: var(--gray-50);
   color: var(--gray-800);
-  border: 1px solid var(--gray-200);
+  border: var(--stroke-1) solid var(--gray-200);
   border-radius: var(--radius-8);
-  box-shadow: 0 4px 8px color-mix(in srgb, var(--black-alpha-100) 10%, transparent),
-    0 12px 24px -3px color-mix(in srgb, var(--black-alpha-100) 20%, transparent);
-  z-index: 1052;
+  box-shadow:
+    0 var(--stroke-4) var(--space-8)
+      color-mix(in srgb, var(--black-alpha-100) 10%, transparent),
+    0 var(--space-12) var(--space-24) calc(var(--stroke-3) * -1)
+      color-mix(in srgb, var(--black-alpha-100) 20%, transparent);
+  z-index: var(--z-index-popup);
   overflow: hidden;
-  animation: har-table-popup 160ms ease;
+  animation: har-table-popup var(--motion-duration-quick) ease;
 
   > .header {
     display: flex;
@@ -18,7 +21,7 @@
     align-items: center;
     gap: var(--space-12);
     padding: var(--space-12) var(--space-12) var(--space-8);
-    border-bottom: 1px solid var(--gray-200);
+    border-bottom: var(--stroke-1) solid var(--gray-200);
     color: var(--gray-800);
 
     .har-typography-title {
@@ -27,7 +30,7 @@
   }
 
   > .body {
-    max-height: 18rem;
+    max-height: var(--size-288);
     overflow-x: hidden;
     overflow-y: auto;
     padding: var(--space-4) 0;
@@ -40,15 +43,15 @@
         gap: var(--space-6);
         padding: var(--space-6) var(--space-10);
         cursor: grab;
-        transition: background-color 0.15s ease;
+        transition: background-color var(--motion-duration-quick) ease;
 
         &:hover {
           background-color: var(--gray-100);
         }
 
         &:focus-visible {
-          outline: 2px solid var(--blue-500);
-          outline-offset: -2px;
+          outline: var(--stroke-2) solid var(--blue-500);
+          outline-offset: calc(var(--stroke-2) * -1);
         }
 
         > .move {
@@ -75,8 +78,8 @@
         flex: 1 1 auto;
         min-width: 0;
         color: var(--gray-800);
-        font-size: 0.75rem;
-        font-weight: 600;
+        font-size: var(--font-size-12);
+        font-weight: var(--font-weight-strong);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -92,7 +95,7 @@
         > .har-checkbox-wrapper {
           display: flex;
           justify-content: center;
-          width: 1.25rem;
+          width: var(--space-20);
 
           label {
             margin: 0;
@@ -108,7 +111,7 @@
     align-items: center;
     gap: var(--space-8);
     padding: var(--space-6) var(--space-8) var(--space-8);
-    border-top: 1px solid var(--gray-200);
+    border-top: var(--stroke-1) solid var(--gray-200);
 
     > button {
       flex: 1 1 auto;

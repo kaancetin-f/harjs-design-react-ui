@@ -1,7 +1,7 @@
 .ar-notification-popup-wrapper {
   position: fixed;
   inset: 0;
-  z-index: 1050;
+  z-index: var(--z-index-overlay);
   display: grid;
   place-items: center;
   padding: var(--space-16);
@@ -11,7 +11,7 @@
     inset: 0;
     background-color: var(--black-alpha-50);
     opacity: 0;
-    transition: opacity 180ms ease;
+    transition: opacity var(--motion-duration-quick) ease;
   }
 
   &.open > .ar-notification-popup-bg {
@@ -30,7 +30,7 @@
   visibility: hidden;
   opacity: 0;
   position: relative;
-  z-index: 1051;
+  z-index: var(--z-index-floating);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas:
@@ -40,21 +40,21 @@
   column-gap: var(--space-16);
   row-gap: var(--space-8);
   background-color: var(--white-500);
-  width: 26.25rem;
+  width: var(--size-420);
   max-width: 100%;
   max-height: calc(100vh - var(--space-32));
   padding: var(--space-24);
   border: solid var(--stroke-1) var(--gray-200);
   border-radius: var(--radius-8);
-  box-shadow: 0 12px 40px -12px var(--black-alpha-30);
+  box-shadow: var(--shadow-default);
   overflow: hidden;
   outline: none;
   transform: translateY(var(--space-8)) scale(0.98);
   transform-origin: center;
   transition:
-    opacity 180ms ease,
-    transform 180ms ease,
-    visibility 180ms ease;
+    opacity var(--motion-duration-quick) ease,
+    transform var(--motion-duration-quick) ease,
+    visibility var(--motion-duration-quick) ease;
 
   &.open {
     visibility: visible;
@@ -64,7 +64,8 @@
 
   &:focus-visible {
     box-shadow:
-      0 12px 40px -12px var(--black-alpha-30),
+      0 var(--space-12) var(--space-40) calc(var(--space-12) * -1)
+        var(--black-alpha-30),
       0 0 0 var(--stroke-2) color-mix(in srgb, var(--blue-500) 35%, transparent);
   }
 
@@ -86,21 +87,33 @@
     &.success,
     &.save {
       color: var(--green-500);
-      background-color: color-mix(in srgb, var(--green-500) 14%, var(--white-500));
+      background-color: color-mix(
+        in srgb,
+        var(--green-500) 14%,
+        var(--white-500)
+      );
       box-shadow: 0 0 0 var(--space-4)
         color-mix(in srgb, var(--green-500) 8%, transparent);
     }
 
     &.warning {
       color: var(--orange-500);
-      background-color: color-mix(in srgb, var(--orange-500) 14%, var(--white-500));
+      background-color: color-mix(
+        in srgb,
+        var(--orange-500) 14%,
+        var(--white-500)
+      );
       box-shadow: 0 0 0 var(--space-4)
         color-mix(in srgb, var(--orange-500) 8%, transparent);
     }
 
     &.information {
       color: var(--blue-500);
-      background-color: color-mix(in srgb, var(--blue-500) 14%, var(--white-500));
+      background-color: color-mix(
+        in srgb,
+        var(--blue-500) 14%,
+        var(--white-500)
+      );
       box-shadow: 0 0 0 var(--space-4)
         color-mix(in srgb, var(--blue-500) 8%, transparent);
     }
@@ -108,7 +121,11 @@
     &.error,
     &.delete {
       color: var(--red-500);
-      background-color: color-mix(in srgb, var(--red-500) 14%, var(--white-500));
+      background-color: color-mix(
+        in srgb,
+        var(--red-500) 14%,
+        var(--white-500)
+      );
       box-shadow: 0 0 0 var(--space-4)
         color-mix(in srgb, var(--red-500) 8%, transparent);
     }

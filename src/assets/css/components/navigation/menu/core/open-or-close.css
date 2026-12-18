@@ -2,11 +2,11 @@
   > ul li ul {
     display: grid;
     grid-template-rows: 0fr;
-    transition: 250ms ease-in-out;
+    transition: var(--motion-duration-base) ease-in-out;
 
     > div {
       overflow: hidden;
-      margin-left: 1rem;
+      margin-left: var(--space-16);
     }
 
     &.opened {

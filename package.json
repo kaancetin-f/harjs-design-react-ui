@@ -43,6 +43,8 @@
     "build": "npm run clean && tsc && cp -r ./src/assets dist/ && node src/scripts/prepare-package.mjs",
     "no-css-build": "npm run clean && tsc && cp -r ./src/assets dist/ && node src/scripts/prepare-package.mjs",
     "clean": "rm -rf dist/",
+    "tokens": "node src/scripts/tokens/generate.mjs",
+    "lint:css": "node src/scripts/lint-css.mjs",
     "docs:dev": "npm run dev --prefix docs",
     "docs:build": "npm run build --prefix docs",
     "docs:start": "npm run start --prefix docs",

@@ -33,7 +33,7 @@
 
     .chevron {
       display: block;
-      transition: transform 150ms ease;
+      transition: transform var(--motion-duration-quick) ease;
     }
 
     &.open .chevron {
@@ -46,7 +46,7 @@
       top: 22%;
       bottom: 22%;
       left: 0;
-      width: 1px;
+      width: var(--stroke-1);
       background-color: currentColor;
       opacity: 0.35;
       pointer-events: none;

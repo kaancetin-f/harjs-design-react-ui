@@ -20,12 +20,12 @@ const { finalizeGeneratedCss } = require(resolveSharedScript());
 
 const radiuses = ["0", "2", "4", "6", "8", "12", "16", "20", "40"];
 const sizes = [
-  { name: "xs", width: "320px" },
-  { name: "sm", width: "384px" },
-  { name: "md", width: "512px" },
-  { name: "lg", width: "640px" },
-  { name: "xl", width: "896px" },
-  { name: "2xl", width: "1200px" },
+  { name: "xs", width: "var(--size-320)" },
+  { name: "sm", width: "var(--size-384)" },
+  { name: "md", width: "var(--size-512)" },
+  { name: "lg", width: "var(--size-640)" },
+  { name: "xl", width: "var(--size-896)" },
+  { name: "2xl", width: "var(--size-1200)" },
   { name: "3xl", width: "80%" },
   { name: "4xl", width: "85%" },
   { name: "5xl", width: "90%" },

@@ -23,7 +23,7 @@ const Select: React.FC<Props> = (props) => {
     status,
     color = "gray",
     border = { radius: "4" },
-    size = "lg",
+    size = "md",
     style,
     options,
     value,
@@ -128,7 +128,7 @@ const Select: React.FC<Props> = (props) => {
             : InpuRect.top + InpuRect.height) + sy
         }px`;
         _options.current.style.left = `${InpuRect.left + sx}px`;
-        _options.current.style.minWidth = "200px";
+        _options.current.style.minWidth = "var(--size-200)";
         _options.current.style.width = `${InpuRect.width}px`;
       }
     }

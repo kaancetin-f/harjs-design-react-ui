@@ -5,28 +5,28 @@
 
 .har-chip {
   --_chip-radius: var(--radius-4);
-  --_chip-image-inset: 3px;
+  --_chip-image-inset: var(--stroke-3);
 
   display: inline-flex;
   justify-content: center;
   align-items: center;
   gap: var(--space-6);
   width: max-content;
-  height: 1.75rem;
-  padding: 0 0.625rem;
+  height: var(--space-28);
+  padding: 0 var(--space-10);
   overflow: hidden;
   border-radius: var(--_chip-radius);
-  font-family: var(--system);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1;
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-snug);
+  line-height: var(--line-height-none);
   white-space: nowrap;
   user-select: none;
   transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
+    background-color var(--motion-duration-quick) ease,
+    border-color var(--motion-duration-quick) ease,
+    color var(--motion-duration-quick) ease;
 
   > .label,
   > .icon {
@@ -47,7 +47,7 @@
     aspect-ratio: 1;
     margin-block: var(--_chip-image-inset);
     overflow: hidden;
-    border-radius: max(0px, calc(var(--_chip-radius) - var(--_chip-image-inset)));
+    border-radius: max(0, calc(var(--_chip-radius) - var(--_chip-image-inset)));
     background-color: color-mix(in srgb, currentColor 12%, transparent);
 
     > img {
@@ -76,8 +76,8 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: 1rem;
-    height: 1rem;
+    width: var(--space-16);
+    height: var(--space-16);
     margin: 0;
     padding: 0;
     border: none;

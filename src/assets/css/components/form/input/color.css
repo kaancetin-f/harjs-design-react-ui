@@ -35,7 +35,7 @@
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--blue-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--blue-200);
             }
 
             &::placeholder {
@@ -58,7 +58,7 @@
             border: var(--stroke-1) solid var(--blue-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--blue-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--blue-200);
             }
 
             &::placeholder {
@@ -81,7 +81,7 @@
             border: var(--stroke-1) dashed var(--blue-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--blue-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--blue-200);
             }
 
             &::placeholder {
@@ -148,7 +148,7 @@
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--purple-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--purple-200);
             }
 
             &::placeholder {
@@ -171,7 +171,7 @@
             border: var(--stroke-1) solid var(--purple-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--purple-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--purple-200);
             }
 
             &::placeholder {
@@ -194,7 +194,7 @@
             border: var(--stroke-1) dashed var(--purple-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--purple-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--purple-200);
             }
 
             &::placeholder {
@@ -261,7 +261,7 @@
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--pink-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--pink-200);
             }
 
             &::placeholder {
@@ -284,7 +284,7 @@
             border: var(--stroke-1) solid var(--pink-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--pink-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--pink-200);
             }
 
             &::placeholder {
@@ -307,7 +307,7 @@
             border: var(--stroke-1) dashed var(--pink-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--pink-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--pink-200);
             }
 
             &::placeholder {
@@ -374,7 +374,7 @@
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--red-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--red-200);
             }
 
             &::placeholder {
@@ -397,7 +397,7 @@
             border: var(--stroke-1) solid var(--red-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--red-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--red-200);
             }
 
             &::placeholder {
@@ -420,7 +420,7 @@
             border: var(--stroke-1) dashed var(--red-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--red-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--red-200);
             }
 
             &::placeholder {
@@ -487,7 +487,7 @@
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--orange-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--orange-200);
             }
 
             &::placeholder {
@@ -510,7 +510,7 @@
             border: var(--stroke-1) solid var(--orange-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--orange-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--orange-200);
             }
 
             &::placeholder {
@@ -533,7 +533,7 @@
             border: var(--stroke-1) dashed var(--orange-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--orange-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--orange-200);
             }
 
             &::placeholder {
@@ -600,7 +600,7 @@
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--yellow-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--yellow-200);
             }
 
             &::placeholder {
@@ -623,7 +623,7 @@
             border: var(--stroke-1) solid var(--yellow-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--yellow-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--yellow-200);
             }
 
             &::placeholder {
@@ -646,7 +646,7 @@
             border: var(--stroke-1) dashed var(--yellow-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--yellow-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--yellow-200);
             }
 
             &::placeholder {
@@ -713,7 +713,7 @@
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--green-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--green-200);
             }
 
             &::placeholder {
@@ -736,7 +736,7 @@
             border: var(--stroke-1) solid var(--green-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--green-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--green-200);
             }
 
             &::placeholder {
@@ -759,7 +759,7 @@
             border: var(--stroke-1) dashed var(--green-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--green-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--green-200);
             }
 
             &::placeholder {
@@ -826,7 +826,7 @@
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--teal-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--teal-200);
             }
 
             &::placeholder {
@@ -849,7 +849,7 @@
             border: var(--stroke-1) solid var(--teal-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--teal-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--teal-200);
             }
 
             &::placeholder {
@@ -872,7 +872,7 @@
             border: var(--stroke-1) dashed var(--teal-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--teal-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--teal-200);
             }
 
             &::placeholder {
@@ -939,7 +939,7 @@
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--cyan-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--cyan-200);
             }
 
             &::placeholder {
@@ -962,7 +962,7 @@
             border: var(--stroke-1) solid var(--cyan-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--cyan-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--cyan-200);
             }
 
             &::placeholder {
@@ -985,7 +985,7 @@
             border: var(--stroke-1) dashed var(--cyan-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--cyan-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--cyan-200);
             }
 
             &::placeholder {
@@ -1052,7 +1052,7 @@
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--gray-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
             }
 
             &::placeholder {
@@ -1075,7 +1075,7 @@
             border: var(--stroke-1) solid var(--gray-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--gray-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
             }
 
             &::placeholder {
@@ -1098,7 +1098,7 @@
             border: var(--stroke-1) dashed var(--gray-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--gray-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
             }
 
             &::placeholder {
@@ -1144,7 +1144,7 @@
 
             &:focus {
               border: var(--stroke-1) solid var(--gray-400);
-              box-shadow: 0 0 0 2.5px var(--gray-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
             }
 
             &::placeholder {
@@ -1168,7 +1168,7 @@
 
             &:focus {
               background-color: var(--white-500);
-              box-shadow: 0 0 0 2.5px var(--gray-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
             }
 
             &::placeholder {
@@ -1192,7 +1192,7 @@
             border: var(--stroke-1) solid var(--gray-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--gray-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
             }
 
             &::placeholder {
@@ -1216,7 +1216,7 @@
             border: var(--stroke-1) dashed var(--gray-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--gray-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
             }
 
             &::placeholder {

@@ -1,7 +1,10 @@
+/* Token katmanları: Figma'dan üretilenler önce, el ile tanımlanan ölçekler ve legacy palet sonra. */
+@import url("./tokens/primitives.css");
+@import url("./tokens/semantic.css");
+@import url("./tokens/typography.css");
+@import url("./tokens/effects.css");
+@import url("./scale.css");
 @import url("./color-palette.css");
-@import url("./radius.css");
-@import url("./space.css");
-@import url("./stroke.css");
 @import url("./utils.css");
 
 *,
@@ -10,6 +13,45 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+/* #region Fonts */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../../../assets/fonts/inter/inter-latin-ext-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../../../assets/fonts/inter/inter-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400 500;
+  src: url("../../../assets/fonts/JetBrainsMono-Regular.ttf");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 600 800;
+  src: url("../../../assets/fonts/JetBrainsMono-Bold.ttf");
 }
 
 @font-face {
@@ -21,35 +63,13 @@
   font-family: "JetBrainsMono-Regular";
   src: url("../../../assets/fonts/JetBrainsMono-Regular.ttf");
 }
-
-/* #region Height */
-:root {
-  --input-height: 2rem;
-}
 /* #endregion */
-/* Height */
-
-/* #region Fonts */
-:root {
-  --system:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
-  --jetBrainsMonoBold: "JetBrainsMono-Bold";
-  --jetBrainsMonoRegular: "JetBrainsMono-Regular";
-}
-/* #endregion */
-/* Fonts */
-
-/* #region Box Shadow */
-:root {
-  --box-shadow: 0 0.5rem 1.5rem -0.5rem var(--black-alpha-40);
-}
-/* #endregion */
-/* Box Shadow */
 
 .har-validation-text {
-  color: var(--red-500);
-  font-family: var(--system);
-  font-size: 0.8rem;
-  font-weight: 400;
+  color: var(--color-text-danger);
+  font-family: var(--type-caption-lg-family);
+  font-size: var(--type-caption-lg-size);
+  line-height: var(--type-caption-lg-line-height);
+  font-weight: var(--type-caption-lg-weight);
+  letter-spacing: var(--type-caption-lg-letter-spacing);
 }

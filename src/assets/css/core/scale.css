@@ -1,0 +1,142 @@
+/*
+  Figma'da değişken karşılığı olmayan, fakat tasarım kararı olarak sabitlenen ölçekler.
+  Bileşen CSS'i ham değer yazmaz; ya bu dosyadaki ya da tokens/ altındaki token'ları kullanır.
+  Kaynaklar: Caner Şanlı tasarım teslimi (DESIGN_TO_CODE_HANDOFF.md) ve Figma bileşen ölçüleri.
+*/
+
+:root {
+  /* #region Çizgi */
+  --stroke-0: 0px;
+  /* #endregion */
+
+  /* #region Line height (oransal) */
+  --line-height-none: 1;
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.35;
+  --line-height-normal: 1.5;
+  /* #endregion */
+
+  /* #region Letter spacing */
+  --letter-spacing-tighter: -0.03em;
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-snug: -0.01em;
+  --letter-spacing-normal: 0em;
+  --letter-spacing-wide: 0.02em;
+  --letter-spacing-wider: 0.04em;
+  --letter-spacing-widest: 0.08em;
+  /* #endregion */
+
+  /* #region Kontrol ölçüleri (Button, Icon Button, segment, chip ...) */
+  --size-control-xs: 24px;
+  --size-control-sm: 28px;
+  --size-control-md: 36px;
+  --size-control-lg: 44px;
+  --size-control-xl: 52px;
+  --size-control-2xl: 60px;
+  /* Form alanı gövdeleri (Standard / Floating Input, Select) */
+  --size-field-sm: 40px;
+  --size-field-md: 52px;
+  /* #endregion */
+
+  /* #region Boyut ölçeği (bileşen genişlik/yükseklikleri; 80px altı için --space-* kullanılır) */
+  --size-88: 88px;
+  --size-96: 96px;
+  --size-112: 112px;
+  --size-120: 120px;
+  --size-128: 128px;
+  --size-136: 136px;
+  --size-144: 144px;
+  --size-150: 150px;
+  --size-152: 152px;
+  --size-160: 160px;
+  --size-168: 168px;
+  --size-176: 176px;
+  --size-192: 192px;
+  --size-200: 200px;
+  --size-220: 220px;
+  --size-224: 224px;
+  --size-232: 232px;
+  --size-240: 240px;
+  --size-248: 248px;
+  --size-250: 250px;
+  --size-256: 256px;
+  --size-260: 260px;
+  --size-264: 264px;
+  --size-280: 280px;
+  --size-288: 288px;
+  --size-296: 296px;
+  --size-320: 320px;
+  --size-328: 328px;
+  --size-352: 352px;
+  --size-384: 384px;
+  --size-420: 420px;
+  --size-448: 448px;
+  --size-480: 480px;
+  --size-512: 512px;
+  --size-576: 576px;
+  --size-640: 640px;
+  --size-720: 720px;
+  --size-768: 768px;
+  --size-896: 896px;
+  --size-960: 960px;
+  --size-1024: 1024px;
+  --size-1140: 1140px;
+  --size-1200: 1200px;
+  --size-1280: 1280px;
+  --size-1320: 1320px;
+  /* #endregion */
+
+  /* #region İkon ölçüleri */
+  --size-icon-xs: 12px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-icon-lg: 24px;
+  --size-icon-xl: 32px;
+  /* #endregion */
+
+  /* #region Katmanlar (z-index) */
+  --z-index-sticky: 100;
+  --z-index-raised: 200;
+  --z-index-overlay: 1050;
+  --z-index-floating: 1051;
+  --z-index-popup: 1052;
+  --z-index-popover: 2000;
+  --z-index-tour: 2100;
+  /* #endregion */
+
+  /* #region Hareket (website motion kararları) */
+  --motion-duration-fast: 120ms;
+  --motion-duration-quick: 160ms;
+  --motion-duration-base: 220ms;
+  --motion-duration-slow: 280ms;
+  --motion-duration-slower: 420ms;
+  --motion-ease-standard: cubic-bezier(0, 0, 0.2, 1);
+  --motion-ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-move: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-linear: linear;
+  /* #endregion */
+
+  /* #region Odak halkası */
+  --focus-ring-width: var(--stroke-2);
+  --focus-ring-offset: var(--stroke-2);
+  --focus-ring-color: var(--color-border-focus);
+  /* #endregion */
+
+  /* #region Legacy takma adlar (yeni kodda kullanmayın) */
+  --input-height: var(--size-control-md);
+  --system: var(--font-family-interface);
+  --jetBrainsMonoBold: "JetBrainsMono-Bold";
+  --jetBrainsMonoRegular: var(--font-family-code);
+  --box-shadow: var(--shadow-default);
+  /* #endregion */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0ms;
+    --motion-duration-quick: 0ms;
+    --motion-duration-base: 0ms;
+    --motion-duration-slow: 0ms;
+    --motion-duration-slower: 0ms;
+  }
+}

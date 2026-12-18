@@ -7,37 +7,37 @@
   border: var(--stroke-1) solid var(--gray-300);
   border-radius: var(--radius-4);
   background: var(--gray-50);
-  box-shadow: 0 1px 0 var(--gray-300);
+  box-shadow: 0 var(--stroke-1) 0 var(--gray-300);
   color: var(--gray-800);
-  font-family: var(--jetBrainsMonoRegular), var(--system);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  line-height: 1.2;
+  font-family: var(--font-family-code);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-wide);
+  line-height: var(--line-height-tight);
   white-space: nowrap;
   vertical-align: 0.05em;
 
   &.size-xs {
-    font-size: 0.625rem;
+    font-size: var(--font-size-10);
   }
 
   &.size-sm {
-    font-size: 0.75rem;
+    font-size: var(--font-size-12);
   }
 
   &.size-md {
-    font-size: 0.8125rem;
+    font-size: var(--font-size-13);
   }
 
   &.size-lg {
-    font-size: 0.875rem;
+    font-size: var(--font-size-14);
   }
 
   &.size-xl {
-    font-size: 1rem;
+    font-size: var(--font-size-16);
   }
 
   &.size-2xl {
-    font-size: 1.125rem;
+    font-size: var(--font-size-18);
   }
 
   &.blue {

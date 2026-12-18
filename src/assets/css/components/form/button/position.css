@@ -7,15 +7,15 @@
   }
 
   &.top {
-    top: 0.5rem;
+    top: var(--space-8);
   }
   &.right {
-    right: 0.5rem;
+    right: var(--space-8);
   }
   &.bottom {
-    bottom: 0.5rem;
+    bottom: var(--space-8);
   }
   &.left {
-    left: 0.5rem;
+    left: var(--space-8);
   }
 }

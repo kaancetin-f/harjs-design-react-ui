@@ -3,14 +3,14 @@
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
-    gap: 1rem;
-    margin: 0.5rem;
+    gap: var(--space-16);
+    margin: var(--space-8);
 
     > .calendar {
       display: flex;
       flex-direction: column;
       flex-wrap: nowrap;
-      gap: 1rem 0;
+      gap: var(--space-16) 0;
 
       > .weekdays {
         display: flex;
@@ -19,9 +19,9 @@
         > span {
           width: calc(100% / 7);
           color: var(--gray-600);
-          font-size: 0.8rem;
-          font-weight: 700;
-          letter-spacing: 0.04em;
+          font-size: var(--font-size-13);
+          font-weight: var(--font-weight-stronger);
+          letter-spacing: var(--letter-spacing-wider);
           text-align: center;
           user-select: none;
         }
@@ -39,7 +39,7 @@
           width: calc(100% / 7);
           height: var(--input-height);
           cursor: pointer;
-          transition: background-color 180ms ease-in-out;
+          transition: background-color var(--motion-duration-quick) ease-in-out;
 
           &:not(.empty-day):not(.selection-day):not(.disabled-day) {
             &:hover {
@@ -72,14 +72,14 @@
             > span {
               background-color: var(--blue-500);
               color: var(--white-alpha-100);
-              font-weight: 700;
-              letter-spacing: 0.06em;
+              font-weight: var(--font-weight-stronger);
+              letter-spacing: var(--letter-spacing-wider);
               font-variant-numeric: tabular-nums;
               transform: scale(1.08);
               box-shadow:
-                0 0 0 2px var(--white-500),
-                0 0 0 4px var(--blue-500);
-              animation: har-clock-select 220ms ease-out;
+                0 0 0 var(--space-2) var(--white-500),
+                0 0 0 var(--stroke-4) var(--blue-500);
+              animation: har-clock-select var(--motion-duration-base) ease-out;
             }
 
             &:active {
@@ -95,7 +95,7 @@
 
             > span {
               color: var(--blue-700);
-              font-weight: 700;
+              font-weight: var(--font-weight-stronger);
             }
           }
 
@@ -107,16 +107,17 @@
             height: 75%;
             border-radius: var(--radius-4);
             color: var(--gray-700);
-            font-size: 0.875rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
+            font-size: var(--font-size-14);
+            font-weight: var(--font-weight-stronger);
+            letter-spacing: var(--letter-spacing-wider);
             font-variant-numeric: tabular-nums;
-            line-height: 1;
+            line-height: var(--line-height-none);
             transition:
-              background-color 180ms ease-in-out,
-              color 180ms ease-in-out,
-              box-shadow 180ms ease-in-out,
-              transform 180ms cubic-bezier(0.34, 1.4, 0.64, 1);
+              background-color var(--motion-duration-quick) ease-in-out,
+              color var(--motion-duration-quick) ease-in-out,
+              box-shadow var(--motion-duration-quick) ease-in-out,
+              transform var(--motion-duration-quick)
+                cubic-bezier(0.34, 1.4, 0.64, 1);
           }
         }
       }

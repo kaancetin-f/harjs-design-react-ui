@@ -15,7 +15,7 @@
 
     &:focus-within {
       background-color: transparent;
-      box-shadow: 0 0 0 2.5px var(--__COLOR__-200);
+      box-shadow: 0 0 0 var(--stroke-2) var(--__COLOR__-200);
     }
   }
 
@@ -24,7 +24,7 @@
     border: var(--stroke-1) solid var(--__COLOR__-300);
 
     &:focus-within {
-      box-shadow: 0 0 0 2.5px var(--__COLOR__-200);
+      box-shadow: 0 0 0 var(--stroke-2) var(--__COLOR__-200);
     }
   }
 
@@ -33,7 +33,7 @@
     border: var(--stroke-1) dashed var(--__COLOR__-300);
 
     &:focus-within {
-      box-shadow: 0 0 0 2.5px var(--__COLOR__-200);
+      box-shadow: 0 0 0 var(--stroke-2) var(--__COLOR__-200);
     }
   }
 

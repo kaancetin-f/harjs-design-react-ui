@@ -3,17 +3,17 @@
   flex-direction: column;
   min-width: 0;
   padding: var(--space-20);
-  border: 1px solid var(--gray-200);
+  border: var(--stroke-1) solid var(--gray-200);
   border-radius: var(--radius-12);
   background: var(--white-500);
   box-shadow: none;
-  font-family: var(--system);
+  font-family: var(--font-family-interface);
   color: var(--gray-800);
   transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    box-shadow 0.15s ease,
-    color 0.15s ease;
+    background-color var(--motion-duration-quick) ease,
+    border-color var(--motion-duration-quick) ease,
+    box-shadow var(--motion-duration-quick) ease,
+    color var(--motion-duration-quick) ease;
 
   > .header {
     display: flex;
@@ -23,15 +23,15 @@
     min-width: 0;
 
     > h3 {
-      flex: 1 1 12rem;
+      flex: 1 1 var(--size-192);
       min-width: 0;
       margin: 0;
       overflow: hidden;
       color: var(--gray-800);
-      font-size: 0.9375rem;
-      font-weight: 650;
-      letter-spacing: -0.02em;
-      line-height: 1.35;
+      font-size: var(--font-size-16);
+      font-weight: var(--font-weight-strong);
+      letter-spacing: var(--letter-spacing-tight);
+      line-height: var(--line-height-snug);
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -48,16 +48,16 @@
   > .header + .content {
     margin-top: var(--space-16);
     padding-top: var(--space-16);
-    border-top: 1px solid var(--gray-200);
+    border-top: var(--stroke-1) solid var(--gray-200);
   }
 
   > .content {
     min-width: 0;
     color: var(--gray-500);
-    font-size: 0.875rem;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.55;
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-default);
+    letter-spacing: var(--letter-spacing-snug);
+    line-height: var(--line-height-normal);
   }
 
   &.elevation-0 {
@@ -66,56 +66,74 @@
 
   &.elevation-1 {
     box-shadow:
-      0 1px 2px color-mix(in srgb, var(--black-alpha-100) 6%, transparent),
-      0 1px 3px color-mix(in srgb, var(--black-alpha-100) 8%, transparent);
+      0 var(--stroke-1) var(--space-2)
+        color-mix(in srgb, var(--black-alpha-100) 6%, transparent),
+      0 var(--stroke-1) var(--stroke-3)
+        color-mix(in srgb, var(--black-alpha-100) 8%, transparent);
   }
 
   &.elevation-2 {
     box-shadow:
-      0 1px 2px color-mix(in srgb, var(--black-alpha-100) 7%, transparent),
-      0 3px 6px -1px color-mix(in srgb, var(--black-alpha-100) 12%, transparent);
+      0 var(--stroke-1) var(--space-2)
+        color-mix(in srgb, var(--black-alpha-100) 7%, transparent),
+      0 var(--stroke-3) var(--space-6) calc(var(--stroke-1) * -1)
+        color-mix(in srgb, var(--black-alpha-100) 12%, transparent);
   }
 
   &.elevation-3 {
     box-shadow:
-      0 1px 3px color-mix(in srgb, var(--black-alpha-100) 8%, transparent),
-      0 4px 8px -1px color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
+      0 var(--stroke-1) var(--stroke-3)
+        color-mix(in srgb, var(--black-alpha-100) 8%, transparent),
+      0 var(--stroke-4) var(--space-8) calc(var(--stroke-1) * -1)
+        color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
   }
 
   &.elevation-4 {
     box-shadow:
-      0 2px 4px color-mix(in srgb, var(--black-alpha-100) 8%, transparent),
-      0 6px 12px -2px color-mix(in srgb, var(--black-alpha-100) 16%, transparent);
+      0 var(--space-2) var(--stroke-4)
+        color-mix(in srgb, var(--black-alpha-100) 8%, transparent),
+      0 var(--space-6) var(--space-12) calc(var(--space-2) * -1)
+        color-mix(in srgb, var(--black-alpha-100) 16%, transparent);
   }
 
   &.elevation-6 {
     box-shadow:
-      0 3px 6px color-mix(in srgb, var(--black-alpha-100) 9%, transparent),
-      0 8px 16px -2px color-mix(in srgb, var(--black-alpha-100) 18%, transparent);
+      0 var(--stroke-3) var(--space-6)
+        color-mix(in srgb, var(--black-alpha-100) 9%, transparent),
+      0 var(--space-8) var(--space-16) calc(var(--space-2) * -1)
+        color-mix(in srgb, var(--black-alpha-100) 18%, transparent);
   }
 
   &.elevation-8 {
     box-shadow:
-      0 4px 8px color-mix(in srgb, var(--black-alpha-100) 10%, transparent),
-      0 12px 24px -3px color-mix(in srgb, var(--black-alpha-100) 20%, transparent);
+      0 var(--stroke-4) var(--space-8)
+        color-mix(in srgb, var(--black-alpha-100) 10%, transparent),
+      0 var(--space-12) var(--space-24) calc(var(--stroke-3) * -1)
+        color-mix(in srgb, var(--black-alpha-100) 20%, transparent);
   }
 
   &.elevation-12 {
     box-shadow:
-      0 6px 12px color-mix(in srgb, var(--black-alpha-100) 11%, transparent),
-      0 16px 32px -4px color-mix(in srgb, var(--black-alpha-100) 22%, transparent);
+      0 var(--space-6) var(--space-12)
+        color-mix(in srgb, var(--black-alpha-100) 11%, transparent),
+      0 var(--space-16) var(--space-32) calc(var(--stroke-4) * -1)
+        color-mix(in srgb, var(--black-alpha-100) 22%, transparent);
   }
 
   &.elevation-16 {
     box-shadow:
-      0 8px 16px color-mix(in srgb, var(--black-alpha-100) 12%, transparent),
-      0 20px 40px -6px color-mix(in srgb, var(--black-alpha-100) 24%, transparent);
+      0 var(--space-8) var(--space-16)
+        color-mix(in srgb, var(--black-alpha-100) 12%, transparent),
+      0 var(--space-20) var(--space-40) calc(var(--space-6) * -1)
+        color-mix(in srgb, var(--black-alpha-100) 24%, transparent);
   }
 
   &.elevation-24 {
     box-shadow:
-      0 12px 24px color-mix(in srgb, var(--black-alpha-100) 14%, transparent),
-      0 28px 56px -8px color-mix(in srgb, var(--black-alpha-100) 28%, transparent);
+      0 var(--space-12) var(--space-24)
+        color-mix(in srgb, var(--black-alpha-100) 14%, transparent),
+      0 var(--space-28) var(--space-56) calc(var(--space-8) * -1)
+        color-mix(in srgb, var(--black-alpha-100) 28%, transparent);
   }
 }
 

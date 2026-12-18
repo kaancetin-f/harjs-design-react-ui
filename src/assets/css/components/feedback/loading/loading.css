@@ -5,13 +5,13 @@
   position: fixed;
   inset: 0;
   background-color: var(--black-alpha-50);
-  animation: background 250ms linear 0s 1 normal both;
-  z-index: 1051;
+  animation: background var(--motion-duration-base) linear 0s 1 normal both;
+  z-index: var(--z-index-floating);
 
   &::before {
     content: "";
-    width: 1rem;
-    height: 1rem;
+    width: var(--space-16);
+    height: var(--space-16);
     border-radius: var(--radius-full);
     transform: rotate(-135deg);
     animation: spin 1s linear 0s infinite normal both;
@@ -35,31 +35,32 @@
   }
   20% {
     box-shadow:
-      -1.25rem -1.25rem 0 0 var(--orange-400),
-      1.25rem -1.25rem 0 0 var(--white-alpha-70),
-      -1.25rem 1.25rem 0 0 var(--white-alpha-70),
-      1.25rem 1.25rem 0 0 var(--white-alpha-70);
+      calc(var(--space-20) * -1) calc(var(--space-20) * -1) 0 0
+        var(--orange-400),
+      var(--space-20) calc(var(--space-20) * -1) 0 0 var(--white-alpha-70),
+      calc(var(--space-20) * -1) var(--space-20) 0 0 var(--white-alpha-70),
+      var(--space-20) var(--space-20) 0 0 var(--white-alpha-70);
   }
   40% {
     box-shadow:
-      -1.25rem 1.25rem 0 0 var(--orange-400),
-      1.25rem -1.25rem 0 0 var(--white-alpha-70),
-      -1.25rem 1.25rem 0 0 var(--orange-400),
-      1.25rem 1.25rem 0 0 var(--white-alpha-70);
+      calc(var(--space-20) * -1) var(--space-20) 0 0 var(--orange-400),
+      var(--space-20) calc(var(--space-20) * -1) 0 0 var(--white-alpha-70),
+      calc(var(--space-20) * -1) var(--space-20) 0 0 var(--orange-400),
+      var(--space-20) var(--space-20) 0 0 var(--white-alpha-70);
   }
   60% {
     box-shadow:
-      -1.25rem 1.25rem 0 0 var(--orange-400),
-      1.25rem -1.25rem 0 0 var(--white-alpha-70),
-      1.25rem 1.25rem 0 0 var(--orange-400),
-      1.25rem 1.25rem 0 0 var(--orange-400);
+      calc(var(--space-20) * -1) var(--space-20) 0 0 var(--orange-400),
+      var(--space-20) calc(var(--space-20) * -1) 0 0 var(--white-alpha-70),
+      var(--space-20) var(--space-20) 0 0 var(--orange-400),
+      var(--space-20) var(--space-20) 0 0 var(--orange-400);
   }
   80% {
     box-shadow:
-      -1.25rem 1.25rem 0 0 var(--orange-400),
-      1.25rem -1.25rem 0 0 var(--orange-400),
-      1.25rem 1.25rem 0 0 var(--orange-400),
-      1.25rem -1.25rem 0 0 var(--orange-400);
+      calc(var(--space-20) * -1) var(--space-20) 0 0 var(--orange-400),
+      var(--space-20) calc(var(--space-20) * -1) 0 0 var(--orange-400),
+      var(--space-20) var(--space-20) 0 0 var(--orange-400),
+      var(--space-20) calc(var(--space-20) * -1) 0 0 var(--orange-400);
   }
   100% {
     background-color: var(--orange-500);

@@ -1,26 +1,25 @@
 .har-date-calendar {
   > .clock {
     position: absolute;
-    top: -1px;
-    right: -8rem;
+    top: calc(var(--stroke-1) * -1);
+    right: calc(var(--space-120) * -1);
     display: flex;
     flex-direction: column;
     background-color: var(--white-500);
-    width: 7.5rem;
-    border: solid 1px var(--gray-200);
+    width: var(--size-120);
+    border: solid var(--stroke-1) var(--gray-200);
     border-radius: var(--radius-4);
-    box-shadow: 0 0 10px -5px var(--black-alpha-30);
-    z-index: 1051;
+    box-shadow: 0 0 var(--space-10) calc(var(--space-4) * -1)
+      var(--black-alpha-30);
+    z-index: var(--z-index-floating);
     user-select: none;
     overflow: hidden;
   }
 
   &.only-clock {
-    width: 10rem;
+    width: var(--size-160);
     border-radius: var(--radius-8);
-    box-shadow:
-      0 4px 6px -1px var(--black-alpha-10),
-      0 10px 24px -8px var(--black-alpha-20);
+    box-shadow: var(--shadow-default);
 
     > .clock {
       position: relative;
@@ -32,23 +31,23 @@
       box-shadow: none;
 
       > .header {
-        min-height: 3.75rem;
-        padding: 0 0.5rem;
+        min-height: var(--space-60);
+        padding: 0 var(--space-8);
         background-color: var(--gray-50);
         color: var(--gray-700);
-        font-size: 1rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
+        font-size: var(--font-size-16);
+        font-weight: var(--font-weight-stronger);
+        letter-spacing: var(--letter-spacing-wider);
         font-variant-numeric: tabular-nums;
       }
 
       > .content {
-        height: 16rem;
+        height: var(--size-256);
       }
 
       > .footer {
         min-height: var(--footer-height);
-        padding: 0.25rem 0.35rem;
+        padding: var(--space-4) var(--space-6);
         background-color: var(--gray-50);
 
         > .har-flex {

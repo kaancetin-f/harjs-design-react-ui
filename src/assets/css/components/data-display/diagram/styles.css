@@ -1,4 +1,7 @@
 .har-diagram {
+  /* Kenar katmanının kapladığı sanal tuval; tasarım ölçüsü değil, çizim alanı sınırıdır. */
+  --_diagram-canvas-size: 8000px;
+
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -41,8 +44,12 @@
     position: absolute;
     inset: 0;
     background-color: var(--gray-100);
-    background-image: radial-gradient(circle, var(--gray-400) 1px, transparent 1px);
-    background-size: 20px 20px;
+    background-image: radial-gradient(
+      circle,
+      var(--gray-400) var(--stroke-1),
+      transparent var(--stroke-1)
+    );
+    background-size: var(--space-20) var(--space-20);
     background-repeat: repeat;
     height: 100%;
     cursor: grab;
@@ -64,8 +71,8 @@
         position: absolute;
         top: 0;
         left: 0;
-        width: 8000px;
-        height: 8000px;
+        width: var(--_diagram-canvas-size);
+        height: var(--_diagram-canvas-size);
         overflow: visible;
         pointer-events: none;
         z-index: 0;
@@ -75,8 +82,8 @@
           position: absolute;
           top: 0;
           left: 0;
-          width: 8000px;
-          height: 8000px;
+          width: var(--_diagram-canvas-size);
+          height: var(--_diagram-canvas-size);
           overflow: visible;
           pointer-events: none;
         }
@@ -137,9 +144,10 @@
             left: 50%;
             transform: translateX(-50%);
             background-color: var(--white-alpha-100);
-            width: 0.625rem;
-            height: 0.625rem;
-            border: solid 1px var(--diagram-edge-color, var(--purple-500));
+            width: var(--space-10);
+            height: var(--space-10);
+            border: solid var(--stroke-1)
+              var(--diagram-edge-color, var(--purple-500));
             border-radius: var(--radius-full);
             z-index: 2;
             cursor: crosshair;
@@ -149,31 +157,36 @@
             &::after {
               content: "";
               position: absolute;
-              inset: -6px;
+              inset: calc(var(--space-6) * -1);
             }
 
             &.is-target {
               background-color: var(--diagram-edge-color, var(--purple-500));
-              box-shadow: 0 0 0 4px color-mix(in srgb, var(--diagram-edge-color, var(--purple-500)) 28%, transparent);
+              box-shadow: 0 0 0 var(--stroke-4)
+                color-mix(
+                  in srgb,
+                  var(--diagram-edge-color, var(--purple-500)) 28%,
+                  transparent
+                );
             }
 
             &.top {
-              top: -6px;
+              top: calc(var(--space-6) * -1);
             }
 
             &.right {
-              right: -6px;
+              right: calc(var(--space-6) * -1);
               top: 50%;
               left: auto;
               transform: translateY(-50%);
             }
 
             &.bottom {
-              bottom: -6px;
+              bottom: calc(var(--space-6) * -1);
             }
 
             &.left {
-              left: -6px;
+              left: calc(var(--space-6) * -1);
               top: 50%;
               transform: translateY(-50%);
             }
@@ -184,8 +197,8 @@
             width: max-content;
             max-width: 100%;
             color: var(--gray-700);
-            font-family: var(--system);
-            line-height: 1.25;
+            font-family: var(--font-family-interface);
+            line-height: var(--line-height-tight);
             pointer-events: none;
           }
 
@@ -193,23 +206,34 @@
           .node-box {
             display: inline-flex;
             align-items: center;
-            gap: 0.625rem;
-            padding: 0.5rem 0.85rem 0.5rem 0.5rem;
+            gap: var(--space-10);
+            padding: var(--space-8) var(--space-12) var(--space-8)
+              var(--space-8);
             background: var(--white-alpha-100);
-            border: 1px solid var(--gray-200);
+            border: var(--stroke-1) solid var(--gray-200);
             border-radius: var(--radius-12);
             box-shadow:
-              0 1px 2px color-mix(in srgb, var(--black-alpha-100) 8%, transparent),
-              0 6px 16px color-mix(in srgb, var(--black-alpha-100) 5%, transparent);
+              0 var(--stroke-1) var(--space-2)
+                color-mix(in srgb, var(--black-alpha-100) 8%, transparent),
+              0 var(--space-6) var(--space-16)
+                color-mix(in srgb, var(--black-alpha-100) 5%, transparent);
             color: var(--gray-800);
-            font-size: 0.8125rem;
-            font-weight: 600;
-            letter-spacing: -0.015em;
+            font-size: var(--font-size-13);
+            font-weight: var(--font-weight-strong);
+            letter-spacing: var(--letter-spacing-snug);
             white-space: nowrap;
 
             &.is-accent {
-              background: color-mix(in srgb, var(--diagram-edge-color, var(--purple-500)) 8%, var(--white-alpha-100));
-              border-color: color-mix(in srgb, var(--diagram-edge-color, var(--purple-500)) 32%, transparent);
+              background: color-mix(
+                in srgb,
+                var(--diagram-edge-color, var(--purple-500)) 8%,
+                var(--white-alpha-100)
+              );
+              border-color: color-mix(
+                in srgb,
+                var(--diagram-edge-color, var(--purple-500)) 32%,
+                transparent
+              );
             }
           }
 
@@ -217,49 +241,61 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 1.75rem;
-            height: 1.75rem;
+            width: var(--space-28);
+            height: var(--space-28);
             flex-shrink: 0;
             border-radius: var(--radius-8);
-            background: color-mix(in srgb, var(--diagram-edge-color, var(--purple-500)) 14%, transparent);
+            background: color-mix(
+              in srgb,
+              var(--diagram-edge-color, var(--purple-500)) 14%,
+              transparent
+            );
             color: var(--diagram-edge-color, var(--purple-500));
 
             > svg {
-              width: 0.95rem;
-              height: 0.95rem;
+              width: var(--space-16);
+              height: var(--space-16);
             }
           }
 
           /* Solid shape node — no forced card min size */
           .node-shape {
             display: block;
-            width: 1.75rem;
-            height: 1.75rem;
+            width: var(--space-28);
+            height: var(--space-28);
             border-radius: var(--radius-8);
             background: var(--diagram-edge-color, var(--purple-500));
-            box-shadow: 0 1px 3px color-mix(in srgb, var(--black-alpha-100) 12%, transparent);
+            box-shadow: 0 var(--stroke-1) var(--stroke-3)
+              color-mix(in srgb, var(--black-alpha-100) 12%, transparent);
           }
 
           .node-placeholder {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
-            padding: 0.55rem 0.85rem 0.55rem 0.7rem;
+            gap: var(--space-8);
+            padding: var(--space-8) var(--space-12) var(--space-8)
+              var(--space-12);
             background: var(--white-alpha-100);
-            border: 1px dashed color-mix(in srgb, var(--diagram-edge-color, var(--purple-500)) 45%, transparent);
+            border: var(--stroke-1) dashed
+              color-mix(
+                in srgb,
+                var(--diagram-edge-color, var(--purple-500)) 45%,
+                transparent
+              );
             border-radius: var(--radius-12);
-            box-shadow: 0 1px 2px color-mix(in srgb, var(--black-alpha-100) 6%, transparent);
+            box-shadow: 0 var(--stroke-1) var(--space-2)
+              color-mix(in srgb, var(--black-alpha-100) 6%, transparent);
             color: var(--gray-600);
-            font-size: 0.8125rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
+            font-size: var(--font-size-13);
+            font-weight: var(--font-weight-strong);
+            letter-spacing: var(--letter-spacing-tight);
             white-space: nowrap;
           }
 
           .node-placeholder-dot {
-            width: 0.4rem;
-            height: 0.4rem;
-            border-radius: 999px;
+            width: var(--space-6);
+            height: var(--space-6);
+            border-radius: var(--radius-full);
             background: var(--diagram-edge-color, var(--purple-500));
             flex-shrink: 0;
           }
@@ -270,13 +306,14 @@
 
   > .zoom-buttons {
     position: absolute;
-    right: 2rem;
-    bottom: 2rem;
+    right: var(--space-32);
+    bottom: var(--space-32);
     background-color: var(--white-500);
-    padding: 0.25rem 0.5rem;
-    border: 1px solid var(--gray-200);
+    padding: var(--space-4) var(--space-8);
+    border: var(--stroke-1) solid var(--gray-200);
     border-radius: var(--radius-4);
-    box-shadow: 0 1px 2px color-mix(in srgb, var(--black-alpha-100) 10%, transparent);
+    box-shadow: 0 var(--stroke-1) var(--space-2)
+      color-mix(in srgb, var(--black-alpha-100) 10%, transparent);
     color: var(--gray-800);
     z-index: 50;
     user-select: none;
@@ -284,10 +321,10 @@
 
     .zoom-percent {
       background-color: var(--gray-100);
-      padding: 0.4rem 0;
-      width: 3rem;
+      padding: var(--space-6) 0;
+      width: var(--space-48);
       border-radius: var(--radius-4);
-      font-family: var(--system);
+      font-family: var(--font-family-interface);
       color: var(--gray-800);
       text-align: center;
     }

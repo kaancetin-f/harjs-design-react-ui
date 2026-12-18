@@ -13,7 +13,7 @@
   &:is(.icon) {
     &:not(.no-content) {
       > .text {
-        gap: 0 0.5rem;
+        gap: 0 var(--space-8);
       }
     }
   }
@@ -42,6 +42,6 @@
     content: "⋮";
     width: 100%;
     height: 100%;
-    font-size: 1.25rem;
+    font-size: var(--font-size-20);
   }
 }

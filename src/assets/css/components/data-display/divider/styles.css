@@ -16,11 +16,11 @@
   > .label {
     flex: 0 0 auto;
     color: var(--gray-500);
-    font-family: var(--system);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    line-height: 1;
+    font-family: var(--font-family-interface);
+    font-size: var(--font-size-12);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-wide);
+    line-height: var(--line-height-none);
     white-space: nowrap;
   }
 
@@ -125,7 +125,12 @@
 
     &.is-fade > .line {
       height: var(--space-2);
-      background: linear-gradient(90deg, transparent, currentColor, transparent);
+      background: linear-gradient(
+        90deg,
+        transparent,
+        currentColor,
+        transparent
+      );
     }
 
     &.is-fade.has-label > .line:first-child {
@@ -169,7 +174,12 @@
 
     &.is-fade > .line {
       width: var(--space-2);
-      background: linear-gradient(180deg, transparent, currentColor, transparent);
+      background: linear-gradient(
+        180deg,
+        transparent,
+        currentColor,
+        transparent
+      );
     }
 
     &.is-fade.has-label > .line:first-child {

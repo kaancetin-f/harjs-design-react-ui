@@ -1,28 +1,29 @@
 .har-wizard {
   --wizard-surface: var(--white-500);
   --wizard-border: var(--gray-200);
-  --wizard-current-shadow: 0 5px 15px -5px var(--black-alpha-20);
+  --wizard-current-shadow: 0 var(--space-4) var(--space-16)
+    calc(var(--space-4) * -1) var(--black-alpha-20);
 
   display: flex;
   flex-direction: row;
   align-items: stretch;
   width: 100%;
   height: 100%;
-  min-height: 28rem;
+  min-height: var(--size-448);
   max-height: 100dvh;
   padding: var(--space-12);
   overflow: hidden;
   background-color: var(--gray-100);
   border-radius: var(--radius-20);
-  box-shadow: 0 20px 60px var(--black-alpha-30);
+  box-shadow: var(--shadow-default);
   color: var(--gray-700);
-  font-family: var(--system);
+  font-family: var(--font-family-interface);
 
   > .side-bar {
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    width: 16.25rem;
+    width: var(--size-260);
     padding: var(--space-28) var(--space-24);
 
     .divider {
@@ -48,7 +49,7 @@
 
         > .step-title {
           color: var(--gray-900);
-          font-weight: 600;
+          font-weight: var(--font-weight-strong);
         }
       }
     }
@@ -69,9 +70,9 @@
       cursor: pointer;
       border-radius: var(--radius-8);
       transition:
-        background-color 160ms ease,
-        box-shadow 160ms ease,
-        opacity 160ms ease;
+        background-color var(--motion-duration-quick) ease,
+        box-shadow var(--motion-duration-quick) ease,
+        opacity var(--motion-duration-quick) ease;
 
       &:disabled {
         cursor: not-allowed;
@@ -79,8 +80,8 @@
       }
 
       &:focus-visible {
-        outline: 2px solid var(--blue-500);
-        outline-offset: 2px;
+        outline: var(--stroke-2) solid var(--blue-500);
+        outline-offset: var(--stroke-2);
       }
 
       &:not(:disabled):hover {
@@ -96,9 +97,9 @@
       flex: 1 1 auto;
       min-width: 0;
       color: var(--gray-700);
-      font-size: 0.875rem;
-      font-weight: 500;
-      line-height: 1.3;
+      font-size: var(--font-size-14);
+      font-weight: var(--font-weight-medium);
+      line-height: var(--line-height-tight);
     }
 
     .status-icon,
@@ -121,10 +122,10 @@
 
   .sr-only {
     position: absolute;
-    width: 1px;
-    height: 1px;
+    width: var(--stroke-1);
+    height: var(--stroke-1);
     padding: 0;
-    margin: -1px;
+    margin: calc(var(--stroke-1) * -1);
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
@@ -164,7 +165,7 @@
         align-items: center;
         gap: var(--space-8);
         color: var(--gray-400);
-        font-size: 0.875rem;
+        font-size: var(--font-size-14);
 
         > .track {
           width: var(--space-80);
@@ -177,7 +178,7 @@
             height: 100%;
             background: var(--blue-500);
             border-radius: var(--radius-4);
-            transition: width 250ms ease-in-out;
+            transition: width var(--motion-duration-base) ease-in-out;
           }
         }
       }
@@ -190,7 +191,7 @@
       overflow-y: auto;
 
       > .panel-body {
-        animation: har-wizard-panel-in 180ms ease;
+        animation: har-wizard-panel-in var(--motion-duration-quick) ease;
       }
     }
 
@@ -226,8 +227,8 @@
 
       .step-item:not(.is-current) .step-title {
         position: absolute;
-        width: 1px;
-        height: 1px;
+        width: var(--stroke-1);
+        height: var(--stroke-1);
         overflow: hidden;
         clip: rect(0, 0, 0, 0);
       }
@@ -277,7 +278,7 @@ html[data-theme="dark"] .har-wizard {
 @keyframes har-wizard-panel-in {
   from {
     opacity: 0;
-    transform: translateY(0.25rem);
+    transform: translateY(var(--space-4));
   }
   to {
     opacity: 1;

@@ -2,25 +2,25 @@
   margin: 0;
   padding: var(--space-12) var(--space-16);
   border: 0;
-  border-left: 3px solid var(--gray-300);
+  border-left: var(--stroke-3) solid var(--gray-300);
   border-radius: 0 var(--radius-6) var(--radius-6) 0;
   background: color-mix(in srgb, var(--gray-200) 55%, transparent);
   color: var(--gray-800);
-  font-family: var(--system);
+  font-family: var(--font-family-interface);
   font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-weight: var(--font-weight-default);
+  letter-spacing: var(--letter-spacing-snug);
   text-wrap: pretty;
 
   > .cite {
     display: block;
     margin-top: var(--space-8);
     color: var(--gray-500);
-    font-size: 0.8125rem;
+    font-size: var(--font-size-13);
     font-style: normal;
-    font-weight: 500;
-    letter-spacing: 0;
-    line-height: 1.25;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-normal);
+    line-height: var(--line-height-tight);
   }
 
   &.left {
@@ -36,33 +36,33 @@
   }
 
   &.size-xs {
-    font-size: 0.75rem;
-    line-height: 1.125rem;
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-16);
   }
 
   &.size-sm {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
   }
 
   &.size-md {
-    font-size: 1rem;
-    line-height: 1.5rem;
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-24);
   }
 
   &.size-lg {
-    font-size: 1.125rem;
-    line-height: 1.75rem;
+    font-size: var(--font-size-18);
+    line-height: var(--line-height-28);
   }
 
   &.size-xl {
-    font-size: 1.25rem;
-    line-height: 1.875rem;
+    font-size: var(--font-size-20);
+    line-height: var(--line-height-30);
   }
 
   &.size-2xl {
-    font-size: 1.5rem;
-    line-height: 2.25rem;
+    font-size: var(--font-size-24);
+    line-height: var(--line-height-36);
   }
 
   &.blue {

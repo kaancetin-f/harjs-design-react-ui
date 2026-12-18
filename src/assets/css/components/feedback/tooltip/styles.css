@@ -7,24 +7,24 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  max-width: min(18rem, calc(100vw - var(--space-20)));
+  max-width: min(var(--size-288), calc(100vw - var(--space-20)));
   padding: var(--space-4) var(--space-8);
   border-radius: var(--radius-4);
   background-color: var(--black-alpha-100);
   box-shadow: var(--box-shadow);
   color: var(--white-alpha-100);
-  font-family: var(--system);
-  font-size: 0.75rem;
-  line-height: 1.35;
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-snug);
   pointer-events: none;
   visibility: hidden;
   opacity: 0;
-  z-index: 1052;
+  z-index: var(--z-index-popup);
   transform: translateY(var(--space-4));
   transition:
-    opacity 140ms ease,
-    transform 140ms ease,
-    visibility 140ms ease;
+    opacity var(--motion-duration-quick) ease,
+    transform var(--motion-duration-quick) ease,
+    visibility var(--motion-duration-quick) ease;
 
   &.is-ready {
     visibility: visible;
@@ -55,8 +55,8 @@
     flex-direction: row;
     gap: var(--space-8);
     color: var(--white-alpha-100);
-    font-size: 0.75rem;
-    font-family: var(--system);
+    font-size: var(--font-size-12);
+    font-family: var(--font-family-interface);
     overflow-wrap: anywhere;
     white-space: normal;
 
@@ -69,7 +69,7 @@
   &::before {
     position: absolute;
     content: "";
-    border: solid 5px transparent;
+    border: solid var(--space-4) transparent;
   }
 
   &.top::before {

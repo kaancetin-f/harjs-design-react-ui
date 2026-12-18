@@ -21,12 +21,12 @@ const { finalizeGeneratedCss } = require(resolveSharedScript());
 const colors = ["blue", "purple", "pink", "red", "orange", "yellow", "green", "teal", "cyan", "gray", "white"];
 const radiuses = ["0", "2", "4", "6", "8", "12", "16", "20", "40", "full"];
 const sizes = [
-  { name: "xs", height: "1.5rem", padding: "0.5rem", fontSize: "0.75rem" },
-  { name: "sm", height: "1.75rem", padding: "0.625rem", fontSize: "0.75rem" },
-  { name: "md", height: "2rem", padding: "0.75rem", fontSize: "0.875rem" },
-  { name: "lg", height: "2.25rem", padding: "0.875rem", fontSize: "0.875rem" },
-  { name: "xl", height: "2.5rem", padding: "1rem", fontSize: "1rem" },
-  { name: "2xl", height: "3rem", padding: "1.25rem", fontSize: "1.125rem" },
+  { name: "xs", height: "var(--size-control-xs)", padding: "var(--space-8)", fontSize: "var(--font-size-12)" },
+  { name: "sm", height: "var(--size-control-sm)", padding: "var(--space-12)", fontSize: "var(--font-size-12)" },
+  { name: "md", height: "var(--size-control-md)", padding: "var(--space-16)", fontSize: "var(--font-size-14)" },
+  { name: "lg", height: "var(--size-control-lg)", padding: "var(--space-20)", fontSize: "var(--font-size-14)" },
+  { name: "xl", height: "var(--size-control-xl)", padding: "var(--space-24)", fontSize: "var(--font-size-16)" },
+  { name: "2xl", height: "var(--size-control-2xl)", padding: "var(--space-28)", fontSize: "var(--font-size-18)" },
 ];
 
 const colorTemplate = fs.readFileSync("templates/color.template.css", "utf-8");

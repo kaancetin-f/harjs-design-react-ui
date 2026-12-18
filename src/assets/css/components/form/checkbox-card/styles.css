@@ -9,7 +9,7 @@
 
   &:has(> .har-checkbox-card.has-icon) {
     width: 100%;
-    min-width: 10rem;
+    min-width: var(--size-160);
   }
 
   > .har-checkbox-card {
@@ -23,13 +23,13 @@
     user-select: none;
     outline: none;
     transition:
-      background-color 150ms,
-      border 150ms,
-      color 150ms ease-in-out;
+      background-color var(--motion-duration-quick),
+      border var(--motion-duration-quick),
+      color var(--motion-duration-quick) ease-in-out;
 
     &:focus-visible {
       outline: solid var(--stroke-2) currentColor;
-      outline-offset: 2px;
+      outline-offset: var(--stroke-2);
     }
 
     &.disabled {
@@ -87,7 +87,7 @@
       position: relative;
       flex-direction: column;
       align-items: stretch;
-      min-width: 10rem;
+      min-width: var(--size-160);
       padding: var(--space-20) var(--space-16) var(--space-16);
 
       > .content {
@@ -106,8 +106,8 @@
           color: inherit;
 
           svg {
-            width: 1.5rem;
-            height: 1.5rem;
+            width: var(--space-24);
+            height: var(--space-24);
           }
         }
 

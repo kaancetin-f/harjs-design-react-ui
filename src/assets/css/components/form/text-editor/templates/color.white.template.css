@@ -12,7 +12,7 @@
 
         &.focused {
           border: var(--stroke-1) solid var(--gray-400);
-          box-shadow: 0 0 0 2.5px var(--gray-200);
+          box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
         }
       }
 
@@ -38,7 +38,7 @@
 
         &.focused {
           background-color: transparent;
-          box-shadow: 0 0 0 2.5px var(--gray-200);
+          box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
         }
       }
 
@@ -63,7 +63,7 @@
         border: var(--stroke-1) solid var(--gray-300);
 
         &.focused {
-          box-shadow: 0 0 0 2.5px var(--gray-200);
+          box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
         }
       }
 
@@ -88,7 +88,7 @@
         border: var(--stroke-1) dashed var(--gray-300);
 
         &.focused {
-          box-shadow: 0 0 0 2.5px var(--gray-200);
+          box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
         }
       }
 

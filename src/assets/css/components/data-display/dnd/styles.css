@@ -56,7 +56,7 @@
     min-width: 0;
     cursor: grab;
     user-select: none;
-    transition: opacity 0.18s ease;
+    transition: opacity var(--motion-duration-quick) ease;
 
     &:active {
       cursor: grabbing;
@@ -67,7 +67,7 @@
     }
 
     &.end-item {
-      animation: endItem ease-out 0.45s 0s 1 normal both;
+      animation: endItem ease-out var(--motion-duration-slower) 0s 1 normal both;
     }
 
     > .move {
@@ -75,7 +75,7 @@
       flex: 0 0 auto;
       align-items: center;
       justify-content: center;
-      width: 1.15rem;
+      width: var(--space-20);
       color: currentColor;
       cursor: grab;
       touch-action: none;
@@ -118,7 +118,7 @@
 
   > .placeholder {
     position: relative;
-    height: 0.4rem;
+    height: var(--space-6);
     border-radius: var(--radius-full);
     background: color-mix(in srgb, currentColor 42%, transparent);
   }

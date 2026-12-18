@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.25rem;
+  gap: var(--space-4);
   width: auto;
   max-width: 100%;
 
@@ -14,9 +14,9 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 0 0.5rem;
+    gap: 0 var(--space-8);
     min-height: var(--input-height);
-    font-weight: 400;
+    font-weight: var(--font-weight-default);
     user-select: none;
     cursor: pointer;
 
@@ -32,25 +32,26 @@
           display: inline-block;
           content: "";
           background-color: var(--white-alpha-100);
-          width: 1rem;
-          height: 1rem;
-          border: solid 1px var(--gray-300);
+          width: var(--space-16);
+          height: var(--space-16);
+          border: solid var(--stroke-1) var(--gray-300);
           box-shadow: 0 0 0 0 var(--black-alpha-20);
           z-index: 2;
           transition:
-            left 150ms,
-            width 150ms 150ms,
-            height 150ms 150ms,
-            box-shadow 150ms 150ms ease-in-out;
+            left var(--motion-duration-quick),
+            width var(--motion-duration-quick) var(--motion-duration-quick),
+            height var(--motion-duration-quick) var(--motion-duration-quick),
+            box-shadow var(--motion-duration-quick) var(--motion-duration-quick)
+              ease-in-out;
         }
       }
 
       &.checked {
         + .har-switch {
           > .handle {
-            left: calc(2.25rem - 1rem);
+            left: calc(var(--space-36) - var(--space-16));
             border: none;
-            box-shadow: 0 0 0 5px var(--black-alpha-20);
+            box-shadow: 0 0 0 var(--space-4) var(--black-alpha-20);
           }
         }
       }
@@ -59,9 +60,9 @@
     > .har-switch {
       position: relative;
       display: inline-block;
-      width: 2.25rem;
-      height: 1rem;
-      transition: box-shadow 250ms ease-in-out;
+      width: var(--space-36);
+      height: var(--space-16);
+      transition: box-shadow var(--motion-duration-base) ease-in-out;
 
       > .icon {
         position: absolute;
@@ -70,24 +71,24 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 1rem;
-        height: 1rem;
+        width: var(--space-16);
+        height: var(--space-16);
         color: var(--white-alpha-100);
         pointer-events: none;
         z-index: 1;
 
         svg {
           display: block;
-          width: 0.625rem;
-          height: 0.625rem;
+          width: var(--space-10);
+          height: var(--space-10);
         }
 
         &.checked {
-          left: 0.05rem;
+          left: var(--stroke-0-75);
         }
 
         &.unchecked {
-          right: 0.05rem;
+          right: var(--stroke-0-75);
         }
       }
 

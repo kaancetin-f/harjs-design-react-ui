@@ -8,7 +8,7 @@
       flex-shrink: 0;
       gap: var(--space-8);
       padding: var(--space-16) var(--space-20);
-      border-top: solid 1px var(--gray-200);
+      border-top: solid var(--stroke-1) var(--gray-200);
     }
   }
 }

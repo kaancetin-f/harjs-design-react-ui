@@ -141,7 +141,8 @@
     overflow: visible;
     border-radius: var(--radius-full);
     background-color: var(--har-progress-color);
-    transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: width var(--motion-duration-slower)
+      var(--motion-ease-emphasized);
 
     > .shine {
       position: absolute;
@@ -175,18 +176,18 @@
       border-radius: var(--radius-full);
       background-color: var(--har-progress-color);
       color: var(--white-alpha-100);
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: var(--font-size-12);
+      font-weight: var(--font-weight-strong);
       line-height: var(--space-16);
-      letter-spacing: 0.01em;
+      letter-spacing: var(--letter-spacing-normal);
       white-space: nowrap;
       opacity: 0;
-      transform: translateY(4px);
+      transform: translateY(var(--space-4));
       pointer-events: none;
       z-index: 1;
       transition:
-        opacity 180ms ease,
-        transform 180ms ease;
+        opacity var(--motion-duration-quick) ease,
+        transform var(--motion-duration-quick) ease;
 
       &::before {
         content: "";
@@ -307,7 +308,8 @@
         stroke: var(--har-progress-color);
         stroke-dasharray: 100;
         stroke-dashoffset: calc(100 - var(--har-progress-value));
-        transition: stroke-dashoffset 420ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition: stroke-dashoffset var(--motion-duration-slower)
+          var(--motion-ease-emphasized);
       }
 
       > .shine {
@@ -318,7 +320,8 @@
           var(--har-progress-sheen) *
             (min(18, var(--har-progress-value)) - var(--har-progress-value))
         );
-        animation: har-progress-circle-sheen-move 2.6s linear infinite,
+        animation:
+          har-progress-circle-sheen-move 2.6s linear infinite,
           har-progress-circle-sheen-fade 2.6s linear infinite;
       }
     }
@@ -335,28 +338,28 @@
       border-radius: 0;
       background-color: transparent;
       color: var(--har-progress-color);
-      font-size: 0.75rem;
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: 0.01em;
+      font-size: var(--font-size-12);
+      font-weight: var(--font-weight-strong);
+      line-height: var(--line-height-none);
+      letter-spacing: var(--letter-spacing-normal);
       white-space: nowrap;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 180ms ease;
+      transition: opacity var(--motion-duration-quick) ease;
     }
 
     &.size-xs > .percent,
     &.size-sm > .percent {
-      font-size: 0.625rem;
+      font-size: var(--font-size-10);
     }
 
     &.size-lg > .percent,
     &.size-xl > .percent {
-      font-size: 0.875rem;
+      font-size: var(--font-size-14);
     }
 
     &.size-2xl > .percent {
-      font-size: 1.125rem;
+      font-size: var(--font-size-18);
     }
 
     &:hover > .percent,
@@ -453,7 +456,7 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-2px);
+    transform: translateY(calc(var(--space-2) * -1));
   }
 }
 

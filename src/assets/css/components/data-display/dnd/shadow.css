@@ -5,18 +5,16 @@
   display: flex;
   align-items: center;
   background: var(--white-500);
-  border: solid 1px var(--gray-200);
+  border: solid var(--stroke-1) var(--gray-200);
   border-radius: var(--radius-8);
-  box-shadow:
-    0 1px 2px var(--black-alpha-10),
-    0 8px 24px var(--black-alpha-20);
+  box-shadow: var(--shadow-default);
   overflow: hidden;
   pointer-events: none;
 }
 
 .har-dnd-ghost {
   --_accent: currentColor;
-  padding: 0.35rem 0.75rem;
+  padding: var(--space-6) var(--space-12);
 
   > .item {
     display: flex;
@@ -40,9 +38,9 @@
 
 .har-dnd-shadow {
   justify-content: center;
-  min-width: 160px;
-  height: 52px;
-  padding: 0 1rem;
+  min-width: var(--size-160);
+  height: var(--space-52);
+  padding: 0 var(--space-16);
 
   > i {
     display: none;
@@ -50,8 +48,8 @@
 
   > span {
     color: var(--gray-700);
-    font-family: var(--system);
-    font-size: 0.8125rem;
-    font-weight: 600;
+    font-family: var(--font-family-interface);
+    font-size: var(--font-size-13);
+    font-weight: var(--font-weight-strong);
   }
 }

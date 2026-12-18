@@ -21,9 +21,9 @@ const { finalizeGeneratedCss } = require(resolveSharedScript());
 const colors = ["blue", "purple", "pink", "red", "orange", "yellow", "green", "teal", "cyan", "gray", "white"];
 const radiuses = ["0", "2", "4", "6", "8", "12", "16", "20", "40", "full"];
 const sizes = [
-  { name: "xs", "w/h": "1rem", fontSize: "0.75rem" },
-  { name: "sm", "w/h": "1.25rem", fontSize: "1rem" },
-  { name: "md", "w/h": "1.5rem", fontSize: "1.25rem" },
+  { name: "xs", "w/h": "var(--size-icon-sm)", fontSize: "var(--font-size-12)" },
+  { name: "sm", "w/h": "var(--size-icon-md)", fontSize: "var(--font-size-16)" },
+  { name: "md", "w/h": "var(--size-icon-lg)", fontSize: "var(--font-size-20)" },
 ];
 
 const colorTemplate = fs.readFileSync("templates/color.template.css", "utf-8");

@@ -21,11 +21,11 @@ const { finalizeGeneratedCss } = require(resolveSharedScript());
 const radiuses = ["0", "2", "4", "6", "8", "12", "16", "20", "40", "full"];
 const sizes = [
   { name: "xs", height: "var(--space-320)" },
-  { name: "sm", height: "384px" },
-  { name: "md", height: "512px" },
-  { name: "lg", height: "640px" },
-  { name: "xl", height: "896px" },
-  { name: "2xl", height: "1200px" },
+  { name: "sm", height: "var(--size-384)" },
+  { name: "md", height: "var(--size-512)" },
+  { name: "lg", height: "var(--size-640)" },
+  { name: "xl", height: "var(--size-896)" },
+  { name: "2xl", height: "var(--size-1200)" },
 ];
 
 const radiusTemplate = fs.readFileSync("templates/radius.template.css", "utf-8");

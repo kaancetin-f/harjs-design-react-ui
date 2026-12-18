@@ -26,7 +26,7 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
       variant = "outlined",
       color = "gray",
       border = { radius: "4" },
-      size = "lg",
+      size = "md",
       upperCase,
       validation,
       ...attributes

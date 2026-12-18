@@ -1,7 +1,7 @@
 .har-typography-title,
 .har-typography-paragraph {
   margin: 0;
-  font-family: var(--system);
+  font-family: var(--font-family-interface);
   text-wrap: pretty;
 
   &.left {

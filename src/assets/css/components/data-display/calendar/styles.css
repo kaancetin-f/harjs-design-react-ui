@@ -8,8 +8,8 @@
   gap: var(--space-12);
   min-width: 0;
   min-height: 0;
-  height: 36rem;
-  font-family: var(--system);
+  height: var(--size-576);
+  font-family: var(--font-family-interface);
   color: var(--gray-800);
 
   > .header {
@@ -25,10 +25,10 @@
       > .title {
         margin: 0;
         color: var(--gray-800);
-        font-size: 1.25rem;
-        font-weight: 600;
-        letter-spacing: -0.02em;
-        line-height: 1.3;
+        font-size: var(--font-size-20);
+        font-weight: var(--font-weight-strong);
+        letter-spacing: var(--letter-spacing-tight);
+        line-height: var(--line-height-tight);
         white-space: nowrap;
       }
     }
@@ -37,16 +37,16 @@
 
 .har-calendar-tooltip {
   position: fixed;
-  max-width: 18rem;
+  max-width: var(--size-288);
   padding: var(--space-12) var(--space-16);
   border-radius: var(--radius-8);
   background-color: var(--black-alpha-100);
   color: var(--white-alpha-100);
-  font-family: var(--system);
-  font-size: 0.8125rem;
-  line-height: 1.4;
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-snug);
   pointer-events: none;
-  z-index: 200;
+  z-index: var(--z-index-raised);
   box-shadow: var(--box-shadow);
 }
 
@@ -54,7 +54,7 @@
   .har-calendar {
     > .header {
       > .nav > .title {
-        font-size: 1rem;
+        font-size: var(--font-size-16);
         white-space: normal;
       }
     }

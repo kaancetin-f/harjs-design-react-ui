@@ -2,132 +2,132 @@
   &.size-xs {
     > .addon-before,
     > .addon-after {
-      height: 1.5rem;
-      font-size: 0.75rem;
+      height: var(--size-control-xs);
+      font-size: var(--font-size-12);
     }
 
     > .har-input {
       > .input {
         > input {
-          height: 1.5rem;
-          font-size: 0.75rem;
+          height: var(--size-control-xs);
+          font-size: var(--font-size-12);
         }
       }
     }
 
     &.pin-input {
-      width: 1.5rem;
-      height: 1.5rem;
+      width: var(--size-control-xs);
+      height: var(--size-control-xs);
     }
   }
 
   &.size-sm {
     > .addon-before,
     > .addon-after {
-      height: 1.75rem;
-      font-size: 0.75rem;
+      height: var(--size-control-sm);
+      font-size: var(--font-size-12);
     }
 
     > .har-input {
       > .input {
         > input {
-          height: 1.75rem;
-          font-size: 0.75rem;
+          height: var(--size-control-sm);
+          font-size: var(--font-size-12);
         }
       }
     }
 
     &.pin-input {
-      width: 1.75rem;
-      height: 1.75rem;
+      width: var(--size-control-sm);
+      height: var(--size-control-sm);
     }
   }
 
   &.size-md {
     > .addon-before,
     > .addon-after {
-      height: 2rem;
-      font-size: 0.875rem;
+      height: var(--size-control-md);
+      font-size: var(--font-size-14);
     }
 
     > .har-input {
       > .input {
         > input {
-          height: 2rem;
-          font-size: 0.875rem;
+          height: var(--size-control-md);
+          font-size: var(--font-size-14);
         }
       }
     }
 
     &.pin-input {
-      width: 2rem;
-      height: 2rem;
+      width: var(--size-control-md);
+      height: var(--size-control-md);
     }
   }
 
   &.size-lg {
     > .addon-before,
     > .addon-after {
-      height: 2.25rem;
-      font-size: 0.875rem;
+      height: var(--size-control-lg);
+      font-size: var(--font-size-14);
     }
 
     > .har-input {
       > .input {
         > input {
-          height: 2.25rem;
-          font-size: 0.875rem;
+          height: var(--size-control-lg);
+          font-size: var(--font-size-14);
         }
       }
     }
 
     &.pin-input {
-      width: 2.25rem;
-      height: 2.25rem;
+      width: var(--size-control-lg);
+      height: var(--size-control-lg);
     }
   }
 
   &.size-xl {
     > .addon-before,
     > .addon-after {
-      height: 2.5rem;
-      font-size: 1rem;
+      height: var(--size-control-xl);
+      font-size: var(--font-size-16);
     }
 
     > .har-input {
       > .input {
         > input {
-          height: 2.5rem;
-          font-size: 1rem;
+          height: var(--size-control-xl);
+          font-size: var(--font-size-16);
         }
       }
     }
 
     &.pin-input {
-      width: 2.5rem;
-      height: 2.5rem;
+      width: var(--size-control-xl);
+      height: var(--size-control-xl);
     }
   }
 
   &.size-2xl {
     > .addon-before,
     > .addon-after {
-      height: 3rem;
-      font-size: 1.125rem;
+      height: var(--size-control-2xl);
+      font-size: var(--font-size-18);
     }
 
     > .har-input {
       > .input {
         > input {
-          height: 3rem;
-          font-size: 1.125rem;
+          height: var(--size-control-2xl);
+          font-size: var(--font-size-18);
         }
       }
     }
 
     &.pin-input {
-      width: 3rem;
-      height: 3rem;
+      width: var(--size-control-2xl);
+      height: var(--size-control-2xl);
     }
   }
 }

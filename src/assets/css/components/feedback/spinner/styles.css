@@ -17,10 +17,10 @@
 
   > .label {
     position: absolute;
-    width: 1px;
-    height: 1px;
+    width: var(--stroke-1);
+    height: var(--stroke-1);
     padding: 0;
-    margin: -1px;
+    margin: calc(var(--stroke-1) * -1);
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;

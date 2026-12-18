@@ -35,7 +35,7 @@ const DatePicker: React.FC<Props> = ({
   variant = "outlined",
   color = "gray",
   border,
-  size = "lg",
+  size = "md",
   value,
   onChange,
   config,
@@ -1534,7 +1534,7 @@ const DatePicker: React.FC<Props> = ({
                       <Icon
                         icon="CaretDoubleLeft"
                         size={16}
-                        fill="#000000"
+                        fill="currentColor"
                         onClick={() => {
                           setViewYear((prev) => prev - 1);
                           setDateChanged((prev) => !prev);
@@ -1545,7 +1545,7 @@ const DatePicker: React.FC<Props> = ({
                       <Icon
                         icon="CaretLeft"
                         size={16}
-                        fill="#000000"
+                        fill="currentColor"
                         onClick={() => {
                           if (viewMonth <= 0) {
                             setViewYear((prev) => prev - 1);
@@ -1572,7 +1572,7 @@ const DatePicker: React.FC<Props> = ({
                       <Icon
                         icon="CaretRight"
                         size={16}
-                        fill="#000000"
+                        fill="currentColor"
                         onClick={() => {
                           if (viewMonth >= 11) {
                             setViewYear((prev) => prev + 1);
@@ -1588,7 +1588,7 @@ const DatePicker: React.FC<Props> = ({
                       <Icon
                         icon="CaretDoubleRight"
                         size={16}
-                        fill="#000000"
+                        fill="currentColor"
                         onClick={() => {
                           setViewYear((prev) => prev + 1);
                           setDateChanged((prev) => !prev);

@@ -1,7 +1,7 @@
 /* Medium (Tablet Dikey & Büyük Telefonlar) */
 @media (min-width: 576px) and (max-width: 767px) {
   .har-layout {
-    --har-layout-header-height: 5rem;
+    --har-layout-header-height: var(--space-80);
 
     > .har-sider.right {
       width: 100%;
@@ -11,12 +11,12 @@
       width: 100%;
 
       > .har-header {
-        padding: 0 2.5rem;
+        padding: 0 var(--space-40);
       }
 
       > .har-section:not(.full-width) {
         max-width: none;
-        padding: 2.5rem;
+        padding: var(--space-40);
       }
     }
   }

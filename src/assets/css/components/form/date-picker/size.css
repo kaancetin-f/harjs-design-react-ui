@@ -2,33 +2,33 @@
   > .container {
     > .inputs-field {
       &.size-xs {
-        height: 1.5rem;
-        font-size: 0.75rem;
+        height: var(--size-control-xs);
+        font-size: var(--font-size-12);
       }
 
       &.size-sm {
-        height: 1.75rem;
-        font-size: 0.75rem;
+        height: var(--size-control-sm);
+        font-size: var(--font-size-12);
       }
 
       &.size-md {
-        height: 2rem;
-        font-size: 0.875rem;
+        height: var(--size-control-md);
+        font-size: var(--font-size-14);
       }
 
       &.size-lg {
-        height: 2.25rem;
-        font-size: 0.875rem;
+        height: var(--size-control-lg);
+        font-size: var(--font-size-14);
       }
 
       &.size-xl {
-        height: 2.5rem;
-        font-size: 1rem;
+        height: var(--size-control-xl);
+        font-size: var(--font-size-16);
       }
 
       &.size-2xl {
-        height: 3rem;
-        font-size: 1.125rem;
+        height: var(--size-control-2xl);
+        font-size: var(--font-size-18);
       }
     }
   }

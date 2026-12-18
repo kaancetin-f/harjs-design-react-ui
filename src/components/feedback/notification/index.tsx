@@ -12,11 +12,11 @@ import Spinner from "../spinner";
 
 const MAX_VISIBLE_NOTIFICATIONS = 5;
 const NOTIFICATION_TIMEOUT = 3000;
-const NOTIFICATION_OFFSET = 30;
-const NOTIFICATION_GAP = 20;
-const NOTIFICATION_OVERFLOW_SPACING = 10;
-const NOTIFICATION_EDGE = "2rem";
-const NOTIFICATION_HEIGHT = "7.5rem";
+const NOTIFICATION_OFFSET = "var(--space-32)";
+const NOTIFICATION_GAP = "var(--space-20)";
+const NOTIFICATION_OVERFLOW_SPACING = "var(--space-10)";
+const NOTIFICATION_EDGE = "var(--space-32)";
+const NOTIFICATION_HEIGHT = "var(--size-120)";
 const ICON_LAYER_COUNT = 5;
 
 type NotificationItemData = {
@@ -43,11 +43,10 @@ const getCornerStyle = (direction: Direction): React.CSSProperties => {
 };
 
 const getStackOffset = (index: number) =>
-  `calc(${NOTIFICATION_OFFSET}px + ${index} * (${NOTIFICATION_HEIGHT} + ${NOTIFICATION_GAP}px))`;
+  `calc(${NOTIFICATION_OFFSET} + ${index} * (${NOTIFICATION_HEIGHT} + ${NOTIFICATION_GAP}))`;
 
 const getOverflowOffset = (index: number) =>
-  (index === 0 ? NOTIFICATION_OFFSET : NOTIFICATION_OVERFLOW_SPACING) *
-  (index + 1);
+  `calc(${index === 0 ? NOTIFICATION_OFFSET : NOTIFICATION_OVERFLOW_SPACING} * ${index + 1})`;
 
 const getItemPositionStyle = (
   direction: Direction,
@@ -62,8 +61,11 @@ const getItemPositionStyle = (
     : { bottom: offset, top: "auto" as const };
   const overflowStyle = isOverflow
     ? {
-        backgroundColor: `rgba(var(--white-rgb), ${index === total - 1 ? 1 : 0.1})`,
-        backdropFilter: "blur(10px)",
+        backgroundColor:
+          index === total - 1
+            ? "var(--color-background-floating)"
+            : "color-mix(in srgb, var(--color-background-floating) 10%, transparent)",
+        backdropFilter: "blur(var(--space-10))",
       }
     : undefined;
 

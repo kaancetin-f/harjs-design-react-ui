@@ -3,7 +3,7 @@
   flex-direction: column;
   width: 100%;
   min-width: 0;
-  font-family: var(--system);
+  font-family: var(--font-family-interface);
   color: var(--gray-800);
 
   > .tabs {
@@ -36,16 +36,16 @@
     background: transparent;
     color: var(--gray-500);
     font-family: inherit;
-    font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    line-height: 1.25;
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-snug);
+    line-height: var(--line-height-tight);
     cursor: pointer;
     transition:
-      color 0.15s ease,
-      background-color 0.15s ease,
-      border-color 0.15s ease,
-      box-shadow 0.15s ease;
+      color var(--motion-duration-quick) ease,
+      background-color var(--motion-duration-quick) ease,
+      border-color var(--motion-duration-quick) ease,
+      box-shadow var(--motion-duration-quick) ease;
 
     &:hover:not(.is-disabled):not(.is-active) {
       color: var(--gray-700);
@@ -53,7 +53,7 @@
 
     &.is-active {
       color: var(--gray-800);
-      font-weight: 600;
+      font-weight: var(--font-weight-strong);
     }
 
     &.is-disabled {
@@ -62,8 +62,8 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--blue-500);
-      outline-offset: 2px;
+      outline: var(--stroke-2) solid var(--blue-500);
+      outline-offset: var(--stroke-2);
       z-index: 1;
     }
 
@@ -72,13 +72,13 @@
       flex-shrink: 0;
       align-items: center;
       justify-content: center;
-      width: 1rem;
-      height: 1rem;
+      width: var(--space-16);
+      height: var(--space-16);
       color: currentColor;
 
       > svg {
-        width: 1rem;
-        height: 1rem;
+        width: var(--space-16);
+        height: var(--space-16);
         fill: currentColor;
       }
     }
@@ -100,21 +100,25 @@
     position: absolute;
     z-index: 3;
     box-shadow:
-      0 1px 2px color-mix(in srgb, var(--gray-900) 6%, transparent),
-      0 4px 12px color-mix(in srgb, var(--gray-900) 8%, transparent);
-    backdrop-filter: blur(8px);
+      0 var(--stroke-1) var(--space-2)
+        color-mix(in srgb, var(--gray-900) 6%, transparent),
+      0 var(--stroke-4) var(--space-12)
+        color-mix(in srgb, var(--gray-900) 8%, transparent);
+    backdrop-filter: blur(var(--space-8));
     transition:
-      color 0.15s ease,
-      background-color 0.15s ease,
-      border-color 0.15s ease,
-      box-shadow 0.15s ease,
-      opacity 0.15s ease,
-      transform 0.15s ease;
+      color var(--motion-duration-quick) ease,
+      background-color var(--motion-duration-quick) ease,
+      border-color var(--motion-duration-quick) ease,
+      box-shadow var(--motion-duration-quick) ease,
+      opacity var(--motion-duration-quick) ease,
+      transform var(--motion-duration-quick) ease;
 
     &:hover:not(.disabled) {
       box-shadow:
-        0 1px 2px color-mix(in srgb, var(--gray-900) 8%, transparent),
-        0 6px 14px color-mix(in srgb, var(--gray-900) 10%, transparent);
+        0 var(--stroke-1) var(--space-2)
+          color-mix(in srgb, var(--gray-900) 8%, transparent),
+        0 var(--space-6) var(--space-12)
+          color-mix(in srgb, var(--gray-900) 10%, transparent);
     }
 
     &:active:not(.disabled) {
@@ -138,8 +142,8 @@
   > .content {
     min-width: 0;
     color: var(--gray-700);
-    font-size: 0.875rem;
-    line-height: 1.55;
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-normal);
   }
 
   &.is-horizontal {
@@ -147,18 +151,18 @@
       flex-direction: row;
       overflow-x: auto;
       overflow-y: hidden;
-      scroll-padding-inline: 2.25rem;
+      scroll-padding-inline: var(--space-36);
     }
 
     > .tabs.is-overflow > .container {
-      padding-inline: 2.25rem;
+      padding-inline: var(--space-36);
     }
 
     > .tabs.is-overflow::before,
     > .tabs.is-overflow::after {
       top: 0;
       bottom: 0;
-      width: 2.5rem;
+      width: var(--space-40);
     }
 
     > .tabs.is-overflow::before {
@@ -183,13 +187,13 @@
 
     > .tabs > .nav.start {
       top: 50%;
-      left: 0.125rem;
+      left: var(--space-2);
       transform: translateY(-50%);
     }
 
     > .tabs > .nav.end {
       top: 50%;
-      right: 0.125rem;
+      right: var(--space-2);
       transform: translateY(-50%);
     }
 
@@ -212,9 +216,9 @@
     gap: var(--space-20);
 
     > .tabs {
-      flex: 0 0 10rem;
-      width: 10rem;
-      max-width: 10rem;
+      flex: 0 0 var(--size-160);
+      width: var(--size-160);
+      max-width: var(--size-160);
     }
 
     > .tabs > .container {
@@ -222,8 +226,8 @@
       align-items: stretch;
       overflow-x: hidden;
       overflow-y: auto;
-      max-height: 22rem;
-      scroll-padding-block: 2.25rem;
+      max-height: var(--size-352);
+      scroll-padding-block: var(--space-36);
     }
 
     > .tabs > .container > .item {
@@ -232,14 +236,14 @@
     }
 
     > .tabs.is-overflow > .container {
-      padding-block: 2.25rem;
+      padding-block: var(--space-36);
     }
 
     > .tabs.is-overflow::before,
     > .tabs.is-overflow::after {
       right: 0;
       left: 0;
-      height: 2.5rem;
+      height: var(--space-40);
     }
 
     > .tabs.is-overflow::before {
@@ -263,13 +267,13 @@
     }
 
     > .tabs > .nav.start {
-      top: 0.125rem;
+      top: var(--space-2);
       left: 50%;
       transform: translateX(-50%);
     }
 
     > .tabs > .nav.end {
-      bottom: 0.125rem;
+      bottom: var(--space-2);
       left: 50%;
       transform: translateX(-50%);
     }
@@ -296,7 +300,7 @@
       content: "";
       position: absolute;
       right: var(--space-12);
-      bottom: -1px;
+      bottom: calc(var(--stroke-1) * -1);
       left: var(--space-12);
       height: var(--stroke-2);
       border-radius: var(--radius-full);
@@ -311,7 +315,7 @@
       content: "";
       position: absolute;
       top: var(--space-8);
-      right: -1px;
+      right: calc(var(--stroke-1) * -1);
       bottom: var(--space-8);
       width: var(--stroke-2);
       border-radius: var(--radius-full);
@@ -403,7 +407,7 @@
       border: var(--stroke-1) solid transparent;
       border-bottom: 0;
       border-radius: var(--radius-8) var(--radius-8) 0 0;
-      margin-bottom: -1px;
+      margin-bottom: calc(var(--stroke-1) * -1);
 
       &.is-active {
         background: var(--white-500);
@@ -425,7 +429,7 @@
       border: var(--stroke-1) solid transparent;
       border-right: 0;
       border-radius: var(--radius-8) 0 0 var(--radius-8);
-      margin-right: -1px;
+      margin-right: calc(var(--stroke-1) * -1);
 
       &.is-active {
         background: var(--white-500);

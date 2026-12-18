@@ -10,8 +10,8 @@
             transform: translate(-50%, -60%) rotate(45deg);
             display: inline-block;
             content: "";
-            width: 0.25rem;
-            height: 0.5rem;
+            width: var(--space-4);
+            height: var(--space-8);
             border: solid var(--stroke-1) transparent;
           }
         }
@@ -27,8 +27,8 @@
               transform: translate(-50%, -60%) rotate(35deg);
               display: inline-block;
               content: "";
-              width: 0.35rem;
-              height: 0.5rem;
+              width: var(--space-6);
+              height: var(--space-8);
               border: solid var(--stroke-1-5) transparent;
               border-bottom-right-radius: var(--stroke-1);
             }
@@ -48,8 +48,8 @@
             display: inline-block;
             content: "";
             background-color: transparent;
-            width: 0.5rem;
-            height: 0.5rem;
+            width: var(--space-8);
+            height: var(--space-8);
             border-radius: var(--radius-full);
           }
         }
@@ -66,8 +66,8 @@
               display: inline-block;
               content: "";
               background-color: transparent;
-              width: 0.5rem;
-              height: 0.5rem;
+              width: var(--space-8);
+              height: var(--space-8);
               border-radius: var(--radius-full);
             }
           }

@@ -932,11 +932,11 @@ const Gantt: React.FC<IProps> = ({
                 </marker>
                 <pattern id="gantt-weekend-stripes" width="6" height="6" patternUnits="userSpaceOnUse">
                   <rect width="6" height="6" fill="var(--gantt-non-working)" />
-                  <path d="M0 6 L6 0" stroke="rgba(148,163,184,0.35)" strokeWidth={0.75} />
+                  <path d="M0 6 L6 0" stroke="color-mix(in srgb, var(--color-border-strong) 35%, transparent)" strokeWidth={0.75} />
                 </pattern>
               </defs>
               <g className="ar-gantt-time-header">
-                <rect x={0} y={0} width="100%" height={HEADER_BAND} fill="var(--gantt-header-bg, #f8fafc)" />
+                <rect x={0} y={0} width="100%" height={HEADER_BAND} fill="var(--gantt-header-bg, var(--color-background-neutral-weaker))" />
                 <g ref={_timeGroupRef} transform={`translate(${-scrollX}, 0)`}>
                   {units.slice(visibleUnits.start, visibleUnits.end + 1).map((unit, i) => {
                     const index = visibleUnits.start + i;
@@ -994,11 +994,11 @@ const Gantt: React.FC<IProps> = ({
                       const isGroup = row.kind === "resource" || row.task?.type === "production-order";
                       const fill = isGroup
                         ? index % 2
-                          ? "#f1f5f9"
-                          : "#f8fafc"
+                          ? "var(--color-background-neutral-weaker)"
+                          : "var(--color-background-neutral-weakest)"
                         : index % 2
                           ? "var(--gantt-row-alt)"
-                          : "#ffffff";
+                          : "var(--color-background-canvas)";
                       return (
                         <rect
                           key={`bg-${row.id}`}
@@ -1082,7 +1082,7 @@ const Gantt: React.FC<IProps> = ({
                             x={todayX + 28}
                             y={15}
                             textAnchor="middle"
-                            fill="#fff"
+                            fill="var(--color-text-on-dark)"
                             fontSize={9}
                             fontWeight={700}
                           >
@@ -1227,9 +1227,9 @@ const Gantt: React.FC<IProps> = ({
                                   selected
                                     ? "var(--gantt-selection)"
                                     : isCritical
-                                      ? "#b91c1c"
+                                      ? "var(--color-border-danger)"
                                       : searchHit
-                                        ? "#ca8a04"
+                                        ? "var(--yellow-600)"
                                         : "transparent"
                                 }
                                 strokeWidth={selected || isCritical || searchHit ? 1.5 : 0}
@@ -1256,7 +1256,7 @@ const Gantt: React.FC<IProps> = ({
                                     y={bar.y + bar.height / 2 + 4}
                                     fontSize={11}
                                     fontWeight={600}
-                                    fill="#fff"
+                                    fill="var(--color-text-on-dark)"
                                     style={{ pointerEvents: "none" }}
                                   >
                                     {bar.task.code ? `${bar.task.code}  ` : ""}
