@@ -1,9 +1,10 @@
+/* Figma Divider: çizgi Stroke/1 Border/subtle, etiket Caption/lg Strong Text/secondary, 12px aralık */
 .har-divider {
   flex-shrink: 0;
   border: none;
   min-width: 0;
   min-height: 0;
-  color: var(--color-gray-200);
+  color: var(--color-border-subtle);
 
   > .line {
     display: block;
@@ -15,92 +16,100 @@
 
   > .label {
     flex: 0 0 auto;
-    color: var(--color-text-tertiary);
+    color: var(--color-text-secondary);
     font-family: var(--font-family-interface);
     font-size: var(--font-size-12);
-    font-weight: var(--font-weight-medium);
-    letter-spacing: var(--letter-spacing-wide);
-    line-height: var(--line-height-none);
+    font-weight: var(--font-weight-strong);
+    letter-spacing: var(--letter-spacing-minus-1);
+    line-height: var(--line-height-16);
     white-space: nowrap;
   }
 
   &.blue {
-    color: var(--color-blue-400);
+    color: var(--color-blue-300);
 
     > .label {
-      color: var(--color-blue-600);
+      color: var(--color-text-blue);
     }
   }
 
   &.purple {
-    color: var(--color-purple-400);
+    color: var(--color-purple-300);
 
     > .label {
-      color: var(--color-purple-600);
+      color: var(--color-text-purple);
     }
   }
 
   &.pink {
-    color: var(--color-pink-400);
+    color: var(--color-pink-300);
 
     > .label {
-      color: var(--color-pink-600);
+      color: var(--color-text-pink);
     }
   }
 
   &.red {
-    color: var(--color-red-400);
+    color: var(--color-red-300);
 
     > .label {
-      color: var(--color-red-600);
+      color: var(--color-text-red);
     }
   }
 
   &.orange {
-    color: var(--color-orange-400);
+    color: var(--color-orange-300);
 
     > .label {
-      color: var(--color-orange-600);
+      color: var(--color-text-orange);
     }
   }
 
   &.yellow {
-    color: var(--color-yellow-400);
+    color: var(--color-yellow-300);
 
     > .label {
-      color: var(--color-yellow-600);
+      color: var(--color-text-yellow);
     }
   }
 
   &.green {
-    color: var(--color-green-400);
+    color: var(--color-green-300);
 
     > .label {
-      color: var(--color-green-600);
+      color: var(--color-text-green);
     }
   }
 
   &.teal {
-    color: var(--color-teal-400);
+    color: var(--color-teal-300);
 
     > .label {
-      color: var(--color-teal-600);
+      color: var(--color-text-teal);
     }
   }
 
   &.cyan {
-    color: var(--color-cyan-400);
+    color: var(--color-cyan-300);
 
     > .label {
-      color: var(--color-cyan-600);
+      color: var(--color-text-cyan);
     }
   }
 
   &.gray {
-    color: var(--color-gray-200);
+    color: var(--color-border-subtle);
 
     > .label {
-      color: var(--color-text-tertiary);
+      color: var(--color-text-secondary);
+    }
+  }
+
+  &.primary {
+    color: var(--color-primary-300);
+
+    > .label {
+      color: var(--color-text-brand);
     }
   }
 

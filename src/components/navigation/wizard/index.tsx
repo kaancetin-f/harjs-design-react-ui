@@ -228,23 +228,23 @@ const WizardInner = function <TData extends object>({
                     >
                       <span className={`status-icon ${status}`} aria-hidden>
                         {status === "completed" ? (
-                          <Icon icon="CheckCircle-Fill" size={16} fill="var(--color-green-500)" />
+                          <Icon icon="CheckCircle-Fill" size={16} fill="var(--color-icon-success)" />
                         ) : status === "in-progress" ? (
                           step.icon ? (
-                            <Icon icon={step.icon} size={16} fill="var(--color-blue-500)" />
+                            <Icon icon={step.icon} size={16} fill="var(--color-icon-brand)" />
                           ) : (
-                            <Icon className="is-spinning" icon="Spinner" size={16} fill="var(--color-blue-500)" />
+                            <Icon className="is-spinning" icon="Spinner" size={16} fill="var(--color-icon-brand)" />
                           )
                         ) : step.icon ? (
-                          <Icon icon={step.icon} size={16} fill="var(--color-gray-400)" />
+                          <Icon icon={step.icon} size={16} fill="var(--color-icon-tertiary)" />
                         ) : (
-                          <Icon icon="Circle" size={16} fill="var(--color-gray-400)" />
+                          <Icon icon="Circle" size={16} fill="var(--color-icon-tertiary)" />
                         )}
                       </span>
                       <span className="step-title">{step.title}</span>
                       {isCurrent ? (
                         <span className="caret" aria-hidden>
-                          <Icon icon="CaretRight" size={16} fill="var(--color-gray-400)" />
+                          <Icon icon="CaretRight" size={16} fill="var(--color-icon-tertiary)" />
                         </span>
                       ) : null}
                     </button>
@@ -307,7 +307,7 @@ const WizardInner = function <TData extends object>({
               {activeStep < stepCount - 1 && (
                 <Button
                   type="button"
-                  color="blue"
+                  color="primary"
                   loading={isNavigating}
                   disabled={isNavigating}
                   onClick={() => requestStep(activeStep + 1)}
@@ -319,7 +319,7 @@ const WizardInner = function <TData extends object>({
               {activeStep === stepCount - 1 && (
                 <Button
                   type="button"
-                  color="blue"
+                  color="primary"
                   loading={isNavigating}
                   disabled={isNavigating}
                   onClick={completeWizard}

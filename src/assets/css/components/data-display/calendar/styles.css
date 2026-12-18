@@ -40,8 +40,8 @@
   max-width: var(--size-288);
   padding: var(--space-12) var(--space-16);
   border-radius: var(--radius-8);
-  background-color: var(--black);
-  color: var(--white);
+  background-color: var(--color-background-inverse);
+  color: var(--color-text-inverse);
   font-family: var(--font-family-interface);
   font-size: var(--font-size-13);
   line-height: var(--line-height-snug);

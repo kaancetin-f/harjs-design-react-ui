@@ -1,10 +1,9 @@
+/* Figma Step Item: 40px marker, Completed ve Current Brand ilerleme dili (Success kullanılmaz), Upcoming nötr;
+   connector 2px, tamamlanan Border/brand, kalan Border/subtle. config.theme verilirse --steps-* değerleri renkleri ezer. */
 .ar-steps {
-  --steps-current: var(--color-blue-500);
-  --steps-completed: var(--color-green-500);
-  --steps-pending: var(--color-gray-300);
-  --steps-connector-angle: 90deg;
   color: var(--color-text-secondary);
   font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
 
   > .sr-only {
     position: absolute;
@@ -20,7 +19,7 @@
 
   &.is-header {
     padding: var(--space-24) var(--space-28) var(--space-20);
-    background-color: var(--color-background-floating);
+    background-color: var(--color-background-canvas);
     border: var(--stroke-1) solid var(--color-border-subtle);
     border-radius: var(--radius-16);
 
@@ -38,8 +37,8 @@
         align-items: center;
         width: var(--space-44);
         height: var(--space-44);
-        color: var(--steps-current);
-        border: var(--stroke-1-5) solid var(--steps-current);
+        color: var(--steps-current, var(--color-icon-brand));
+        border: var(--stroke-2) solid var(--steps-current, var(--color-border-brand));
         border-radius: var(--radius-full);
       }
 
@@ -50,19 +49,16 @@
         min-width: 0;
 
         > .step {
-          color: var(--color-text-disabled);
-          font-size: var(--font-size-12);
-          font-weight: var(--font-weight-strong);
-          letter-spacing: var(--letter-spacing-widest);
-          text-transform: uppercase;
+          color: var(--color-text-secondary);
+          font-size: var(--font-size-14);
+          line-height: var(--line-height-20);
         }
 
         > .title {
           color: var(--color-text-primary);
-          font-size: var(--font-size-24);
-          font-weight: var(--font-weight-stronger);
-          letter-spacing: var(--letter-spacing-tight);
-          line-height: var(--line-height-tight);
+          font-size: var(--font-size-20);
+          font-weight: var(--font-weight-strong);
+          line-height: var(--line-height-28);
         }
       }
     }
@@ -76,13 +72,13 @@
         height: var(--space-4);
         overflow: hidden;
         border-radius: var(--radius-full);
-        background-color: var(--color-background-surface);
+        background-color: var(--color-background-brand-weakest);
 
         > .fill {
           display: block;
           height: 100%;
           border-radius: inherit;
-          background-color: var(--steps-completed);
+          background-color: var(--steps-completed, var(--color-background-brand-default));
           transition: width var(--motion-duration-quick) ease;
         }
       }
@@ -121,12 +117,12 @@
 
         &:disabled {
           cursor: not-allowed;
-          opacity: 0.55;
+          opacity: var(--opacity-disabled);
         }
 
         &:focus-visible {
-          outline: var(--stroke-2) solid var(--steps-current);
-          outline-offset: var(--stroke-3);
+          outline: var(--stroke-2) solid var(--color-border-focus);
+          outline-offset: var(--stroke-2);
         }
 
         &:not(:disabled):hover > .item-icon {
@@ -138,14 +134,15 @@
           flex-shrink: 0;
           justify-content: center;
           align-items: center;
-          width: var(--space-36);
-          height: var(--space-36);
+          box-sizing: border-box;
+          width: var(--space-40);
+          height: var(--space-40);
           border-radius: var(--radius-full);
           border: solid var(--stroke-2) transparent;
-          font-size: var(--font-size-13);
+          font-size: var(--font-size-14);
           font-weight: var(--font-weight-strong);
           font-variant-numeric: tabular-nums;
-          line-height: var(--line-height-none);
+          line-height: var(--line-height-20);
           transition:
             transform var(--motion-duration-quick) ease,
             background-color var(--motion-duration-quick) ease,
@@ -154,29 +151,23 @@
             color var(--motion-duration-quick) ease;
 
           &.pending {
-            color: var(--color-text-secondary);
-            background-color: color-mix(
-              in srgb,
-              var(--steps-pending) 22%,
-              var(--color-background-floating)
-            );
-            border-color: var(--steps-pending);
+            color: var(--color-text-primary);
+            background-color: var(--color-background-canvas);
+            border-color: var(--steps-pending, var(--color-border-subtle));
           }
 
+          /* Current: Brand dış halka, aradaki zemin boşluğu ve Brand merkez */
           &.in-progress {
-            color: var(--color-text-inverse);
-            background-color: var(--steps-current);
-            border-color: var(--steps-current);
-            box-shadow: 0 0 0 var(--stroke-4)
-              color-mix(in srgb, var(--steps-current) 18%, transparent);
+            color: var(--color-text-on-dark);
+            background-color: var(--steps-current, var(--color-background-brand-default));
+            border-color: var(--steps-current, var(--color-border-brand));
+            box-shadow: inset 0 0 0 var(--stroke-2) var(--color-background-canvas);
           }
 
           &.completed {
-            color: var(--color-text-inverse);
-            background-color: var(--steps-completed);
-            border-color: var(--steps-completed);
-            box-shadow: 0 0 0 var(--stroke-4)
-              color-mix(in srgb, var(--steps-completed) 18%, transparent);
+            color: var(--color-icon-on-dark);
+            background-color: var(--steps-completed, var(--color-background-brand-default));
+            border-color: var(--steps-completed, var(--color-background-brand-default));
           }
 
           > .check,
@@ -196,19 +187,16 @@
           min-width: 0;
 
           > .step {
-            color: var(--color-text-tertiary);
-            font-size: var(--font-size-12);
-            font-weight: var(--font-weight-strong);
-            letter-spacing: var(--letter-spacing-wider);
-            text-transform: uppercase;
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-14);
+            line-height: var(--line-height-20);
           }
 
           > .title {
-            color: var(--color-text-secondary);
-            font-size: var(--font-size-16);
+            color: var(--color-text-primary);
+            font-size: var(--font-size-14);
             font-weight: var(--font-weight-strong);
-            letter-spacing: var(--letter-spacing-normal);
-            line-height: var(--line-height-tight);
+            line-height: var(--line-height-20);
           }
         }
       }
@@ -216,27 +204,22 @@
       > .connector {
         flex: 1 1 auto;
         border-radius: var(--radius-full);
-        background-color: var(--steps-pending);
-        transition:
-          background-color var(--motion-duration-quick) ease,
-          background var(--motion-duration-quick) ease;
-
-        &.in-progress {
-          background: linear-gradient(
-            var(--steps-connector-angle),
-            var(--steps-completed) 0%,
-            var(--steps-current) 55%,
-            var(--steps-pending) 55%
-          );
-        }
+        background-color: var(--steps-pending, var(--color-border-subtle));
+        transition: background-color var(--motion-duration-quick) ease;
 
         &.completed {
-          background-color: var(--steps-completed);
+          background-color: var(--steps-completed, var(--color-border-brand));
         }
       }
 
-      &.is-current > .step-trigger > .item-informations > .title {
-        color: var(--color-text-primary);
+      &:not(.is-current):has(> .step-trigger > .item-icon.pending) > .step-trigger > .item-informations {
+        > .title {
+          color: var(--color-text-secondary);
+        }
+
+        > .step {
+          color: var(--color-text-tertiary);
+        }
       }
     }
   }
@@ -281,13 +264,13 @@
       height: var(--space-4);
       overflow: hidden;
       border-radius: var(--radius-full);
-      background-color: var(--color-background-surface);
+      background-color: var(--color-background-brand-weakest);
 
       > .fill {
         display: block;
         height: 100%;
         border-radius: inherit;
-        background-color: var(--steps-current);
+        background-color: var(--steps-current, var(--color-background-brand-default));
         transition: width var(--motion-duration-quick) ease;
       }
     }
@@ -313,7 +296,6 @@
   }
 
   &.is-vertical {
-    --steps-connector-angle: 180deg;
     display: flex;
     flex-direction: row;
     align-items: stretch;
@@ -343,11 +325,7 @@
           }
 
           &.is-current > .step-trigger {
-            background-color: color-mix(
-              in srgb,
-              var(--steps-current) 8%,
-              transparent
-            );
+            background-color: var(--color-transparent-brand-8);
           }
 
           > .connector {
@@ -439,7 +417,6 @@
             height: var(--space-12);
             margin: var(--space-4) 0 var(--space-4) var(--space-16);
             align-self: flex-start;
-            --steps-connector-angle: 180deg;
           }
         }
       }

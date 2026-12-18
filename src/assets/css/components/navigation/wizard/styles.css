@@ -1,9 +1,5 @@
+/* Figma Wizard: Neutral %8 zemin, Border/subtle, Radius/12; aktif adım Canvas/default + Strong; panel Canvas/default, ayraçlar Border/subtle */
 .har-wizard {
-  --wizard-surface: var(--color-background-floating);
-  --wizard-border: var(--color-gray-200);
-  --wizard-current-shadow: 0 var(--space-4) var(--space-16)
-    calc(var(--space-4) * -1) var(--black-alpha-20);
-
   display: flex;
   flex-direction: row;
   align-items: stretch;
@@ -11,30 +7,30 @@
   height: 100%;
   min-height: var(--size-448);
   max-height: 100dvh;
-  padding: var(--space-12);
   overflow: hidden;
-  background-color: var(--color-background-subtle);
-  border-radius: var(--radius-20);
-  box-shadow: var(--shadow-default);
+  border: var(--stroke-1) solid var(--color-border-subtle);
+  border-radius: var(--radius-12);
+  background-color: var(--color-transparent-neutral-8);
   color: var(--color-text-secondary);
   font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
 
   > .side-bar {
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
     width: var(--size-260);
-    padding: var(--space-28) var(--space-24);
+    padding: var(--space-24);
 
     .divider {
-      border-top: dashed var(--stroke-1-5) var(--color-border-default);
+      border-top: solid var(--stroke-1) var(--color-border-subtle);
     }
 
     > .steps,
     ol.steps {
       display: flex;
       flex-direction: column;
-      gap: var(--space-8);
+      gap: var(--space-4);
       margin: 0;
       padding: 0;
       list-style: none;
@@ -44,8 +40,7 @@
       margin: 0;
 
       &.is-current > .step-trigger {
-        background-color: var(--wizard-surface);
-        box-shadow: var(--wizard-current-shadow);
+        background-color: var(--color-background-canvas);
 
         > .step-title {
           color: var(--color-text-primary);
@@ -58,10 +53,10 @@
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: var(--space-8);
+      gap: var(--space-10);
       width: 100%;
       margin: 0;
-      padding: var(--space-8);
+      padding: var(--space-10);
       border: 0;
       background: transparent;
       color: inherit;
@@ -71,30 +66,28 @@
       border-radius: var(--radius-8);
       transition:
         background-color var(--motion-duration-quick) ease,
-        box-shadow var(--motion-duration-quick) ease,
-        opacity var(--motion-duration-quick) ease;
+        color var(--motion-duration-quick) ease;
 
       &:disabled {
         cursor: not-allowed;
-        opacity: 0.55;
+
+        > .step-title {
+          color: var(--color-text-disabled);
+        }
       }
 
       &:focus-visible {
-        outline: var(--stroke-2) solid var(--color-blue-500);
+        outline: var(--stroke-2) solid var(--color-border-focus);
         outline-offset: var(--stroke-2);
       }
 
       &:not(:disabled):hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-background-surface) 70%,
-          transparent
-        );
+        background-color: var(--color-transparent-neutral-8);
       }
     }
 
     .step-item.is-current > .step-trigger:not(:disabled):hover {
-      background-color: var(--wizard-surface);
+      background-color: var(--color-background-canvas);
     }
 
     .step-title {
@@ -102,8 +95,8 @@
       min-width: 0;
       color: var(--color-text-secondary);
       font-size: var(--font-size-14);
-      font-weight: var(--font-weight-medium);
-      line-height: var(--line-height-tight);
+      font-weight: var(--font-weight-default);
+      line-height: var(--line-height-20);
     }
 
     .status-icon,
@@ -142,10 +135,8 @@
     flex-direction: column;
     min-width: 0;
     min-height: 0;
-    gap: var(--space-16);
-    background-color: var(--wizard-surface);
-    border: solid var(--stroke-1) var(--wizard-border);
-    border-radius: var(--radius-12);
+    background-color: var(--color-background-canvas);
+    border-left: solid var(--stroke-1) var(--color-border-subtle);
 
     > .header {
       display: flex;
@@ -153,9 +144,9 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: var(--space-12);
-      padding: var(--space-16) var(--space-32);
-      border-bottom: solid var(--stroke-1) var(--wizard-border);
+      gap: var(--space-16);
+      padding: var(--space-24);
+      border-bottom: solid var(--stroke-1) var(--color-border-subtle);
 
       > .header-right {
         display: flex;
@@ -168,20 +159,22 @@
         flex-direction: row;
         align-items: center;
         gap: var(--space-8);
-        color: var(--color-text-disabled);
-        font-size: var(--font-size-14);
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-12);
+        line-height: var(--line-height-16);
+        white-space: nowrap;
 
         > .track {
           width: var(--space-80);
           height: var(--space-6);
           overflow: hidden;
-          background: var(--color-background-elevated);
-          border-radius: var(--radius-4);
+          background: var(--color-transparent-neutral-12);
+          border-radius: var(--radius-full);
 
           > .fill {
             height: 100%;
-            background: var(--color-blue-500);
-            border-radius: var(--radius-4);
+            background: var(--color-background-brand-default);
+            border-radius: inherit;
             transition: width var(--motion-duration-base) ease-in-out;
           }
         }
@@ -191,7 +184,7 @@
     > .content {
       flex: 1 1 auto;
       min-height: 0;
-      padding: var(--space-16) var(--space-32);
+      padding: var(--space-24);
       overflow-y: auto;
 
       > .panel-body {
@@ -203,9 +196,10 @@
       display: flex;
       flex-direction: row;
       justify-content: flex-end;
+      gap: var(--space-8);
       margin-top: auto;
-      padding: var(--space-16) var(--space-32);
-      border-top: solid var(--stroke-1) var(--wizard-border);
+      padding: var(--space-16) var(--space-24);
+      border-top: solid var(--stroke-1) var(--color-border-subtle);
     }
   }
 
@@ -217,7 +211,7 @@
 
     > .side-bar {
       width: 100%;
-      padding: var(--space-16);
+      padding: var(--space-20);
 
       ol.steps {
         flex-direction: row;
@@ -253,20 +247,6 @@
       animation: none;
       transition: none;
     }
-  }
-}
-
-html[data-theme="dark"] .har-wizard {
-  --wizard-surface: var(--color-gray-200);
-  --wizard-border: var(--color-gray-300);
-  --wizard-current-shadow: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) .har-wizard {
-    --wizard-surface: var(--color-gray-200);
-    --wizard-border: var(--color-gray-300);
-    --wizard-current-shadow: none;
   }
 }
 

@@ -445,7 +445,7 @@ const Table = forwardRef(
                               if (element) _filterCheckboxItems.current[fIndex] = element;
                             }}
                             variant="filled"
-                            color="blue"
+                            color="primary"
                             size="xs"
                             label={filter.text}
                             name={name}

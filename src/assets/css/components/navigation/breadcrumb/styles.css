@@ -1,10 +1,12 @@
+/* Figma Breadcrumb: Body/md, öğe 2px iç boşluk + Radius/4, 256px'te kısaltma; ayraç Text/tertiary, mevcut sayfa Strong */
 .har-breadcrumb {
   min-width: 0;
   max-width: 100%;
   color: var(--color-text-secondary);
   font-family: var(--font-family-interface);
   font-size: var(--font-size-14);
-  line-height: var(--line-height-snug);
+  line-height: var(--line-height-20);
+  letter-spacing: var(--letter-spacing-minus-1);
 
   > ol {
     display: flex;
@@ -23,10 +25,12 @@
       max-width: 100%;
 
       > .separator {
+        display: inline-flex;
+        justify-content: center;
         flex-shrink: 0;
-        margin-inline: var(--space-8);
-        color: var(--color-text-disabled);
-        line-height: var(--line-height-none);
+        min-width: var(--space-12);
+        margin-inline: var(--space-2);
+        color: var(--color-text-tertiary);
         user-select: none;
 
         svg {
@@ -63,22 +67,24 @@
         > .link {
           color: var(--color-text-secondary);
           cursor: pointer;
-          transition: color var(--motion-duration-quick) ease;
+          transition:
+            color var(--motion-duration-quick) ease,
+            background-color var(--motion-duration-quick) ease;
 
           &:hover {
+            background-color: var(--color-transparent-neutral-8);
             color: var(--color-text-primary);
           }
 
           &:focus-visible {
-            outline: none;
-            box-shadow: 0 0 0 var(--stroke-2)
-              color-mix(in srgb, var(--color-blue-500) 35%, transparent);
+            outline: var(--stroke-2) solid var(--color-border-focus);
+            outline-offset: var(--stroke-2);
           }
         }
 
         > .current {
           color: var(--color-text-primary);
-          font-weight: var(--font-weight-medium);
+          font-weight: var(--font-weight-strong);
         }
       }
 
@@ -96,11 +102,6 @@
   }
 
   @media (max-width: 576px) {
-    font-size: var(--font-size-13);
-
-    > ol > li > .separator {
-      margin-inline: var(--space-6);
-    }
 
     > ol > li > .crumb {
       max-width: var(--size-152);
@@ -119,15 +120,15 @@
   z-index: var(--z-index-popover);
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
   min-width: var(--size-160);
   max-width: min(var(--size-288), calc(100vw - var(--space-16)));
   max-height: min(var(--size-256), calc(100vh - var(--space-16)));
   overflow: auto;
-  padding: var(--space-4);
+  gap: var(--space-4);
+  padding: var(--space-8);
   border: solid var(--stroke-1) var(--color-border-subtle);
-  border-radius: var(--radius-8);
-  background-color: var(--color-background-floating);
+  border-radius: var(--radius-16);
+  background-color: var(--color-background-canvas);
   box-shadow: var(--shadow-default);
   color: var(--color-text-primary);
 
@@ -144,12 +145,13 @@
     align-items: center;
     gap: var(--space-6);
     overflow: hidden;
-    border-radius: var(--radius-4);
-    padding: var(--space-6) var(--space-8);
-    color: var(--color-text-secondary);
+    border-radius: var(--radius-8);
+    padding: var(--space-8) var(--space-12);
+    color: var(--color-text-primary);
     font-family: var(--font-family-interface);
     font-size: var(--font-size-14);
-    line-height: var(--line-height-snug);
+    line-height: var(--line-height-20);
+    letter-spacing: var(--letter-spacing-minus-1);
     text-align: start;
     text-decoration: none;
     text-overflow: ellipsis;
@@ -161,14 +163,12 @@
 
     &:hover,
     &:focus-visible {
-      background-color: var(--color-background-subtle);
-      color: var(--color-text-primary);
+      background-color: var(--color-transparent-neutral-8);
     }
 
     &:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 var(--stroke-2)
-        color-mix(in srgb, var(--color-blue-500) 35%, transparent);
+      outline: var(--stroke-2) solid var(--color-border-focus);
+      outline-offset: calc(var(--stroke-2) * -1);
     }
   }
 

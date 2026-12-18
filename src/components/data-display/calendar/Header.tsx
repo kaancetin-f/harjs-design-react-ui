@@ -41,7 +41,7 @@ const Header = ({ states, config }: IProps) => {
   return (
     <div className="header">
       <Flex alignItems="center" gap="var(--space-8)" className="nav">
-        <Button variant="outlined" color="green" border={{ radius: "16" }} size="md" onClick={() => changeDate("today")}>
+        <Button variant="outlined" color="gray" size="md" onClick={() => changeDate("today")}>
           {t("Calendar.Today")}
         </Button>
         <Button

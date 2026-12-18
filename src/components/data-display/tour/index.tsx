@@ -399,13 +399,13 @@ const Tour: React.FC<IProps> = ({
             ) : null}
 
             {nav.showNext ? (
-              <Button color="blue" size="sm" onClick={() => commitStep(activeStep + 1)}>
+              <Button color="primary" size="sm" onClick={() => commitStep(activeStep + 1)}>
                 {nextLabel}
               </Button>
             ) : null}
 
             {nav.showFinish ? (
-              <Button color="blue" size="sm" onClick={() => dismiss("finish")}>
+              <Button color="primary" size="sm" onClick={() => dismiss("finish")}>
                 {finishLabel}
               </Button>
             ) : null}

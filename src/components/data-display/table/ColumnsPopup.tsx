@@ -154,7 +154,7 @@ function ColumnsPopup<T extends object>({ refs, states, coordinate, columns, con
                   <div className="toggles">
                     <Checkbox
                       variant="filled"
-                      color="blue"
+                      color="primary"
                       checked={isVisible}
                       disabled={isLastVisible}
                       size="xs"
