@@ -1,5 +1,5 @@
-# GitHub Actions (.github/workflows/docs-deploy.yml) image'ı GHCR'a gönderir ve sunucuda
-# `docker compose pull docs && docker compose up -d docs` çalıştırır.
+# GitHub Actions (.github/workflows/docs-deploy.yml) image'ı GHCR'a gönderir.
+# Sunucu yeni image'ı ya cron ile (deploy/update.sh) kendisi çeker ya da workflow SSH ile tetikler.
 # Elle derlemek için `docker compose up --build` hâlâ çalışır.
 services:
   docs:
