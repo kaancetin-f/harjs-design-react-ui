@@ -79,7 +79,7 @@
 
             > .date {
               background-color: var(--color-blue-500);
-              color: var(--white-alpha-100);
+              color: var(--white);
             }
           }
         }
@@ -189,7 +189,7 @@
             padding: var(--space-4) var(--space-8);
             border-left: var(--stroke-3) solid;
             border-radius: var(--radius-4);
-            color: var(--white-alpha-100);
+            color: var(--white);
             font-size: var(--font-size-12);
             font-weight: var(--font-weight-medium);
             line-height: var(--line-height-tight);

@@ -21,7 +21,7 @@
       align-items: center;
       position: relative;
       width: 100%;
-      min-height: var(--input-height);
+      min-height: var(--size-control-md);
 
       > .selections {
         display: flex;
@@ -29,7 +29,7 @@
         align-items: center;
         gap: var(--space-6);
         width: 100%;
-        min-height: var(--input-height);
+        min-height: var(--size-control-md);
         padding: var(--space-4) var(--space-8);
 
         > .items {
@@ -139,7 +139,7 @@
 
       > .angel-down {
         position: absolute;
-        top: calc(var(--input-height) / 2);
+        top: calc(var(--size-control-md) / 2);
         transform: translateY(-50%);
         right: var(--space-8);
         width: var(--space-12);
@@ -177,7 +177,7 @@
 
       > .button-clear {
         position: absolute;
-        top: calc(var(--input-height) / 2);
+        top: calc(var(--size-control-md) / 2);
         transform: translateY(-50%);
         right: var(--space-32);
         backdrop-filter: blur(var(--space-4));

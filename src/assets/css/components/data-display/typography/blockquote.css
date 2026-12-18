@@ -125,7 +125,7 @@
 
   &.white {
     border-left-color: var(--color-border-default);
-    background: color-mix(in srgb, var(--white-alpha-100) 6%, transparent);
+    background: color-mix(in srgb, var(--white) 6%, transparent);
   }
 
   &.gray-50 {

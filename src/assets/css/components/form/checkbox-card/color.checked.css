@@ -5,7 +5,7 @@
         &.filled {
           background-color: var(--color-blue-600);
           border: solid var(--stroke-1) var(--color-blue-600);
-          color: var(--white-alpha-100);
+          color: var(--white);
 
           &:hover {
             background-color: var(--color-blue-500);
@@ -85,7 +85,7 @@
         &.filled {
           background-color: var(--color-purple-600);
           border: solid var(--stroke-1) var(--color-purple-600);
-          color: var(--white-alpha-100);
+          color: var(--white);
 
           &:hover {
             background-color: var(--color-purple-500);
@@ -165,7 +165,7 @@
         &.filled {
           background-color: var(--color-pink-600);
           border: solid var(--stroke-1) var(--color-pink-600);
-          color: var(--white-alpha-100);
+          color: var(--white);
 
           &:hover {
             background-color: var(--color-pink-500);
@@ -245,7 +245,7 @@
         &.filled {
           background-color: var(--color-red-600);
           border: solid var(--stroke-1) var(--color-red-600);
-          color: var(--white-alpha-100);
+          color: var(--white);
 
           &:hover {
             background-color: var(--color-red-500);
@@ -325,7 +325,7 @@
         &.filled {
           background-color: var(--color-orange-600);
           border: solid var(--stroke-1) var(--color-orange-600);
-          color: var(--white-alpha-100);
+          color: var(--white);
 
           &:hover {
             background-color: var(--color-orange-500);
@@ -405,7 +405,7 @@
         &.filled {
           background-color: var(--color-yellow-600);
           border: solid var(--stroke-1) var(--color-yellow-600);
-          color: var(--white-alpha-100);
+          color: var(--white);
 
           &:hover {
             background-color: var(--color-yellow-500);
@@ -485,7 +485,7 @@
         &.filled {
           background-color: var(--color-green-600);
           border: solid var(--stroke-1) var(--color-green-600);
-          color: var(--white-alpha-100);
+          color: var(--white);
 
           &:hover {
             background-color: var(--color-green-500);
@@ -565,7 +565,7 @@
         &.filled {
           background-color: var(--color-teal-600);
           border: solid var(--stroke-1) var(--color-teal-600);
-          color: var(--white-alpha-100);
+          color: var(--white);
 
           &:hover {
             background-color: var(--color-teal-500);
@@ -645,7 +645,7 @@
         &.filled {
           background-color: var(--color-cyan-600);
           border: solid var(--stroke-1) var(--color-cyan-600);
-          color: var(--white-alpha-100);
+          color: var(--white);
 
           &:hover {
             background-color: var(--color-cyan-500);
@@ -725,7 +725,7 @@
         &.filled {
           background-color: var(--color-gray-600);
           border: solid var(--stroke-1) var(--color-gray-600);
-          color: var(--white-alpha-100);
+          color: var(--white);
 
           &:hover {
             background-color: var(--color-gray-500);

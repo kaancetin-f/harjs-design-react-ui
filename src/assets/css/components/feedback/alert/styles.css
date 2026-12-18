@@ -98,7 +98,7 @@
   &.filled {
     background: var(--_alert-accent);
     border-color: var(--_alert-accent);
-    color: var(--white-alpha-100);
+    color: var(--white);
 
     > .icon {
       background: var(--white-alpha-20);

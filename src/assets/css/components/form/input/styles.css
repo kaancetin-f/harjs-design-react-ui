@@ -71,7 +71,7 @@
       > input {
         background-color: transparent;
         width: 100%;
-        height: var(--input-height);
+        height: var(--size-control-md);
         padding: 0 var(--space-8);
         border: solid var(--stroke-1) transparent;
         color: var(--color-text-primary);

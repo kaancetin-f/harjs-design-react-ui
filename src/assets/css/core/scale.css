@@ -116,19 +116,7 @@
   --motion-ease-linear: linear;
   /* #endregion */
 
-  /* #region Odak halkası */
-  --focus-ring-width: var(--stroke-2);
-  --focus-ring-offset: var(--stroke-2);
-  --focus-ring-color: var(--color-border-focus);
-  /* #endregion */
 
-  /* #region Legacy takma adlar (yeni kodda kullanmayın) */
-  --input-height: var(--size-control-md);
-  --system: var(--font-family-interface);
-  --jetBrainsMonoBold: "JetBrainsMono-Bold";
-  --jetBrainsMonoRegular: var(--font-family-code);
-  --box-shadow: var(--shadow-default);
-  /* #endregion */
 }
 
 @media (prefers-reduced-motion: reduce) {

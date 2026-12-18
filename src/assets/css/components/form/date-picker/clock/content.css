@@ -109,7 +109,7 @@
             > span {
               > span {
                 background-color: var(--color-green-500);
-                color: var(--white-alpha-100);
+                color: var(--white);
                 font-weight: var(--font-weight-stronger);
                 letter-spacing: var(--letter-spacing-wider);
                 font-variant-numeric: tabular-nums;
@@ -135,7 +135,7 @@
             justify-content: center;
             align-items: center;
             width: var(--space-36);
-            height: var(--input-height);
+            height: var(--size-control-md);
             cursor: pointer;
 
             > span {

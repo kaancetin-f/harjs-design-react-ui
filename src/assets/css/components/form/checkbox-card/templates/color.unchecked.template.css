@@ -2,7 +2,7 @@
   &.filled {
     background-color: var(--color-__COLOR__-500);
     border: solid var(--stroke-1) var(--color-__COLOR__-500);
-    color: var(--white-alpha-100);
+    color: var(--white);
 
     &:hover {
       background-color: var(--color-__COLOR__-400);

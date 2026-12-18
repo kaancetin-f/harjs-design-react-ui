@@ -40,14 +40,14 @@
   max-width: var(--size-288);
   padding: var(--space-12) var(--space-16);
   border-radius: var(--radius-8);
-  background-color: var(--black-alpha-100);
-  color: var(--white-alpha-100);
+  background-color: var(--black);
+  color: var(--white);
   font-family: var(--font-family-interface);
   font-size: var(--font-size-13);
   line-height: var(--line-height-snug);
   pointer-events: none;
   z-index: var(--z-index-raised);
-  box-shadow: var(--box-shadow);
+  box-shadow: var(--shadow-default);
 }
 
 @media (max-width: 768px) {

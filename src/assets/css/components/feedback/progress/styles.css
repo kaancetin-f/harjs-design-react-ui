@@ -175,7 +175,7 @@
       padding: 0 var(--space-6);
       border-radius: var(--radius-full);
       background-color: var(--har-progress-color);
-      color: var(--white-alpha-100);
+      color: var(--white);
       font-size: var(--font-size-12);
       font-weight: var(--font-weight-strong);
       line-height: var(--space-16);

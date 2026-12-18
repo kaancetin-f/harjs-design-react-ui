@@ -31,7 +31,7 @@
 
 @keyframes spin {
   0% {
-    background-color: var(--white-alpha-100);
+    background-color: var(--white);
   }
   20% {
     box-shadow:

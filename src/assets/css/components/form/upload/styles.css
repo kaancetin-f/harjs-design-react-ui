@@ -166,7 +166,7 @@
 
           > .file-name {
             width: 100%;
-            color: var(--white-alpha-100);
+            color: var(--white);
             font-size: var(--font-size-12);
             font-weight: var(--font-weight-stronger);
             white-space: nowrap;
@@ -182,7 +182,7 @@
               background-color: var(--upload-accent-500);
               padding: var(--space-4) 0 var(--space-4) var(--space-4);
               border-radius: var(--radius-4);
-              color: var(--white-alpha-100);
+              color: var(--white);
               font-size: var(--font-size-12);
               font-weight: var(--font-weight-stronger);
 
@@ -221,7 +221,7 @@
 
               > .label,
               > .percent {
-                color: var(--white-alpha-100);
+                color: var(--white);
                 font-size: var(--font-size-10);
                 font-weight: var(--font-weight-stronger);
               }

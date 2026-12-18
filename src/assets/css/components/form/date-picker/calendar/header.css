@@ -31,7 +31,7 @@
         justify-content: stretch;
         align-items: center;
         gap: 0 var(--space-8);
-        height: var(--input-height);
+        height: var(--size-control-md);
 
         > div {
           > span {

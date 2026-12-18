@@ -67,73 +67,73 @@
   &.elevation-1 {
     box-shadow:
       0 var(--stroke-1) var(--space-2)
-        color-mix(in srgb, var(--black-alpha-100) 6%, transparent),
+        color-mix(in srgb, var(--black) 6%, transparent),
       0 var(--stroke-1) var(--stroke-3)
-        color-mix(in srgb, var(--black-alpha-100) 8%, transparent);
+        color-mix(in srgb, var(--black) 8%, transparent);
   }
 
   &.elevation-2 {
     box-shadow:
       0 var(--stroke-1) var(--space-2)
-        color-mix(in srgb, var(--black-alpha-100) 7%, transparent),
+        color-mix(in srgb, var(--black) 7%, transparent),
       0 var(--stroke-3) var(--space-6) calc(var(--stroke-1) * -1)
-        color-mix(in srgb, var(--black-alpha-100) 12%, transparent);
+        color-mix(in srgb, var(--black) 12%, transparent);
   }
 
   &.elevation-3 {
     box-shadow:
       0 var(--stroke-1) var(--stroke-3)
-        color-mix(in srgb, var(--black-alpha-100) 8%, transparent),
+        color-mix(in srgb, var(--black) 8%, transparent),
       0 var(--stroke-4) var(--space-8) calc(var(--stroke-1) * -1)
-        color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
+        color-mix(in srgb, var(--black) 14%, transparent);
   }
 
   &.elevation-4 {
     box-shadow:
       0 var(--space-2) var(--stroke-4)
-        color-mix(in srgb, var(--black-alpha-100) 8%, transparent),
+        color-mix(in srgb, var(--black) 8%, transparent),
       0 var(--space-6) var(--space-12) calc(var(--space-2) * -1)
-        color-mix(in srgb, var(--black-alpha-100) 16%, transparent);
+        color-mix(in srgb, var(--black) 16%, transparent);
   }
 
   &.elevation-6 {
     box-shadow:
       0 var(--stroke-3) var(--space-6)
-        color-mix(in srgb, var(--black-alpha-100) 9%, transparent),
+        color-mix(in srgb, var(--black) 9%, transparent),
       0 var(--space-8) var(--space-16) calc(var(--space-2) * -1)
-        color-mix(in srgb, var(--black-alpha-100) 18%, transparent);
+        color-mix(in srgb, var(--black) 18%, transparent);
   }
 
   &.elevation-8 {
     box-shadow:
       0 var(--stroke-4) var(--space-8)
-        color-mix(in srgb, var(--black-alpha-100) 10%, transparent),
+        color-mix(in srgb, var(--black) 10%, transparent),
       0 var(--space-12) var(--space-24) calc(var(--stroke-3) * -1)
-        color-mix(in srgb, var(--black-alpha-100) 20%, transparent);
+        color-mix(in srgb, var(--black) 20%, transparent);
   }
 
   &.elevation-12 {
     box-shadow:
       0 var(--space-6) var(--space-12)
-        color-mix(in srgb, var(--black-alpha-100) 11%, transparent),
+        color-mix(in srgb, var(--black) 11%, transparent),
       0 var(--space-16) var(--space-32) calc(var(--stroke-4) * -1)
-        color-mix(in srgb, var(--black-alpha-100) 22%, transparent);
+        color-mix(in srgb, var(--black) 22%, transparent);
   }
 
   &.elevation-16 {
     box-shadow:
       0 var(--space-8) var(--space-16)
-        color-mix(in srgb, var(--black-alpha-100) 12%, transparent),
+        color-mix(in srgb, var(--black) 12%, transparent),
       0 var(--space-20) var(--space-40) calc(var(--space-6) * -1)
-        color-mix(in srgb, var(--black-alpha-100) 24%, transparent);
+        color-mix(in srgb, var(--black) 24%, transparent);
   }
 
   &.elevation-24 {
     box-shadow:
       0 var(--space-12) var(--space-24)
-        color-mix(in srgb, var(--black-alpha-100) 14%, transparent),
+        color-mix(in srgb, var(--black) 14%, transparent),
       0 var(--space-28) var(--space-56) calc(var(--space-8) * -1)
-        color-mix(in srgb, var(--black-alpha-100) 28%, transparent);
+        color-mix(in srgb, var(--black) 28%, transparent);
   }
 }
 

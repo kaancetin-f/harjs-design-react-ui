@@ -34,7 +34,7 @@
   flex-direction: column;
   border: var(--stroke-1) solid var(--black-alpha-10);
   border-radius: var(--radius-8);
-  background: var(--white-alpha-100);
+  background: var(--white);
   overflow: hidden;
   font-family: var(--font-family-interface);
   color: var(--color-text-primary);

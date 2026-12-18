@@ -81,7 +81,7 @@
 
         &.is-today {
           background-color: var(--color-blue-500);
-          color: var(--white-alpha-100);
+          color: var(--white);
           font-weight: var(--font-weight-strong);
         }
 

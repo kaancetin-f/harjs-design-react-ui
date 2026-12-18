@@ -36,9 +36,9 @@
       color: var(--color-text-primary);
       box-shadow:
         0 var(--stroke-1) var(--space-2)
-          color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
+          color-mix(in srgb, var(--black) 5%, transparent),
         0 var(--space-10) var(--space-24) calc(var(--space-16) * -1)
-          color-mix(in srgb, var(--black-alpha-100) 18%, transparent);
+          color-mix(in srgb, var(--black) 18%, transparent);
       backdrop-filter: blur(var(--space-8));
       cursor: pointer;
       opacity: 0;
@@ -344,9 +344,9 @@
         background: var(--color-background-floating);
         box-shadow:
           0 var(--stroke-1) var(--space-2)
-            color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
+            color-mix(in srgb, var(--black) 5%, transparent),
           0 var(--space-10) var(--space-24) calc(var(--space-16) * -1)
-            color-mix(in srgb, var(--black-alpha-100) 18%, transparent);
+            color-mix(in srgb, var(--black) 18%, transparent);
         color: var(--color-text-primary);
         font-size: var(--font-size-13);
         font-weight: var(--font-weight-medium);
@@ -448,9 +448,9 @@
       background: var(--color-background-floating);
       box-shadow:
         0 var(--space-8) var(--space-16) calc(var(--space-8) * -1)
-          color-mix(in srgb, var(--black-alpha-100) 28%, transparent),
+          color-mix(in srgb, var(--black) 28%, transparent),
         0 var(--space-16) var(--space-40) calc(var(--space-16) * -1)
-          color-mix(in srgb, var(--black-alpha-100) 32%, transparent);
+          color-mix(in srgb, var(--black) 32%, transparent);
       color: var(--color-text-primary);
       font-size: var(--font-size-13);
       font-weight: var(--font-weight-medium);
@@ -466,9 +466,9 @@
     .har-card {
       box-shadow:
         0 var(--space-8) var(--space-16) calc(var(--space-8) * -1)
-          color-mix(in srgb, var(--black-alpha-100) 28%, transparent),
+          color-mix(in srgb, var(--black) 28%, transparent),
         0 var(--space-16) var(--space-40) calc(var(--space-16) * -1)
-          color-mix(in srgb, var(--black-alpha-100) 32%, transparent);
+          color-mix(in srgb, var(--black) 32%, transparent);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -558,7 +558,7 @@
       padding: 0 var(--space-4);
       border-radius: var(--radius-full);
       background: var(--color-blue-500);
-      color: var(--white-alpha-100);
+      color: var(--white);
       font-size: var(--font-size-12);
       font-weight: var(--font-weight-stronger);
     }
@@ -589,9 +589,9 @@
     background: var(--color-background-neutral-weakest);
     box-shadow:
       0 var(--space-8) var(--space-16) calc(var(--space-12) * -1)
-        color-mix(in srgb, var(--black-alpha-100) 18%, transparent),
+        color-mix(in srgb, var(--black) 18%, transparent),
       0 var(--space-16) var(--space-40) calc(var(--space-20) * -1)
-        color-mix(in srgb, var(--black-alpha-100) 22%, transparent);
+        color-mix(in srgb, var(--black) 22%, transparent);
     animation: har-kanban-dropdown var(--motion-duration-quick) ease;
   }
 

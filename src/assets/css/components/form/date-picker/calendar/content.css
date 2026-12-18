@@ -37,7 +37,7 @@
           justify-content: center;
           align-items: center;
           width: calc(100% / 7);
-          height: var(--input-height);
+          height: var(--size-control-md);
           cursor: pointer;
           transition: background-color var(--motion-duration-quick) ease-in-out;
 
@@ -71,7 +71,7 @@
           &.selection-day {
             > span {
               background-color: var(--color-blue-500);
-              color: var(--white-alpha-100);
+              color: var(--white);
               font-weight: var(--font-weight-stronger);
               letter-spacing: var(--letter-spacing-wider);
               font-variant-numeric: tabular-nums;

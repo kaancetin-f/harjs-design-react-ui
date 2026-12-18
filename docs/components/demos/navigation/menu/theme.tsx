@@ -16,7 +16,7 @@ export function MenuTheme() {
             textColor: "var(--color-cyan-800)",
           },
           selected: {
-            color: "var(--white-alpha-100)",
+            color: "var(--white)",
             backgroundColor: "var(--color-cyan-500)",
             ringColor: "color-mix(in srgb, var(--color-cyan-500) 35%, transparent)",
           },

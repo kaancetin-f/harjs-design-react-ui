@@ -131,7 +131,7 @@
     border: var(--stroke-2) solid var(--color-border-subtle);
     border-radius: var(--_badge-radius);
     background-color: var(--_badge-accent);
-    color: var(--white-alpha-100);
+    color: var(--white);
     font-family: var(--font-family-interface);
     font-size: var(--_badge-font);
     font-weight: var(--font-weight-medium);
@@ -226,7 +226,7 @@
     &.filled {
       background-color: var(--_badge-accent);
       border: solid var(--stroke-1) var(--_badge-accent);
-      color: var(--white-alpha-100);
+      color: var(--white);
 
       &:hover:not(:disabled):not(.disabled),
       &.is-hover {
@@ -351,7 +351,7 @@
     height: var(--space-20);
     padding: 0 var(--space-10);
     background-color: var(--_badge-accent);
-    color: var(--white-alpha-100);
+    color: var(--white);
     font-family: var(--font-family-interface);
     font-size: var(--font-size-12);
     font-weight: var(--font-weight-medium);

@@ -34,7 +34,7 @@
     gap: var(--space-12);
     margin: var(--space-8);
     padding: 0 var(--space-12);
-    min-height: calc(var(--input-height) + var(--space-2));
+    min-height: calc(var(--size-control-md) + var(--space-2));
     border: solid var(--stroke-1) var(--color-border-subtle);
     border-radius: var(--radius-6);
     background-color: var(--color-background-neutral-weakest);
@@ -152,7 +152,7 @@
         height: var(--space-16);
         margin-right: var(--space-4);
         border-radius: var(--radius-full);
-        color: var(--white-alpha-100);
+        color: var(--white);
         text-align: center;
         line-height: var(--line-height-16);
       }
@@ -162,7 +162,7 @@
   > ul {
     display: block;
     width: 100%;
-    max-height: calc(var(--input-height) * 5);
+    max-height: calc(var(--size-control-md) * 5);
     overflow-x: hidden;
     overflow-y: auto;
     list-style: none;
@@ -172,7 +172,7 @@
       align-items: center;
       gap: 0 var(--space-8);
       padding: var(--space-8) var(--space-16);
-      min-height: var(--input-height);
+      min-height: var(--size-control-md);
       cursor: pointer;
 
       &:hover {
@@ -240,7 +240,7 @@
             height: var(--space-16);
             margin-right: var(--space-4);
             border-radius: var(--radius-full);
-            color: var(--white-alpha-100);
+            color: var(--white);
             text-align: center;
             line-height: var(--line-height-16);
           }

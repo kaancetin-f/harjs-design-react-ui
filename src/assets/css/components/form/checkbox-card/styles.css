@@ -78,8 +78,8 @@
       }
 
       &.checked > .har-checkbox-wrapper .har-checkbox {
-        background-color: var(--white-alpha-100);
-        border-color: var(--white-alpha-100);
+        background-color: var(--white);
+        border-color: var(--white);
       }
     }
 

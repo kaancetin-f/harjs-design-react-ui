@@ -14,9 +14,9 @@
   border-radius: var(--radius-12);
   box-shadow:
     0 var(--stroke-1) var(--space-2)
-      color-mix(in srgb, var(--black-alpha-100) 6%, transparent),
+      color-mix(in srgb, var(--black) 6%, transparent),
     0 var(--stroke-1) var(--stroke-3)
-      color-mix(in srgb, var(--black-alpha-100) 8%, transparent);
+      color-mix(in srgb, var(--black) 8%, transparent);
   font-family: var(--font-family-interface);
   color: var(--color-text-primary);
   --table-tree-line: color-mix(in srgb, var(--color-gray-500) 38%, transparent);

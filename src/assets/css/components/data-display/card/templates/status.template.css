@@ -6,7 +6,7 @@
   &.filled {
     background-color: var(--_color);
     border: solid var(--stroke-1) var(--_color);
-    color: var(--white-alpha-100);
+    color: var(--white);
   }
 
   &.surface {

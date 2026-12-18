@@ -57,7 +57,7 @@
   }
 
   &.white {
-    color: var(--white-alpha-100);
+    color: var(--white);
   }
 
   &.gray-50 {
