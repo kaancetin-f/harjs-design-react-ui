@@ -1,0 +1,13 @@
+# docs/Dockerfile.ci için (context repo kökü). BuildKit <Dockerfile>.dockerignore dosyasını otomatik kullanır.
+**/node_modules
+**/.next
+**/out
+**/dist
+.git
+.github
+.codegraph
+.compat-tmp
+**/.DS_Store
+**/*.log
+**/*.tsbuildinfo
+coverage

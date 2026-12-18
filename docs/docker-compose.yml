@@ -1,6 +1,9 @@
+# GitHub Actions (.github/workflows/docs-deploy.yml) image'ı GHCR'a gönderir ve sunucuda
+# `docker compose pull docs && docker compose up -d docs` çalıştırır.
+# Elle derlemek için `docker compose up --build` hâlâ çalışır.
 services:
   docs:
-    image: harjs-design
+    image: ghcr.io/kaancetin-f/harjs-docs:latest
     container_name: harjs-design
     build:
       context: .

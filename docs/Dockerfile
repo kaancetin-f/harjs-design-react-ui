@@ -4,6 +4,9 @@
 #   docker run --rm -p 3000:3000 harjs-design
 #
 # src/ ve kütüphane bağımlılıkları image içinde GitHub main'den gelir.
+#
+# Otomatik yayın GitHub Actions ile docs/Dockerfile.ci üzerinden yapılır
+# (.github/workflows/docs-deploy.yml). Bu dosya elle derleme için duruyor.
 
 FROM node:22-alpine AS builder
 RUN apk add --no-cache git libc6-compat
