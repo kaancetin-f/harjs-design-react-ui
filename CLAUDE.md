@@ -219,7 +219,7 @@ export default Button;
   | --- | --- | --- |
   | Primitive (Figma) | `tokens/primitives.css` | `--space-12`, `--radius-4`, `--stroke-1`, `--gray-500`, `--primary-600`, `--font-weight-strong` |
   | Semantic (Figma, Light/Dark) | `tokens/semantic.css` | `--color-text-primary`, `--color-background-canvas`, `--color-border-subtle`, `--color-background-brand-default` |
-  | Tipografi (Figma text style) | `tokens/typography.css` | `--font-size-14`, `--line-height-20`, `--type-body-md-strong-weight`, `.har-type-body-md` |
+  | Tipografi (Figma text style) | `tokens/typography.css` | `--font-size-14`, `--line-height-20`, `--letter-spacing-minus-1`, `.har-type-body-md` |
   | Efekt (Figma) | `tokens/effects.css` | `--shadow-subtle`, `--shadow-default` |
   | Ölçek (Figma dışı kararlar) | `scale.css` | `--size-control-md`, `--size-icon-sm`, `--size-320`, `--z-index-popup`, `--motion-duration-base` |
 
@@ -232,7 +232,8 @@ export default Button;
 - Yeni bir ortak değer gerekiyorsa bileşene gömülmez; `scale.css` dosyasına (ya da Figma değişkeniyse `tokens.json` dosyasına) eklenir.
 - Konuya göre ayrılan parça dosyaları (`color.css`, `radius.css`, `size.css`, `icon.css`, `statuses.css` ...) `styles.css` en üstünde `@import url("./color.css");` biçiminde çekilir.
 - **Üretilen CSS elle düzenlenmez.** Renk, radius ve size varyantları birçok bileşende `templates/*.template.css` şablonlarından (`__COLOR__`, `__RADIUS__`, `__SIZE__` yer tutucuları) `css.cjs` ile üretilir. Değişiklik şablona yapılır, ardından o klasörde `node css.cjs` çalıştırılır.
-- Bileşen içi tema değişkenleri `--_<ad>` biçiminde tanımlanır (`--_alert-fg`).
+- **Değişkenden değişken türetilmez.** Her token ham değerini taşır (`--color-text-primary: #09090b; /* gray-950 */`); `--a: var(--b)` biçiminde takma ad yazılmaz. Bileşenler core token'ı doğrudan kullanır: `font-weight: var(--font-weight-strong)`, `letter-spacing: var(--letter-spacing-minus-1)`. Bileşen kökünde `--_<ad>` yalnızca ölçek dışı ham bir değer için tanımlanır, başka bir token'ı yeniden adlandırmak için tanımlanmaz.
+- Renk ailesi Figma'nın rol zincirini izler: Brand (`color="primary"`), Neutral (`gray`), Danger (`red`) ve diğer palet renkleri için `--color-background-<rol>-default|strong|stronger|weakest`, `--color-text-<rol>`, `--color-border-<rol>`, `--color-transparent-<rol>-0|8|12`. Hover ve pressed durumları Strong / Stronger ya da %8 / %12 etkileşim katmanıdır; disabled, varsayılan görünümün `opacity: var(--opacity-disabled)` ile soluklaşmış halidir.
 
 ## 8. Public API
 
