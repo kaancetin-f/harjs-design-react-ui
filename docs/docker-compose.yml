@@ -1,6 +1,9 @@
+# GitHub Actions (.github/workflows/docs-deploy.yml) image'ı GHCR'a gönderir.
+# Sunucu yeni image'ı ya cron ile (deploy/update.sh) kendisi çeker ya da workflow SSH ile tetikler.
+# Elle derlemek için `docker compose up --build` hâlâ çalışır.
 services:
   docs:
-    image: harjs-design
+    image: ghcr.io/kaancetin-f/harjs-docs:latest
     container_name: harjs-design
     build:
       context: .
