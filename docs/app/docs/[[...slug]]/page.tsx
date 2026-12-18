@@ -3,9 +3,10 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { DocsShell } from "@/components/shell";
+import { Playground } from "@/components/ds/playground";
+import { DesignGuidelines, getDesignEntry } from "@/components/ds/guidelines";
 import { mdxComponents } from "@/components/mdx";
 import {
-  extractToc,
   getDocBySlug,
   getDocCategory,
   getDocSlugs,
@@ -46,12 +47,12 @@ export default async function DocsPage({ params }: PageProps) {
     notFound();
   }
 
-  // TOC ids must match rehypeHeadingIds so in-page links land on the heading.
-  const toc = extractToc(doc.content);
   const href = doc.meta.href;
+  const componentSlug = href.replace(/^\/docs\/components\//, "");
+  const design = href.startsWith("/docs/components/") ? getDesignEntry(componentSlug) : undefined;
 
   return (
-    <DocsShell currentPath={href} toc={toc}>
+    <DocsShell currentPath={href} figma={design?.figma ?? undefined}>
       <header className="doc-header">
         <div className="doc-kicker">
           {getDocCategory(href) ?? "Documentation"}
@@ -62,7 +63,14 @@ export default async function DocsPage({ params }: PageProps) {
         ) : null}
       </header>
 
-      <article className="prose">
+      {href.startsWith("/docs/components/") ? (
+        <>
+          <Playground slug={componentSlug} />
+          <DesignGuidelines slug={componentSlug} />
+        </>
+      ) : null}
+
+      <div className="prose">
         <MDXRemote
           source={doc.content}
           components={mdxComponents}
@@ -73,7 +81,7 @@ export default async function DocsPage({ params }: PageProps) {
             },
           }}
         />
-      </article>
+      </div>
     </DocsShell>
   );
 }

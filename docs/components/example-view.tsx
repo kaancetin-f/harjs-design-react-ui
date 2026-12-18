@@ -11,28 +11,67 @@ import {
 } from "react";
 import { highlightDocument } from "@/lib/highlight";
 import { compileLiveDemo } from "@/lib/live-demo";
+import { Segmented } from "@/components/ds/segmented";
+import { XrayInspector } from "@/components/ds/xray";
+import { useDocsLayout } from "@/components/shell";
+import {
+  CodeIcon,
+  EyeIcon,
+  FigmaIcon,
+  MoonIcon,
+  ResetIcon,
+  SlidersIcon,
+  SunIcon,
+  XrayIcon,
+} from "@/components/ds/icons";
 
 export function ExampleView({
   children,
   code,
   name,
   lang = "tsx",
+  label = "Component preview",
+  onReset,
+  hasOptions = false,
 }: {
   children: ReactNode;
   code: string;
   name?: string;
   lang?: string;
+  label?: string;
+  onReset?: () => void;
+  hasOptions?: boolean;
 }) {
   const initial = code.trim();
 
+  // refs
+  const _preview = useRef<HTMLDivElement>(null);
+
   // states
-  const [open, setOpen] = useState(false);
-  const [source, setSource] = useState(initial);
+  const [view, setView] = useState<"preview" | "code">("preview");
+  const [previewTheme, setPreviewTheme] = useState<"light" | "dark">("light");
+  const [xray, setXray] = useState(false);
+  const [instance, setInstance] = useState(0);
+  const [source, setSourceState] = useState(initial);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [Preview, setPreview] = useState<ComponentType | null>(null);
 
+  // hooks
+  const { optionsOpen, setOptionsOpen, figma } = useDocsLayout();
+
+  // variables
+  const open = view === "code";
+  const setSource = setSourceState;
+
   // methods
+  function reset() {
+    setSourceState(initial);
+    setInstance((value) => value + 1);
+    setXray(false);
+    onReset?.();
+  }
+
   async function copy() {
     try {
       await navigator.clipboard.writeText(source);
@@ -44,6 +83,16 @@ export function ExampleView({
   }
 
   // useEffects
+  // Site teması önizleme temasını belirler; kullanıcı sonra önizlemede ayrıca değiştirebilir.
+  useEffect(() => {
+    const root = document.documentElement;
+    const sync = () => setPreviewTheme(root.dataset.theme === "dark" ? "dark" : "light");
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     setSource(initial);
     setPreview(null);
@@ -79,57 +128,114 @@ export function ExampleView({
   }, [source, initial, name]);
 
   return (
-    <div className="example" data-open={open}>
-      <div className="preview">
-        <PreviewBoundary resetKey={source}>{Preview ? <Preview /> : children}</PreviewBoundary>
-        {error ? <div className="example-live-error">{error}</div> : null}
-      </div>
-
-      <div className="example-toolbar">
-        <button
-          type="button"
-          className="example-icon-button"
-          aria-expanded={open}
-          aria-label={open ? "Hide code" : "Show code"}
-          data-active={open}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <CodeIcon />
-          Code
-        </button>
-      </div>
-
-      {open ? (
-        <div className="example-code-panel">
-          <div className="example-code-header">
-            <span className="example-lang">{lang}</span>
-            <button
-              type="button"
-              className="example-copy"
-              onClick={copy}
-              aria-label={copied ? "Copied" : "Copy code"}
-            >
-              {copied ? (
-                <>
-                  <CheckIcon />
-                  Copied
-                </>
-              ) : (
-                <>
-                  <CopyIcon />
-                  Copy
-                </>
-              )}
-            </button>
-          </div>
-
-          <LiveEditor lang={lang} value={source} onChange={setSource} />
-
-          <button type="button" className="example-hide" onClick={() => setOpen(false)} aria-label="Hide code">
-            Hide
-            <HideIcon />
+    <div className="example ds-example" data-open={open}>
+      <div className="ds-toolbar">
+        <Segmented<"preview" | "code">
+          role="tablist"
+          className="ds-segmented--view"
+          ariaLabel="Preview format"
+          value={view}
+          onChange={setView}
+          options={[
+            { value: "preview", label: "Preview", icon: <EyeIcon />, showLabel: true },
+            { value: "code", label: "Code", icon: <CodeIcon />, showLabel: true },
+          ]}
+        />
+        <div className="ds-controls">
+          <Segmented<"light" | "dark">
+            className="ds-segmented--theme"
+            ariaLabel="Preview theme"
+            value={previewTheme}
+            onChange={setPreviewTheme}
+            options={[
+              { value: "light", label: "Light preview", icon: <SunIcon /> },
+              { value: "dark", label: "Dark preview", icon: <MoonIcon /> },
+            ]}
+          />
+          <span className="ds-separator" />
+          <button type="button" className="ds-icon-button" aria-label="Reset" title="Reset" onClick={reset}>
+            <ResetIcon />
           </button>
+          <button
+            type="button"
+            className="ds-icon-button"
+            aria-label="X-ray"
+            title="X-ray"
+            aria-pressed={xray}
+            disabled={view !== "preview"}
+            onClick={() => setXray((value) => !value)}
+          >
+            <XrayIcon />
+          </button>
+          {figma ? (
+            <>
+              <span className="ds-separator" />
+              <a className="ds-icon-button" href={figma} target="_blank" rel="noreferrer" aria-label="Open in Figma" title="Open in Figma">
+                <FigmaIcon />
+              </a>
+            </>
+          ) : null}
+          {hasOptions ? (
+            <>
+              <span className="ds-separator" />
+              <button
+                type="button"
+                className="ds-icon-button"
+                aria-label="Component options"
+                title="Component options"
+                aria-expanded={optionsOpen}
+                aria-controls="ds-options"
+                onClick={() => setOptionsOpen(!optionsOpen)}
+              >
+                <SlidersIcon />
+              </button>
+            </>
+          ) : null}
         </div>
+      </div>
+
+      <section
+        className="ds-preview"
+        data-theme={previewTheme}
+        data-view={view}
+        aria-label={label}
+      >
+        <div ref={_preview} className="preview" hidden={view !== "preview"} data-xray={xray}>
+          <PreviewBoundary resetKey={source} key={instance}>
+            {Preview ? <Preview /> : children}
+          </PreviewBoundary>
+          {error ? <div className="example-live-error">{error}</div> : null}
+        </div>
+
+        {view === "code" ? (
+          <div className="example-code-panel">
+            <div className="example-code-header">
+              <span className="example-lang">{lang}</span>
+              <button
+                type="button"
+                className="example-copy"
+                onClick={copy}
+                aria-label={copied ? "Copied" : "Copy code"}
+              >
+                {copied ? (
+                  <>
+                    <CheckIcon />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <CopyIcon />
+                    Copy
+                  </>
+                )}
+              </button>
+            </div>
+            <LiveEditor value={source} lang={lang} onChange={setSource} />
+          </div>
+        ) : null}
+      </section>
+      {xray && view === "preview" && _preview.current ? (
+        <XrayInspector target={_preview.current} onClose={() => setXray(false)} />
       ) : null}
     </div>
   );
@@ -222,33 +328,7 @@ class PreviewBoundary extends Component<{ children: ReactNode; resetKey: string 
   }
 }
 
-function CodeIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
-      <path
-        d="M6 4 2 8l4 4M10 4l4 4-4 4"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
-function HideIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden>
-      <path
-        d="M3 10.5 8 5.5l5 5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 function CopyIcon() {
   return (

@@ -1,0 +1,18 @@
+---
+title: Primitive & semantic color
+description: Primitive colors define the base values. Semantic colors describe their purpose and adapt to light and dark themes.
+---
+
+Components never use the raw palette directly. They read a semantic token (`--color-text-primary`, `--color-background-canvas`) or, for a color the user picks with `color="blue"`, the adaptive ramp `--color-blue-500`. The ramp mirrors in dark mode (50 ↔ 950, 100 ↔ 900); steps 400–600 stay the same.
+
+## Primitive palette
+
+Each color family has 11 shades, ordered from light to dark. Use them as `--<family>-<step>`; these values never change with the theme.
+
+<PrimitivePalette />
+
+## Semantic colors
+
+Every semantic token has a light and a dark value. The swatches below render the token itself inside a light and a dark theme scope.
+
+<SemanticColors />

@@ -18,6 +18,16 @@ function componentLinks(
 
 export const navigation: NavItem[] = [
   { type: "link", title: "Getting Started", href: "/docs" },
+  {
+    type: "group",
+    title: "Foundations",
+    items: [
+      { title: "Colors", href: "/docs/foundations/colors" },
+      { title: "Spacing & geometry", href: "/docs/foundations/spacing" },
+      { title: "Typography", href: "/docs/foundations/typography" },
+      { title: "Effects", href: "/docs/foundations/effects" },
+    ],
+  },
   componentLinks("Form", [
     { title: "Button", slug: "form/button" },
     { title: "Checkbox", slug: "form/checkbox" },
@@ -83,6 +93,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 export function getDocCategory(href: string): string | null {
+  if (href.startsWith("/docs/foundations/")) return "Foundations";
   const match = href.match(/^\/docs\/components\/([^/]+)/);
   if (!match) return null;
   return CATEGORY_LABELS[match[1]] ?? match[1];

@@ -1,0 +1,937 @@
+{
+  "feedback/alert": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q?node-id=443-27",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "items": [
+          "Communicate contextual information, success, warnings, or errors within a page.",
+          "Keep the message specific and explain what the user needs to know or do."
+        ]
+      },
+      {
+        "title": "When not to use",
+        "items": [
+          "Interrupt a user to request an immediate decision. Use a dialog when a response is required.",
+          "Rely on color alone to communicate status."
+        ]
+      },
+      {
+        "title": "Tone",
+        "text": [
+          "Choose Info, Success, Warning, or Danger to match the message. Each tone has a distinct icon. Tinted uses tone-specific surfaces and borders; Neutral uses a neutral surface and border with a colored icon."
+        ]
+      },
+      {
+        "title": "Content",
+        "text": [
+          "Use an optional title for context. Clear the title to preview a message-only alert. The message wraps and the alert grows with its content."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Choose live-region behavior according to urgency and context. Routine static content does not need to be announced automatically."
+        ]
+      }
+    ]
+  },
+  "navigation/breadcrumb": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q?node-id=487-23",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "items": [
+          "Help people understand their location in a hierarchy and return to an ancestor page."
+        ]
+      },
+      {
+        "title": "When not to use",
+        "items": [
+          "Replace primary navigation or show a history of pages visited."
+        ]
+      },
+      {
+        "title": "Current page and overflow",
+        "text": [
+          "The current page is the final item and is not a link. A collapsed trail keeps its first and current items visible; the overflow control reveals the omitted ancestors."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Use a labelled navigation landmark and an ordered list. Mark the current page with aria-current; hide decorative separators from assistive technology."
+        ]
+      }
+    ]
+  },
+  "form/button": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q?node-id=83-245",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "items": [
+          "Trigger a specific action, such as saving, submitting, or deleting.",
+          "Use Filled for primary actions and Outlined, Subtle, or Ghost for lower-priority actions."
+        ]
+      },
+      {
+        "title": "When not to use",
+        "items": [
+          "Use a link to navigate to another page or URL.",
+          "Use Switch for on/off settings and Checkbox for selecting options."
+        ]
+      },
+      {
+        "title": "Motion",
+        "text": [
+          "While pressed, the button scales down to 97% and returns to its original size on release. Disabled and loading buttons do not use press scaling."
+        ],
+        "motion": [
+          {
+            "label": "Duration",
+            "value": "160 ms"
+          },
+          {
+            "label": "Easing",
+            "value": "Ease out",
+            "detail": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "label": "Press response",
+            "value": "Scale 1 → 0.97"
+          }
+        ]
+      }
+    ]
+  },
+  "data-display/calendar": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=790-3097",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "items": [
+          "Show scheduled events across a month and help people understand their distribution over time."
+        ]
+      },
+      {
+        "title": "When not to use",
+        "items": [
+          "Choose a date for a form. Use Date Picker for date selection."
+        ]
+      },
+      {
+        "title": "Month view",
+        "text": [
+          "Navigate between months using the arrow controls. Adjacent-month dates use a muted surface; today has a distinct date badge. The example shows up to two events per day and counts the remainder."
+        ]
+      },
+      {
+        "title": "Responsive behavior",
+        "text": [
+          "Seven columns share the available width. At narrow sizes the calendar keeps a minimum width and its container scrolls horizontally."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Label navigation controls and identify today independently of color. Make any event or day action keyboard accessible when implementing interaction."
+        ]
+      }
+    ]
+  },
+  "data-display/card": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=824-869",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "items": [
+          "Group related information, such as a project overview or a summary metric.",
+          "Use a card when the content benefits from a clear visual boundary."
+        ]
+      },
+      {
+        "title": "When not to use",
+        "items": [
+          "Wrap every section in a card when ordinary page structure already provides enough separation."
+        ]
+      },
+      {
+        "title": "Composition",
+        "text": [
+          "These examples share a surface and spacing, but their content and actions differ. Compose the content for the context instead of treating the examples as fixed variants."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Use headings and actions appropriate to the content. When a card contains several actions, keep each action separately focusable and clearly named."
+        ]
+      }
+    ]
+  },
+  "form/checkbox": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=187-83",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "items": [
+          "Choose independent options or select multiple values in a form.",
+          "Use indeterminate for a partially selected group, such as select all."
+        ]
+      },
+      {
+        "title": "When not to use",
+        "items": [
+          "Use Radio when only one option in a group can be selected.",
+          "Use Switch for an on or off setting that takes effect immediately."
+        ]
+      },
+      {
+        "title": "Selection states",
+        "text": [
+          "Unchecked, Checked and Indeterminate are shown in both the default and disabled examples. The disabled control cannot be activated."
+        ]
+      },
+      {
+        "title": "Checkbox group",
+        "text": [
+          "Use a fieldset and legend to give related independent choices a shared name. Each option can be selected separately; the description is associated with the group."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Keep the native checkbox and its accessible label, use a visible keyboard focus indicator and set the indeterminate DOM property for a mixed state. Associate an error message with the invalid checkbox and expose its invalid state to assistive technology."
+        ]
+      },
+      {
+        "title": "Motion",
+        "text": [
+          "While pressed, the checkbox scales down to 90% and returns to its original size on release. When checked, the existing check mark is revealed from left to right. The label and focus area stay in place; disabled controls do not animate."
+        ],
+        "motion": [
+          {
+            "label": "Press response",
+            "value": "Scale 1 → 0.9 · 160 ms"
+          },
+          {
+            "label": "Easing",
+            "value": "Ease out",
+            "detail": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "label": "Check mark",
+            "value": "Draw · 260 ms",
+            "detail": "40 ms delay"
+          }
+        ]
+      }
+    ]
+  },
+  "form/date-picker": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=381-2621",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "items": [
+          "Choose a single date when seeing its place in the calendar is helpful."
+        ]
+      },
+      {
+        "title": "When not to use",
+        "items": [
+          "For a date range, use Range Picker or compose start and end fields."
+        ]
+      },
+      {
+        "title": "Motion",
+        "text": [
+          "The calendar fades and moves down 8 px over 180 ms with an ease-out curve. The chevron rotates 180 degrees over the same duration. Both transitions are disabled when reduced motion is requested."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Use a labelled date selection button. Support keyboard navigation, visible focus and Escape to close the calendar."
+        ]
+      }
+    ]
+  },
+  "feedback/modal": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=483-149",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Present short information or request a confirmation that needs the user's attention."
+        ]
+      },
+      {
+        "title": "When not to use",
+        "text": [
+          "Use an inline alert for contextual information that does not require interrupting the task."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "In a modal implementation, move focus into the dialog, contain keyboard focus, and return focus to its trigger when closed. Use alertdialog only for urgent interruptions; a danger appearance alone does not determine the role."
+        ]
+      }
+    ]
+  },
+  "data-display/divider": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=434-5",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Separate related content groups. Use a centered label when it adds useful context to the division."
+        ]
+      },
+      {
+        "title": "When not to use",
+        "text": [
+          "Avoid adding lines where spacing or headings already provide enough separation."
+        ]
+      },
+      {
+        "title": "Layout",
+        "text": [
+          "The divider fills its container. Its parent controls spacing and insets; the label remains centered between two flexible lines."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Use separator semantics for a meaningful division and avoid repeating a nearby heading. A decorative line can be hidden from assistive technology."
+        ]
+      }
+    ]
+  },
+  "feedback/drawer": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=978-319",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Keep a focused task connected to its parent page, especially for forms and contextual details."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "For a production modal drawer, move and contain focus, make the background inert, restore focus to the trigger on close, and support Escape. This preview is contained within its stage."
+        ]
+      },
+      {
+        "title": "Motion",
+        "text": [
+          "The panel slides in from the right over 260 ms using cubic-bezier(0.22, 1, 0.36, 1). The backdrop fades over 200 ms. Reduced motion removes transitions."
+        ]
+      }
+    ]
+  },
+  "data-display/chip": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=292-31",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Show an individual selected value within an input, such as a multiple select. Provide a remove action when the value can be removed."
+        ]
+      },
+      {
+        "title": "When not to use",
+        "text": [
+          "Use a filter control for toggleable selections and a status badge for status. A value chip is not itself a toggle button."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Make only the remove action interactive and give it an accessible name that identifies the value. Disable removal when the field is disabled. Keep at least a 24 px pointer target without obscuring neighboring controls."
+        ]
+      }
+    ]
+  },
+  "form/input": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=164-12",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Use a standard input for a persistent label, a floating input when the label should move into the outline, and a textarea for longer, multiline content."
+        ]
+      },
+      {
+        "title": "Validation",
+        "text": [
+          "Explain how to correct an error with a message linked to the field. Required indicators should be accompanied by programmatic required state."
+        ]
+      },
+      {
+        "title": "Motion",
+        "text": [
+          "The floating label moves into the outline over 160 ms with ease timing. The field keeps its height throughout; reduced motion disables the transition."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Connect each label to its control. Keep a programmatic label even when the standard label is visually hidden. Preserve keyboard focus, native text editing and a visible focus indicator."
+        ]
+      }
+    ]
+  },
+  "data-display/kanban-board": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=811-493",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Visualize work progressing through stages. Use columns for statuses and cards for individual items."
+        ]
+      },
+      {
+        "title": "Interaction",
+        "text": [
+          "Drag cards to reorder or move them between columns. The card actions also provide Move up, Move down and Move to column without dragging. The card lifts slightly as dragging starts and subtly follows the pointer, leaving a neutral placeholder in its original position."
+        ]
+      },
+      {
+        "title": "Loading and empty states",
+        "text": [
+          "Use an empty message when a column contains no cards. Show skeletons while data loads and avoid displaying a fabricated count."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Give each action an accessible name, retain focus after moving a card, and announce the result. Provide a keyboard-accessible alternative to dragging."
+        ]
+      }
+    ]
+  },
+  "feedback/loading": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=470-3",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Show a temporary loading state over a container or a larger page region while an operation is in progress."
+        ]
+      },
+      {
+        "title": "Layout",
+        "text": [
+          "The same overlay fills its parent and centers the Spinner. The parent determines whether it covers a container or a page region."
+        ]
+      },
+      {
+        "title": "Motion",
+        "text": [
+          "The Spinner rotates continuously. For reduced motion, it remains static."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Announce loading with a meaningful status message and set aria-busy on the affected region. If interaction is blocked, manage keyboard access and focus as well."
+        ]
+      }
+    ]
+  },
+  "navigation/menu": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=644-266",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Use a vertical menu to organize destinations and related navigation groups."
+        ]
+      },
+      {
+        "title": "Selection and disclosure",
+        "text": [
+          "Highlight the current destination independently from the expanded group. A group trigger opens or closes its children and is not itself a selected destination."
+        ]
+      },
+      {
+        "title": "Right text",
+        "text": [
+          "Show an optional, editable value next to the label. Use the trailing chevron when the row opens a choice; long values truncate."
+        ]
+      },
+      {
+        "title": "Motion",
+        "text": [
+          "The group expands and collapses over 220 ms with an ease-out curve. The disclosure icon rotates, and reduced motion removes the transition."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Use links for real destinations. Give disclosure buttons an accessible name, aria-expanded and aria-controls; preserve visible keyboard focus."
+        ]
+      }
+    ]
+  },
+  "feedback/notification": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=474-52",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Provide timely feedback about a completed action or an ongoing process without interrupting the user."
+        ]
+      },
+      {
+        "title": "Tone and content",
+        "text": [
+          "Each example action triggers a different tone: Success, Danger, Loading, Info or Warning. Use Component Options to adjust the latest notification’s content."
+        ]
+      },
+      {
+        "title": "Motion",
+        "text": [
+          "Notifications slide down 20 px and fade in over 280 ms with an ease-out curve. A subtle progress line shows the remaining 4 seconds. Hover or focus expands the stack; older notifications wait in a queue with their timers paused. Hover, keyboard focus and X-ray pause the visible timers. Success reveals the check from left to right; Warning reveals the exclamation stroke followed by its dot. Info reveals its dot and stem; Danger reveals its cross. Reduced motion removes these animations."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Announce updates according to their urgency, provide an accessible close action, and allow enough time to read or dismiss a message."
+        ]
+      }
+    ]
+  },
+  "navigation/pagination": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=684-297",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Use pagination to navigate a large collection when showing every result at once is impractical."
+        ]
+      },
+      {
+        "title": "Page size and layout",
+        "text": [
+          "Use a compact standard small Select with its label alongside it. Show the current range and total alongside navigation; wrap the metadata and controls on narrower screens."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Label the navigation and each control, mark the current page with aria-current, and disable navigation at the first and last pages."
+        ]
+      }
+    ]
+  },
+  "feedback/popover": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=979-306",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Show contextual details or controls near the element that opens them. Use Tooltip for short, non-interactive descriptions."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Keep the trigger keyboard accessible and expose its expanded state. Escape dismisses the panel and returns focus to the trigger. Interactive content needs appropriate focus management for its own controls."
+        ]
+      },
+      {
+        "title": "Motion",
+        "text": [
+          "The popover fades and moves 4 px into place over 160 ms with cubic-bezier(0.22, 1, 0.36, 1). Reduced motion removes the transition."
+        ]
+      }
+    ]
+  },
+  "feedback/progress": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=465-33",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Show measurable completion for a task, process or checklist. Use Spinner when progress cannot be measured."
+        ]
+      },
+      {
+        "title": "Size and value",
+        "text": [
+          "Sm, Md and Lg use heights of 4, 8 and 12 px. The Figma values are authoring presets; implementations can display any value from 0 to 100. The brand color represents progress, not success or error."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Give the progress bar an accessible name and expose its current value, minimum and maximum. Keep completion information available without relying on color alone."
+        ]
+      },
+      {
+        "title": "Motion",
+        "text": [
+          "When a task changes, the fill and completion line move over 240 ms with an ease-out curve. Only the completed count rolls vertically to the next number over 240 ms; the total stays in place. Reduced motion updates everything immediately."
+        ]
+      }
+    ]
+  },
+  "form/radio": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=272-198",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Use radio buttons when people need to choose exactly one option from a small set. Use checkboxes for independent selections."
+        ]
+      },
+      {
+        "title": "States",
+        "text": [
+          "Radio supports selected and unselected choices, with default, hover, pressed, focused and disabled states. Only one option in the group can be selected. Each option can show a title and optional supporting description."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Group native radio inputs with a fieldset and legend, give them a shared name and preserve visible keyboard focus. Disabled options use the disabled attribute."
+        ]
+      },
+      {
+        "title": "Motion",
+        "text": [
+          "On press, the visual control scales to 90% over 160 ms while its focus and hit area stay in place. The selected dot grows into view over 180 ms. Reduced motion removes these transitions."
+        ]
+      }
+    ]
+  },
+  "form/select": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=720-1655",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Use a select when users choose from a known list. Use the standard label when a persistent label is useful, and multiple select when several values may be selected."
+        ]
+      },
+      {
+        "title": "Validation and content",
+        "text": [
+          "Keep option names concise and explain how to correct an invalid selection. The multiple select uses removable Input Value Chips and checkbox options."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Associate each field with a label, expose its expanded and selected states, and support keyboard selection, Escape and disabled states. Associate validation messages with their controls."
+        ]
+      }
+    ]
+  },
+  "feedback/spinner": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=467-21",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Use a spinner to indicate an ongoing operation without a known completion percentage. Use Progress when a meaningful progress value is available."
+        ]
+      },
+      {
+        "title": "Sizes and tones",
+        "text": [
+          "Sm, Md and Lg measure 16, 20 and 24 px. Brand uses Icon/brand, Neutral uses Icon/secondary and Inverse uses Icon/inverse on a contrasting surface."
+        ]
+      },
+      {
+        "title": "Motion",
+        "text": [
+          "The spinner rotates continuously every 650 ms with linear timing. Reduced motion replaces the animation with a static, lower-opacity ring."
+        ]
+      },
+      {
+        "title": "Completion transition",
+        "text": [
+          "In the example, the loading ring disappears and the check draws in over 260 ms after a 40 ms delay, matching Checkbox. Run again to replay the sequence. This is a contextual example, not a new Spinner tone. Reduced motion shows changes immediately."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Give a standalone spinner an accessible loading label. When it appears inside a labelled control, hide the decorative spinner from assistive technology and expose the loading state on the control."
+        ]
+      }
+    ]
+  },
+  "data-display/badge": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=223-13",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Use a Status Badge to communicate a concise state in tables and other compact interfaces. It is informational and does not act as a button or a filter."
+        ]
+      },
+      {
+        "title": "Tones and content",
+        "text": [
+          "Use Neutral, Info, Success, Warning or Danger to support the meaning of the label. Keep the label visible and understandable without relying on color or the optional dot or icon."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Expose the status as text; hide decorative icons from assistive technology. A status badge inside a disabled row retains its informational contrast."
+        ]
+      }
+    ]
+  },
+  "navigation/steps": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=498-23",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Use Steps to orient people through a sequence with a clear beginning and end. Keep titles short and describe what happens at each step."
+        ]
+      },
+      {
+        "title": "States",
+        "text": [
+          "Upcoming, Current and Completed describe progress. Completed uses Brand to show a prior step, not success feedback. Connectors reflect whether the path has been completed."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Use a labelled navigation landmark and ordered list; mark the current item with aria-current=\"step\". Expose completed and upcoming states as text and hide decorative icons and connectors."
+        ]
+      }
+    ]
+  },
+  "form/switch": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=276-123",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Use a switch for an independent setting that takes effect immediately. Use Checkbox when a choice is submitted as part of a form."
+        ]
+      },
+      {
+        "title": "States",
+        "text": [
+          "On and Off support default, hover, pressed, focused and disabled states. The Md focus area is 40 × 24 px, with a 36 × 20 px track and a 16 px thumb."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Use a native checkbox with switch semantics and a stable accessible label. Keep keyboard focus visible and use the disabled attribute when unavailable."
+        ]
+      },
+      {
+        "title": "Motion",
+        "text": [
+          "The thumb slides between positions over 150 ms. While pressed, it moves 2 px toward the opposite position. Reduced motion removes the transition and press movement."
+        ]
+      }
+    ]
+  },
+  "data-display/table": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=763-1071",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Use a table for structured records that people compare across shared columns. Keep headings clear and allow horizontal scrolling when space is limited. This example includes project, owner, team, priority, due date, budget, status and a pinned Options column. The action menu is illustrative."
+        ]
+      },
+      {
+        "title": "Selection and states",
+        "text": [
+          "Selection is optional. Selecting rows reveals a floating Selection Action Bar with a count, example actions and a clear-selection control. Actions are illustrative and do not change data. A header checkbox represents the visible rows, including an indeterminate state; selected rows use Brand/Weakest in light mode and Neutral/Weaker with an 8% brand overlay in dark mode. Empty, no results, loading and error states retain the column headings."
+        ]
+      },
+      {
+        "title": "Search and filters",
+        "text": [
+          "Search project names, owners and teams from the field above the table. Search and column filters work together. Open Column search to search individual columns. Multiple column searches combine, and remain active when the search row is collapsed.",
+          "Use column filters to narrow results by values. Due date uses a date range with a calendar. Budget uses minimum and maximum inputs to set a price range. Choose a range and apply the selection. Filters combine across columns; clearing them restores the full table."
+        ]
+      },
+      {
+        "title": "Column visibility",
+        "text": [
+          "In Choose columns, drag a handle to change the order, or focus it and use the up and down arrow keys. Selection and Options stay at the edges. Use Choose columns to show or hide table fields. At least one field stays visible; hidden columns retain active searches and filters. Show all restores the full set."
+        ]
+      },
+      {
+        "title": "Motion",
+        "text": [
+          "Column search expands and collapses over 200 ms with cubic-bezier(0.22, 1, 0.36, 1); the fields fade over 160 ms. Reduced motion removes the transition."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Use semantic table, header and cell elements; label selection controls and expose sort direction with aria-sort. Mark loading regions busy and provide accessible status and recovery actions."
+        ]
+      }
+    ]
+  },
+  "data-display/tabs": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=607-257",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Use tabs to switch between related content panels. Use Segmented Control for a single setting within the same context."
+        ]
+      },
+      {
+        "title": "Sizes and content",
+        "text": [
+          "Sm and Md are 32 and 40 px high. Items may include a leading icon and a short count. Keep the label weight consistent when selected to avoid shifting adjacent tabs."
+        ]
+      },
+      {
+        "title": "Motion",
+        "text": [
+          "The active underline slides and resizes over 200 ms with ease-out timing. Reduced motion updates it immediately."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Associate each tab and panel. Use arrow keys, Home and End to navigate, skip disabled tabs and keep the current tab visible when the list overflows."
+        ]
+      }
+    ]
+  },
+  "form/text-editor": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=786-820",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Use a text editor when people need to format longer content. Use a text input or textarea for plain text."
+        ]
+      },
+      {
+        "title": "Formatting",
+        "text": [
+          "The toolbar supports bold, italic, underline, bulleted and numbered lists. Active formatting reflects the selection or insertion point."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Label the editing area and give every formatting button an accessible name and pressed state. Preserve selection when applying formatting and support keyboard access."
+        ]
+      }
+    ]
+  },
+  "feedback/tooltip": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=458-19",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Explain an icon or add a short piece of supporting information to a control."
+        ]
+      },
+      {
+        "title": "When not to use",
+        "text": [
+          "Do not put actions or essential information inside a tooltip. Use a popover for interactive content."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Show on hover and keyboard focus, link the description with aria-describedby, and allow Escape to dismiss it. The tooltip itself does not receive focus."
+        ]
+      }
+    ]
+  },
+  "data-display/tour": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=823-520",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Introduce a short sequence of useful actions when context helps people get started."
+        ]
+      },
+      {
+        "title": "When not to use",
+        "text": [
+          "Avoid interrupting experienced users or using a tour as a substitute for a clear interface."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Provide a way to skip or exit, manage keyboard focus, and ensure highlighted targets and instructions are available without relying on color alone."
+        ]
+      }
+    ]
+  },
+  "form/upload": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=667-380",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Allow people to choose or drop files, and communicate validation and progress for each file."
+        ]
+      },
+      {
+        "title": "When not to use",
+        "text": [
+          "Avoid using a dropzone when a simple attachment action is sufficient or file upload is unavailable."
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "text": [
+          "Keep file selection keyboard accessible, describe accepted formats and size limits, announce progress and errors, and give each remove action a meaningful name."
+        ]
+      }
+    ]
+  },
+  "navigation/wizard": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=981-305",
+    "guidelines": [
+      {
+        "title": "When to use",
+        "text": [
+          "Break a longer task into a small sequence of meaningful steps. Use Steps alone when no guided workflow is needed."
+        ]
+      },
+      {
+        "title": "Behavior and accessibility",
+        "text": [
+          "Allow users to revisit completed steps, validate required input before advancing, announce errors and show the current step. Preserve entered values when moving back."
+        ]
+      },
+      {
+        "title": "Motion",
+        "text": [
+          "The current step highlight and progress bar move to their new position over 260 ms using cubic-bezier(0.22, 1, 0.36, 1). Reduced motion removes the transition."
+        ]
+      }
+    ]
+  },
+  "layout/grid-system": {
+    "figma": "https://www.figma.com/design/nFrkTaTTuJf5QgEZFuBf2q/HarUI?node-id=984-37",
+    "guidelines": []
+  }
+}
