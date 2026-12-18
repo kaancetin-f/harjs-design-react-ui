@@ -72,12 +72,12 @@ const Dropzone = ({ selectedFiles, validationErrors = [], progress, locale, hand
           {isImage ? (
             <img src={base64} alt="" />
           ) : (
-            <FileIcon mimeType={file.type as MimeTypes} fill="var(--white-alpha-100)" size={18} />
+            <FileIcon mimeType={file.type as MimeTypes} fill="var(--white)" size={18} />
           )}
 
           {message && (
             <div className="error" title={message}>
-              <WarningDiamondIcon fill="var(--white-alpha-100)" size={12} />
+              <WarningDiamondIcon fill="var(--white)" size={12} />
             </div>
           )}
         </div>
@@ -159,7 +159,7 @@ const Dropzone = ({ selectedFiles, validationErrors = [], progress, locale, hand
         ) : (
           <div className="preview-fallback">
             <span className="preview-fallback-icon" style={{ backgroundColor: previewInfo?.color }}>
-              <FileIcon mimeType={selectedFile.type as MimeTypes} fill="var(--white-alpha-100)" size={28} />
+              <FileIcon mimeType={selectedFile.type as MimeTypes} fill="var(--white)" size={28} />
             </span>
             <span>No preview</span>
           </div>

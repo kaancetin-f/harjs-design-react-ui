@@ -21,6 +21,7 @@ export type GrayColorScale =
   | "gray-900";
 
 export type Color =
+  | "primary"
   | "blue"
   | "purple"
   | "pink"

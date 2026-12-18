@@ -1,0 +1,23 @@
+&.__COLOR__ {
+  &.filled {
+    background-color: var(__SOLID__);
+    border-color: var(__BORDER__);
+    color: var(--color-icon-on-dark);
+  }
+
+  &:is(.outlined, .dashed) {
+    background-color: var(__A0__);
+    border-color: var(__BORDER__);
+    color: var(__TONE__);
+  }
+
+  &:is(.surface, .surface-borderless) {
+    background-color: var(__SUBTLE__);
+    border-color: var(__BORDER__);
+    color: var(__TONE__);
+  }
+
+  &.surface-borderless {
+    border-color: transparent;
+  }
+}

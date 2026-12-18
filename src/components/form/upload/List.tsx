@@ -48,7 +48,7 @@ const List = ({
               .join(" ")}
           >
             <div className="file-thumb" style={{ backgroundColor: fileInfo.color }}>
-              <FileIcon mimeType={selectedFile.type as MimeTypes} fill="var(--white-alpha-100)" size={18} />
+              <FileIcon mimeType={selectedFile.type as MimeTypes} fill="var(--white)" size={18} />
             </div>
 
             <div className="file-body">

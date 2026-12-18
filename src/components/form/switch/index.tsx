@@ -10,7 +10,7 @@ const Switch = forwardRef<HTMLInputElement, IProps>(
     {
       label,
       variant = "filled",
-      color = "blue",
+      color = "primary",
       border = { radius: "full" },
       size,
       upperCase,
@@ -41,7 +41,7 @@ const Switch = forwardRef<HTMLInputElement, IProps>(
       ...Utils.GetClassName(
         variant,
         undefined,
-        validation?.text ? "red" : attributes.disabled ? "gray" : isChecked ? color : "gray",
+        validation?.text ? "red" : color,
         border,
         size,
         undefined,
@@ -61,7 +61,7 @@ const Switch = forwardRef<HTMLInputElement, IProps>(
             ref={_switchInput}
             type={"checkbox"}
             {...attributes}
-            className={_inputClassName.map((c) => c).join(" ")}
+            className={_inputClassName.join(" ")}
             checked={isChecked}
             size={0}
             onChange={(event) => {
@@ -73,7 +73,7 @@ const Switch = forwardRef<HTMLInputElement, IProps>(
             }}
           />
 
-          <span ref={_switch} className={_switchClassName.map((c) => c).join(" ")}>
+          <span ref={_switch} className={_switchClassName.join(" ")}>
             {icon?.checked && (
               <span className="icon checked" aria-hidden>
                 {icon.checked}

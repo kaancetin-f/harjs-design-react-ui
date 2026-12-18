@@ -1,43 +1,18 @@
 &.__COLOR__ {
   &.filled {
-    background-color: var(--color-__COLOR__-500);
-
-    &:hover {
-      background-color: var(--color-__COLOR__-400);
-    }
-
-    &:active {
-      background-color: var(--color-__COLOR__-600);
-    }
+    background-color: var(__SOLID__);
   }
 
-  &.surface {
-    background-color: var(--color-__COLOR__-300);
-    border: solid var(--stroke-1) var(--color-__COLOR__-200);
-    color: var(--color-__COLOR__-700);
+  &:is(.surface, .surface-borderless) {
+    background-color: var(__SUBTLE__);
+    border-color: var(__BORDER__);
 
-    &:hover {
-      background-color: var(--color-__COLOR__-200);
-    }
-
-    &:active {
-      background-color: var(--color-__COLOR__-300);
-      border: solid var(--stroke-1) var(--color-__COLOR__-300);
+    > .handle {
+      background-color: var(__SOLID__);
     }
   }
 
   &.surface-borderless {
-    background-color: var(--color-__COLOR__-100);
-    border: solid var(--stroke-1) transparent;
-    color: var(--color-__COLOR__-700);
-
-    &:hover {
-      background-color: var(--color-__COLOR__-200);
-    }
-
-    &:active {
-      background-color: var(--color-__COLOR__-300);
-      border: solid var(--stroke-1) var(--color-__COLOR__-300);
-    }
+    border-color: transparent;
   }
 }

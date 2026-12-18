@@ -1,3 +1,4 @@
+/* Figma Switch (Caner Şanlı). On renkleri color.css, ölçüler size.css içinde. */
 @import url("./color.css");
 @import url("./size.css");
 @import url("./radius.css");
@@ -11,95 +12,138 @@
   max-width: 100%;
 
   > label {
+    position: relative;
     display: flex;
-    flex-direction: row;
     align-items: center;
-    gap: 0 var(--space-8);
-    min-height: var(--input-height);
-    font-weight: var(--font-weight-default);
+    gap: var(--space-8);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-interface);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+    letter-spacing: var(--letter-spacing-minus-1);
     user-select: none;
     cursor: pointer;
 
+    /* Native input erişilebilir kalır; görünümü .har-switch çizer. */
     > input[type="checkbox"] {
-      display: none;
-
-      + .har-switch {
-        > .handle {
-          position: absolute;
-          top: 50%;
-          left: 0;
-          transform: translateY(-50%);
-          display: inline-block;
-          content: "";
-          background-color: var(--white-alpha-100);
-          width: var(--space-16);
-          height: var(--space-16);
-          border: solid var(--stroke-1) var(--color-border-default);
-          box-shadow: 0 0 0 0 var(--black-alpha-20);
-          z-index: 2;
-          transition:
-            left var(--motion-duration-quick),
-            width var(--motion-duration-quick) var(--motion-duration-quick),
-            height var(--motion-duration-quick) var(--motion-duration-quick),
-            box-shadow var(--motion-duration-quick) var(--motion-duration-quick)
-              ease-in-out;
-        }
-      }
-
-      &.checked {
-        + .har-switch {
-          > .handle {
-            left: calc(var(--space-36) - var(--space-16));
-            border: none;
-            box-shadow: 0 0 0 var(--space-4) var(--black-alpha-20);
-          }
-        }
-      }
+      position: absolute;
+      width: var(--stroke-1);
+      height: var(--stroke-1);
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+      opacity: 0;
     }
 
+    /* Figma Off: Background/Neutral/Weak, hover ve pressed Transparent/Neutral 8% / 12% katmanı */
     > .har-switch {
       position: relative;
       display: inline-block;
+      flex-shrink: 0;
+      box-sizing: border-box;
       width: var(--space-36);
-      height: var(--space-16);
-      transition: box-shadow var(--motion-duration-base) ease-in-out;
+      height: var(--space-20);
+      margin: var(--stroke-2);
+      border: var(--stroke-1) solid transparent;
+      background-color: var(--color-background-neutral-weak);
+      transition:
+        background-color var(--motion-duration-quick) var(--motion-ease-standard),
+        border-color var(--motion-duration-quick) var(--motion-ease-standard);
+
+      /* Figma Thumb: Background/Control/indicator */
+      > .handle {
+        position: absolute;
+        top: 50%;
+        left: var(--stroke-1);
+        width: var(--space-16);
+        height: var(--space-16);
+        background-color: var(--color-background-control-indicator);
+        transform: translateY(-50%);
+        z-index: 2;
+        transition: left var(--motion-duration-quick) var(--motion-ease-emphasized);
+      }
 
       > .icon {
         position: absolute;
         top: 50%;
-        transform: translateY(-50%);
         display: flex;
         align-items: center;
         justify-content: center;
         width: var(--space-16);
         height: var(--space-16);
-        color: var(--white-alpha-100);
+        color: var(--color-icon-on-dark);
+        transform: translateY(-50%);
         pointer-events: none;
         z-index: 1;
 
         svg {
           display: block;
-          width: var(--space-10);
-          height: var(--space-10);
+          width: 62.5%;
+          height: 62.5%;
         }
 
         &.checked {
-          left: var(--stroke-0-75);
+          left: var(--stroke-1);
         }
 
         &.unchecked {
-          right: var(--stroke-0-75);
+          right: var(--stroke-1);
         }
       }
+    }
 
-      &.white > .icon {
-        color: var(--color-text-secondary);
+    > input:checked + .har-switch > .handle {
+      left: calc(100% - var(--stroke-1));
+      transform: translate(-100%, -50%);
+    }
+
+    &:hover > input:not(:checked, :disabled) + .har-switch {
+      background-image: linear-gradient(var(--color-transparent-neutral-8), var(--color-transparent-neutral-8));
+    }
+
+    &:active > input:not(:checked, :disabled) + .har-switch {
+      background-image: linear-gradient(var(--color-transparent-neutral-12), var(--color-transparent-neutral-12));
+    }
+
+    /* Figma Focused: Stroke/2 odak halkası, 40×24 sarmalayıcı çevresinde */
+    > input:focus-visible + .har-switch {
+      outline: var(--stroke-2) solid var(--color-border-focus);
+      outline-offset: 0;
+    }
+
+    /* Figma Disabled: kontrol Opacity/disabled, etiket Text/disabled */
+    > input:disabled {
+      + .har-switch {
+        opacity: var(--opacity-disabled);
       }
 
-      &.surface > .icon,
-      &.surface-borderless > .icon {
-        color: currentColor;
+      ~ .label {
+        color: var(--color-text-disabled);
       }
     }
+
+    &:has(> input:disabled) {
+      cursor: not-allowed;
+    }
+  }
+
+  &:has(> .har-validation-text) > label > input:not(:checked) + .har-switch {
+    border-color: var(--color-border-danger);
+  }
+
+  > .har-validation-text {
+    color: var(--color-text-danger);
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .har-switch-wrapper > label > .har-switch,
+  .har-switch-wrapper > label > .har-switch > .handle {
+    transition: none;
   }
 }

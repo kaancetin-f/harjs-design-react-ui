@@ -1,13 +1,23 @@
 "use client";
 
 import Utils from "../../../libs/infrastructure/shared/Utils";
-import React, { forwardRef, useImperativeHandle, useRef } from "react";
+import React, { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import "../../../assets/css/components/form/checkbox/styles.css";
 import Props from "./Props";
 
 const Checkbox = forwardRef<HTMLInputElement, Props>(
   (
-    { label, variant, color = "blue", border = { radius: "4" }, size = "sm", upperCase, validation, ...attributes },
+    {
+      label,
+      variant = "filled",
+      color = "primary",
+      border = { radius: "4" },
+      size = "sm",
+      upperCase,
+      validation,
+      indeterminate,
+      ...attributes
+    },
     ref,
   ) => {
     // refs
@@ -18,10 +28,10 @@ const Checkbox = forwardRef<HTMLInputElement, Props>(
     // variables
     _checkboxClassName.push(
       ...Utils.GetClassName(
-        variant ?? "outlined",
+        variant,
         undefined,
-        validation?.text ? "red" : (color ?? "blue"),
-        border ?? { radius: "4" },
+        validation?.text ? "red" : color,
+        border,
         size,
         undefined,
         attributes.className,
@@ -33,11 +43,17 @@ const Checkbox = forwardRef<HTMLInputElement, Props>(
     // Dışarıdan gelen ref'i _innerRef'e bağla.
     useImperativeHandle(ref, () => _innerRef.current as HTMLInputElement);
 
+    // useEffects
+    // indeterminate yalnızca DOM property'si olarak ayarlanabilir; checked ile aynı anda etkin olmaz.
+    useEffect(() => {
+      if (_innerRef.current) _innerRef.current.indeterminate = !!indeterminate && !attributes.checked;
+    }, [indeterminate, attributes.checked]);
+
     return (
       <div className="har-checkbox-wrapper">
         <label>
           <input
-            ref={ref}
+            ref={_innerRef}
             type={"checkbox"}
             {...attributes}
             size={0}
@@ -47,7 +63,7 @@ const Checkbox = forwardRef<HTMLInputElement, Props>(
           />
 
           <span>
-            <span ref={_checkbox} className={_checkboxClassName.map((c) => c).join(" ")}></span>
+            <span ref={_checkbox} className={_checkboxClassName.join(" ")}></span>
 
             {label && <span className="label">{upperCase ? label.toUpperCase() : label}</span>}
           </span>

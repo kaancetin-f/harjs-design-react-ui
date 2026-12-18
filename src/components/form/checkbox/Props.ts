@@ -9,6 +9,8 @@ import {
 
 type Props = {
   label?: string;
+  /** Kısmi seçim (Figma Selection = Indeterminate). `checked` ile birlikte etkin olmaz. */
+  indeterminate?: boolean;
 } & IVariantProps<{ component: "checkbox" }> &
   IColorProps &
   IBorderProps &
