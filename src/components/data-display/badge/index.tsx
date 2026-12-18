@@ -5,16 +5,7 @@ import "../../../assets/css/components/data-display/badge/styles.css";
 import IProps from "./IProps";
 import BadgeRibbon from "./Ribbon";
 import Utils from "../../../libs/infrastructure/shared/Utils";
-import { DEFAULT_OVERFLOW_COUNT, badgeColorToken, formatBadgeCount, shouldShowBadgeCount } from "./helpers";
-
-const accentStyle = (color?: IProps["color"]): React.CSSProperties | undefined =>
-  color
-    ? {
-        ["--_badge-accent" as string]: badgeColorToken(color, 500),
-        ["--_badge-accent-hover" as string]: badgeColorToken(color, 400),
-        ["--_badge-fg" as string]: badgeColorToken(color, 700),
-      }
-    : undefined;
+import { DEFAULT_OVERFLOW_COUNT, formatBadgeCount, shouldShowBadgeCount } from "./helpers";
 
 const Mark: React.FC<{
   className: string;
@@ -57,18 +48,19 @@ const BadgeBase: React.FC<IProps> = ({
   const interactive = typeof onClick === "function";
   const label = hasText && upperCase ? text!.toLocaleUpperCase() : text;
   const isToken = hasIcon;
-  const countStatus = color ? undefined : (status ?? "danger");
+  // color verilirse palet rengi, yoksa durum tonu sınıf olarak eklenir
+  const countTone = color ? undefined : (status ?? "danger");
   const statusTone = color ? undefined : (status ?? "secondary");
-  const vars = accentStyle(color);
+  const pulse = !color && status === "information";
   const offset = config?.offset;
 
   const markClass = (tone: IProps["status"], extra?: string) =>
     [
       "har-badge",
-      ...Utils.GetClassName("filled", tone, undefined, border, size, undefined, extra),
+      ...Utils.GetClassName("filled", tone, color, border, size, undefined, extra),
       dot || (!showCount && !isToken) ? "dot" : undefined,
       disabled ? "disabled" : undefined,
-      tone === "information" ? "pulse" : undefined,
+      pulse ? "pulse" : undefined,
     ]
       .filter(Boolean)
       .join(" ");
@@ -80,17 +72,9 @@ const BadgeBase: React.FC<IProps> = ({
         {children}
         {dot || showCount ? (
           <Mark
-            className={markClass(countStatus, "overlay")}
+            className={markClass(countTone, "overlay")}
             style={
-              {
-                ...vars,
-                ...(offset
-                  ? {
-                      ["--_badge-offset-x" as string]: `${offset[0]}px`,
-                      ["--_badge-offset-y" as string]: `${offset[1]}px`,
-                    }
-                  : {}),
-              } as React.CSSProperties
+              offset ? { transform: `translate(50%, -50%) translate(${offset[0]}px, ${offset[1]}px)` } : undefined
             }
             dot={dot}
             label={markLabel}
@@ -104,8 +88,8 @@ const BadgeBase: React.FC<IProps> = ({
     if (showCount && !hasText && !dot) {
       return (
         <Mark
-          className={[markClass(countStatus), className].filter(Boolean).join(" ")}
-          style={{ ...vars, ...style }}
+          className={[markClass(countTone), className].filter(Boolean).join(" ")}
+          style={style}
           label={markLabel}
         />
       );
@@ -115,14 +99,14 @@ const BadgeBase: React.FC<IProps> = ({
       "har-badge-status",
       ...Utils.GetClassName(undefined, statusTone, undefined, undefined, size, undefined, className),
       disabled ? "disabled" : undefined,
-      statusTone === "information" ? "pulse" : undefined,
+      pulse ? "pulse" : undefined,
     ]
       .filter(Boolean)
       .join(" ");
 
     return (
       <span {...attributes} className={statusClass} style={style} aria-disabled={disabled || undefined}>
-        <Mark className={markClass(statusTone)} style={vars} dot={dot || !showCount} label={markLabel} />
+        <Mark className={markClass(statusTone)} dot={dot || !showCount} label={markLabel} />
         {hasText ? <span className="label">{label}</span> : null}
       </span>
     );
@@ -154,7 +138,7 @@ const BadgeBase: React.FC<IProps> = ({
         type="button"
         {...(attributes as React.ButtonHTMLAttributes<HTMLButtonElement>)}
         className={tokenClass}
-        style={{ ...vars, ...style }}
+        style={style}
         disabled={disabled}
         onClick={onClick as React.MouseEventHandler<HTMLButtonElement>}
       >
@@ -164,7 +148,7 @@ const BadgeBase: React.FC<IProps> = ({
   }
 
   return (
-    <span {...attributes} className={tokenClass} style={{ ...vars, ...style }} aria-disabled={disabled || undefined}>
+    <span {...attributes} className={tokenClass} style={style} aria-disabled={disabled || undefined}>
       {body}
     </span>
   );

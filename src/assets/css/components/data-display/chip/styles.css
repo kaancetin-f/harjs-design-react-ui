@@ -3,24 +3,20 @@
 @import url("./size.css");
 @import url("./font-weight.css");
 
+/* Figma Input Value Chip: Radius/full, Stroke/1, Body Strong; kaldır düğmesi yuvarlak, hover rolün %8 katmanı */
 .har-chip {
-  --_chip-radius: var(--radius-4);
-  --_chip-image-inset: var(--stroke-3);
-
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: var(--space-6);
+  box-sizing: border-box;
   width: max-content;
-  height: var(--space-28);
-  padding: 0 var(--space-10);
+  max-width: 100%;
+  min-width: 0;
   overflow: hidden;
-  border-radius: var(--_chip-radius);
+  border: var(--stroke-1) solid transparent;
   font-family: var(--font-family-interface);
-  font-size: var(--font-size-12);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-snug);
-  line-height: var(--line-height-none);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--letter-spacing-minus-1);
   white-space: nowrap;
   user-select: none;
   transition:
@@ -28,14 +24,20 @@
     border-color var(--motion-duration-quick) ease,
     color var(--motion-duration-quick) ease;
 
-  > .label,
-  > .icon {
-    display: inline-flex;
-    align-items: center;
+  &.dashed {
+    border-style: dashed;
+  }
+
+  > .label {
+    display: block;
     min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   > .icon {
+    display: inline-flex;
+    align-items: center;
     flex-shrink: 0;
     line-height: 0;
   }
@@ -43,12 +45,10 @@
   > .image {
     display: block;
     flex-shrink: 0;
-    height: calc(100% - (var(--_chip-image-inset) * 2));
     aspect-ratio: 1;
-    margin-block: var(--_chip-image-inset);
     overflow: hidden;
-    border-radius: max(0, calc(var(--_chip-radius) - var(--_chip-image-inset)));
-    background-color: color-mix(in srgb, currentColor 12%, transparent);
+    border-radius: inherit;
+    background-color: var(--color-background-subtle);
 
     > img {
       display: block;
@@ -58,45 +58,34 @@
     }
   }
 
-  &.has-image-start {
-    padding-left: var(--_chip-image-inset);
-  }
-
-  &.has-image-end:not(.deletable) {
-    padding-right: var(--_chip-image-inset);
-  }
-
-  &.deletable {
-    padding-right: var(--space-4);
-    gap: var(--space-4);
-  }
-
   > .har-chip-delete {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: var(--space-16);
-    height: var(--space-16);
     margin: 0;
     padding: 0;
     border: none;
-    border-radius: var(--_chip-radius);
+    border-radius: var(--radius-full);
     background: transparent;
-    color: currentColor;
-    opacity: 0.7;
     cursor: pointer;
     line-height: 0;
+    transition: background-color var(--motion-duration-quick) ease;
 
-    &:hover {
-      opacity: 1;
-      background-color: color-mix(in srgb, currentColor 16%, transparent);
+    /* Dokunma alanı en az 24px */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 50% auto auto 50%;
+      min-width: var(--space-24);
+      min-height: var(--space-24);
+      transform: translate(-50%, -50%);
     }
 
     &:focus-visible {
-      outline: var(--stroke-2) solid currentColor;
-      outline-offset: var(--stroke-1);
-      opacity: 1;
+      outline: var(--stroke-2) solid var(--color-border-focus);
+      outline-offset: var(--stroke-2);
     }
   }
 }

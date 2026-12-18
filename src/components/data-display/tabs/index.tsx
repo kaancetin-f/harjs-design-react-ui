@@ -249,7 +249,7 @@ const Tabs: React.FC<IProps> = ({
 
   return (
     <div className={["har-tabs", `is-${orientation}`, variant].join(" ")}>
-      <div ref={_tabs} className={_tabsClassName.map((c) => c).join(" ")}>
+      <div ref={_tabs} className={_tabsClassName.join(" ")}>
         {overflow.active ? (
           <Button
             className="nav start"
@@ -261,7 +261,7 @@ const Tabs: React.FC<IProps> = ({
             aria-label={isHorizontal ? "Scroll tabs left" : "Scroll tabs up"}
             disabled={!overflow.start}
             icon={{
-              element: <Icon icon={isHorizontal ? "ArrowLeft" : "ArrowUp"} size={14} />,
+              element: <Icon icon={isHorizontal ? "CaretLeft" : "ArrowUp"} size={16} />,
             }}
             onClick={() => scrollByPage(-1)}
           />
@@ -278,7 +278,7 @@ const Tabs: React.FC<IProps> = ({
             aria-label={isHorizontal ? "Scroll tabs right" : "Scroll tabs down"}
             disabled={!overflow.end}
             icon={{
-              element: <Icon icon={isHorizontal ? "ArrowRight" : "ArrowDown"} size={14} />,
+              element: <Icon icon={isHorizontal ? "CaretRight" : "ArrowDown"} size={16} />,
             }}
             onClick={() => scrollByPage(1)}
           />
@@ -334,7 +334,7 @@ const Tabs: React.FC<IProps> = ({
                   <Button
                     className="close"
                     variant="borderless"
-                    color="red"
+                    color="gray"
                     size="xs"
                     shape="circle"
                     border={{ radius: "full" }}

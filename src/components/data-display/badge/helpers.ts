@@ -18,15 +18,3 @@ export function formatBadgeCount(
   if (count > overflowCount) return `${overflowCount}+`;
   return String(count);
 }
-
-// "white" rengi için palet rampası yok; yüzey ve metin semantic token'larına düşer.
-const WHITE_TOKENS: Record<number, string> = {
-  400: "var(--color-background-subtle)",
-  500: "var(--color-background-floating)",
-  700: "var(--color-text-primary)",
-};
-
-export function badgeColorToken(color: string, step: 400 | 500 | 700): string {
-  if (color === "white") return WHITE_TOKENS[step];
-  return `var(--color-${color}-${step})`;
-}

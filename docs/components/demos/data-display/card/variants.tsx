@@ -9,7 +9,7 @@ const variants = [
   {
     variant: "outlined",
     title: "Outlined",
-    body: "Default surface. White background, soft border, and a light shadow.",
+    body: "Default surface. Canvas background and a subtle border, no shadow.",
   },
   {
     variant: "surface",

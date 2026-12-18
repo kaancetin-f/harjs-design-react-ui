@@ -17,10 +17,10 @@ const ChipAvatar = ({ image }: { image: ChipImage }) => (
 
 const Chip: React.FC<IProps> = ({
   variant = "outlined",
-  color = "gray",
+  color = "primary",
   customColor,
   text,
-  border = { radius: "4" },
+  border = { radius: "full" },
   size = "md",
   icon,
   image,
@@ -45,7 +45,7 @@ const Chip: React.FC<IProps> = ({
 
   return (
     <div
-      className={_chipClassName.map((c) => c).join(" ")}
+      className={_chipClassName.join(" ")}
       {...(customColor && {
         style: {
           backgroundColor: customColor,

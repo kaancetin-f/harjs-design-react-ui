@@ -849,7 +849,7 @@ const Table = forwardRef(
                   <th className="selection-col sticky sticky-left" data-sticky-position="left" style={{ bottom: 0 }}>
                     <Checkbox
                       variant="filled"
-                      color="green"
+                      color="primary"
                       checked={selectAll}
                       onChange={(event) => {
                         if (_checkboxItems.current.length > 0) {

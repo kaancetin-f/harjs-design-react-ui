@@ -6,11 +6,7 @@
   color: var(--color-text-primary);
   border: var(--stroke-1) solid var(--color-border-subtle);
   border-radius: var(--radius-8);
-  box-shadow:
-    0 var(--stroke-4) var(--space-8)
-      color-mix(in srgb, var(--black) 10%, transparent),
-    0 var(--space-12) var(--space-24) calc(var(--stroke-3) * -1)
-      color-mix(in srgb, var(--black) 20%, transparent);
+  box-shadow: var(--shadow-default);
   z-index: var(--z-index-popup);
   overflow: hidden;
   animation: har-table-popup var(--motion-duration-quick) ease;
@@ -50,13 +46,13 @@
         }
 
         &:focus-visible {
-          outline: var(--stroke-2) solid var(--color-blue-500);
+          outline: var(--stroke-2) solid var(--color-border-focus);
           outline-offset: calc(var(--stroke-2) * -1);
         }
 
         > .move {
           flex: 0 0 auto;
-          color: var(--color-text-tertiary);
+          color: var(--color-text-secondary);
           opacity: 0.7;
         }
 

@@ -18,37 +18,54 @@ const resolveSharedScript = () => {
 
 const { finalizeGeneratedCss } = require(resolveSharedScript());
 
+// Figma Card: Canvas/default yüzey, Border/subtle, Radius/12. Renk seçilirse rolün zinciri kullanılır:
+// surface Background/{Rol}/Weakest, kenar {Rol}/300, filled Background/{Rol}/Default + Text/on-dark.
+const hue = (name) => ({
+  name,
+  solid: `--color-background-${name}-default`,
+  weak: `--color-background-${name}-weakest`,
+  soft: `--color-${name}-300`,
+  line: `--color-border-${name}`,
+});
+
+const neutral = (name) => ({
+  ...hue("neutral"),
+  name,
+  soft: "--color-border-subtle",
+  line: "--color-border-default",
+});
+
 const colors = [
-  { name: "blue", scales: [] },
-  { name: "purple", scales: [] },
-  { name: "pink", scales: [] },
-  { name: "red", scales: [] },
-  { name: "orange", scales: [] },
-  { name: "yellow", scales: [] },
-  { name: "green", scales: [] },
-  { name: "teal", scales: [] },
-  { name: "cyan", scales: [] },
-  { name: "gray", scales: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900] },
+  { ...hue("brand"), name: "primary", soft: "--color-primary-300" },
+  neutral("gray"),
+  // Eski gray-<ton> değerleri nötr kart görünümüne düşer.
+  ...[50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((step) => neutral(`gray-${step}`)),
+  { ...hue("danger"), name: "red", soft: "--color-border-danger-weaker" },
+  ...["blue", "purple", "pink", "orange", "yellow", "green", "teal", "cyan"].map(hue),
+  {
+    name: "white",
+    solid: "--color-background-floating",
+    weak: "--color-background-canvas",
+    soft: "--color-border-subtle",
+    line: "--color-border-default",
+  },
 ];
 const radiuses = ["0", "2", "4", "6", "8", "12", "16", "20", "40", "full"];
 
 const statusTemplate = fs.readFileSync("templates/status.template.css", "utf-8");
 const radiusTemplate = fs.readFileSync("templates/radius.template.css", "utf-8");
 
-let statusOutput = `.har-card {
-${colors
-  .flatMap((color) => {
-    if (color.scales.length === 0) {
-      return statusTemplate.replace(/__COLOR__/g, color.name).replace(/__COLOR_SCALE__/g, "500");
-    }
-
-    return color.scales.map((scale) =>
-      statusTemplate.replace(/__COLOR__/g, `${color.name}-${scale}`).replace(/-__COLOR_SCALE__/g, ""),
-    );
-  })
-  .join("\n")}
-}`;
-let radiusOutput = `.har-card {${radiuses.map((radius) => radiusTemplate.replace(/__RADIUS__/g, radius)).join("\n")}}`;
+const statusOutput = `.har-card {${colors
+  .map((color) =>
+    statusTemplate
+      .replace(/__COLOR__/g, color.name)
+      .replace(/__SOLID__/g, color.solid)
+      .replace(/__WEAK__/g, color.weak)
+      .replace(/__SOFT__/g, color.soft)
+      .replace(/__LINE__/g, color.line),
+  )
+  .join("\n")}}`;
+const radiusOutput = `.har-card {${radiuses.map((radius) => radiusTemplate.replace(/__RADIUS__/g, radius)).join("\n")}}`;
 
 fs.writeFileSync("status.css", statusOutput);
 fs.writeFileSync("radius.css", radiusOutput);

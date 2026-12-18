@@ -1,0 +1,70 @@
+.har-badge.__COLOR__ {
+  > .har-badge-count {
+    background-color: var(__SOLID__);
+    color: var(__ON_SOLID__);
+  }
+
+  > .har-badge-dot {
+    background-color: var(__SOLID__);
+    color: var(__SOLID__);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(__SOLID__);
+      border-color: var(__SOLID__);
+      color: var(__ON_SOLID__);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(__WEAK__);
+      border-color: var(__SOFT__);
+      color: var(__TEXT__);
+
+      > .icon {
+        color: var(__ICON__);
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: var(__LINE__);
+      color: var(__TEXT__);
+    }
+
+    &.borderless {
+      color: var(__TEXT__);
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(__SOLID_HOVER__);
+        border-color: var(__SOLID_HOVER__);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(var(__A8__), var(__A8__));
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.__COLOR__ {
+  > .har-badge-ribbon {
+    background-color: var(__SOLID__);
+    color: var(__ON_SOLID__);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(__SOLID_STRONGER__);
+    border-bottom-color: var(__SOLID_STRONGER__);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(__SOLID_STRONGER__);
+    border-bottom-color: var(__SOLID_STRONGER__);
+  }
+}

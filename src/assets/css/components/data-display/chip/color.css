@@ -1,781 +1,469 @@
 .har-chip {
-  &.blue {
+  &.primary {
+    background-color: var(--color-background-brand-weakest);
+    border-color: var(--color-border-brand);
+    color: var(--color-text-brand);
+
+    > .icon,
+    > .har-chip-delete {
+      color: var(--color-icon-brand);
+    }
+
+    > .har-chip-delete:hover {
+      background-color: var(--color-transparent-brand-8);
+    }
+
     &.filled {
-      background-color: var(--color-blue-500);
-      border: solid var(--stroke-1) var(--color-blue-500);
-      color: var(--white);
+      background-color: var(--color-background-brand-default);
+      border-color: var(--color-background-brand-default);
+      color: var(--color-text-on-dark);
 
-      &:hover {
-        background-color: var(--color-blue-400);
-        border-color: var(--color-blue-400);
+      > .icon,
+      > .har-chip-delete {
+        color: var(--color-text-on-dark);
       }
     }
 
-    &.surface {
-      background-color: color-mix(
-        in srgb,
-        var(--color-blue-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-blue-500) 22%, transparent);
-      color: var(--color-blue-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-blue-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
+    &:is(.surface, .surface-borderless) {
+      border-color: var(--color-primary-300);
     }
 
-    &.surface-borderless {
-      background-color: color-mix(
-        in srgb,
-        var(--color-blue-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-blue-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-blue-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-blue-500) 38%, transparent);
-      color: var(--color-blue-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-blue-500) 8%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.dashed {
-      background-color: transparent;
-      border: dashed var(--stroke-1)
-        color-mix(in srgb, var(--color-blue-500) 55%, transparent);
-      color: var(--color-blue-700);
-    }
-
+    &.surface-borderless,
     &.borderless {
+      border-color: transparent;
+    }
+
+    &:is(.dashed, .borderless) {
       background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-blue-700);
-    }
-  }
-
-  &.purple {
-    &.filled {
-      background-color: var(--color-purple-500);
-      border: solid var(--stroke-1) var(--color-purple-500);
-      color: var(--white);
-
-      &:hover {
-        background-color: var(--color-purple-400);
-        border-color: var(--color-purple-400);
-      }
-    }
-
-    &.surface {
-      background-color: color-mix(
-        in srgb,
-        var(--color-purple-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-purple-500) 22%, transparent);
-      color: var(--color-purple-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-purple-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.surface-borderless {
-      background-color: color-mix(
-        in srgb,
-        var(--color-purple-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-purple-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-purple-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-purple-500) 38%, transparent);
-      color: var(--color-purple-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-purple-500) 8%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.dashed {
-      background-color: transparent;
-      border: dashed var(--stroke-1)
-        color-mix(in srgb, var(--color-purple-500) 55%, transparent);
-      color: var(--color-purple-700);
-    }
-
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-purple-700);
-    }
-  }
-
-  &.pink {
-    &.filled {
-      background-color: var(--color-pink-500);
-      border: solid var(--stroke-1) var(--color-pink-500);
-      color: var(--white);
-
-      &:hover {
-        background-color: var(--color-pink-400);
-        border-color: var(--color-pink-400);
-      }
-    }
-
-    &.surface {
-      background-color: color-mix(
-        in srgb,
-        var(--color-pink-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-pink-500) 22%, transparent);
-      color: var(--color-pink-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-pink-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.surface-borderless {
-      background-color: color-mix(
-        in srgb,
-        var(--color-pink-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-pink-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-pink-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-pink-500) 38%, transparent);
-      color: var(--color-pink-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-pink-500) 8%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.dashed {
-      background-color: transparent;
-      border: dashed var(--stroke-1)
-        color-mix(in srgb, var(--color-pink-500) 55%, transparent);
-      color: var(--color-pink-700);
-    }
-
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-pink-700);
-    }
-  }
-
-  &.red {
-    &.filled {
-      background-color: var(--color-red-500);
-      border: solid var(--stroke-1) var(--color-red-500);
-      color: var(--white);
-
-      &:hover {
-        background-color: var(--color-red-400);
-        border-color: var(--color-red-400);
-      }
-    }
-
-    &.surface {
-      background-color: color-mix(
-        in srgb,
-        var(--color-red-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-red-500) 22%, transparent);
-      color: var(--color-red-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-red-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.surface-borderless {
-      background-color: color-mix(
-        in srgb,
-        var(--color-red-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-red-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-red-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-red-500) 38%, transparent);
-      color: var(--color-red-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-red-500) 8%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.dashed {
-      background-color: transparent;
-      border: dashed var(--stroke-1)
-        color-mix(in srgb, var(--color-red-500) 55%, transparent);
-      color: var(--color-red-700);
-    }
-
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-red-700);
-    }
-  }
-
-  &.orange {
-    &.filled {
-      background-color: var(--color-orange-500);
-      border: solid var(--stroke-1) var(--color-orange-500);
-      color: var(--white);
-
-      &:hover {
-        background-color: var(--color-orange-400);
-        border-color: var(--color-orange-400);
-      }
-    }
-
-    &.surface {
-      background-color: color-mix(
-        in srgb,
-        var(--color-orange-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-orange-500) 22%, transparent);
-      color: var(--color-orange-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-orange-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.surface-borderless {
-      background-color: color-mix(
-        in srgb,
-        var(--color-orange-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-orange-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-orange-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-orange-500) 38%, transparent);
-      color: var(--color-orange-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-orange-500) 8%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.dashed {
-      background-color: transparent;
-      border: dashed var(--stroke-1)
-        color-mix(in srgb, var(--color-orange-500) 55%, transparent);
-      color: var(--color-orange-700);
-    }
-
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-orange-700);
-    }
-  }
-
-  &.yellow {
-    &.filled {
-      background-color: var(--color-yellow-500);
-      border: solid var(--stroke-1) var(--color-yellow-500);
-      color: var(--white);
-
-      &:hover {
-        background-color: var(--color-yellow-400);
-        border-color: var(--color-yellow-400);
-      }
-    }
-
-    &.surface {
-      background-color: color-mix(
-        in srgb,
-        var(--color-yellow-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-yellow-500) 22%, transparent);
-      color: var(--color-yellow-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-yellow-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.surface-borderless {
-      background-color: color-mix(
-        in srgb,
-        var(--color-yellow-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-yellow-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-yellow-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-yellow-500) 38%, transparent);
-      color: var(--color-yellow-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-yellow-500) 8%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.dashed {
-      background-color: transparent;
-      border: dashed var(--stroke-1)
-        color-mix(in srgb, var(--color-yellow-500) 55%, transparent);
-      color: var(--color-yellow-700);
-    }
-
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-yellow-700);
-    }
-  }
-
-  &.green {
-    &.filled {
-      background-color: var(--color-green-500);
-      border: solid var(--stroke-1) var(--color-green-500);
-      color: var(--white);
-
-      &:hover {
-        background-color: var(--color-green-400);
-        border-color: var(--color-green-400);
-      }
-    }
-
-    &.surface {
-      background-color: color-mix(
-        in srgb,
-        var(--color-green-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-green-500) 22%, transparent);
-      color: var(--color-green-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-green-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.surface-borderless {
-      background-color: color-mix(
-        in srgb,
-        var(--color-green-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-green-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-green-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-green-500) 38%, transparent);
-      color: var(--color-green-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-green-500) 8%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.dashed {
-      background-color: transparent;
-      border: dashed var(--stroke-1)
-        color-mix(in srgb, var(--color-green-500) 55%, transparent);
-      color: var(--color-green-700);
-    }
-
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-green-700);
-    }
-  }
-
-  &.teal {
-    &.filled {
-      background-color: var(--color-teal-500);
-      border: solid var(--stroke-1) var(--color-teal-500);
-      color: var(--white);
-
-      &:hover {
-        background-color: var(--color-teal-400);
-        border-color: var(--color-teal-400);
-      }
-    }
-
-    &.surface {
-      background-color: color-mix(
-        in srgb,
-        var(--color-teal-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-teal-500) 22%, transparent);
-      color: var(--color-teal-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-teal-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.surface-borderless {
-      background-color: color-mix(
-        in srgb,
-        var(--color-teal-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-teal-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-teal-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-teal-500) 38%, transparent);
-      color: var(--color-teal-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-teal-500) 8%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.dashed {
-      background-color: transparent;
-      border: dashed var(--stroke-1)
-        color-mix(in srgb, var(--color-teal-500) 55%, transparent);
-      color: var(--color-teal-700);
-    }
-
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-teal-700);
-    }
-  }
-
-  &.cyan {
-    &.filled {
-      background-color: var(--color-cyan-500);
-      border: solid var(--stroke-1) var(--color-cyan-500);
-      color: var(--white);
-
-      &:hover {
-        background-color: var(--color-cyan-400);
-        border-color: var(--color-cyan-400);
-      }
-    }
-
-    &.surface {
-      background-color: color-mix(
-        in srgb,
-        var(--color-cyan-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-cyan-500) 22%, transparent);
-      color: var(--color-cyan-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-cyan-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.surface-borderless {
-      background-color: color-mix(
-        in srgb,
-        var(--color-cyan-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-cyan-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-cyan-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-cyan-500) 38%, transparent);
-      color: var(--color-cyan-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-cyan-500) 8%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.dashed {
-      background-color: transparent;
-      border: dashed var(--stroke-1)
-        color-mix(in srgb, var(--color-cyan-500) 55%, transparent);
-      color: var(--color-cyan-700);
-    }
-
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-cyan-700);
     }
   }
 
   &.gray {
+    background-color: var(--color-background-neutral-weakest);
+    border-color: var(--color-border-default);
+    color: var(--color-text-secondary);
+
+    > .icon,
+    > .har-chip-delete {
+      color: var(--color-icon-secondary);
+    }
+
+    > .har-chip-delete:hover {
+      background-color: var(--color-transparent-neutral-8);
+    }
+
     &.filled {
-      background-color: var(--color-gray-500);
-      border: solid var(--stroke-1) var(--color-gray-500);
-      color: var(--white);
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
+      color: var(--color-text-on-dark);
 
-      &:hover {
-        background-color: var(--color-gray-400);
-        border-color: var(--color-gray-400);
+      > .icon,
+      > .har-chip-delete {
+        color: var(--color-text-on-dark);
       }
     }
 
-    &.surface {
-      background-color: color-mix(
-        in srgb,
-        var(--color-gray-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-gray-500) 22%, transparent);
-      color: var(--color-gray-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-gray-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
+    &:is(.surface, .surface-borderless) {
+      border-color: var(--color-border-neutral-weaker);
     }
 
-    &.surface-borderless {
-      background-color: color-mix(
-        in srgb,
-        var(--color-gray-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-gray-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-gray-500) 18%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1)
-        color-mix(in srgb, var(--color-gray-500) 38%, transparent);
-      color: var(--color-gray-700);
-
-      &:hover {
-        background-color: color-mix(
-          in srgb,
-          var(--color-gray-500) 8%,
-          var(--color-background-neutral-weakest)
-        );
-      }
-    }
-
-    &.dashed {
-      background-color: transparent;
-      border: dashed var(--stroke-1)
-        color-mix(in srgb, var(--color-gray-500) 55%, transparent);
-      color: var(--color-gray-700);
-    }
-
+    &.surface-borderless,
     &.borderless {
+      border-color: transparent;
+    }
+
+    &:is(.dashed, .borderless) {
       background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-gray-700);
+    }
+  }
+
+  &.red {
+    background-color: var(--color-background-danger-weakest);
+    border-color: var(--color-border-danger);
+    color: var(--color-text-danger);
+
+    > .icon,
+    > .har-chip-delete {
+      color: var(--color-icon-danger);
+    }
+
+    > .har-chip-delete:hover {
+      background-color: var(--color-transparent-danger-8);
+    }
+
+    &.filled {
+      background-color: var(--color-background-danger-default);
+      border-color: var(--color-background-danger-default);
+      color: var(--color-text-on-dark);
+
+      > .icon,
+      > .har-chip-delete {
+        color: var(--color-text-on-dark);
+      }
+    }
+
+    &:is(.surface, .surface-borderless) {
+      border-color: var(--color-border-danger-weaker);
+    }
+
+    &.surface-borderless,
+    &.borderless {
+      border-color: transparent;
+    }
+
+    &:is(.dashed, .borderless) {
+      background-color: transparent;
+    }
+  }
+
+  &.blue {
+    background-color: var(--color-background-blue-weakest);
+    border-color: var(--color-border-blue);
+    color: var(--color-text-blue);
+
+    > .icon,
+    > .har-chip-delete {
+      color: var(--color-icon-blue);
+    }
+
+    > .har-chip-delete:hover {
+      background-color: var(--color-transparent-blue-8);
+    }
+
+    &.filled {
+      background-color: var(--color-background-blue-default);
+      border-color: var(--color-background-blue-default);
+      color: var(--color-text-on-dark);
+
+      > .icon,
+      > .har-chip-delete {
+        color: var(--color-text-on-dark);
+      }
+    }
+
+    &:is(.surface, .surface-borderless) {
+      border-color: var(--color-blue-300);
+    }
+
+    &.surface-borderless,
+    &.borderless {
+      border-color: transparent;
+    }
+
+    &:is(.dashed, .borderless) {
+      background-color: transparent;
+    }
+  }
+
+  &.purple {
+    background-color: var(--color-background-purple-weakest);
+    border-color: var(--color-border-purple);
+    color: var(--color-text-purple);
+
+    > .icon,
+    > .har-chip-delete {
+      color: var(--color-icon-purple);
+    }
+
+    > .har-chip-delete:hover {
+      background-color: var(--color-transparent-purple-8);
+    }
+
+    &.filled {
+      background-color: var(--color-background-purple-default);
+      border-color: var(--color-background-purple-default);
+      color: var(--color-text-on-dark);
+
+      > .icon,
+      > .har-chip-delete {
+        color: var(--color-text-on-dark);
+      }
+    }
+
+    &:is(.surface, .surface-borderless) {
+      border-color: var(--color-purple-300);
+    }
+
+    &.surface-borderless,
+    &.borderless {
+      border-color: transparent;
+    }
+
+    &:is(.dashed, .borderless) {
+      background-color: transparent;
+    }
+  }
+
+  &.pink {
+    background-color: var(--color-background-pink-weakest);
+    border-color: var(--color-border-pink);
+    color: var(--color-text-pink);
+
+    > .icon,
+    > .har-chip-delete {
+      color: var(--color-icon-pink);
+    }
+
+    > .har-chip-delete:hover {
+      background-color: var(--color-transparent-pink-8);
+    }
+
+    &.filled {
+      background-color: var(--color-background-pink-default);
+      border-color: var(--color-background-pink-default);
+      color: var(--color-text-on-dark);
+
+      > .icon,
+      > .har-chip-delete {
+        color: var(--color-text-on-dark);
+      }
+    }
+
+    &:is(.surface, .surface-borderless) {
+      border-color: var(--color-pink-300);
+    }
+
+    &.surface-borderless,
+    &.borderless {
+      border-color: transparent;
+    }
+
+    &:is(.dashed, .borderless) {
+      background-color: transparent;
+    }
+  }
+
+  &.orange {
+    background-color: var(--color-background-orange-weakest);
+    border-color: var(--color-border-orange);
+    color: var(--color-text-orange);
+
+    > .icon,
+    > .har-chip-delete {
+      color: var(--color-icon-orange);
+    }
+
+    > .har-chip-delete:hover {
+      background-color: var(--color-transparent-orange-8);
+    }
+
+    &.filled {
+      background-color: var(--color-background-orange-default);
+      border-color: var(--color-background-orange-default);
+      color: var(--color-text-on-dark);
+
+      > .icon,
+      > .har-chip-delete {
+        color: var(--color-text-on-dark);
+      }
+    }
+
+    &:is(.surface, .surface-borderless) {
+      border-color: var(--color-orange-300);
+    }
+
+    &.surface-borderless,
+    &.borderless {
+      border-color: transparent;
+    }
+
+    &:is(.dashed, .borderless) {
+      background-color: transparent;
+    }
+  }
+
+  &.yellow {
+    background-color: var(--color-background-yellow-weakest);
+    border-color: var(--color-border-yellow);
+    color: var(--color-text-yellow);
+
+    > .icon,
+    > .har-chip-delete {
+      color: var(--color-icon-yellow);
+    }
+
+    > .har-chip-delete:hover {
+      background-color: var(--color-transparent-yellow-8);
+    }
+
+    &.filled {
+      background-color: var(--color-background-yellow-default);
+      border-color: var(--color-background-yellow-default);
+      color: var(--color-text-on-dark);
+
+      > .icon,
+      > .har-chip-delete {
+        color: var(--color-text-on-dark);
+      }
+    }
+
+    &:is(.surface, .surface-borderless) {
+      border-color: var(--color-yellow-300);
+    }
+
+    &.surface-borderless,
+    &.borderless {
+      border-color: transparent;
+    }
+
+    &:is(.dashed, .borderless) {
+      background-color: transparent;
+    }
+  }
+
+  &.green {
+    background-color: var(--color-background-green-weakest);
+    border-color: var(--color-border-green);
+    color: var(--color-text-green);
+
+    > .icon,
+    > .har-chip-delete {
+      color: var(--color-icon-green);
+    }
+
+    > .har-chip-delete:hover {
+      background-color: var(--color-transparent-green-8);
+    }
+
+    &.filled {
+      background-color: var(--color-background-green-default);
+      border-color: var(--color-background-green-default);
+      color: var(--color-text-on-dark);
+
+      > .icon,
+      > .har-chip-delete {
+        color: var(--color-text-on-dark);
+      }
+    }
+
+    &:is(.surface, .surface-borderless) {
+      border-color: var(--color-green-300);
+    }
+
+    &.surface-borderless,
+    &.borderless {
+      border-color: transparent;
+    }
+
+    &:is(.dashed, .borderless) {
+      background-color: transparent;
+    }
+  }
+
+  &.teal {
+    background-color: var(--color-background-teal-weakest);
+    border-color: var(--color-border-teal);
+    color: var(--color-text-teal);
+
+    > .icon,
+    > .har-chip-delete {
+      color: var(--color-icon-teal);
+    }
+
+    > .har-chip-delete:hover {
+      background-color: var(--color-transparent-teal-8);
+    }
+
+    &.filled {
+      background-color: var(--color-background-teal-default);
+      border-color: var(--color-background-teal-default);
+      color: var(--color-text-on-dark);
+
+      > .icon,
+      > .har-chip-delete {
+        color: var(--color-text-on-dark);
+      }
+    }
+
+    &:is(.surface, .surface-borderless) {
+      border-color: var(--color-teal-300);
+    }
+
+    &.surface-borderless,
+    &.borderless {
+      border-color: transparent;
+    }
+
+    &:is(.dashed, .borderless) {
+      background-color: transparent;
+    }
+  }
+
+  &.cyan {
+    background-color: var(--color-background-cyan-weakest);
+    border-color: var(--color-border-cyan);
+    color: var(--color-text-cyan);
+
+    > .icon,
+    > .har-chip-delete {
+      color: var(--color-icon-cyan);
+    }
+
+    > .har-chip-delete:hover {
+      background-color: var(--color-transparent-cyan-8);
+    }
+
+    &.filled {
+      background-color: var(--color-background-cyan-default);
+      border-color: var(--color-background-cyan-default);
+      color: var(--color-text-on-dark);
+
+      > .icon,
+      > .har-chip-delete {
+        color: var(--color-text-on-dark);
+      }
+    }
+
+    &:is(.surface, .surface-borderless) {
+      border-color: var(--color-cyan-300);
+    }
+
+    &.surface-borderless,
+    &.borderless {
+      border-color: transparent;
+    }
+
+    &:is(.dashed, .borderless) {
+      background-color: transparent;
+    }
+  }
+
+  &.white {
+    background-color: var(--color-background-canvas);
+    border-color: var(--color-border-default);
+    color: var(--color-text-primary);
+
+    > .icon,
+    > .har-chip-delete {
+      color: var(--color-icon-primary);
+    }
+
+    > .har-chip-delete:hover {
+      background-color: var(--color-transparent-neutral-8);
+    }
+
+    &.filled {
+      background-color: var(--color-background-floating);
+      border-color: var(--color-background-floating);
+      color: var(--color-text-primary);
+
+      > .icon,
+      > .har-chip-delete {
+        color: var(--color-text-primary);
+      }
+    }
+
+    &:is(.surface, .surface-borderless) {
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless,
+    &.borderless {
+      border-color: transparent;
+    }
+
+    &:is(.dashed, .borderless) {
+      background-color: transparent;
     }
   }
 }

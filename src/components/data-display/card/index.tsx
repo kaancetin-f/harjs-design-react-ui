@@ -10,7 +10,7 @@ const Card: React.FC<IProps> = ({
   title,
   actions,
   variant = "outlined",
-  color = "gray-500",
+  color = "gray",
   status,
   border = { radius: "12" },
   image,
@@ -35,13 +35,15 @@ const Card: React.FC<IProps> = ({
   // refs
   const _className: string[] = ["har-card"];
 
-  _className.push(...Utils.GetClassName(variant, status, undefined, border, undefined, undefined, undefined));
+  _className.push(...Utils.GetClassName(variant, undefined, undefined, border, undefined, undefined, undefined));
 
   if (color) _className.push(color);
+  // Durum sınıfı, aynı adı taşıyan renk sınıfıyla (primary) çakışmasın diye önekle eklenir
+  if (status) _className.push(`status-${status}`);
   if (image) _className.push(`image-${imagePosition}`);
 
   return (
-    <div className={_className.map((c) => c).join(" ")} style={cardStyle}>
+    <div className={_className.join(" ")} style={cardStyle}>
       {image ? (
         <div className="image" style={imageBoxStyle}>
           <img src={image.src} alt={image.alt ?? ""} style={{ objectFit: image.fit ?? "cover" }} loading="lazy" />

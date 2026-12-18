@@ -410,7 +410,7 @@ function TBody<T extends object>({ data, columns, refs, methods, states, config 
                     if (element) refs._checkboxItems.current[index] = element;
                   }}
                   variant="filled"
-                  color="green"
+                  color="primary"
                   checked={refs._selectionItems.current.some(
                     (sItem) => methods.trackBy?.(sItem) === methods.trackBy?.(item),
                   )}

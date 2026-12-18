@@ -62,7 +62,7 @@
           > th {
             &.sticky-left,
             &.sticky-right {
-              background-color: var(--color-background-subtle);
+              background-color: var(--color-background-surface);
             }
 
             &.sticky-left {
@@ -71,7 +71,7 @@
 
               &.active-sticky {
                 box-shadow: inset calc(var(--stroke-1) * -1) 0 0 0
-                  var(--color-gray-200);
+                  var(--color-border-subtle);
               }
             }
 
@@ -80,7 +80,7 @@
               right: 0;
 
               &.active-sticky {
-                box-shadow: inset var(--stroke-1) 0 0 0 var(--color-gray-200);
+                box-shadow: inset var(--stroke-1) 0 0 0 var(--color-border-subtle);
               }
             }
 
@@ -107,7 +107,7 @@
           > td {
             &.sticky-left,
             &.sticky-right {
-              background-color: var(--color-background-floating);
+              background-color: var(--color-background-canvas);
             }
 
             &.sticky-left {
@@ -116,7 +116,7 @@
 
               &.active-sticky {
                 box-shadow: inset calc(var(--stroke-1) * -1) 0 0 0
-                  var(--color-gray-200);
+                  var(--color-border-subtle);
               }
             }
 
@@ -125,7 +125,7 @@
               right: 0;
 
               &.active-sticky {
-                box-shadow: inset var(--stroke-1) 0 0 0 var(--color-gray-200);
+                box-shadow: inset var(--stroke-1) 0 0 0 var(--color-border-subtle);
               }
             }
           }

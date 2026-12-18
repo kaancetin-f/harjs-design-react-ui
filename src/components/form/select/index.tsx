@@ -373,8 +373,8 @@ const Select: React.FC<Props> = (props) => {
                   : value.map((_value, index) => (
                       <Chip
                         key={index}
-                        variant={status?.selected?.variant || "filled"}
-                        color={status?.selected?.color || status?.color}
+                        variant={status?.selected?.variant || "outlined"}
+                        color={status?.selected?.color || "primary"}
                         text={_value.text}
                         size={status?.selected?.size || size}
                         border={{ radius: "full" }}
