@@ -14,7 +14,8 @@ Short version:
 - Folder: `src/components/<category>/<component>/` with `index.tsx`, `IProps.ts` or `Props.ts`, `helpers.ts`, `helpers.test.ts`; CSS in `src/assets/css/components/<category>/<component>/styles.css`.
 - `index.tsx` order: `"use client"` → React → `IProps` → CSS → other imports → file-level constants → `const X: React.FC<IProps>` → `X.displayName` → `export default`.
 - Body section comments, always in this order: `// refs` → `// states` → `// hooks` → `// variables` → `// methods` → `// useEffects`.
-- Internal refs/variables use the `_` prefix; root CSS class is `har-<component>`; className built as an array with `Utils.GetClassName(...)` and the user `className` last.
+- `useRef` values and className arrays use the `_` prefix (states, derived values and methods do not); root CSS class is `har-<component>`; the className array lives under `// refs`, built with `Utils.GetClassName(...)` with the user `className` last.
+- Generated CSS (`color.css`, `radius.css`, `size.css`) is never edited by hand: change `templates/*.template.css` and run `node css.cjs` in that folder.
 - Prop file: `IProps.ts` with `interface IProps extends ...` when the contract is pure interface inheritance; `Props.ts` with `type Props = {...} & ...` when it needs intersection/union (single/multiple discriminated union, `Omit<OtherProps>` composition).
 - Shared prop types come from `IGlobalProps.ts`; component-specific settings go under `config`; no `any`.
-- Docs: `docs/content/docs/components/<category>/<name>.mdx` (Import → Usage → Examples) + one demo file per example in `docs/components/demos/<category>/<name>/`.
+- Docs: `docs/content/docs/components/<category>/<name>.mdx` (Import → Usage → Examples → Props) + one demo file per example in `docs/components/demos/<category>/<name>/`, registered in `docs/lib/ui.ts`, `docs/lib/navigation.ts` and `docs/components/mdx.tsx`.

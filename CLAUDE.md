@@ -27,8 +27,9 @@ src/components/<kategori>/<bileşen>/
   helpers.test.ts    # node:test ile helper testleri
   <Alt>.tsx / <alt>/ # alt parçalar (Group, Item, Header ...)
 src/assets/css/components/<kategori>/<bileşen>/
-  styles.css         # bileşenin ana CSS'i
-  statuses.css, ...  # varyant/status kuralları, styles.css içinden @import
+  styles.css         # bileşenin ana CSS'i, parça dosyalarını @import eder
+  color.css, radius.css, size.css, icon.css ...  # parça dosyaları
+  templates/*.template.css + css.cjs             # renk/radius/size CSS'ini üreten şablonlar
 src/libs/core/application/locales/<bileşen>/
   I<Bileşen>Locale.ts, tr.ts, en.ts   # metin içeren bileşenler için
 ```
@@ -38,6 +39,10 @@ src/libs/core/application/locales/<bileşen>/
 - Kullanıcıya görünen sabit metin koda gömülmez. `@harjs/translation` + `locales/<bileşen>/{tr,en}.ts` kullanılır.
 
 ## 2. `index.tsx` iskeleti
+
+- Hook, state, effect ya da tarayıcı API'si kullanan her dosya `"use client";` ile başlar. Yalnızca prop alıp render eden saf alt parçalarda (çoğu `memo` ile sarılı) bu satır yazılmaz.
+- Bileşen tipi `React.FC<IProps>` olur. DOM ref'i dışarı açılacaksa `forwardRef<HTMLElement, IProps>` kullanılır (Input, Table). Sık render edilen saf alt parçalar `memo` ile sarılır.
+- Varsayılan değerler `defaultProps` ile değil destructuring içinde verilir.
 
 Sıra değişmez:
 
@@ -87,27 +92,28 @@ export default Xyz;
 
 ### Bölüm başlıkları (zorunlu ve bu sırayla)
 
-Bileşen gövdesi şu yorum başlıklarıyla bölünür. Boş kalan bölümün başlığı yazılmaz, ama **sıra asla değişmez**:
+Bileşen gövdesi şu yorum başlıklarıyla bölünür. Boş kalan bölümün başlığı yazılmaz:
 
 | Başlık | İçerik |
 | --- | --- |
-| `// refs` | `useRef` değerleri (`_input`, `_panel`, `_onChange`) |
+| `// refs` | `useRef` değerleri (`_input`, `_panel`, `_onChange`) **ve className dizisi** (`_alertClassName`) |
 | `// states` | `useState` / `useReducer` |
-| `// hooks` | `useTranslation`, `useMemo`, `useId`, `useCallback`, özel hook'lar |
-| `// variables` | Türetilmiş değerler, className dizisi, render'a hazır düğümler |
-| `// methods` | Olay işleyicileri ve iç fonksiyonlar (`handleClick`, `open`, `close`) |
+| `// hooks` | `useTranslation`, `useMemo`, `useId`, `useContext`, özel hook'lar |
+| `// variables` | Türetilmiş değerler, render'a hazır düğümler |
+| `// methods` | Olay işleyicileri ve iç fonksiyonlar (`handleClick`), `useCallback` ile sarılanlar dahil |
 | `// useEffects` | Tüm `useEffect` / `useLayoutEffect` blokları |
 
-- Return'den hemen önce, effect'lere bağlı son bir hesaplama gerekiyorsa ikinci bir `// variables` bloğu eklenebilir.
-- className dizisi `// refs` altına değil `// variables` altına yazılır.
-- Her `useEffect` üstünde ne zaman çalıştığını anlatan tek satır Türkçe açıklama bulunur:
-  `// value değiştiğinde input metnini güncelle`
-- Açıklamalar Türkçe ve kısadır. Ne yapıldığını değil, **neden** yapıldığını yazar.
+- Kanonik sıra `refs → states → hooks → variables → methods → useEffects` şeklindedir.
+- className dizisi bir türetilmiş değere ihtiyaç duyuyorsa (`iconPosition`, `bar` gibi) `// variables` bloğu `// refs`ten önce yazılabilir.
+- Return'den hemen önce, effect'lere ya da metotlara bağlı son bir hesaplama gerekiyorsa ikinci bir `// variables` bloğu eklenebilir.
+- Büyük bileşenlerde bir bölüm alt gruplara ayrılabilir: `// states -> Columns`, `// states -> Filters`, `// refs -> Latest`.
+- Açık olmayan effect'lerin üstüne ne zaman ve neden çalıştığını anlatan tek satırlık bir açıklama yazılır: `// value değiştiğinde input metnini güncelle`.
+- Açıklamalar tercihen Türkçe ve kısa yazılır. Ne yapıldığını değil, **neden** yapıldığını anlatır.
 
 ## 3. İsimlendirme
 
 - Bileşen: PascalCase (`DatePicker`). Klasör: kebab-case (`date-picker`).
-- Bileşen içindeki ref'ler ve iç (dışa açılmayan) değişkenler `_` önekiyle yazılır: `_harIframe`, `_alertClassName`.
+- `useRef` değerleri ve className dizileri `_` önekiyle yazılır: `_harIframe`, `_onChange`, `_alertClassName`. State'ler, türetilmiş değerler ve metotlar önek almaz: `const [open, setOpen]`, `iconPosition`, `handleClick`.
 - Olay işleyicileri `handle*`, dışarıdan gelen callback prop'ları `on*` biçimindedir.
 - Kök CSS sınıfı `har-<bileşen>` olur. Alt elemanlar sade sınıf adları alır (`.body`, `.icon`) ve kök altında nesting ile yazılır.
 - Helper fonksiyonları camelCase, sabitler UPPER_SNAKE_CASE olur.
@@ -115,7 +121,7 @@ Bileşen gövdesi şu yorum başlıklarıyla bölünür. Boş kalan bölümün b
 ## 4. className üretimi
 
 ```tsx
-// variables
+// refs
 const _xyzClassName: string[] = [
   "har-xyz",
   ...Utils.GetClassName(variant, status, color, border, size, icon, className),
@@ -123,7 +129,9 @@ const _xyzClassName: string[] = [
 if (bar) _xyzClassName.push("has-bar", `has-bar-${bar.side}`);
 ```
 
-- `.filter(Boolean)` gerekiyorsa dizide uygulanır. `.map((c) => c)` yazılmaz, doğrudan `.join(" ")` kullanılır.
+- Koşullu sınıflar `push` ile ya da dizide `cond ? "x" : undefined` + `.filter(Boolean)` ile eklenir.
+- Render'da `className={_xyzClassName.join(" ")}` yazılır. Eski koddaki `.map((c) => c)` etkisizdir, yeni kodda yazılmaz.
+- Alt elemanların sınıfları da aynı şekilde `_<ad>ClassName` dizisiyle kurulur.
 - Kullanıcının `className` değeri her zaman en sonda birleşir. `{...attributes}` JSX'te `className` ve `style`'dan **önce** yayılır.
 
 ## 5. Prop tipleri (`IProps.ts` / `Props.ts`)
@@ -190,7 +198,7 @@ export default Props;
 - **Listeler:** Sıralanabilen ya da değişebilen listelerde `key={index}` kullanılmaz. Kararlı bir id kullanılır.
 - **HTML enjeksiyonu:** `dangerouslySetInnerHTML` / `innerHTML` yalnızca escape edilmiş ya da sanitize edilmiş içerikle kullanılır.
 - **eslint-disable** ile bağımlılık dizisi susturulursa satır üstüne nedeni yazılır.
-- **Compound bileşenler:** Base bileşen ayrı dosyada (`Button.tsx`) yazılır, `index.tsx` alt parçaları statik bağlar:
+- **Compound bileşenler:** Base bileşen ya ayrı dosyada (`Button.tsx`, `Checkbox.tsx`, `Radio.tsx`) ya da aynı `index.tsx` içinde `XBase` adıyla (`BadgeBase`, `BaseInput`) yazılır. `index.tsx` alt parçaları statik bağlar:
 
 ```tsx
 type ButtonComponent = typeof ButtonBase & { Group: typeof ButtonGroup };
@@ -201,9 +209,10 @@ export default Button;
 
 ## 7. CSS
 
-- Dosya `src/assets/css/components/<kategori>/<bileşen>/styles.css` altında durur ve native CSS nesting kullanılır.
-- Sabit değer yazılmaz, token kullanılır: `var(--space-12)`, `var(--radius-8)`, `var(--stroke-1)`, `var(--gray-800)`.
-- Varyant ve status kuralları ayrı dosyaya (`statuses.css`, `variants.css`) yazılıp `@import url("./statuses.css");` ile çekilir.
+- Ana dosya `src/assets/css/components/<kategori>/<bileşen>/styles.css` olur. Kurallar kök sınıf (`.har-xyz`) altında native CSS nesting (`&.blue`, `> .body`) ile yazılır.
+- Boşluk, köşe, çizgi ve renk için token kullanılır: `var(--space-12)`, `var(--radius-8)`, `var(--stroke-1)`, `var(--gray-800)`, `var(--blue-500)`. Token'lar `src/assets/css/core/` altında tanımlıdır. Token karşılığı olmayan ölçüler (`1.75rem` yükseklik gibi) doğrudan yazılabilir.
+- Konuya göre ayrılan parça dosyaları (`color.css`, `radius.css`, `size.css`, `icon.css`, `statuses.css` ...) `styles.css` en üstünde `@import url("./color.css");` biçiminde çekilir.
+- **Üretilen CSS elle düzenlenmez.** Renk, radius ve size varyantları birçok bileşende `templates/*.template.css` şablonlarından (`__COLOR__`, `__RADIUS__`, `__SIZE__` yer tutucuları) `css.cjs` ile üretilir. Değişiklik şablona yapılır, ardından o klasörde `node css.cjs` çalıştırılır.
 - Bileşen içi tema değişkenleri `--_<ad>` biçiminde tanımlanır (`--_alert-fg`).
 
 ## 8. Public API
@@ -230,6 +239,9 @@ Her yeni bileşen için iki parça yazılır:
    ## Usage          (varsayılanlar + <Example><XyzBasic /></Example>)
    ## Examples
    ### <Özellik>     (bir cümle açıklama + <Example>)
+   ## Accessibility  (isteğe bağlı)
+   ## Best practices (isteğe bağlı)
+   ## Props          (| Prop | Type | Default | tablosu; iç içe alanlar `config.bar` biçiminde)
    ```
 
 2. Her örnek için ayrı bir demo dosyası `docs/components/demos/<kategori>/<ad>/<örnek>.tsx`:
@@ -240,14 +252,19 @@ Her yeni bileşen için iki parça yazılır:
    export function XyzBasic() { return <Xyz ... />; }
    ```
 
+3. Kayıtlar:
+   - `docs/lib/ui.ts`: `export { default as Xyz } from "../../src/components/<kategori>/<ad>";`
+   - `docs/lib/navigation.ts`: `{ title: "Xyz", slug: "<kategori>/<ad>" }`
+   - `docs/components/mdx.tsx`: her demo fonksiyonu import edilip MDX bileşenleri listesine eklenir.
+
 ## 10. Yeni bileşen kontrol listesi
 
 - [ ] Benzer en az 2 bileşen incelendi (overlay / controlled / compound / form)
 - [ ] Klasör yapısı ve kalıtıma uygun `IProps.ts` / `Props.ts` hazır
 - [ ] `index.tsx` iskeleti ve bölüm başlık sırası doğru
-- [ ] CSS token ve nesting ile yazıldı, `index.tsx` içinde import edildi
+- [ ] CSS token ve nesting ile yazıldı, `index.tsx` içinde import edildi (üretilen CSS şablondan üretildi)
 - [ ] Metinler locale dosyalarında (tr + en)
 - [ ] Saf mantık `helpers.ts` içinde ve `helpers.test.ts` ile test edildi
 - [ ] `src/index.ts` export'u eklendi
-- [ ] Docs sayfası ve demo dosyaları yazıldı
+- [ ] Docs sayfası (Props tablosu dahil), demo dosyaları ve docs kayıtları (`ui.ts`, `navigation.ts`, `mdx.tsx`) yazıldı
 - [ ] `npx tsc --noEmit` ve birim testleri geçti
