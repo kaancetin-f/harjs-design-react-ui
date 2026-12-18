@@ -11,7 +11,7 @@
   > .har-select {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: var(--space-4);
     position: relative;
     width: 100%;
 
@@ -27,25 +27,25 @@
         display: flex;
         flex-wrap: nowrap;
         align-items: center;
-        gap: 0.35rem;
+        gap: var(--space-6);
         width: 100%;
         min-height: var(--input-height);
-        padding: 0.2rem 0.5rem;
+        padding: var(--space-4) var(--space-8);
 
         > .items {
           display: flex;
           flex-direction: row;
           flex-wrap: wrap;
           align-items: center;
-          gap: 0.25rem;
+          gap: var(--space-4);
           flex: 1;
           min-width: 0;
 
           > .selection-count {
             overflow: hidden;
-            color: var(--gray-700);
-            font-weight: 400;
-            line-height: 1.2;
+            color: var(--color-text-secondary);
+            font-weight: var(--font-weight-default);
+            line-height: var(--line-height-tight);
             white-space: nowrap;
             text-overflow: ellipsis;
           }
@@ -57,8 +57,8 @@
           align-items: center;
           justify-content: center;
           align-self: center;
-          width: 1.5rem;
-          height: 1.5rem;
+          width: var(--space-24);
+          height: var(--space-24);
           margin-left: auto;
           line-height: 0;
           pointer-events: none;
@@ -67,12 +67,12 @@
         > ul {
           display: flex;
           flex-direction: row;
-          gap: 0.5rem;
+          gap: var(--space-8);
 
           > li {
-            background-color: var(--gray-100);
-            padding: 0 0.5rem;
-            border: solid 1px var(--gray-200);
+            background-color: var(--color-background-subtle);
+            padding: 0 var(--space-8);
+            border: solid var(--stroke-1) var(--color-border-subtle);
             border-radius: var(--radius-4);
           }
         }
@@ -83,27 +83,27 @@
           position: absolute;
           top: 50%;
           transform: translateY(-50%);
-          left: 0.55rem;
-          color: var(--gray-400);
-          font-size: 0.85rem;
-          font-weight: 300;
-          font-family: var(--system);
+          left: var(--space-8);
+          color: var(--color-text-disabled);
+          font-size: var(--font-size-14);
+          font-weight: var(--font-weight-subtle);
+          font-family: var(--font-family-interface);
           z-index: 1;
           transition:
-            top 250ms ease-in-out,
-            transform 250ms ease-in-out;
+            top var(--motion-duration-base) ease-in-out,
+            transform var(--motion-duration-base) ease-in-out;
 
           &.visible {
             visibility: visible;
             opacity: 1;
             top: 0;
             transform: translateY(-50%);
-            left: 0.55rem;
-            padding: 0 0.5rem;
-            color: var(--gray-500);
-            font-size: 0.75rem;
-            line-height: 1;
-            letter-spacing: 1px;
+            left: var(--space-8);
+            padding: 0 var(--space-8);
+            color: var(--color-text-tertiary);
+            font-size: var(--font-size-12);
+            line-height: var(--line-height-none);
+            letter-spacing: var(--letter-spacing-widest);
           }
         }
       }
@@ -141,12 +141,12 @@
         position: absolute;
         top: calc(var(--input-height) / 2);
         transform: translateY(-50%);
-        right: 0.5rem;
-        width: 0.75rem;
-        height: 0.75rem;
+        right: var(--space-8);
+        width: var(--space-12);
+        height: var(--space-12);
         cursor: pointer;
         transform-origin: center;
-        transition: transform 250ms ease-in-out;
+        transition: transform var(--motion-duration-base) ease-in-out;
 
         &.opened {
           transform: translateY(-50%) scaleY(-1);
@@ -179,13 +179,13 @@
         position: absolute;
         top: calc(var(--input-height) / 2);
         transform: translateY(-50%);
-        right: 2rem;
-        backdrop-filter: blur(5px);
-        width: 1rem;
-        height: 1rem;
+        right: var(--space-32);
+        backdrop-filter: blur(var(--space-4));
+        width: var(--space-16);
+        height: var(--space-16);
         border-radius: var(--radius-full);
         text-align: center;
-        line-height: 0.7rem;
+        line-height: var(--line-height-12);
         cursor: pointer;
 
         &.opened {
@@ -200,8 +200,8 @@
 
         &::before {
           content: "x";
-          color: var(--red-500);
-          font-size: 0.75rem;
+          color: var(--color-red-500);
+          font-size: var(--font-size-12);
         }
       }
     }

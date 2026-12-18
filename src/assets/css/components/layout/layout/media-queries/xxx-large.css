@@ -3,7 +3,7 @@
   .har-layout {
     > .har-content {
       > .har-section:not(.full-width) {
-        max-width: 1320px;
+        max-width: var(--size-1320);
       }
     }
   }

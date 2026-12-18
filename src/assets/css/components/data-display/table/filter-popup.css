@@ -2,26 +2,29 @@
   position: fixed;
   display: flex;
   flex-direction: column;
-  background-color: var(--gray-50);
-  color: var(--gray-800);
+  background-color: var(--color-background-neutral-weakest);
+  color: var(--color-text-primary);
   width: fit-content;
-  min-width: 16.5rem;
-  max-width: 22rem;
-  max-height: 18rem;
-  border: 1px solid var(--gray-200);
+  min-width: var(--size-264);
+  max-width: var(--size-352);
+  max-height: var(--size-288);
+  border: var(--stroke-1) solid var(--color-border-subtle);
   border-radius: var(--radius-8);
-  box-shadow: 0 4px 8px color-mix(in srgb, var(--black-alpha-100) 10%, transparent),
-    0 12px 24px -3px color-mix(in srgb, var(--black-alpha-100) 20%, transparent);
+  box-shadow:
+    0 var(--stroke-4) var(--space-8)
+      color-mix(in srgb, var(--black-alpha-100) 10%, transparent),
+    0 var(--space-12) var(--space-24) calc(var(--stroke-3) * -1)
+      color-mix(in srgb, var(--black-alpha-100) 20%, transparent);
   overflow: hidden;
-  z-index: 1050;
-  animation: har-table-popup 160ms ease;
+  z-index: var(--z-index-overlay);
+  animation: har-table-popup var(--motion-duration-quick) ease;
 
   > .content {
     display: flex;
     flex-direction: column;
     flex: 1 1 auto;
     min-height: 0;
-    max-height: 18rem;
+    max-height: var(--size-288);
     padding: var(--space-12);
     overflow: hidden;
 

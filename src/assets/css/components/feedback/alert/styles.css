@@ -9,12 +9,12 @@
   border: solid var(--stroke-1) transparent;
   border-radius: var(--radius-8);
   background: transparent;
-  color: var(--_alert-fg, var(--gray-800));
-  font-family: var(--system);
-  font-size: 0.875rem;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.5;
+  color: var(--_alert-fg, var(--color-text-primary));
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-default);
+  letter-spacing: var(--letter-spacing-snug);
+  line-height: var(--line-height-normal);
   text-wrap: pretty;
 
   > .body {
@@ -30,7 +30,7 @@
       padding: 0.05em 0.4em;
       border-radius: var(--radius-4);
       background: color-mix(in srgb, currentColor 14%, transparent);
-      font-weight: 600;
+      font-weight: var(--font-weight-strong);
     }
 
     ul {
@@ -43,23 +43,24 @@
 
       > li.message {
         position: relative;
-        padding-left: 1.125rem;
+        padding-left: var(--space-16);
 
         &::before {
           position: absolute;
           top: 0.5em;
           left: 0;
           content: "";
-          width: 5px;
-          height: 5px;
+          width: var(--space-4);
+          height: var(--space-4);
           border-radius: var(--radius-full);
           background: currentColor;
-          box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 16%, transparent);
+          box-shadow: 0 0 0 var(--stroke-3)
+            color-mix(in srgb, currentColor 16%, transparent);
         }
 
         &.nested::before {
-          width: 4px;
-          height: 4px;
+          width: var(--space-4);
+          height: var(--space-4);
           box-shadow: none;
           opacity: 0.7;
         }
@@ -69,9 +70,10 @@
         display: flex;
         flex-direction: column;
         gap: var(--space-8);
-        margin-left: 2px;
+        margin-left: var(--space-2);
         padding-left: var(--space-12);
-        border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+        border-left: var(--stroke-1) solid
+          color-mix(in srgb, currentColor 22%, transparent);
 
         > ul {
           gap: var(--space-6);
@@ -85,9 +87,9 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    margin-top: 1px;
+    width: var(--space-28);
+    height: var(--space-28);
+    margin-top: var(--stroke-1);
     border-radius: var(--radius-6);
     background: color-mix(in srgb, currentColor 14%, transparent);
     line-height: 0;

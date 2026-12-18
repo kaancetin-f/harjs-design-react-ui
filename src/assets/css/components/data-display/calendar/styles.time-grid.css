@@ -1,15 +1,15 @@
 .har-calendar {
   > .har-calendar-time-grid {
     --calendar-columns: 7;
-    --calendar-gutter: 3.5rem;
+    --calendar-gutter: var(--space-56);
     display: flex;
     flex-direction: column;
     min-width: 0;
     min-height: 0;
     flex: 1 1 auto;
     overflow: hidden;
-    background-color: var(--white-500);
-    border: 1px solid var(--gray-200);
+    background-color: var(--color-background-floating);
+    border: var(--stroke-1) solid var(--color-border-subtle);
     border-radius: var(--radius-8);
 
     > .head,
@@ -22,8 +22,8 @@
     > .head {
       flex-shrink: 0;
       z-index: 2;
-      background-color: var(--white-500);
-      border-bottom: 1px solid var(--gray-200);
+      background-color: var(--color-background-floating);
+      border-bottom: var(--stroke-1) solid var(--color-border-subtle);
 
       > .gutter {
         min-width: 0;
@@ -33,7 +33,7 @@
         display: grid;
         grid-template-columns: repeat(var(--calendar-columns), minmax(0, 1fr));
         min-width: 0;
-        border-left: 1px solid var(--gray-200);
+        border-left: var(--stroke-1) solid var(--color-border-subtle);
 
         > .item {
           display: flex;
@@ -43,18 +43,18 @@
           gap: var(--space-4);
           min-width: 0;
           padding: var(--space-10) 0;
-          border-left: 1px solid var(--gray-100);
+          border-left: var(--stroke-1) solid var(--color-border-subtle);
 
           &:first-child {
             border-left: 0;
           }
 
           > .day-name {
-            color: var(--gray-400);
-            font-size: 0.6875rem;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            line-height: 1;
+            color: var(--color-text-disabled);
+            font-size: var(--font-size-12);
+            font-weight: var(--font-weight-strong);
+            letter-spacing: var(--letter-spacing-wider);
+            line-height: var(--line-height-none);
             padding-left: 0.06em;
           }
 
@@ -62,23 +62,23 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 1.75rem;
-            height: 1.75rem;
-            color: var(--gray-800);
-            font-size: 0.9375rem;
-            font-weight: 600;
+            width: var(--space-28);
+            height: var(--space-28);
+            color: var(--color-text-primary);
+            font-size: var(--font-size-16);
+            font-weight: var(--font-weight-strong);
             font-variant-numeric: tabular-nums;
-            line-height: 1;
+            line-height: var(--line-height-none);
             border-radius: var(--radius-full);
           }
 
           &.is-today {
             > .day-name {
-              color: var(--blue-600);
+              color: var(--color-blue-600);
             }
 
             > .date {
-              background-color: var(--blue-500);
+              background-color: var(--color-blue-500);
               color: var(--white-alpha-100);
             }
           }
@@ -106,11 +106,11 @@
             top: 0;
             right: var(--space-8);
             padding: 0 var(--space-2);
-            background-color: var(--white-500);
-            color: var(--gray-400);
-            font-size: 0.6875rem;
+            background-color: var(--color-background-floating);
+            color: var(--color-text-disabled);
+            font-size: var(--font-size-12);
             font-variant-numeric: tabular-nums;
-            line-height: 1;
+            line-height: var(--line-height-none);
             white-space: nowrap;
             transform: translateY(-50%);
           }
@@ -125,7 +125,7 @@
         position: relative;
         min-width: 0;
         height: calc(24 * var(--space-60));
-        border-left: 1px solid var(--gray-200);
+        border-left: var(--stroke-1) solid var(--color-border-subtle);
 
         > .lines {
           display: flex;
@@ -134,14 +134,17 @@
 
           > .row {
             display: grid;
-            grid-template-columns: repeat(var(--calendar-columns), minmax(0, 1fr));
+            grid-template-columns: repeat(
+              var(--calendar-columns),
+              minmax(0, 1fr)
+            );
             flex: 0 0 var(--space-60);
             height: var(--space-60);
 
             > .cell {
               min-width: 0;
-              border-top: 1px solid var(--gray-100);
-              border-left: 1px solid var(--gray-100);
+              border-top: var(--stroke-1) solid var(--color-border-subtle);
+              border-left: var(--stroke-1) solid var(--color-border-subtle);
 
               &:first-child {
                 border-left: 0;
@@ -162,8 +165,8 @@
 
           > .now-line {
             position: absolute;
-            height: 2px;
-            background-color: var(--red-500);
+            height: var(--space-2);
+            background-color: var(--color-red-500);
             pointer-events: none;
             z-index: 12;
 
@@ -172,10 +175,10 @@
               position: absolute;
               top: 50%;
               left: 0;
-              width: 8px;
-              height: 8px;
+              width: var(--space-8);
+              height: var(--space-8);
               border-radius: var(--radius-full);
-              background-color: var(--red-500);
+              background-color: var(--color-red-500);
               transform: translate(-50%, -50%);
             }
           }
@@ -184,12 +187,12 @@
             position: absolute;
             box-sizing: border-box;
             padding: var(--space-4) var(--space-8);
-            border-left: 3px solid;
+            border-left: var(--stroke-3) solid;
             border-radius: var(--radius-4);
             color: var(--white-alpha-100);
-            font-size: 0.75rem;
-            font-weight: 500;
-            line-height: 1.3;
+            font-size: var(--font-size-12);
+            font-weight: var(--font-weight-medium);
+            line-height: var(--line-height-tight);
             overflow: hidden;
             cursor: pointer;
             pointer-events: auto;

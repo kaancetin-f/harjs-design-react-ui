@@ -68,7 +68,7 @@ const List = ({
 
               {message && (
                 <div className="error">
-                  <WarningDiamondIcon fill="var(--red-500)" size={14} />
+                  <WarningDiamondIcon fill="var(--color-red-500)" size={14} />
                   <span>{message}</span>
                 </div>
               )}

@@ -9,12 +9,12 @@
       width: 100%;
 
       > .har-header {
-        padding: 0 2.5rem;
+        padding: 0 var(--space-40);
       }
 
       > .har-section:not(.full-width) {
         max-width: none;
-        padding: 2.5rem;
+        padding: var(--space-40);
       }
     }
   }

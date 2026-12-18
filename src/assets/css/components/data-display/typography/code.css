@@ -17,9 +17,9 @@
   border-radius: var(--radius-8);
   background: var(--har-code-bg);
   color: var(--har-code-ink);
-  font-family: var(--jetBrainsMonoRegular), var(--system);
-  font-size: 0.8125rem;
-  line-height: 1.7;
+  font-family: var(--font-family-code);
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-normal);
   tab-size: 2;
 
   > code {

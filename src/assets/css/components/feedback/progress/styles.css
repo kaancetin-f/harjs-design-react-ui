@@ -6,9 +6,9 @@
 
 .har-progress {
   --har-progress-value: 0;
-  --har-progress-color: var(--blue-500);
-  --har-progress-track: var(--blue-100);
-  --har-progress-highlight: var(--blue-300);
+  --har-progress-color: var(--color-blue-500);
+  --har-progress-track: var(--color-blue-100);
+  --har-progress-highlight: var(--color-blue-300);
   --har-progress-height: var(--space-8);
 
   box-sizing: border-box;
@@ -49,69 +49,69 @@
   }
 
   &.blue {
-    --har-progress-color: var(--blue-500);
-    --har-progress-track: var(--blue-100);
-    --har-progress-highlight: var(--blue-300);
+    --har-progress-color: var(--color-blue-500);
+    --har-progress-track: var(--color-blue-100);
+    --har-progress-highlight: var(--color-blue-300);
   }
 
   &.purple {
-    --har-progress-color: var(--purple-500);
-    --har-progress-track: var(--purple-100);
-    --har-progress-highlight: var(--purple-300);
+    --har-progress-color: var(--color-purple-500);
+    --har-progress-track: var(--color-purple-100);
+    --har-progress-highlight: var(--color-purple-300);
   }
 
   &.pink {
-    --har-progress-color: var(--pink-500);
-    --har-progress-track: var(--pink-100);
-    --har-progress-highlight: var(--pink-300);
+    --har-progress-color: var(--color-pink-500);
+    --har-progress-track: var(--color-pink-100);
+    --har-progress-highlight: var(--color-pink-300);
   }
 
   &.red {
-    --har-progress-color: var(--red-500);
-    --har-progress-track: var(--red-100);
-    --har-progress-highlight: var(--red-300);
+    --har-progress-color: var(--color-red-500);
+    --har-progress-track: var(--color-red-100);
+    --har-progress-highlight: var(--color-red-300);
   }
 
   &.orange {
-    --har-progress-color: var(--orange-500);
-    --har-progress-track: var(--orange-100);
-    --har-progress-highlight: var(--orange-300);
+    --har-progress-color: var(--color-orange-500);
+    --har-progress-track: var(--color-orange-100);
+    --har-progress-highlight: var(--color-orange-300);
   }
 
   &.yellow {
-    --har-progress-color: var(--yellow-500);
-    --har-progress-track: var(--yellow-100);
-    --har-progress-highlight: var(--yellow-300);
+    --har-progress-color: var(--color-yellow-500);
+    --har-progress-track: var(--color-yellow-100);
+    --har-progress-highlight: var(--color-yellow-300);
   }
 
   &.green {
-    --har-progress-color: var(--green-500);
-    --har-progress-track: var(--green-100);
-    --har-progress-highlight: var(--green-300);
+    --har-progress-color: var(--color-green-500);
+    --har-progress-track: var(--color-green-100);
+    --har-progress-highlight: var(--color-green-300);
   }
 
   &.teal {
-    --har-progress-color: var(--teal-500);
-    --har-progress-track: var(--teal-100);
-    --har-progress-highlight: var(--teal-300);
+    --har-progress-color: var(--color-teal-500);
+    --har-progress-track: var(--color-teal-100);
+    --har-progress-highlight: var(--color-teal-300);
   }
 
   &.cyan {
-    --har-progress-color: var(--cyan-500);
-    --har-progress-track: var(--cyan-100);
-    --har-progress-highlight: var(--cyan-300);
+    --har-progress-color: var(--color-cyan-500);
+    --har-progress-track: var(--color-cyan-100);
+    --har-progress-highlight: var(--color-cyan-300);
   }
 
   &.gray {
-    --har-progress-color: var(--gray-500);
-    --har-progress-track: var(--gray-100);
-    --har-progress-highlight: var(--gray-300);
+    --har-progress-color: var(--color-gray-500);
+    --har-progress-track: var(--color-gray-100);
+    --har-progress-highlight: var(--color-gray-300);
   }
 
   &.white {
-    --har-progress-color: var(--white-600);
-    --har-progress-track: var(--gray-100);
-    --har-progress-highlight: var(--gray-400);
+    --har-progress-color: var(--color-background-surface);
+    --har-progress-track: var(--color-gray-100);
+    --har-progress-highlight: var(--color-gray-400);
   }
 
   > .bar {
@@ -141,7 +141,8 @@
     overflow: visible;
     border-radius: var(--radius-full);
     background-color: var(--har-progress-color);
-    transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: width var(--motion-duration-slower)
+      var(--motion-ease-emphasized);
 
     > .shine {
       position: absolute;
@@ -175,18 +176,18 @@
       border-radius: var(--radius-full);
       background-color: var(--har-progress-color);
       color: var(--white-alpha-100);
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: var(--font-size-12);
+      font-weight: var(--font-weight-strong);
       line-height: var(--space-16);
-      letter-spacing: 0.01em;
+      letter-spacing: var(--letter-spacing-normal);
       white-space: nowrap;
       opacity: 0;
-      transform: translateY(4px);
+      transform: translateY(var(--space-4));
       pointer-events: none;
       z-index: 1;
       transition:
-        opacity 180ms ease,
-        transform 180ms ease;
+        opacity var(--motion-duration-quick) ease,
+        transform var(--motion-duration-quick) ease;
 
       &::before {
         content: "";
@@ -307,7 +308,8 @@
         stroke: var(--har-progress-color);
         stroke-dasharray: 100;
         stroke-dashoffset: calc(100 - var(--har-progress-value));
-        transition: stroke-dashoffset 420ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition: stroke-dashoffset var(--motion-duration-slower)
+          var(--motion-ease-emphasized);
       }
 
       > .shine {
@@ -318,7 +320,8 @@
           var(--har-progress-sheen) *
             (min(18, var(--har-progress-value)) - var(--har-progress-value))
         );
-        animation: har-progress-circle-sheen-move 2.6s linear infinite,
+        animation:
+          har-progress-circle-sheen-move 2.6s linear infinite,
           har-progress-circle-sheen-fade 2.6s linear infinite;
       }
     }
@@ -335,28 +338,28 @@
       border-radius: 0;
       background-color: transparent;
       color: var(--har-progress-color);
-      font-size: 0.75rem;
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: 0.01em;
+      font-size: var(--font-size-12);
+      font-weight: var(--font-weight-strong);
+      line-height: var(--line-height-none);
+      letter-spacing: var(--letter-spacing-normal);
       white-space: nowrap;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 180ms ease;
+      transition: opacity var(--motion-duration-quick) ease;
     }
 
     &.size-xs > .percent,
     &.size-sm > .percent {
-      font-size: 0.625rem;
+      font-size: var(--font-size-10);
     }
 
     &.size-lg > .percent,
     &.size-xl > .percent {
-      font-size: 0.875rem;
+      font-size: var(--font-size-14);
     }
 
     &.size-2xl > .percent {
-      font-size: 1.125rem;
+      font-size: var(--font-size-18);
     }
 
     &:hover > .percent,
@@ -453,7 +456,7 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-2px);
+    transform: translateY(calc(var(--space-2) * -1));
   }
 }
 

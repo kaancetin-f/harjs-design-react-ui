@@ -27,8 +27,8 @@ const statusColor: Record<Status, "green" | "orange" | "gray"> = {
 
 const rowTone: Record<Status, string> = {
   Active: "transparent",
-  Away: "color-mix(in srgb, var(--orange-400) 10%, transparent)",
-  "On leave": "color-mix(in srgb, var(--gray-500) 10%, transparent)",
+  Away: "color-mix(in srgb, var(--color-orange-400) 10%, transparent)",
+  "On leave": "color-mix(in srgb, var(--color-gray-500) 10%, transparent)",
 };
 
 export function TableRowTone() {

@@ -12,40 +12,40 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
-  color: var(--blue-500);
+  color: var(--color-blue-500);
 
   &.blue {
-    color: var(--blue-500);
+    color: var(--color-blue-500);
   }
   &.purple {
-    color: var(--purple-500);
+    color: var(--color-purple-500);
   }
   &.pink {
-    color: var(--pink-500);
+    color: var(--color-pink-500);
   }
   &.red {
-    color: var(--red-500);
+    color: var(--color-red-500);
   }
   &.orange {
-    color: var(--orange-500);
+    color: var(--color-orange-500);
   }
   &.yellow {
-    color: var(--yellow-500);
+    color: var(--color-yellow-500);
   }
   &.green {
-    color: var(--green-500);
+    color: var(--color-green-500);
   }
   &.teal {
-    color: var(--teal-500);
+    color: var(--color-teal-500);
   }
   &.cyan {
-    color: var(--cyan-500);
+    color: var(--color-cyan-500);
   }
   &.gray {
-    color: var(--gray-500);
+    color: var(--color-text-tertiary);
   }
   &.white {
-    color: var(--gray-300);
+    color: var(--color-text-disabled);
   }
 
   > .item {
@@ -56,7 +56,7 @@
     min-width: 0;
     cursor: grab;
     user-select: none;
-    transition: opacity 0.18s ease;
+    transition: opacity var(--motion-duration-quick) ease;
 
     &:active {
       cursor: grabbing;
@@ -67,7 +67,7 @@
     }
 
     &.end-item {
-      animation: endItem ease-out 0.45s 0s 1 normal both;
+      animation: endItem ease-out var(--motion-duration-slower) 0s 1 normal both;
     }
 
     > .move {
@@ -75,7 +75,7 @@
       flex: 0 0 auto;
       align-items: center;
       justify-content: center;
-      width: 1.15rem;
+      width: var(--space-20);
       color: currentColor;
       cursor: grab;
       touch-action: none;
@@ -118,7 +118,7 @@
 
   > .placeholder {
     position: relative;
-    height: 0.4rem;
+    height: var(--space-6);
     border-radius: var(--radius-full);
     background: color-mix(in srgb, currentColor 42%, transparent);
   }

@@ -26,7 +26,7 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
       variant = "outlined",
       color = "gray",
       border = { radius: "4" },
-      size = "lg",
+      size = "md",
       upperCase,
       validation,
       ...attributes
@@ -280,11 +280,11 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
             {!attributes.disabled && attributes.type === "number" && (
               <div className="handle-number-button">
                 <span onClick={() => handleNumberChange(1)}>
-                  <Icon icon="ChevronUp" size={12} fill="var(--gray-500)" />
+                  <Icon icon="ChevronUp" size={12} fill="var(--color-gray-500)" />
                 </span>
 
                 <span onClick={() => handleNumberChange(-1)}>
-                  <Icon icon="ChevronDown" size={12} fill="var(--gray-500)" />
+                  <Icon icon="ChevronDown" size={12} fill="var(--color-gray-500)" />
                 </span>
               </div>
             )}

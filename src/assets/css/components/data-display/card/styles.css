@@ -6,16 +6,18 @@
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-  font-family: var(--system);
-  color: var(--gray-800);
+  font-family: var(--font-family-interface);
+  color: var(--color-text-primary);
   box-shadow:
-    0 1px 2px color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
-    0 10px 28px -14px color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
+    0 var(--stroke-1) var(--space-2)
+      color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
+    0 var(--space-10) var(--space-28) calc(var(--space-12) * -1)
+      color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
   transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    box-shadow 0.15s ease,
-    color 0.15s ease;
+    background-color var(--motion-duration-quick) ease,
+    border-color var(--motion-duration-quick) ease,
+    box-shadow var(--motion-duration-quick) ease,
+    color var(--motion-duration-quick) ease;
 
   > .title {
     display: flex;
@@ -28,10 +30,10 @@
 
     > h4 {
       margin: 0;
-      font-size: 0.9375rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      line-height: 1.35;
+      font-size: var(--font-size-16);
+      font-weight: var(--font-weight-strong);
+      letter-spacing: var(--letter-spacing-snug);
+      line-height: var(--line-height-snug);
       color: inherit;
     }
 
@@ -46,10 +48,10 @@
   > .content {
     flex: 1;
     padding: var(--space-20);
-    font-size: 0.875rem;
-    font-weight: 400;
-    line-height: 1.55;
-    color: var(--gray-600);
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-default);
+    line-height: var(--line-height-normal);
+    color: var(--color-text-secondary);
   }
 
   > .title + .content {
@@ -58,14 +60,15 @@
 
   > .content > .cover {
     display: block;
-    margin: calc(var(--space-20) * -1) calc(var(--space-20) * -1) var(--space-16);
+    margin: calc(var(--space-20) * -1) calc(var(--space-20) * -1)
+      var(--space-16);
   }
 
   > .image {
     position: relative;
     flex-shrink: 0;
     overflow: hidden;
-    background-color: var(--gray-100);
+    background-color: var(--color-background-subtle);
 
     > img {
       display: block;
@@ -77,13 +80,13 @@
 
   &.image-top {
     > .image {
-      height: 10.5rem;
+      height: var(--size-168);
     }
   }
 
   &.image-overlay {
     position: relative;
-    min-height: 16rem;
+    min-height: var(--size-256);
     justify-content: flex-end;
 
     > .image {
@@ -98,9 +101,24 @@
       inset: 0;
       background: linear-gradient(
         to top,
-        color-mix(in srgb, var(--gray-950) 78%, transparent) 0%,
-        color-mix(in srgb, var(--gray-950) 28%, transparent) 48%,
-        color-mix(in srgb, var(--gray-950) 8%, transparent) 100%
+        color-mix(
+            in srgb,
+            var(--color-background-neutral-stronger) 78%,
+            transparent
+          )
+          0%,
+        color-mix(
+            in srgb,
+            var(--color-background-neutral-stronger) 28%,
+            transparent
+          )
+          48%,
+        color-mix(
+            in srgb,
+            var(--color-background-neutral-stronger) 8%,
+            transparent
+          )
+          100%
       );
     }
 
@@ -127,7 +145,7 @@
 
     > .image {
       grid-row: 1 / -1;
-      width: 9rem;
+      width: var(--size-144);
       height: auto;
       min-height: 100%;
     }
@@ -161,8 +179,10 @@
 
   &.filled {
     box-shadow:
-      0 1px 2px color-mix(in srgb, var(--black-alpha-100) 8%, transparent),
-      0 14px 32px -16px color-mix(in srgb, currentColor 35%, transparent);
+      0 var(--stroke-1) var(--space-2)
+        color-mix(in srgb, var(--black-alpha-100) 8%, transparent),
+      0 var(--space-12) var(--space-32) calc(var(--space-16) * -1)
+        color-mix(in srgb, currentColor 35%, transparent);
 
     > .title > h4 {
       color: var(--white-alpha-100);
@@ -184,39 +204,47 @@
   &.danger {
     > .title,
     > .content {
-      padding-left: calc(var(--space-20) + 3px);
+      padding-left: calc(var(--space-20) + var(--space-2));
     }
   }
 
   &.primary {
-    border-color: color-mix(in srgb, var(--blue-500) 42%, transparent);
+    border-color: color-mix(in srgb, var(--color-blue-500) 42%, transparent);
     box-shadow:
-      inset 3px 0 0 var(--blue-500),
-      0 1px 2px color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
-      0 10px 28px -14px color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
+      inset var(--stroke-3) 0 0 var(--color-blue-500),
+      0 var(--stroke-1) var(--space-2)
+        color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
+      0 var(--space-10) var(--space-28) calc(var(--space-12) * -1)
+        color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
   }
 
   &.success {
-    border-color: color-mix(in srgb, var(--green-500) 42%, transparent);
+    border-color: color-mix(in srgb, var(--color-green-500) 42%, transparent);
     box-shadow:
-      inset 3px 0 0 var(--green-500),
-      0 1px 2px color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
-      0 10px 28px -14px color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
+      inset var(--stroke-3) 0 0 var(--color-green-500),
+      0 var(--stroke-1) var(--space-2)
+        color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
+      0 var(--space-10) var(--space-28) calc(var(--space-12) * -1)
+        color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
   }
 
   &.warning {
-    border-color: color-mix(in srgb, var(--orange-500) 42%, transparent);
+    border-color: color-mix(in srgb, var(--color-orange-500) 42%, transparent);
     box-shadow:
-      inset 3px 0 0 var(--orange-500),
-      0 1px 2px color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
-      0 10px 28px -14px color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
+      inset var(--stroke-3) 0 0 var(--color-orange-500),
+      0 var(--stroke-1) var(--space-2)
+        color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
+      0 var(--space-10) var(--space-28) calc(var(--space-12) * -1)
+        color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
   }
 
   &.danger {
-    border-color: color-mix(in srgb, var(--red-500) 42%, transparent);
+    border-color: color-mix(in srgb, var(--color-red-500) 42%, transparent);
     box-shadow:
-      inset 3px 0 0 var(--red-500),
-      0 1px 2px color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
-      0 10px 28px -14px color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
+      inset var(--stroke-3) 0 0 var(--color-red-500),
+      0 var(--stroke-1) var(--space-2)
+        color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
+      0 var(--space-10) var(--space-28) calc(var(--space-12) * -1)
+        color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
   }
 }

@@ -136,8 +136,8 @@ const TimeGrid = function <T>({ days, trackedBy, data, renderItem, locale = "tr"
                         borderColor: eventColor.border,
                         top: `${layout.top}px`,
                         height: `${layout.height}px`,
-                        left: `calc(${(100 / columns) * dayIndex}% + ${(layout.column * (100 / columns)) / layout.totalColumns}% + 2px)`,
-                        width: `calc(${100 / columns / layout.totalColumns}% - 4px)`,
+                        left: `calc(${(100 / columns) * dayIndex}% + ${(layout.column * (100 / columns)) / layout.totalColumns}% + var(--space-2))`,
+                        width: `calc(${100 / columns / layout.totalColumns}% - var(--space-4))`,
                       }}
                     >
                       {layout.height > CELL_HEIGHT / 3 ? renderItem(event, originalIndex) : null}

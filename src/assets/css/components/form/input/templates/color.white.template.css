@@ -2,22 +2,22 @@
   &.filled {
     > .har-input {
       > label {
-        color: var(--gray-700);
+        color: var(--color-text-secondary);
       }
 
       > .input {
         > input {
-          color: var(--gray-700);
-          background-color: var(--white-500);
-          border: var(--stroke-1) solid var(--gray-300);
+          color: var(--color-text-secondary);
+          background-color: var(--color-background-floating);
+          border: var(--stroke-1) solid var(--color-border-default);
 
           &:focus {
-            border: var(--stroke-1) solid var(--gray-400);
-            box-shadow: 0 0 0 2.5px var(--gray-200);
+            border: var(--stroke-1) solid var(--color-border-strong);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
           }
 
           &::placeholder {
-            color: var(--gray-400);
+            color: var(--color-text-disabled);
           }
         }
       }
@@ -27,21 +27,21 @@
   &.surface-borderless {
     > .har-input {
       > label {
-        color: var(--gray-700);
+        color: var(--color-text-secondary);
       }
 
       > .input {
         > input {
-          color: var(--gray-700);
-          background-color: var(--white-500);
+          color: var(--color-text-secondary);
+          background-color: var(--color-background-floating);
 
           &:focus {
-            background-color: var(--white-500);
-            box-shadow: 0 0 0 2.5px var(--gray-200);
+            background-color: var(--color-background-floating);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
           }
 
           &::placeholder {
-            color: var(--gray-400);
+            color: var(--color-text-disabled);
           }
         }
       }
@@ -51,21 +51,21 @@
   &.outlined {
     > .har-input {
       > label {
-        color: var(--gray-700);
+        color: var(--color-text-secondary);
       }
 
       > .input {
         > input {
-          color: var(--gray-700);
-          background-color: var(--white-500);
-          border: var(--stroke-1) solid var(--gray-300);
+          color: var(--color-text-secondary);
+          background-color: var(--color-background-floating);
+          border: var(--stroke-1) solid var(--color-border-default);
 
           &:focus {
-            box-shadow: 0 0 0 2.5px var(--gray-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
           }
 
           &::placeholder {
-            color: var(--gray-400);
+            color: var(--color-text-disabled);
           }
         }
       }
@@ -75,21 +75,21 @@
   &.dashed {
     > .har-input {
       > label {
-        color: var(--gray-700);
+        color: var(--color-text-secondary);
       }
 
       > .input {
         > input {
-          color: var(--gray-700);
-          background-color: var(--white-500);
-          border: var(--stroke-1) dashed var(--gray-300);
+          color: var(--color-text-secondary);
+          background-color: var(--color-background-floating);
+          border: var(--stroke-1) dashed var(--color-border-default);
 
           &:focus {
-            box-shadow: 0 0 0 2.5px var(--gray-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
           }
 
           &::placeholder {
-            color: var(--gray-400);
+            color: var(--color-text-disabled);
           }
         }
       }
@@ -99,17 +99,17 @@
   &.borderless {
     > .har-input {
       > label {
-        color: var(--gray-700);
+        color: var(--color-text-secondary);
       }
 
       > .input {
         > input {
-          color: var(--gray-700);
-          background-color: var(--white-500);
+          color: var(--color-text-secondary);
+          background-color: var(--color-background-floating);
           border: var(--stroke-1) solid transparent;
 
           &::placeholder {
-            color: var(--gray-400);
+            color: var(--color-text-disabled);
           }
         }
       }

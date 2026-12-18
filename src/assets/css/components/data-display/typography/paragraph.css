@@ -1,35 +1,35 @@
 .har-typography-paragraph {
-  color: var(--gray-800);
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-default);
+  letter-spacing: var(--letter-spacing-snug);
 
   &.size-xs {
-    font-size: 0.75rem;
-    line-height: 1.125rem;
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-16);
   }
 
   &.size-sm {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
   }
 
   &.size-md {
-    font-size: 1rem;
-    line-height: 1.5rem;
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-24);
   }
 
   &.size-lg {
-    font-size: 1.125rem;
-    line-height: 1.75rem;
+    font-size: var(--font-size-18);
+    line-height: var(--line-height-28);
   }
 
   &.size-xl {
-    font-size: 1.25rem;
-    line-height: 1.875rem;
+    font-size: var(--font-size-20);
+    line-height: var(--line-height-30);
   }
 
   &.size-2xl {
-    font-size: 1.5rem;
-    line-height: 2.25rem;
+    font-size: var(--font-size-24);
+    line-height: var(--line-height-36);
   }
 }

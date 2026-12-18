@@ -1,7 +1,7 @@
 .har-spinner {
   --har-spinner-size: var(--space-20);
   --har-spinner-stroke: var(--stroke-2);
-  --har-spinner-color: var(--blue-500);
+  --har-spinner-color: var(--color-blue-500);
 
   display: inline-flex;
   flex-shrink: 0;
@@ -17,10 +17,10 @@
 
   > .label {
     position: absolute;
-    width: 1px;
-    height: 1px;
+    width: var(--stroke-1);
+    height: var(--stroke-1);
     padding: 0;
-    margin: -1px;
+    margin: calc(var(--stroke-1) * -1);
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
@@ -69,23 +69,23 @@
 
   &.primary,
   &.information {
-    --har-spinner-color: var(--blue-500);
+    --har-spinner-color: var(--color-blue-500);
   }
 
   &.secondary {
-    --har-spinner-color: var(--gray-500);
+    --har-spinner-color: var(--color-gray-500);
   }
 
   &.success {
-    --har-spinner-color: var(--green-500);
+    --har-spinner-color: var(--color-green-500);
   }
 
   &.warning {
-    --har-spinner-color: var(--orange-500);
+    --har-spinner-color: var(--color-orange-500);
   }
 
   &.danger {
-    --har-spinner-color: var(--red-500);
+    --har-spinner-color: var(--color-red-500);
   }
 }
 

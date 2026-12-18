@@ -1,7 +1,10 @@
 .har-tour {
+  /* Spotlight dışını kaplayan gölgenin yayılımı; ekranı her koşulda örtmesi için büyük tutulur. */
+  --_tour-spotlight-spread: 9999px;
+
   position: fixed;
   inset: 0;
-  z-index: 2100;
+  z-index: var(--z-index-tour);
   pointer-events: none;
 
   > .har-tour-blocker {
@@ -20,13 +23,13 @@
     pointer-events: none;
     border-radius: var(--radius-8);
     box-shadow:
-      0 0 0 var(--stroke-2) var(--white-500),
-      0 0 0 9999px var(--black-alpha-50);
+      0 0 0 var(--stroke-2) var(--color-background-floating),
+      0 0 0 var(--_tour-spotlight-spread) var(--color-overlay);
     transition:
-      top 180ms ease,
-      left 180ms ease,
-      width 180ms ease,
-      height 180ms ease;
+      top var(--motion-duration-quick) ease,
+      left var(--motion-duration-quick) ease,
+      width var(--motion-duration-quick) ease,
+      height var(--motion-duration-quick) ease;
 
     &.is-hidden {
       display: none;
@@ -40,20 +43,20 @@
     visibility: hidden;
     opacity: 0;
     transform: translateY(var(--space-4)) scale(0.98);
-    background-color: var(--white-500);
-    width: 18rem;
+    background-color: var(--color-background-floating);
+    width: var(--size-288);
     max-width: calc(100vw - var(--space-16));
-    border: solid var(--stroke-1) var(--gray-200);
+    border: solid var(--stroke-1) var(--color-border-subtle);
     border-radius: var(--radius-8);
-    box-shadow: 0 8px 24px -8px var(--black-alpha-30);
-    color: var(--gray-800);
+    box-shadow: var(--shadow-default);
+    color: var(--color-text-primary);
     outline: none;
     pointer-events: auto;
     z-index: 1;
     transition:
-      opacity 180ms ease,
-      transform 180ms ease,
-      visibility 180ms ease;
+      opacity var(--motion-duration-quick) ease,
+      transform var(--motion-duration-quick) ease,
+      visibility var(--motion-duration-quick) ease;
 
     &.is-entered {
       visibility: visible;
@@ -63,15 +66,17 @@
 
     &:focus-visible {
       box-shadow:
-        0 8px 24px -8px var(--black-alpha-30),
-        0 0 0 var(--stroke-2) color-mix(in srgb, var(--blue-500) 35%, transparent);
+        0 var(--space-8) var(--space-24) calc(var(--space-8) * -1)
+          var(--black-alpha-30),
+        0 0 0 var(--stroke-2)
+          color-mix(in srgb, var(--color-blue-500) 35%, transparent);
     }
 
     > .sr-only {
       position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
+      width: var(--stroke-1);
+      height: var(--stroke-1);
+      margin: calc(var(--stroke-1) * -1);
       padding: 0;
       overflow: hidden;
       clip: rect(0, 0, 0, 0);
@@ -86,18 +91,18 @@
       padding: var(--space-16) var(--space-16) var(--space-8);
 
       > .progress {
-        color: var(--gray-500);
-        font-family: var(--system);
-        font-size: 0.75rem;
-        font-weight: 500;
-        letter-spacing: 0.02em;
+        color: var(--color-text-tertiary);
+        font-family: var(--font-family-interface);
+        font-size: var(--font-size-12);
+        font-weight: var(--font-weight-medium);
+        letter-spacing: var(--letter-spacing-wide);
       }
     }
 
     > .description {
       margin: 0;
       padding: var(--space-4) var(--space-16) var(--space-12);
-      color: var(--gray-600);
+      color: var(--color-text-secondary);
       overflow-wrap: anywhere;
     }
 
@@ -123,35 +128,35 @@
     &::before {
       position: absolute;
       content: "";
-      border: solid 6px transparent;
+      border: solid var(--space-6) transparent;
     }
 
     &.top::before {
       top: 100%;
       left: 50%;
       transform: translateX(-50%);
-      border-top-color: var(--white-500);
+      border-top-color: var(--color-border-focus-contrast);
     }
 
     &.right::before {
       top: 50%;
       right: 100%;
       transform: translateY(-50%);
-      border-right-color: var(--white-500);
+      border-right-color: var(--color-border-focus-contrast);
     }
 
     &.bottom::before {
       bottom: 100%;
       left: 50%;
       transform: translateX(-50%);
-      border-bottom-color: var(--white-500);
+      border-bottom-color: var(--color-border-focus-contrast);
     }
 
     &.left::before {
       top: 50%;
       left: 100%;
       transform: translateY(-50%);
-      border-left-color: var(--white-500);
+      border-left-color: var(--color-border-focus-contrast);
     }
 
     &.is-fallback::before {

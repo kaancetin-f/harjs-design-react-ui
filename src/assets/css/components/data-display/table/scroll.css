@@ -11,7 +11,7 @@
               position: sticky;
 
               &:not(.column-group) {
-                background-color: var(--gray-100);
+                background-color: var(--color-background-subtle);
               }
             }
 
@@ -21,12 +21,12 @@
             }
 
             &:nth-child(2) > th {
-              top: 2.5rem;
+              top: var(--space-40);
               z-index: 20;
             }
 
             &:nth-child(3) > th {
-              top: 5rem;
+              top: var(--space-80);
               z-index: 19;
             }
 
@@ -36,12 +36,12 @@
             }
 
             &.column-groups + tr > th {
-              top: 2.5rem;
+              top: var(--space-40);
               z-index: 21;
             }
 
             &.column-groups + tr + tr > th {
-              top: 5rem;
+              top: var(--space-80);
               z-index: 20;
             }
           }
@@ -62,7 +62,7 @@
           > th {
             &.sticky-left,
             &.sticky-right {
-              background-color: var(--gray-100);
+              background-color: var(--color-background-subtle);
             }
 
             &.sticky-left {
@@ -70,7 +70,8 @@
               left: 0;
 
               &.active-sticky {
-                box-shadow: inset -1px 0 0 0 var(--gray-200);
+                box-shadow: inset calc(var(--stroke-1) * -1) 0 0 0
+                  var(--color-gray-200);
               }
             }
 
@@ -79,14 +80,14 @@
               right: 0;
 
               &.active-sticky {
-                box-shadow: inset 1px 0 0 0 var(--gray-200);
+                box-shadow: inset var(--stroke-1) 0 0 0 var(--color-gray-200);
               }
             }
 
             &.column-group {
               > .column-group-title {
                 position: sticky;
-                left: var(--har-table-sticky-inset-left, 0px);
+                left: var(--har-table-sticky-inset-left, 0);
                 z-index: 1;
                 display: inline-block;
                 width: max-content;
@@ -106,7 +107,7 @@
           > td {
             &.sticky-left,
             &.sticky-right {
-              background-color: var(--white-500);
+              background-color: var(--color-background-floating);
             }
 
             &.sticky-left {
@@ -114,7 +115,8 @@
               left: 0;
 
               &.active-sticky {
-                box-shadow: inset -1px 0 0 0 var(--gray-200);
+                box-shadow: inset calc(var(--stroke-1) * -1) 0 0 0
+                  var(--color-gray-200);
               }
             }
 
@@ -123,14 +125,14 @@
               right: 0;
 
               &.active-sticky {
-                box-shadow: inset 1px 0 0 0 var(--gray-200);
+                box-shadow: inset var(--stroke-1) 0 0 0 var(--color-gray-200);
               }
             }
           }
 
           &:hover > td.sticky-left,
           &:hover > td.sticky-right {
-            background-color: var(--gray-100);
+            background-color: var(--color-background-subtle);
           }
         }
       }

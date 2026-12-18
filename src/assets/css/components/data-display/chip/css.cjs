@@ -21,12 +21,12 @@ const { finalizeGeneratedCss } = require(resolveSharedScript());
 const colors = ["blue", "purple", "pink", "red", "orange", "yellow", "green", "teal", "cyan", "gray"];
 const radiuses = ["0", "2", "4", "6", "8", "12", "16", "20", "40", "full"];
 const sizes = [
-  { name: "xs", height: "1.5rem", fontSize: "0.75rem", padding: "0.375rem", inset: "2px" },
-  { name: "sm", height: "1.75rem", fontSize: "0.75rem", padding: "0.5rem", inset: "2px" },
-  { name: "md", height: "2rem", fontSize: "0.875rem", padding: "0.5rem", inset: "3px" },
-  { name: "lg", height: "2.25rem", fontSize: "0.875rem", padding: "0.625rem", inset: "3px" },
-  { name: "xl", height: "2.5rem", fontSize: "1rem", padding: "0.75rem", inset: "3px" },
-  { name: "2xl", height: "3rem", fontSize: "1.125rem", padding: "0.875rem", inset: "4px" },
+  { name: "xs", height: "var(--size-control-xs)", fontSize: "var(--font-size-12)", padding: "var(--space-6)", inset: "var(--stroke-2)" },
+  { name: "sm", height: "var(--size-control-sm)", fontSize: "var(--font-size-12)", padding: "var(--space-8)", inset: "var(--stroke-2)" },
+  { name: "md", height: "var(--size-control-md)", fontSize: "var(--font-size-14)", padding: "var(--space-8)", inset: "var(--stroke-3)" },
+  { name: "lg", height: "var(--size-control-lg)", fontSize: "var(--font-size-14)", padding: "var(--space-10)", inset: "var(--stroke-3)" },
+  { name: "xl", height: "var(--size-control-xl)", fontSize: "var(--font-size-16)", padding: "var(--space-12)", inset: "var(--stroke-3)" },
+  { name: "2xl", height: "var(--size-control-2xl)", fontSize: "var(--font-size-18)", padding: "var(--space-16)", inset: "var(--stroke-4)" },
 ];
 
 const colorTemplate = fs.readFileSync("templates/color.template.css", "utf-8");

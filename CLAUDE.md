@@ -11,11 +11,13 @@ npm ci
 npx tsc --noEmit                               # tip kontrolü
 npm run build                                  # dist/ + dist/styles.css
 node --test $(find src -name '*.test.ts')      # helper birim testleri (Node 22+)
+npm run lint:css                               # CSS'te ham değer (px, hex, weight) kalmadığını denetler
+npm run tokens                                 # tokens.json'dan core token CSS'ini yeniden üretir
 npm run test:compat -- vite                    # uyumluluk smoke testi
 npm run docs:dev                               # docs sitesi (localhost:3001)
 ```
 
-Bir değişiklik bitmeden önce tip kontrolü ve birim testleri geçmelidir.
+Bir değişiklik bitmeden önce tip kontrolü, birim testleri ve `lint:css` geçmelidir.
 
 ## 1. Klasör yapısı
 
@@ -210,7 +212,24 @@ export default Button;
 ## 7. CSS
 
 - Ana dosya `src/assets/css/components/<kategori>/<bileşen>/styles.css` olur. Kurallar kök sınıf (`.har-xyz`) altında native CSS nesting (`&.blue`, `> .body`) ile yazılır.
-- Boşluk, köşe, çizgi ve renk için token kullanılır: `var(--space-12)`, `var(--radius-8)`, `var(--stroke-1)`, `var(--gray-800)`, `var(--blue-500)`. Token'lar `src/assets/css/core/` altında tanımlıdır. Token karşılığı olmayan ölçüler (`1.75rem` yükseklik gibi) doğrudan yazılabilir.
+- **Ham değer yazılmaz.** Uzunluk, renk, font ve süre değerlerinin hepsi `var(--...)` token'ı ile yazılır; `border-radius: 5px`, `padding: 14px`, `color: #333`, `font-weight: 600` gibi değerler kabul edilmez. `npm run lint:css` bunu denetler ve PR öncesi geçmelidir.
+- Token katmanları (`src/assets/css/core/`):
+
+  | Katman | Dosya | Örnek |
+  | --- | --- | --- |
+  | Primitive (Figma) | `tokens/primitives.css` | `--space-12`, `--radius-4`, `--stroke-1`, `--gray-500`, `--color-primary-600`, `--font-weight-strong` |
+  | Semantic (Figma, Light/Dark) | `tokens/semantic.css` | `--color-text-primary`, `--color-background-canvas`, `--color-border-subtle`, `--color-background-brand-default` |
+  | Tipografi (Figma text style) | `tokens/typography.css` | `--font-size-14`, `--line-height-20`, `--type-body-md-strong-weight`, `.har-type-body-md` |
+  | Efekt (Figma) | `tokens/effects.css` | `--shadow-subtle`, `--shadow-default` |
+  | Ölçek (Figma dışı kararlar) | `scale.css` | `--size-control-md`, `--size-icon-sm`, `--size-320`, `--z-index-popup`, `--motion-duration-base` |
+
+- `tokens/` altındaki dosyalar `src/scripts/tokens/tokens.json` kaynağından `npm run tokens` ile üretilir ve elle düzenlenmez. Figma'da bir değişken değiştiğinde önce `tokens.json` güncellenir.
+- Renk seçerken önce semantic token kullanılır (`--color-text-*`, `--color-icon-*`, `--color-background-*`, `--color-border-*`). Kullanıcının seçtiği renk varyantlarında (`color="blue"`) uyarlanır rampa kullanılır: `--color-<renk>-<ton>` (ör. `--color-blue-500`). Rampa light'ta aynı tonu, dark'ta aynalanmış tonu verir (50↔950, 100↔900 ...); 400–600 iki temada da sabittir.
+- Bileşen CSS'i ham palet token'ına (`--gray-800`, `--blue-500`, `--white-500`) bağlanmaz; `npm run lint:css` bunu da yakalar. Palet adları (`--gray-*`, `--color-primary-*`) temadan bağımsız primitive'lerdir ve dark'ta değişmez. `--white-alpha-*` / `--black-alpha-*` yalnızca tema dışı katmanlar (overlay, dolu zemin üstü metin) için kullanılır.
+- Tema `<html data-theme="light|dark">` ile seçilir; nitelik yoksa sistem tercihi (`prefers-color-scheme`) uygulanır. Marka `data-brand="trt-brand|kasif"` ile bir alt ağaca da verilebilir.
+- Boşluk ve küçük ölçüler (≤ 80px) `--space-*`, daha büyük genişlik/yükseklikler `--size-*`, kontrol yükseklikleri `--size-control-*`, ikonlar `--size-icon-*` ile yazılır. Ölçekte olmayan bir değer gerekiyorsa en yakın token seçilir; gerçekten ölçek dışı bir sınır (ör. çizim tuvali) gerekiyorsa bileşen kökünde `--_<ad>-<amaç>: 8000px;` olarak tanımlanır ve kullanımda `var()` ile çağrılır.
+- `em` ve `%` gibi göreli birimler ile `@media` kırılım değerleri serbesttir.
+- Yeni bir ortak değer gerekiyorsa bileşene gömülmez; `scale.css` dosyasına (ya da Figma değişkeniyse `tokens.json` dosyasına) eklenir.
 - Konuya göre ayrılan parça dosyaları (`color.css`, `radius.css`, `size.css`, `icon.css`, `statuses.css` ...) `styles.css` en üstünde `@import url("./color.css");` biçiminde çekilir.
 - **Üretilen CSS elle düzenlenmez.** Renk, radius ve size varyantları birçok bileşende `templates/*.template.css` şablonlarından (`__COLOR__`, `__RADIUS__`, `__SIZE__` yer tutucuları) `css.cjs` ile üretilir. Değişiklik şablona yapılır, ardından o klasörde `node css.cjs` çalıştırılır.
 - Bileşen içi tema değişkenleri `--_<ad>` biçiminde tanımlanır (`--_alert-fg`).
@@ -262,7 +281,7 @@ Her yeni bileşen için iki parça yazılır:
 - [ ] Benzer en az 2 bileşen incelendi (overlay / controlled / compound / form)
 - [ ] Klasör yapısı ve kalıtıma uygun `IProps.ts` / `Props.ts` hazır
 - [ ] `index.tsx` iskeleti ve bölüm başlık sırası doğru
-- [ ] CSS token ve nesting ile yazıldı, `index.tsx` içinde import edildi (üretilen CSS şablondan üretildi)
+- [ ] CSS yalnızca token (`var(--...)`) ve nesting ile yazıldı, `npm run lint:css` geçti, `index.tsx` içinde import edildi (üretilen CSS şablondan üretildi)
 - [ ] Metinler locale dosyalarında (tr + en)
 - [ ] Saf mantık `helpers.ts` içinde ve `helpers.test.ts` ile test edildi
 - [ ] `src/index.ts` export'u eklendi

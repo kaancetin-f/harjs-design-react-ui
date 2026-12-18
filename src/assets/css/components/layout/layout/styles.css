@@ -34,38 +34,48 @@
 
   > .har-sider {
     position: var(--har-layout-sider-position, sticky);
-    top: var(--har-layout-sider-top, var(--har-layout-sider-sticky-inset, 0px));
+    top: var(--har-layout-sider-top, var(--har-layout-sider-sticky-inset, 0));
     display: flex;
     flex-direction: column;
     align-self: var(--har-layout-sider-align-self, flex-start);
-    height: var(--har-layout-sider-height, calc(100dvh - var(--har-layout-sider-sticky-inset, 0px)));
+    height: var(
+      --har-layout-sider-height,
+      calc(100dvh - var(--har-layout-sider-sticky-inset, 0))
+    );
     max-height: var(--har-layout-sider-max-height, 100%);
-    min-width: var(--har-layout-sider-width, 280px);
-    max-width: var(--har-layout-sider-width, 280px);
-    background-color: var(--har-layout-sider-bg, var(--white-500));
+    min-width: var(--har-layout-sider-width, var(--size-280));
+    max-width: var(--har-layout-sider-width, var(--size-280));
+    background-color: var(
+      --har-layout-sider-bg,
+      var(--color-background-floating)
+    );
     color: var(--har-layout-sider-text, inherit);
     box-sizing: border-box;
     user-select: none;
-    box-shadow: 0 12px 30px -24px var(--black-alpha-30);
+    box-shadow: var(--shadow-subtle);
     border: 0;
-    border-inline-end: 1px solid var(--har-layout-sider-border, var(--har-layout-border, var(--gray-200)));
+    border-inline-end: var(--stroke-1) solid
+      var(
+        --har-layout-sider-border,
+        var(--har-layout-border, var(--color-border-subtle))
+      );
     transition:
-      min-width 250ms ease-in-out,
-      max-width 250ms ease-in-out,
-      transform 220ms ease,
-      box-shadow 220ms ease;
-    z-index: 100;
+      min-width var(--motion-duration-base) ease-in-out,
+      max-width var(--motion-duration-base) ease-in-out,
+      transform var(--motion-duration-base) ease,
+      box-shadow var(--motion-duration-base) ease;
+    z-index: var(--z-index-sticky);
 
     &.right {
       order: 1;
     }
 
     &.collapsed {
-      min-width: var(--har-layout-sider-collapsed-width, 4.85rem);
-      max-width: var(--har-layout-sider-collapsed-width, 4.85rem);
+      min-width: var(--har-layout-sider-collapsed-width, var(--space-80));
+      max-width: var(--har-layout-sider-collapsed-width, var(--space-80));
 
       & + .har-content > .har-section.full-width {
-        padding-left: 7.5rem;
+        padding-left: var(--space-120);
         width: 100%;
       }
     }
@@ -75,32 +85,40 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 1.75rem;
-      height: 1.75rem;
+      width: var(--space-28);
+      height: var(--space-28);
       padding: 0;
       border: 0;
-      background-color: var(--har-layout-sider-lock-bg, var(--white-500));
-      color: var(--har-layout-sider-lock-color, var(--gray-400));
+      background-color: var(
+        --har-layout-sider-lock-bg,
+        var(--color-background-floating)
+      );
+      color: var(--har-layout-sider-lock-color, var(--color-text-disabled));
       border-radius: var(--radius-4);
-      box-shadow: var(--har-layout-sider-lock-shadow, 0 0 10px -5px var(--black-alpha-30));
+      box-shadow: var(
+        --har-layout-sider-lock-shadow,
+        0 0 var(--space-10) calc(var(--space-4) * -1) var(--black-alpha-30)
+      );
       cursor: pointer;
       z-index: 1;
     }
 
     > .har-sider-toggle {
       position: absolute;
-      top: 0.85rem;
-      right: -0.875rem;
+      top: var(--space-12);
+      right: calc(var(--space-12) * -1);
     }
 
     &.has-logo > .har-sider-toggle {
-      top: calc(var(--har-layout-header-height, 4.5rem) / 2 - 0.875rem);
+      top: calc(
+        var(--har-layout-header-height, var(--space-72)) / 2 - var(--space-12)
+      );
     }
 
     > .har-sider-toggle:focus-visible,
     > .har-sider-close:focus-visible {
-      outline: 2px solid var(--blue-500);
-      outline-offset: 2px;
+      outline: var(--stroke-2) solid var(--color-blue-500);
+      outline-offset: var(--stroke-2);
     }
 
     > .har-sider-close {
@@ -118,10 +136,14 @@
       flex-shrink: 0;
       width: 100%;
       box-sizing: border-box;
-      height: var(--har-layout-header-height, 4.5rem);
-      padding-inline: 1rem;
+      height: var(--har-layout-header-height, var(--space-72));
+      padding-inline: var(--space-16);
       border: 0;
-      border-bottom: 1px solid var(--har-layout-sider-logo-divider, var(--har-layout-border, var(--gray-200)));
+      border-bottom: var(--stroke-1) solid
+        var(
+          --har-layout-sider-logo-divider,
+          var(--har-layout-border, var(--color-border-subtle))
+        );
       background: transparent;
       color: inherit;
       font: inherit;
@@ -142,8 +164,8 @@
         transform: scale(0.92);
         pointer-events: none;
         transition:
-          opacity 180ms ease,
-          transform 180ms ease;
+          opacity var(--motion-duration-quick) ease,
+          transform var(--motion-duration-quick) ease;
       }
 
       > .logo-stack > .logo-face.is-active {
@@ -156,21 +178,24 @@
     > .har-sider-body {
       flex: 1 1 auto;
       min-height: 0;
-      padding: 0.65rem;
+      padding: var(--space-10);
       overflow-y: auto;
       overflow-x: hidden;
     }
 
     > .har-sider-footer {
       flex-shrink: 0;
-      padding: 0.75rem 1rem 1rem;
+      padding: var(--space-12) var(--space-16) var(--space-16);
       color: var(--har-layout-sider-text, inherit);
     }
   }
 
   /* Full-width sticky header above a nested sider row: keep sider under the header. */
   > .har-header + .har-layout {
-    --har-layout-sider-sticky-inset: var(--har-layout-header-height, 4.5rem);
+    --har-layout-sider-sticky-inset: var(
+      --har-layout-header-height,
+      var(--space-72)
+    );
   }
 
   > .har-header,
@@ -182,12 +207,16 @@
     position: var(--har-layout-header-position, sticky);
     top: 0;
     box-sizing: border-box;
-    height: var(--har-layout-header-height, 4.5rem);
-    padding-inline: var(--har-layout-header-padding-inline, 2.5rem);
-    background-color: var(--har-layout-header-bg, var(--white-500));
+    height: var(--har-layout-header-height, var(--space-72));
+    padding-inline: var(--har-layout-header-padding-inline, var(--space-40));
+    background-color: var(
+      --har-layout-header-bg,
+      var(--color-background-floating)
+    );
     color: var(--har-layout-header-text, inherit);
-    border-bottom: 1px solid var(--har-layout-border, var(--gray-200));
-    box-shadow: 0 8px 24px -20px var(--black-alpha-30);
+    border-bottom: var(--stroke-1) solid
+      var(--har-layout-border, var(--color-border-subtle));
+    box-shadow: var(--shadow-subtle);
     z-index: 10;
 
     > .har-header-menu-toggle {
@@ -195,8 +224,8 @@
       flex-shrink: 0;
       align-items: center;
       justify-content: center;
-      width: 2.25rem;
-      height: 2.25rem;
+      width: var(--space-36);
+      height: var(--space-36);
       padding: 0;
       border: 0;
       background: transparent;
@@ -206,8 +235,8 @@
     }
 
     > .har-header-menu-toggle:focus-visible {
-      outline: 2px solid var(--blue-500);
-      outline-offset: 2px;
+      outline: var(--stroke-2) solid var(--color-blue-500);
+      outline-offset: var(--stroke-2);
     }
 
     > .har-header-actions {
@@ -227,7 +256,10 @@
     min-width: 0;
     min-height: 0;
     overflow: auto;
-    background-color: var(--har-layout-content-bg, var(--gray-50, #f8fafc));
+    background-color: var(
+      --har-layout-content-bg,
+      var(--color-background-canvas)
+    );
   }
 
   > .har-section,
@@ -236,7 +268,7 @@
     width: min(100%, var(--har-layout-section-max-width, 100%));
     margin-inline: auto;
     max-width: min(100%, var(--har-layout-section-max-width, 100%));
-    padding: var(--har-layout-section-padding, 1.5rem 2rem);
+    padding: var(--har-layout-section-padding, var(--space-24) var(--space-32));
     background-color: var(--har-layout-section-bg, transparent);
 
     &.full-width {
@@ -250,8 +282,9 @@
     flex-shrink: 0;
     background-color: var(--har-layout-footer-bg, transparent);
     color: var(--har-layout-footer-text, inherit);
-    padding: var(--har-layout-footer-padding, 0.85rem 2rem);
-    border-top: 1px solid var(--har-layout-border, var(--gray-200));
+    padding: var(--har-layout-footer-padding, var(--space-12) var(--space-32));
+    border-top: var(--stroke-1) solid
+      var(--har-layout-border, var(--color-border-subtle));
   }
 
   @media (min-width: 768px) {
@@ -264,7 +297,7 @@
         inset-inline-start: 0;
         height: auto;
         z-index: 20;
-        box-shadow: 0 16px 48px -16px var(--black-alpha-30);
+        box-shadow: var(--shadow-default);
       }
 
       > .har-sider.is-mode-overlay.right.is-expanded {
@@ -285,8 +318,8 @@
       inset-block: 0;
       inset-inline-start: 0;
       height: 100dvh;
-      min-width: min(var(--har-layout-sider-width, 280px), 88vw);
-      max-width: min(var(--har-layout-sider-width, 280px), 88vw);
+      min-width: min(var(--har-layout-sider-width, var(--size-280)), 88vw);
+      max-width: min(var(--har-layout-sider-width, var(--size-280)), 88vw);
       transform: translateX(-105%);
       z-index: 40;
 
@@ -298,13 +331,13 @@
 
       &.collapsed {
         position: fixed;
-        min-width: min(var(--har-layout-sider-width, 280px), 88vw);
-        max-width: min(var(--har-layout-sider-width, 280px), 88vw);
+        min-width: min(var(--har-layout-sider-width, var(--size-280)), 88vw);
+        max-width: min(var(--har-layout-sider-width, var(--size-280)), 88vw);
       }
 
       &.is-overlay-open {
         transform: none;
-        box-shadow: 0 20px 60px var(--black-alpha-30);
+        box-shadow: var(--shadow-default);
       }
 
       > .har-sider-toggle {
@@ -318,7 +351,7 @@
 
     > .har-header,
     > .har-content > .har-header {
-      padding-inline: 1rem;
+      padding-inline: var(--space-16);
 
       > .har-header-menu-toggle {
         display: inline-flex;
@@ -327,7 +360,7 @@
 
     > .har-section,
     > .har-content > .har-section {
-      padding: 1rem;
+      padding: var(--space-16);
     }
   }
 
@@ -339,9 +372,9 @@
   }
 
   &.is-wireframe {
-    gap: 8px;
-    padding: 8px;
-    background-color: var(--gray-100);
+    gap: var(--space-8);
+    padding: var(--space-8);
+    background-color: var(--color-background-subtle);
     min-height: 0;
 
     &.has-sider {
@@ -349,7 +382,7 @@
     }
 
     .har-layout {
-      gap: 8px;
+      gap: var(--space-8);
       padding: 0;
       background: transparent;
     }
@@ -365,16 +398,16 @@
       justify-content: center;
       border: 0;
       box-shadow: none;
-      background-color: var(--gray-200);
-      color: var(--gray-600);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+      background-color: var(--color-background-surface);
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-12);
+      font-weight: var(--font-weight-strong);
+      letter-spacing: var(--letter-spacing-wide);
     }
 
     > .har-header,
     .har-layout > .har-header {
-      height: var(--har-layout-header-height, 44px);
+      height: var(--har-layout-header-height, var(--space-44));
       padding: 0;
     }
 
@@ -383,7 +416,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 36px;
+      min-height: var(--space-36);
       padding: 0;
     }
 
@@ -399,7 +432,7 @@
       justify-content: center;
       width: 100%;
       max-width: none;
-      min-height: 64px;
+      min-height: var(--space-64);
       padding: 0;
     }
 

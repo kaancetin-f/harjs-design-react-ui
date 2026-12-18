@@ -1,5 +1,5 @@
 .har-button-group {
   display: flex;
   flex-direction: row;
-  gap: 0.5rem;
+  gap: var(--space-8);
 }

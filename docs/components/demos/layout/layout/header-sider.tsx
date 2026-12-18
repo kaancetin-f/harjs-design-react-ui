@@ -11,7 +11,7 @@ export function LayoutHeaderSider() {
   return (
     <LayoutDemoFrame>
       <Layout name="docs-layout-header-sider" siderWidth={220} headerHeight={56}>
-        <Layout.Header actions={<span style={{ fontSize: 13, color: "var(--gray-500)" }}>Docs</span>}>
+        <Layout.Header actions={<span style={{ fontSize: 13, color: "var(--color-gray-500)" }}>Docs</span>}>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
             <DemoLogo mini />
             <strong style={{ fontSize: 14 }}>Documentation</strong>

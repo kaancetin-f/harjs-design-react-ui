@@ -13,8 +13,8 @@
 @import url("./clock/footer.css");
 
 :root {
-  --header-height: 2.75rem;
-  --footer-height: 2.75rem;
+  --header-height: var(--space-44);
+  --footer-height: var(--space-44);
 }
 
 .har-date-picker {
@@ -28,14 +28,14 @@
       display: flex;
       align-items: center;
       width: 100%;
-      padding: 0 0.5rem;
+      padding: 0 var(--space-8);
       box-sizing: border-box;
       cursor: pointer;
       outline: none;
       transition:
-        background 250ms,
-        border 250ms,
-        box-shadow 250ms ease-in-out;
+        background var(--motion-duration-base),
+        border var(--motion-duration-base),
+        box-shadow var(--motion-duration-base) ease-in-out;
 
       &.disabled {
         cursor: no-drop;
@@ -44,7 +44,7 @@
 
       &:has(.flex-direction-column) {
         height: auto;
-        padding-block: 0.35rem;
+        padding-block: var(--space-6);
       }
 
       > .flex {
@@ -74,18 +74,21 @@
     position: absolute;
     top: 0;
     transform: translateY(-50%);
-    left: 0.55rem;
-    padding: 0 0.5rem;
-    color: var(--gray-600);
-    font-size: 0.75rem;
-    line-height: 1;
-    letter-spacing: 1px;
-    transition: top 250ms ease-in-out, transform 250ms ease-in-out, color 250ms ease-in-out;
+    left: var(--space-8);
+    padding: 0 var(--space-8);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-none);
+    letter-spacing: var(--letter-spacing-widest);
+    transition:
+      top var(--motion-duration-base) ease-in-out,
+      transform var(--motion-duration-base) ease-in-out,
+      color var(--motion-duration-base) ease-in-out;
     z-index: 1;
   }
 
   &.invalid > label {
-    color: var(--red-500);
+    color: var(--color-red-500);
   }
 
   /* Native picker: restore the OS calendar control that Input hides on desktop. */
@@ -114,19 +117,19 @@
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      color: var(--gray-800);
+      color: var(--color-text-primary);
       font-variant-numeric: tabular-nums;
-      font-size: 0.75rem;
-      line-height: 1;
-      letter-spacing: 0;
+      font-size: var(--font-size-12);
+      line-height: var(--line-height-none);
+      letter-spacing: var(--letter-spacing-normal);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      padding: 0 0.15rem;
+      padding: 0 var(--space-2);
 
       &.placeholder {
-        color: var(--gray-400);
-        font-weight: 300;
+        color: var(--color-text-disabled);
+        font-weight: var(--font-weight-subtle);
       }
     }
 
@@ -175,6 +178,6 @@
 
   > .har-validation-text {
     display: block;
-    margin-top: 0.35rem;
+    margin-top: var(--space-6);
   }
 }

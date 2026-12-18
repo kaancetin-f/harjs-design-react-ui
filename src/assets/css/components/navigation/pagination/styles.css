@@ -6,11 +6,11 @@
   gap: var(--space-8) var(--space-16);
   width: 100%;
   min-width: 0;
-  color: var(--gray-700);
-  font-family: var(--system);
-  font-size: 0.8125rem;
-  font-weight: 400;
-  line-height: 1;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-default);
+  line-height: var(--line-height-none);
 
   > .meta {
     display: flex;
@@ -29,20 +29,20 @@
     min-width: 0;
 
     > .page-size-label {
-      color: var(--gray-500);
+      color: var(--color-text-tertiary);
       white-space: nowrap;
     }
 
     > .har-select-wrapper {
-      flex: 0 0 5.5rem;
-      width: 5.5rem;
-      min-width: 5.5rem;
-      max-width: 5.5rem;
+      flex: 0 0 var(--size-88);
+      width: var(--size-88);
+      min-width: var(--size-88);
+      max-width: var(--size-88);
     }
   }
 
   > .meta > .total {
-    color: var(--gray-500);
+    color: var(--color-text-tertiary);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -64,55 +64,55 @@
       align-items: center;
       justify-content: center;
       margin: 0;
-      color: var(--gray-700);
-      line-height: 1;
+      color: var(--color-text-secondary);
+      line-height: var(--line-height-none);
       user-select: none;
     }
 
     > li > .har-button {
       transition:
-        background-color 150ms ease,
-        color 150ms ease,
-        box-shadow 150ms ease;
+        background-color var(--motion-duration-quick) ease,
+        color var(--motion-duration-quick) ease,
+        box-shadow var(--motion-duration-quick) ease;
     }
 
     > li > .har-button:focus-visible {
       outline: none;
       box-shadow: 0 0 0 var(--stroke-2)
-        color-mix(in srgb, var(--blue-500) 35%, transparent);
+        color-mix(in srgb, var(--color-blue-500) 35%, transparent);
     }
 
     > li.page-number > .har-button {
-      min-width: 2rem;
-      height: 2rem;
+      min-width: var(--space-32);
+      height: var(--space-32);
       padding: 0 var(--space-8);
     }
 
     > li.selection-page > .har-button {
       color: var(--white-alpha-100);
-      font-weight: 500;
+      font-weight: var(--font-weight-medium);
     }
 
     > li.selection-page > .har-button:hover {
-      background-color: var(--blue-500);
+      background-color: var(--color-blue-500);
       color: var(--white-alpha-100);
     }
 
     > li.passive {
-      color: var(--gray-400);
+      color: var(--color-text-disabled);
     }
 
     > li.start-ellipsis,
     > li.end-ellipsis {
-      min-width: 1.25rem;
-      color: var(--gray-400);
+      min-width: var(--space-20);
+      color: var(--color-text-disabled);
       pointer-events: none;
       cursor: default;
     }
 
     > li.page-status {
       display: none;
-      color: var(--gray-600);
+      color: var(--color-text-secondary);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
@@ -123,12 +123,12 @@
     flex: 0 0 auto;
     align-items: center;
     gap: var(--space-8);
-    color: var(--gray-500);
+    color: var(--color-text-tertiary);
     white-space: nowrap;
 
     > .har-input-wrapper {
-      width: 3.25rem;
-      min-width: 3.25rem;
+      width: var(--space-52);
+      min-width: var(--space-52);
     }
 
     > .har-input-wrapper input {

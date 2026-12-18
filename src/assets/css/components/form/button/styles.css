@@ -10,14 +10,16 @@
 .har-button {
   position: relative;
   min-width: fit-content;
-  padding: 0 0.75rem;
-  font-family: var(--system);
-  font-size: 0.875rem;
+  padding: 0 var(--space-12);
+  font-family: var(--type-body-md-strong-family);
+  font-size: var(--font-size-14);
+  font-weight: var(--type-body-md-strong-weight);
+  letter-spacing: var(--type-body-md-strong-letter-spacing);
   cursor: pointer;
   transition:
-    background-color 150ms,
-    border 150ms,
-    color 150ms ease-in-out;
+    background-color var(--motion-duration-quick),
+    border var(--motion-duration-quick),
+    color var(--motion-duration-quick) ease-in-out;
   outline: none;
 
   &.full-width {
@@ -25,16 +27,16 @@
   }
 
   &.disabled {
-    color: var(--gray-500) !important;
+    color: var(--color-text-tertiary) !important;
     cursor: no-drop;
 
     &:hover {
-      background-color: var(--gray-100) !important;
+      background-color: var(--color-background-subtle) !important;
     }
 
     &:active {
-      background-color: var(--gray-100) !important;
-      border: solid var(--stroke-1) var(--gray-100) !important;
+      background-color: var(--color-background-subtle) !important;
+      border: solid var(--stroke-1) var(--color-border-subtle) !important;
     }
   }
 

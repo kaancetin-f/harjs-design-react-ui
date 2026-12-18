@@ -18,9 +18,9 @@ type Task = {
   assignee: { initials: string; name: string; bg: string; fg: string };
 };
 
-const ada = { initials: 'AL', name: 'Ada Lovelace', bg: 'var(--blue-100)', fg: 'var(--blue-700)' };
-const grace = { initials: 'GH', name: 'Grace Hopper', bg: 'var(--purple-100)', fg: 'var(--purple-700)' };
-const alan = { initials: 'AT', name: 'Alan Turing', bg: 'var(--teal-100)', fg: 'var(--teal-700)' };
+const ada = { initials: 'AL', name: 'Ada Lovelace', bg: 'var(--color-blue-100)', fg: 'var(--color-blue-700)' };
+const grace = { initials: 'GH', name: 'Grace Hopper', bg: 'var(--color-purple-100)', fg: 'var(--color-purple-700)' };
+const alan = { initials: 'AT', name: 'Alan Turing', bg: 'var(--color-teal-100)', fg: 'var(--color-teal-700)' };
 
 function TaskCard({ item }: { item: Task }) {
   return (

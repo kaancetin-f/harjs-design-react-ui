@@ -1,27 +1,27 @@
 .har-drawer-wrapper {
   > .har-drawer {
     &.size-xs {
-      width: 320px;
+      width: var(--size-320);
     }
 
     &.size-sm {
-      width: 384px;
+      width: var(--size-384);
     }
 
     &.size-md {
-      width: 512px;
+      width: var(--size-512);
     }
 
     &.size-lg {
-      width: 640px;
+      width: var(--size-640);
     }
 
     &.size-xl {
-      width: 896px;
+      width: var(--size-896);
     }
 
     &.size-2xl {
-      width: 1200px;
+      width: var(--size-1200);
     }
 
     &.size-3xl {

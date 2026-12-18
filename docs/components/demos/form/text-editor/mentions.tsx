@@ -39,7 +39,7 @@ export function TextEditorMentions() {
         }}
       />
       {tagged.length > 0 && (
-        <p style={{ marginTop: 12, color: "var(--gray-600)", fontSize: 13 }}>
+        <p style={{ marginTop: 12, color: "var(--color-gray-600)", fontSize: 13 }}>
           Mentioned: {tagged.map((person) => person.name).join(", ")}
         </p>
       )}

@@ -7,7 +7,7 @@
 
     > .har-content {
       > .har-section:not(.full-width) {
-        max-width: 1140px;
+        max-width: var(--size-1140);
       }
     }
   }

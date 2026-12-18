@@ -3,20 +3,20 @@
     &.filled {
       > .har-input {
         > label {
-          color: var(--blue-500);
+          color: var(--color-blue-500);
         }
 
         > .input {
           > input {
-            background-color: var(--blue-100);
-            border: var(--stroke-1) solid var(--blue-300);
+            background-color: var(--color-blue-100);
+            border: var(--stroke-1) solid var(--color-blue-300);
 
             &:focus {
-              border: var(--stroke-1) solid var(--blue-500);
+              border: var(--stroke-1) solid var(--color-blue-500);
             }
 
             &::placeholder {
-              color: var(--blue-400);
+              color: var(--color-blue-400);
             }
           }
         }
@@ -26,20 +26,20 @@
     &.surface-borderless {
       > .har-input {
         > label {
-          color: var(--blue-500);
+          color: var(--color-blue-500);
         }
 
         > .input {
           > input {
-            background-color: var(--blue-100);
+            background-color: var(--color-blue-100);
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--blue-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-blue-200);
             }
 
             &::placeholder {
-              color: var(--blue-400);
+              color: var(--color-blue-400);
             }
           }
         }
@@ -49,20 +49,20 @@
     &.outlined {
       > .har-input {
         > label {
-          color: var(--blue-500);
+          color: var(--color-blue-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) solid var(--blue-300);
+            border: var(--stroke-1) solid var(--color-blue-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--blue-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-blue-200);
             }
 
             &::placeholder {
-              color: var(--blue-400);
+              color: var(--color-blue-400);
             }
           }
         }
@@ -72,20 +72,20 @@
     &.dashed {
       > .har-input {
         > label {
-          color: var(--blue-500);
+          color: var(--color-blue-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) dashed var(--blue-300);
+            border: var(--stroke-1) dashed var(--color-blue-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--blue-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-blue-200);
             }
 
             &::placeholder {
-              color: var(--blue-400);
+              color: var(--color-blue-400);
             }
           }
         }
@@ -95,7 +95,7 @@
     &.borderless {
       > .har-input {
         > label {
-          color: var(--blue-500);
+          color: var(--color-blue-500);
         }
 
         > .input {
@@ -104,7 +104,7 @@
             border: var(--stroke-1) solid transparent;
 
             &::placeholder {
-              color: var(--blue-400);
+              color: var(--color-blue-400);
             }
           }
         }
@@ -116,20 +116,20 @@
     &.filled {
       > .har-input {
         > label {
-          color: var(--purple-500);
+          color: var(--color-purple-500);
         }
 
         > .input {
           > input {
-            background-color: var(--purple-100);
-            border: var(--stroke-1) solid var(--purple-300);
+            background-color: var(--color-purple-100);
+            border: var(--stroke-1) solid var(--color-purple-300);
 
             &:focus {
-              border: var(--stroke-1) solid var(--purple-500);
+              border: var(--stroke-1) solid var(--color-purple-500);
             }
 
             &::placeholder {
-              color: var(--purple-400);
+              color: var(--color-purple-400);
             }
           }
         }
@@ -139,20 +139,20 @@
     &.surface-borderless {
       > .har-input {
         > label {
-          color: var(--purple-500);
+          color: var(--color-purple-500);
         }
 
         > .input {
           > input {
-            background-color: var(--purple-100);
+            background-color: var(--color-purple-100);
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--purple-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-purple-200);
             }
 
             &::placeholder {
-              color: var(--purple-400);
+              color: var(--color-purple-400);
             }
           }
         }
@@ -162,20 +162,20 @@
     &.outlined {
       > .har-input {
         > label {
-          color: var(--purple-500);
+          color: var(--color-purple-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) solid var(--purple-300);
+            border: var(--stroke-1) solid var(--color-purple-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--purple-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-purple-200);
             }
 
             &::placeholder {
-              color: var(--purple-400);
+              color: var(--color-purple-400);
             }
           }
         }
@@ -185,20 +185,20 @@
     &.dashed {
       > .har-input {
         > label {
-          color: var(--purple-500);
+          color: var(--color-purple-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) dashed var(--purple-300);
+            border: var(--stroke-1) dashed var(--color-purple-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--purple-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-purple-200);
             }
 
             &::placeholder {
-              color: var(--purple-400);
+              color: var(--color-purple-400);
             }
           }
         }
@@ -208,7 +208,7 @@
     &.borderless {
       > .har-input {
         > label {
-          color: var(--purple-500);
+          color: var(--color-purple-500);
         }
 
         > .input {
@@ -217,7 +217,7 @@
             border: var(--stroke-1) solid transparent;
 
             &::placeholder {
-              color: var(--purple-400);
+              color: var(--color-purple-400);
             }
           }
         }
@@ -229,20 +229,20 @@
     &.filled {
       > .har-input {
         > label {
-          color: var(--pink-500);
+          color: var(--color-pink-500);
         }
 
         > .input {
           > input {
-            background-color: var(--pink-100);
-            border: var(--stroke-1) solid var(--pink-300);
+            background-color: var(--color-pink-100);
+            border: var(--stroke-1) solid var(--color-pink-300);
 
             &:focus {
-              border: var(--stroke-1) solid var(--pink-500);
+              border: var(--stroke-1) solid var(--color-pink-500);
             }
 
             &::placeholder {
-              color: var(--pink-400);
+              color: var(--color-pink-400);
             }
           }
         }
@@ -252,20 +252,20 @@
     &.surface-borderless {
       > .har-input {
         > label {
-          color: var(--pink-500);
+          color: var(--color-pink-500);
         }
 
         > .input {
           > input {
-            background-color: var(--pink-100);
+            background-color: var(--color-pink-100);
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--pink-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-pink-200);
             }
 
             &::placeholder {
-              color: var(--pink-400);
+              color: var(--color-pink-400);
             }
           }
         }
@@ -275,20 +275,20 @@
     &.outlined {
       > .har-input {
         > label {
-          color: var(--pink-500);
+          color: var(--color-pink-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) solid var(--pink-300);
+            border: var(--stroke-1) solid var(--color-pink-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--pink-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-pink-200);
             }
 
             &::placeholder {
-              color: var(--pink-400);
+              color: var(--color-pink-400);
             }
           }
         }
@@ -298,20 +298,20 @@
     &.dashed {
       > .har-input {
         > label {
-          color: var(--pink-500);
+          color: var(--color-pink-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) dashed var(--pink-300);
+            border: var(--stroke-1) dashed var(--color-pink-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--pink-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-pink-200);
             }
 
             &::placeholder {
-              color: var(--pink-400);
+              color: var(--color-pink-400);
             }
           }
         }
@@ -321,7 +321,7 @@
     &.borderless {
       > .har-input {
         > label {
-          color: var(--pink-500);
+          color: var(--color-pink-500);
         }
 
         > .input {
@@ -330,7 +330,7 @@
             border: var(--stroke-1) solid transparent;
 
             &::placeholder {
-              color: var(--pink-400);
+              color: var(--color-pink-400);
             }
           }
         }
@@ -342,20 +342,20 @@
     &.filled {
       > .har-input {
         > label {
-          color: var(--red-500);
+          color: var(--color-red-500);
         }
 
         > .input {
           > input {
-            background-color: var(--red-100);
-            border: var(--stroke-1) solid var(--red-300);
+            background-color: var(--color-red-100);
+            border: var(--stroke-1) solid var(--color-red-300);
 
             &:focus {
-              border: var(--stroke-1) solid var(--red-500);
+              border: var(--stroke-1) solid var(--color-red-500);
             }
 
             &::placeholder {
-              color: var(--red-400);
+              color: var(--color-red-400);
             }
           }
         }
@@ -365,20 +365,20 @@
     &.surface-borderless {
       > .har-input {
         > label {
-          color: var(--red-500);
+          color: var(--color-red-500);
         }
 
         > .input {
           > input {
-            background-color: var(--red-100);
+            background-color: var(--color-red-100);
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--red-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-red-200);
             }
 
             &::placeholder {
-              color: var(--red-400);
+              color: var(--color-red-400);
             }
           }
         }
@@ -388,20 +388,20 @@
     &.outlined {
       > .har-input {
         > label {
-          color: var(--red-500);
+          color: var(--color-red-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) solid var(--red-300);
+            border: var(--stroke-1) solid var(--color-red-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--red-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-red-200);
             }
 
             &::placeholder {
-              color: var(--red-400);
+              color: var(--color-red-400);
             }
           }
         }
@@ -411,20 +411,20 @@
     &.dashed {
       > .har-input {
         > label {
-          color: var(--red-500);
+          color: var(--color-red-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) dashed var(--red-300);
+            border: var(--stroke-1) dashed var(--color-red-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--red-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-red-200);
             }
 
             &::placeholder {
-              color: var(--red-400);
+              color: var(--color-red-400);
             }
           }
         }
@@ -434,7 +434,7 @@
     &.borderless {
       > .har-input {
         > label {
-          color: var(--red-500);
+          color: var(--color-red-500);
         }
 
         > .input {
@@ -443,7 +443,7 @@
             border: var(--stroke-1) solid transparent;
 
             &::placeholder {
-              color: var(--red-400);
+              color: var(--color-red-400);
             }
           }
         }
@@ -455,20 +455,20 @@
     &.filled {
       > .har-input {
         > label {
-          color: var(--orange-500);
+          color: var(--color-orange-500);
         }
 
         > .input {
           > input {
-            background-color: var(--orange-100);
-            border: var(--stroke-1) solid var(--orange-300);
+            background-color: var(--color-orange-100);
+            border: var(--stroke-1) solid var(--color-orange-300);
 
             &:focus {
-              border: var(--stroke-1) solid var(--orange-500);
+              border: var(--stroke-1) solid var(--color-orange-500);
             }
 
             &::placeholder {
-              color: var(--orange-400);
+              color: var(--color-orange-400);
             }
           }
         }
@@ -478,20 +478,20 @@
     &.surface-borderless {
       > .har-input {
         > label {
-          color: var(--orange-500);
+          color: var(--color-orange-500);
         }
 
         > .input {
           > input {
-            background-color: var(--orange-100);
+            background-color: var(--color-orange-100);
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--orange-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-orange-200);
             }
 
             &::placeholder {
-              color: var(--orange-400);
+              color: var(--color-orange-400);
             }
           }
         }
@@ -501,20 +501,20 @@
     &.outlined {
       > .har-input {
         > label {
-          color: var(--orange-500);
+          color: var(--color-orange-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) solid var(--orange-300);
+            border: var(--stroke-1) solid var(--color-orange-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--orange-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-orange-200);
             }
 
             &::placeholder {
-              color: var(--orange-400);
+              color: var(--color-orange-400);
             }
           }
         }
@@ -524,20 +524,20 @@
     &.dashed {
       > .har-input {
         > label {
-          color: var(--orange-500);
+          color: var(--color-orange-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) dashed var(--orange-300);
+            border: var(--stroke-1) dashed var(--color-orange-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--orange-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-orange-200);
             }
 
             &::placeholder {
-              color: var(--orange-400);
+              color: var(--color-orange-400);
             }
           }
         }
@@ -547,7 +547,7 @@
     &.borderless {
       > .har-input {
         > label {
-          color: var(--orange-500);
+          color: var(--color-orange-500);
         }
 
         > .input {
@@ -556,7 +556,7 @@
             border: var(--stroke-1) solid transparent;
 
             &::placeholder {
-              color: var(--orange-400);
+              color: var(--color-orange-400);
             }
           }
         }
@@ -568,20 +568,20 @@
     &.filled {
       > .har-input {
         > label {
-          color: var(--yellow-500);
+          color: var(--color-yellow-500);
         }
 
         > .input {
           > input {
-            background-color: var(--yellow-100);
-            border: var(--stroke-1) solid var(--yellow-300);
+            background-color: var(--color-yellow-100);
+            border: var(--stroke-1) solid var(--color-yellow-300);
 
             &:focus {
-              border: var(--stroke-1) solid var(--yellow-500);
+              border: var(--stroke-1) solid var(--color-yellow-500);
             }
 
             &::placeholder {
-              color: var(--yellow-400);
+              color: var(--color-yellow-400);
             }
           }
         }
@@ -591,20 +591,20 @@
     &.surface-borderless {
       > .har-input {
         > label {
-          color: var(--yellow-500);
+          color: var(--color-yellow-500);
         }
 
         > .input {
           > input {
-            background-color: var(--yellow-100);
+            background-color: var(--color-yellow-100);
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--yellow-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-yellow-200);
             }
 
             &::placeholder {
-              color: var(--yellow-400);
+              color: var(--color-yellow-400);
             }
           }
         }
@@ -614,20 +614,20 @@
     &.outlined {
       > .har-input {
         > label {
-          color: var(--yellow-500);
+          color: var(--color-yellow-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) solid var(--yellow-300);
+            border: var(--stroke-1) solid var(--color-yellow-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--yellow-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-yellow-200);
             }
 
             &::placeholder {
-              color: var(--yellow-400);
+              color: var(--color-yellow-400);
             }
           }
         }
@@ -637,20 +637,20 @@
     &.dashed {
       > .har-input {
         > label {
-          color: var(--yellow-500);
+          color: var(--color-yellow-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) dashed var(--yellow-300);
+            border: var(--stroke-1) dashed var(--color-yellow-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--yellow-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-yellow-200);
             }
 
             &::placeholder {
-              color: var(--yellow-400);
+              color: var(--color-yellow-400);
             }
           }
         }
@@ -660,7 +660,7 @@
     &.borderless {
       > .har-input {
         > label {
-          color: var(--yellow-500);
+          color: var(--color-yellow-500);
         }
 
         > .input {
@@ -669,7 +669,7 @@
             border: var(--stroke-1) solid transparent;
 
             &::placeholder {
-              color: var(--yellow-400);
+              color: var(--color-yellow-400);
             }
           }
         }
@@ -681,20 +681,20 @@
     &.filled {
       > .har-input {
         > label {
-          color: var(--green-500);
+          color: var(--color-green-500);
         }
 
         > .input {
           > input {
-            background-color: var(--green-100);
-            border: var(--stroke-1) solid var(--green-300);
+            background-color: var(--color-green-100);
+            border: var(--stroke-1) solid var(--color-green-300);
 
             &:focus {
-              border: var(--stroke-1) solid var(--green-500);
+              border: var(--stroke-1) solid var(--color-green-500);
             }
 
             &::placeholder {
-              color: var(--green-400);
+              color: var(--color-green-400);
             }
           }
         }
@@ -704,20 +704,20 @@
     &.surface-borderless {
       > .har-input {
         > label {
-          color: var(--green-500);
+          color: var(--color-green-500);
         }
 
         > .input {
           > input {
-            background-color: var(--green-100);
+            background-color: var(--color-green-100);
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--green-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-green-200);
             }
 
             &::placeholder {
-              color: var(--green-400);
+              color: var(--color-green-400);
             }
           }
         }
@@ -727,20 +727,20 @@
     &.outlined {
       > .har-input {
         > label {
-          color: var(--green-500);
+          color: var(--color-green-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) solid var(--green-300);
+            border: var(--stroke-1) solid var(--color-green-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--green-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-green-200);
             }
 
             &::placeholder {
-              color: var(--green-400);
+              color: var(--color-green-400);
             }
           }
         }
@@ -750,20 +750,20 @@
     &.dashed {
       > .har-input {
         > label {
-          color: var(--green-500);
+          color: var(--color-green-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) dashed var(--green-300);
+            border: var(--stroke-1) dashed var(--color-green-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--green-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-green-200);
             }
 
             &::placeholder {
-              color: var(--green-400);
+              color: var(--color-green-400);
             }
           }
         }
@@ -773,7 +773,7 @@
     &.borderless {
       > .har-input {
         > label {
-          color: var(--green-500);
+          color: var(--color-green-500);
         }
 
         > .input {
@@ -782,7 +782,7 @@
             border: var(--stroke-1) solid transparent;
 
             &::placeholder {
-              color: var(--green-400);
+              color: var(--color-green-400);
             }
           }
         }
@@ -794,20 +794,20 @@
     &.filled {
       > .har-input {
         > label {
-          color: var(--teal-500);
+          color: var(--color-teal-500);
         }
 
         > .input {
           > input {
-            background-color: var(--teal-100);
-            border: var(--stroke-1) solid var(--teal-300);
+            background-color: var(--color-teal-100);
+            border: var(--stroke-1) solid var(--color-teal-300);
 
             &:focus {
-              border: var(--stroke-1) solid var(--teal-500);
+              border: var(--stroke-1) solid var(--color-teal-500);
             }
 
             &::placeholder {
-              color: var(--teal-400);
+              color: var(--color-teal-400);
             }
           }
         }
@@ -817,20 +817,20 @@
     &.surface-borderless {
       > .har-input {
         > label {
-          color: var(--teal-500);
+          color: var(--color-teal-500);
         }
 
         > .input {
           > input {
-            background-color: var(--teal-100);
+            background-color: var(--color-teal-100);
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--teal-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-teal-200);
             }
 
             &::placeholder {
-              color: var(--teal-400);
+              color: var(--color-teal-400);
             }
           }
         }
@@ -840,20 +840,20 @@
     &.outlined {
       > .har-input {
         > label {
-          color: var(--teal-500);
+          color: var(--color-teal-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) solid var(--teal-300);
+            border: var(--stroke-1) solid var(--color-teal-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--teal-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-teal-200);
             }
 
             &::placeholder {
-              color: var(--teal-400);
+              color: var(--color-teal-400);
             }
           }
         }
@@ -863,20 +863,20 @@
     &.dashed {
       > .har-input {
         > label {
-          color: var(--teal-500);
+          color: var(--color-teal-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) dashed var(--teal-300);
+            border: var(--stroke-1) dashed var(--color-teal-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--teal-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-teal-200);
             }
 
             &::placeholder {
-              color: var(--teal-400);
+              color: var(--color-teal-400);
             }
           }
         }
@@ -886,7 +886,7 @@
     &.borderless {
       > .har-input {
         > label {
-          color: var(--teal-500);
+          color: var(--color-teal-500);
         }
 
         > .input {
@@ -895,7 +895,7 @@
             border: var(--stroke-1) solid transparent;
 
             &::placeholder {
-              color: var(--teal-400);
+              color: var(--color-teal-400);
             }
           }
         }
@@ -907,20 +907,20 @@
     &.filled {
       > .har-input {
         > label {
-          color: var(--cyan-500);
+          color: var(--color-cyan-500);
         }
 
         > .input {
           > input {
-            background-color: var(--cyan-100);
-            border: var(--stroke-1) solid var(--cyan-300);
+            background-color: var(--color-cyan-100);
+            border: var(--stroke-1) solid var(--color-cyan-300);
 
             &:focus {
-              border: var(--stroke-1) solid var(--cyan-500);
+              border: var(--stroke-1) solid var(--color-cyan-500);
             }
 
             &::placeholder {
-              color: var(--cyan-400);
+              color: var(--color-cyan-400);
             }
           }
         }
@@ -930,20 +930,20 @@
     &.surface-borderless {
       > .har-input {
         > label {
-          color: var(--cyan-500);
+          color: var(--color-cyan-500);
         }
 
         > .input {
           > input {
-            background-color: var(--cyan-100);
+            background-color: var(--color-cyan-100);
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--cyan-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-cyan-200);
             }
 
             &::placeholder {
-              color: var(--cyan-400);
+              color: var(--color-cyan-400);
             }
           }
         }
@@ -953,20 +953,20 @@
     &.outlined {
       > .har-input {
         > label {
-          color: var(--cyan-500);
+          color: var(--color-cyan-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) solid var(--cyan-300);
+            border: var(--stroke-1) solid var(--color-cyan-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--cyan-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-cyan-200);
             }
 
             &::placeholder {
-              color: var(--cyan-400);
+              color: var(--color-cyan-400);
             }
           }
         }
@@ -976,20 +976,20 @@
     &.dashed {
       > .har-input {
         > label {
-          color: var(--cyan-500);
+          color: var(--color-cyan-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) dashed var(--cyan-300);
+            border: var(--stroke-1) dashed var(--color-cyan-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--cyan-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-cyan-200);
             }
 
             &::placeholder {
-              color: var(--cyan-400);
+              color: var(--color-cyan-400);
             }
           }
         }
@@ -999,7 +999,7 @@
     &.borderless {
       > .har-input {
         > label {
-          color: var(--cyan-500);
+          color: var(--color-cyan-500);
         }
 
         > .input {
@@ -1008,7 +1008,7 @@
             border: var(--stroke-1) solid transparent;
 
             &::placeholder {
-              color: var(--cyan-400);
+              color: var(--color-cyan-400);
             }
           }
         }
@@ -1020,20 +1020,20 @@
     &.filled {
       > .har-input {
         > label {
-          color: var(--gray-500);
+          color: var(--color-gray-500);
         }
 
         > .input {
           > input {
-            background-color: var(--gray-100);
-            border: var(--stroke-1) solid var(--gray-300);
+            background-color: var(--color-gray-100);
+            border: var(--stroke-1) solid var(--color-gray-300);
 
             &:focus {
-              border: var(--stroke-1) solid var(--gray-500);
+              border: var(--stroke-1) solid var(--color-gray-500);
             }
 
             &::placeholder {
-              color: var(--gray-400);
+              color: var(--color-gray-400);
             }
           }
         }
@@ -1043,20 +1043,20 @@
     &.surface-borderless {
       > .har-input {
         > label {
-          color: var(--gray-500);
+          color: var(--color-gray-500);
         }
 
         > .input {
           > input {
-            background-color: var(--gray-100);
+            background-color: var(--color-gray-100);
 
             &:focus {
               background-color: transparent;
-              box-shadow: 0 0 0 2.5px var(--gray-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
             }
 
             &::placeholder {
-              color: var(--gray-400);
+              color: var(--color-gray-400);
             }
           }
         }
@@ -1066,20 +1066,20 @@
     &.outlined {
       > .har-input {
         > label {
-          color: var(--gray-500);
+          color: var(--color-gray-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) solid var(--gray-300);
+            border: var(--stroke-1) solid var(--color-gray-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--gray-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
             }
 
             &::placeholder {
-              color: var(--gray-400);
+              color: var(--color-gray-400);
             }
           }
         }
@@ -1089,20 +1089,20 @@
     &.dashed {
       > .har-input {
         > label {
-          color: var(--gray-500);
+          color: var(--color-gray-500);
         }
 
         > .input {
           > input {
             background-color: transparent;
-            border: var(--stroke-1) dashed var(--gray-300);
+            border: var(--stroke-1) dashed var(--color-gray-300);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--gray-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
             }
 
             &::placeholder {
-              color: var(--gray-400);
+              color: var(--color-gray-400);
             }
           }
         }
@@ -1112,7 +1112,7 @@
     &.borderless {
       > .har-input {
         > label {
-          color: var(--gray-500);
+          color: var(--color-gray-500);
         }
 
         > .input {
@@ -1121,7 +1121,7 @@
             border: var(--stroke-1) solid transparent;
 
             &::placeholder {
-              color: var(--gray-400);
+              color: var(--color-gray-400);
             }
           }
         }
@@ -1133,22 +1133,22 @@
     &.filled {
       > .har-input {
         > label {
-          color: var(--gray-700);
+          color: var(--color-text-secondary);
         }
 
         > .input {
           > input {
-            color: var(--gray-700);
-            background-color: var(--white-500);
-            border: var(--stroke-1) solid var(--gray-300);
+            color: var(--color-text-secondary);
+            background-color: var(--color-background-floating);
+            border: var(--stroke-1) solid var(--color-border-default);
 
             &:focus {
-              border: var(--stroke-1) solid var(--gray-400);
-              box-shadow: 0 0 0 2.5px var(--gray-200);
+              border: var(--stroke-1) solid var(--color-border-strong);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
             }
 
             &::placeholder {
-              color: var(--gray-400);
+              color: var(--color-text-disabled);
             }
           }
         }
@@ -1158,21 +1158,21 @@
     &.surface-borderless {
       > .har-input {
         > label {
-          color: var(--gray-700);
+          color: var(--color-text-secondary);
         }
 
         > .input {
           > input {
-            color: var(--gray-700);
-            background-color: var(--white-500);
+            color: var(--color-text-secondary);
+            background-color: var(--color-background-floating);
 
             &:focus {
-              background-color: var(--white-500);
-              box-shadow: 0 0 0 2.5px var(--gray-200);
+              background-color: var(--color-background-floating);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
             }
 
             &::placeholder {
-              color: var(--gray-400);
+              color: var(--color-text-disabled);
             }
           }
         }
@@ -1182,21 +1182,21 @@
     &.outlined {
       > .har-input {
         > label {
-          color: var(--gray-700);
+          color: var(--color-text-secondary);
         }
 
         > .input {
           > input {
-            color: var(--gray-700);
-            background-color: var(--white-500);
-            border: var(--stroke-1) solid var(--gray-300);
+            color: var(--color-text-secondary);
+            background-color: var(--color-background-floating);
+            border: var(--stroke-1) solid var(--color-border-default);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--gray-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
             }
 
             &::placeholder {
-              color: var(--gray-400);
+              color: var(--color-text-disabled);
             }
           }
         }
@@ -1206,21 +1206,21 @@
     &.dashed {
       > .har-input {
         > label {
-          color: var(--gray-700);
+          color: var(--color-text-secondary);
         }
 
         > .input {
           > input {
-            color: var(--gray-700);
-            background-color: var(--white-500);
-            border: var(--stroke-1) dashed var(--gray-300);
+            color: var(--color-text-secondary);
+            background-color: var(--color-background-floating);
+            border: var(--stroke-1) dashed var(--color-border-default);
 
             &:focus {
-              box-shadow: 0 0 0 2.5px var(--gray-200);
+              box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
             }
 
             &::placeholder {
-              color: var(--gray-400);
+              color: var(--color-text-disabled);
             }
           }
         }
@@ -1230,17 +1230,17 @@
     &.borderless {
       > .har-input {
         > label {
-          color: var(--gray-700);
+          color: var(--color-text-secondary);
         }
 
         > .input {
           > input {
-            color: var(--gray-700);
-            background-color: var(--white-500);
+            color: var(--color-text-secondary);
+            background-color: var(--color-background-floating);
             border: var(--stroke-1) solid transparent;
 
             &::placeholder {
-              color: var(--gray-400);
+              color: var(--color-text-disabled);
             }
           }
         }

@@ -21,7 +21,7 @@ const Chip: React.FC<IProps> = ({
   customColor,
   text,
   border = { radius: "4" },
-  size = "lg",
+  size = "md",
   icon,
   image,
   upperCase,

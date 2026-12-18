@@ -1,10 +1,10 @@
 .har-breadcrumb {
   min-width: 0;
   max-width: 100%;
-  color: var(--gray-600);
-  font-family: var(--system);
-  font-size: 0.875rem;
-  line-height: 1.4;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-snug);
 
   > ol {
     display: flex;
@@ -25,8 +25,8 @@
       > .separator {
         flex-shrink: 0;
         margin-inline: var(--space-8);
-        color: var(--gray-400);
-        line-height: 1;
+        color: var(--color-text-disabled);
+        line-height: var(--line-height-none);
         user-select: none;
 
         svg {
@@ -38,7 +38,7 @@
         display: inline-flex;
         align-items: center;
         min-width: 0;
-        max-width: 16rem;
+        max-width: var(--size-256);
 
         > .link,
         > .label,
@@ -61,29 +61,29 @@
         }
 
         > .link {
-          color: var(--gray-600);
+          color: var(--color-text-secondary);
           cursor: pointer;
-          transition: color 140ms ease;
+          transition: color var(--motion-duration-quick) ease;
 
           &:hover {
-            color: var(--gray-800);
+            color: var(--color-text-primary);
           }
 
           &:focus-visible {
             outline: none;
             box-shadow: 0 0 0 var(--stroke-2)
-              color-mix(in srgb, var(--blue-500) 35%, transparent);
+              color-mix(in srgb, var(--color-blue-500) 35%, transparent);
           }
         }
 
         > .current {
-          color: var(--gray-800);
-          font-weight: 500;
+          color: var(--color-text-primary);
+          font-weight: var(--font-weight-medium);
         }
       }
 
       &.is-disabled > .crumb > .label {
-        color: var(--gray-400);
+        color: var(--color-text-disabled);
         cursor: not-allowed;
       }
 
@@ -96,14 +96,14 @@
   }
 
   @media (max-width: 576px) {
-    font-size: 0.8125rem;
+    font-size: var(--font-size-13);
 
     > ol > li > .separator {
       margin-inline: var(--space-6);
     }
 
     > ol > li > .crumb {
-      max-width: 9.5rem;
+      max-width: var(--size-152);
     }
   }
 
@@ -116,20 +116,20 @@
 
 .har-breadcrumb-menu {
   position: fixed;
-  z-index: 2000;
+  z-index: var(--z-index-popover);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  min-width: 10rem;
-  max-width: min(18rem, calc(100vw - var(--space-16)));
-  max-height: min(16rem, calc(100vh - var(--space-16)));
+  min-width: var(--size-160);
+  max-width: min(var(--size-288), calc(100vw - var(--space-16)));
+  max-height: min(var(--size-256), calc(100vh - var(--space-16)));
   overflow: auto;
   padding: var(--space-4);
-  border: solid var(--stroke-1) var(--gray-200);
+  border: solid var(--stroke-1) var(--color-border-subtle);
   border-radius: var(--radius-8);
-  background-color: var(--white-500);
-  box-shadow: 0 8px 24px -8px var(--black-alpha-30);
-  color: var(--gray-800);
+  background-color: var(--color-background-floating);
+  box-shadow: var(--shadow-default);
+  color: var(--color-text-primary);
 
   > .link,
   > .label,
@@ -146,10 +146,10 @@
     overflow: hidden;
     border-radius: var(--radius-4);
     padding: var(--space-6) var(--space-8);
-    color: var(--gray-700);
-    font-family: var(--system);
-    font-size: 0.875rem;
-    line-height: 1.4;
+    color: var(--color-text-secondary);
+    font-family: var(--font-family-interface);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-snug);
     text-align: start;
     text-decoration: none;
     text-overflow: ellipsis;
@@ -161,19 +161,19 @@
 
     &:hover,
     &:focus-visible {
-      background-color: var(--gray-100);
-      color: var(--gray-800);
+      background-color: var(--color-background-subtle);
+      color: var(--color-text-primary);
     }
 
     &:focus-visible {
       outline: none;
       box-shadow: 0 0 0 var(--stroke-2)
-        color-mix(in srgb, var(--blue-500) 35%, transparent);
+        color-mix(in srgb, var(--color-blue-500) 35%, transparent);
     }
   }
 
   > .label[aria-disabled="true"] {
-    color: var(--gray-400);
+    color: var(--color-text-disabled);
     cursor: not-allowed;
   }
 }

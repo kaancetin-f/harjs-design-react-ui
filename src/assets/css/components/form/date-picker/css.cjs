@@ -21,12 +21,12 @@ const { finalizeGeneratedCss } = require(resolveSharedScript());
 const colors = ["blue", "purple", "pink", "red", "orange", "yellow", "green", "teal", "cyan", "gray", "white"];
 const radiuses = ["0", "2", "4", "6", "8", "12", "16", "20", "40", "full"];
 const sizes = [
-  { name: "xs", height: "1.5rem", fontSize: "0.75rem" },
-  { name: "sm", height: "1.75rem", fontSize: "0.75rem" },
-  { name: "md", height: "2rem", fontSize: "0.875rem" },
-  { name: "lg", height: "2.25rem", fontSize: "0.875rem" },
-  { name: "xl", height: "2.5rem", fontSize: "1rem" },
-  { name: "2xl", height: "3rem", fontSize: "1.125rem" },
+  { name: "xs", height: "var(--size-control-xs)", fontSize: "var(--font-size-12)" },
+  { name: "sm", height: "var(--size-control-sm)", fontSize: "var(--font-size-12)" },
+  { name: "md", height: "var(--size-control-md)", fontSize: "var(--font-size-14)" },
+  { name: "lg", height: "var(--size-control-lg)", fontSize: "var(--font-size-14)" },
+  { name: "xl", height: "var(--size-control-xl)", fontSize: "var(--font-size-16)" },
+  { name: "2xl", height: "var(--size-control-2xl)", fontSize: "var(--font-size-18)" },
 ];
 
 const colorTemplate = fs.readFileSync("templates/color.template.css", "utf-8");

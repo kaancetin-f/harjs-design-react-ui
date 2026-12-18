@@ -11,7 +11,7 @@ type UseTableDndOptions<T> = {
 };
 
 const DRAG_GHOST_HTML = `
-  <div class="har-dnd-shadow" style="background: white; padding: 10px; border: 1px solid #ccc;">
+  <div class="har-dnd-shadow" style="background: var(--color-background-floating); padding: var(--space-10); border: var(--stroke-1) solid var(--color-border-default);">
     <span>Dragging...</span>
   </div>
 `;

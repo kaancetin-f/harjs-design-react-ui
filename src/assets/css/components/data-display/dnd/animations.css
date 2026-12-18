@@ -3,6 +3,6 @@
     box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 40%, transparent);
   }
   100% {
-    box-shadow: 0 0 0 6px transparent;
+    box-shadow: 0 0 0 var(--space-6) transparent;
   }
 }

@@ -71,7 +71,7 @@ export const COMPONENT_SECTION_RULES = COMPONENT_SECTION_COMMENTS;
  * - Nest descendants under the parent they belong to.
  * - `styles.css` only `@import`s siblings then the root. No flat selectors
  *   next to the root.
- * - Tokens: `var(--space-*)`, `var(--radius-*)`, `var(--gray-*)`, `var(--stroke-*)`.
+ * - Tokens: `var(--space-*)`, `var(--radius-*)`, `var(--color-*)` (semantic), `var(--stroke-*)`.
  * - Do not nest `src/assets/css/core/*` token files.
  * - Do not hand-edit `css.cjs` generated color/size/radius output except
  *   to keep the generator templates nested.

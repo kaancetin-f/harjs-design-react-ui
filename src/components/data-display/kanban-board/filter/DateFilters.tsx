@@ -70,7 +70,7 @@ function DateFilters<T extends object>({ states, methods, config }: IDateFilters
               />
             </div>
 
-            <Divider config={{ margin: "0.5rem 0" }} />
+            <Divider config={{ margin: "var(--space-8) 0" }} />
 
             <div className="panel-footer">
               <Button

@@ -14,29 +14,29 @@
   visibility: hidden;
   opacity: 0;
   transform: translateY(var(--space-4)) scale(0.98);
-  background-color: var(--white-500);
-  width: 250px;
+  background-color: var(--color-background-floating);
+  width: var(--size-250);
   max-width: calc(100vw - var(--space-16));
   max-height: calc(100vh - var(--space-16));
-  border: solid var(--stroke-1) var(--gray-200);
+  border: solid var(--stroke-1) var(--color-border-subtle);
   border-radius: var(--radius-8);
-  box-shadow: 0 8px 24px -8px var(--black-alpha-30);
-  color: var(--gray-800);
-  z-index: 2000;
+  box-shadow: var(--shadow-default);
+  color: var(--color-text-primary);
+  z-index: var(--z-index-popover);
   outline: none;
   transition:
-    opacity 180ms ease,
-    transform 180ms ease,
-    visibility 180ms ease;
+    opacity var(--motion-duration-quick) ease,
+    transform var(--motion-duration-quick) ease,
+    visibility var(--motion-duration-quick) ease;
 
   &.is-confirm {
-    width: 17.5rem;
+    width: var(--size-280);
 
     &:has(> .content) {
-      width: 20rem;
+      width: var(--size-320);
 
       > .footer {
-        border-top: solid var(--stroke-1) var(--gray-200);
+        border-top: solid var(--stroke-1) var(--color-border-subtle);
         padding-top: var(--space-12);
       }
     }
@@ -50,8 +50,10 @@
 
   &:focus-visible {
     box-shadow:
-      0 8px 24px -8px var(--black-alpha-30),
-      0 0 0 var(--stroke-2) color-mix(in srgb, var(--blue-500) 35%, transparent);
+      0 var(--space-8) var(--space-24) calc(var(--space-8) * -1)
+        var(--black-alpha-30),
+      0 0 0 var(--stroke-2)
+        color-mix(in srgb, var(--color-blue-500) 35%, transparent);
   }
 
   > .title {
@@ -61,12 +63,12 @@
 
   &:has(> .content) > .title {
     padding-bottom: var(--space-12);
-    border-bottom: solid var(--stroke-1) var(--gray-200);
+    border-bottom: solid var(--stroke-1) var(--color-border-subtle);
   }
 
   > .content {
     min-height: 0;
-    max-height: min(12.5rem, 50vh);
+    max-height: min(var(--size-200), 50vh);
     padding: var(--space-8) var(--space-16);
     overflow-y: auto;
     overflow-x: hidden;
@@ -79,7 +81,7 @@
     margin: 0;
     padding: var(--space-4) var(--space-16) var(--space-12);
     overflow-y: auto;
-    color: var(--gray-600);
+    color: var(--color-text-secondary);
     overflow-wrap: anywhere;
   }
 

@@ -32,7 +32,7 @@ const applyIframeTheme = (doc: Document, aliasColor?: string) => {
   if (typeof document === "undefined") return;
 
   const rootStyles = getComputedStyle(document.documentElement);
-  const color = rootStyles.getPropertyValue("--gray-800").trim() || "#1f2937";
+  const color = rootStyles.getPropertyValue("--color-text-primary").trim() || "#1f2937";
   const fontFamily = rootStyles.getPropertyValue("--system").trim() || "sans-serif";
   const colorScheme = rootStyles.colorScheme?.trim() || "light";
   const token = resolveAliasTokenColors(aliasColor, (name) => rootStyles.getPropertyValue(name).trim());

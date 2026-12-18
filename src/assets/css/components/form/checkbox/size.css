@@ -1,28 +1,28 @@
 .har-checkbox {
   &.size-xs {
-    width: 1rem;
-    height: 1rem;
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
 
     + .label {
-      font-size: 0.75rem;
+      font-size: var(--font-size-12);
     }
   }
 
   &.size-sm {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
 
     + .label {
-      font-size: 1rem;
+      font-size: var(--font-size-16);
     }
   }
 
   &.size-md {
-    width: 1.5rem;
-    height: 1.5rem;
+    width: var(--size-icon-lg);
+    height: var(--size-icon-lg);
 
     + .label {
-      font-size: 1.25rem;
+      font-size: var(--font-size-20);
     }
   }
 }

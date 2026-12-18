@@ -3,6 +3,7 @@
 import React from "react";
 import { IRibbonProps } from "./IProps";
 import Utils from "../../../libs/infrastructure/shared/Utils";
+import { badgeColorToken } from "./helpers";
 
 const BadgeRibbon: React.FC<IRibbonProps> = ({
   children,
@@ -23,8 +24,8 @@ const BadgeRibbon: React.FC<IRibbonProps> = ({
 
   const style = color
     ? ({
-        ["--_badge-accent" as string]: `var(--${color}-500)`,
-        ["--_badge-fg" as string]: `var(--${color}-700)`,
+        ["--_badge-accent" as string]: badgeColorToken(color, 500),
+        ["--_badge-fg" as string]: badgeColorToken(color, 700),
       } as React.CSSProperties)
     : undefined;
 
