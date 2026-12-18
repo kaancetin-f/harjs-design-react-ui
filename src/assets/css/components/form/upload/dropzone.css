@@ -19,8 +19,8 @@
     outline: var(--stroke-2) solid transparent;
     outline-offset: var(--stroke-2);
     transition:
-      background-color var(--motion-duration-quick) var(--motion-ease-standard),
-      border-color var(--motion-duration-quick) var(--motion-ease-standard);
+      background-color var(--motion-duration-160) var(--motion-ease-standard),
+      border-color var(--motion-duration-160) var(--motion-ease-standard);
 
     &:hover:not(.has-file) {
       border-color: var(--color-border-strong);

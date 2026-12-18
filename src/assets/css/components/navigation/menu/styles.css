@@ -54,17 +54,15 @@
       border-radius: 0;
       background-color: transparent;
       opacity: 0;
-      transform: translateY(calc(var(--space-2) * -1));
+      /* Caner: alt öğeler 220ms standard eğriyle açılır, opaklık 180ms ease-out */
       transition:
-        max-height var(--motion-duration-quick) ease,
-        opacity var(--motion-duration-quick) ease,
-        transform var(--motion-duration-quick) ease;
+        max-height var(--motion-duration-220) var(--motion-ease-standard),
+        opacity var(--motion-duration-180) ease-out;
 
       &.opened {
         max-height: var(--size-1200);
         padding: 0 0 0 var(--space-16);
         opacity: 1;
-        transform: none;
       }
 
       > li + li {
@@ -90,10 +88,6 @@
       text-align: start;
       white-space: nowrap;
       cursor: pointer;
-      transition:
-        background-color var(--motion-duration-quick) ease,
-        color var(--motion-duration-quick) ease,
-        box-shadow var(--motion-duration-quick) ease;
 
       &:hover {
         background-color: var(--menu-hover-bg, var(--color-transparent-neutral-8));
@@ -153,8 +147,6 @@
           --menu-icon-color,
           var(--color-icon-secondary)
         );
-        transition: color var(--motion-duration-quick) ease;
-
         svg {
           display: block;
           width: var(--size-icon-md);
@@ -205,9 +197,7 @@
         border-right: var(--stroke-1-5) solid var(--menu-icon-color, var(--color-icon-secondary));
         border-bottom: var(--stroke-1-5) solid var(--menu-icon-color, var(--color-icon-secondary));
         transform: rotate(-45deg);
-        transition:
-          transform var(--motion-duration-quick) ease,
-          border-color var(--motion-duration-quick) ease;
+        transition: transform var(--motion-duration-180) ease-out;
 
         &.opened {
           transform: rotate(45deg);

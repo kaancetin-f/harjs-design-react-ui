@@ -107,7 +107,7 @@
               stroke-linecap: round;
               stroke-dasharray: 8 8;
               pointer-events: none;
-              animation: diagram-edge-flow 0.75s linear infinite;
+              animation: diagram-edge-flow var(--motion-duration-750) linear infinite;
             }
           }
         }
@@ -118,7 +118,7 @@
           stroke-width: 2;
           stroke-linecap: round;
           stroke-dasharray: 8 8;
-          animation: diagram-edge-flow 0.75s linear infinite;
+          animation: diagram-edge-flow var(--motion-duration-750) linear infinite;
         }
       }
 

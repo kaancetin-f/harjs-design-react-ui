@@ -48,8 +48,8 @@
             height: var(--space-32);
             border-radius: var(--radius-full);
             transition:
-              background-color var(--motion-duration-quick) var(--motion-ease-standard),
-              color var(--motion-duration-quick) var(--motion-ease-standard);
+              background-color var(--motion-duration-160) var(--motion-ease-standard),
+              color var(--motion-duration-160) var(--motion-ease-standard);
           }
 
           /* Figma None Hover / Pressed: Neutral %8 / %12 */

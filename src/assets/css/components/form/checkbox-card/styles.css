@@ -23,9 +23,9 @@
     user-select: none;
     outline: none;
     transition:
-      background-color var(--motion-duration-quick),
-      border var(--motion-duration-quick),
-      color var(--motion-duration-quick) ease-in-out;
+      background-color var(--motion-duration-160),
+      border var(--motion-duration-160),
+      color var(--motion-duration-160) ease-in-out;
 
     &:focus-visible {
       outline: solid var(--stroke-2) currentColor;

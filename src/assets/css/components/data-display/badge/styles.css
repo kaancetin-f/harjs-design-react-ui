@@ -86,7 +86,7 @@
   }
 
   &.pulse > .har-badge-dot {
-    animation: har-badge-pulse 1.4s ease-out infinite;
+    animation: har-badge-pulse var(--motion-duration-1400) ease-out infinite;
   }
 
   &.disabled {
@@ -107,9 +107,9 @@
     white-space: nowrap;
     user-select: none;
     transition:
-      background-color var(--motion-duration-quick) ease,
-      border-color var(--motion-duration-quick) ease,
-      color var(--motion-duration-quick) ease;
+      background-color var(--motion-duration-160) ease,
+      border-color var(--motion-duration-160) ease,
+      color var(--motion-duration-160) ease;
 
     &.size-xs,
     &.size-sm {

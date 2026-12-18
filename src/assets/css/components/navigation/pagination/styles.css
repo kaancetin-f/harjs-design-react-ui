@@ -72,9 +72,9 @@
 
     > li > .har-button {
       transition:
-        background-color var(--motion-duration-quick) ease,
-        color var(--motion-duration-quick) ease,
-        box-shadow var(--motion-duration-quick) ease;
+        background-color var(--motion-duration-160) ease,
+        color var(--motion-duration-160) ease,
+        box-shadow var(--motion-duration-160) ease;
     }
 
     > li > .har-button {

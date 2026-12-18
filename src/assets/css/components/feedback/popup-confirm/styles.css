@@ -12,7 +12,7 @@
     inset: 0;
     background-color: var(--color-overlay);
     opacity: 0;
-    transition: opacity var(--motion-duration-quick) ease;
+    transition: opacity var(--motion-duration-200) ease;
   }
 
   &.open > .ar-notification-popup-bg {
@@ -53,9 +53,9 @@
   transform: translate3d(0, var(--space-8), 0) scale(0.98);
   transform-origin: center;
   transition:
-    opacity var(--motion-duration-quick) ease,
-    transform var(--motion-duration-quick) ease,
-    visibility var(--motion-duration-quick) ease;
+    opacity var(--motion-duration-200) ease,
+    transform var(--motion-duration-260) var(--motion-ease-emphasized),
+    visibility var(--motion-duration-200) ease;
 
   &.open {
     visibility: visible;

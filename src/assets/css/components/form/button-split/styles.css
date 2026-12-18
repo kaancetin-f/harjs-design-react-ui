@@ -33,7 +33,7 @@
 
     .chevron {
       display: block;
-      transition: transform var(--motion-duration-quick) ease;
+      transition: transform var(--motion-duration-160) ease;
     }
 
     &.open .chevron {

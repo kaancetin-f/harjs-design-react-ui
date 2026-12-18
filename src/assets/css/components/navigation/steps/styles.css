@@ -79,7 +79,7 @@
           height: 100%;
           border-radius: inherit;
           background-color: var(--steps-completed, var(--color-background-brand-default));
-          transition: width var(--motion-duration-quick) ease;
+          transition: width var(--motion-duration-160) ease;
         }
       }
     }
@@ -113,7 +113,7 @@
         text-align: left;
         cursor: pointer;
         border-radius: var(--radius-8);
-        transition: opacity var(--motion-duration-quick) ease;
+        transition: opacity var(--motion-duration-160) ease;
 
         &:disabled {
           cursor: not-allowed;
@@ -144,11 +144,11 @@
           font-variant-numeric: tabular-nums;
           line-height: var(--line-height-20);
           transition:
-            transform var(--motion-duration-quick) ease,
-            background-color var(--motion-duration-quick) ease,
-            border-color var(--motion-duration-quick) ease,
-            box-shadow var(--motion-duration-quick) ease,
-            color var(--motion-duration-quick) ease;
+            transform var(--motion-duration-160) ease,
+            background-color var(--motion-duration-160) ease,
+            border-color var(--motion-duration-160) ease,
+            box-shadow var(--motion-duration-160) ease,
+            color var(--motion-duration-160) ease;
 
           &.pending {
             color: var(--color-text-primary);
@@ -205,7 +205,7 @@
         flex: 1 1 auto;
         border-radius: var(--radius-full);
         background-color: var(--steps-pending, var(--color-border-subtle));
-        transition: background-color var(--motion-duration-quick) ease;
+        transition: background-color var(--motion-duration-160) ease;
 
         &.completed {
           background-color: var(--steps-completed, var(--color-border-brand));
@@ -271,7 +271,7 @@
         height: 100%;
         border-radius: inherit;
         background-color: var(--steps-current, var(--color-background-brand-default));
-        transition: width var(--motion-duration-quick) ease;
+        transition: width var(--motion-duration-160) ease;
       }
     }
   }
@@ -280,7 +280,7 @@
     min-width: 0;
 
     > .panel {
-      animation: steps-panel-in var(--motion-duration-quick) ease;
+      animation: steps-panel-in var(--motion-duration-160) ease;
     }
 
     > .buttons {

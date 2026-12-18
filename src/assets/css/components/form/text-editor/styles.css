@@ -34,8 +34,8 @@
       outline: var(--stroke-2) solid transparent;
       outline-offset: var(--stroke-1);
       transition:
-        border-color var(--motion-duration-quick) var(--motion-ease-standard),
-        outline-color var(--motion-duration-quick) var(--motion-ease-standard);
+        border-color var(--motion-duration-160) var(--motion-ease-standard),
+        outline-color var(--motion-duration-160) var(--motion-ease-standard);
 
       &:hover:not(:focus-within) {
         border-color: var(--color-border-strong);
@@ -163,9 +163,9 @@
   transform: translateY(var(--space-6)) scale(0.98);
   transform-origin: top left;
   transition:
-    opacity var(--motion-duration-quick) ease,
-    transform var(--motion-duration-quick) ease,
-    visibility var(--motion-duration-quick) ease;
+    opacity var(--motion-duration-160) ease,
+    transform var(--motion-duration-160) ease,
+    visibility var(--motion-duration-160) ease;
 
   &.is-top {
     transform-origin: bottom left;
@@ -244,7 +244,7 @@
     cursor: pointer;
     user-select: none;
     outline: none;
-    transition: background-color var(--motion-duration-fast) ease;
+    transition: background-color var(--motion-duration-120) ease;
 
     &:hover {
       background-color: var(--color-background-subtle);

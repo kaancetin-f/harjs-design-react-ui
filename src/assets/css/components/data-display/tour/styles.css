@@ -26,10 +26,10 @@
       0 0 0 var(--space-6) var(--color-background-canvas),
       0 0 0 var(--_tour-spotlight-spread) var(--color-overlay);
     transition:
-      top var(--motion-duration-quick) ease,
-      left var(--motion-duration-quick) ease,
-      width var(--motion-duration-quick) ease,
-      height var(--motion-duration-quick) ease;
+      top var(--motion-duration-160) ease,
+      left var(--motion-duration-160) ease,
+      width var(--motion-duration-160) ease,
+      height var(--motion-duration-160) ease;
 
     &.is-hidden {
       display: none;
@@ -58,9 +58,9 @@
     pointer-events: auto;
     z-index: 1;
     transition:
-      opacity var(--motion-duration-quick) ease,
-      transform var(--motion-duration-quick) ease,
-      visibility var(--motion-duration-quick) ease;
+      opacity var(--motion-duration-160) ease,
+      transform var(--motion-duration-160) ease,
+      visibility var(--motion-duration-160) ease;
 
     &.is-entered {
       visibility: visible;

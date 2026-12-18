@@ -6,26 +6,14 @@
   position: fixed;
   inset: 0;
   background-color: var(--color-overlay);
-  animation: har-loading-fade var(--motion-duration-base) var(--motion-ease-standard) both;
   z-index: var(--z-index-floating);
 
+  /* Caner: overlay spinner'ı 900ms linear döner, overlay geçişsiz gelir */
   > .har-spinner {
     color: var(--color-icon-on-dark);
-  }
-}
 
-@keyframes har-loading-fade {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ar-loading {
-    animation: none;
+    > .track {
+      animation-duration: var(--motion-duration-900);
+    }
   }
 }

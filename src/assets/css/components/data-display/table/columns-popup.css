@@ -9,7 +9,7 @@
   box-shadow: var(--shadow-default);
   z-index: var(--z-index-popup);
   overflow: hidden;
-  animation: har-table-popup var(--motion-duration-quick) ease;
+  animation: har-table-popup var(--motion-duration-160) ease;
 
   > .header {
     display: flex;
@@ -39,7 +39,7 @@
         gap: var(--space-6);
         padding: var(--space-6) var(--space-10);
         cursor: grab;
-        transition: background-color var(--motion-duration-quick) ease;
+        transition: background-color var(--motion-duration-160) ease;
 
         &:hover {
           background-color: var(--color-background-subtle);

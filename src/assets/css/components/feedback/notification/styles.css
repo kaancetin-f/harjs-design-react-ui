@@ -50,7 +50,7 @@
   letter-spacing: var(--letter-spacing-minus-1);
   overflow-wrap: anywhere;
   pointer-events: auto;
-  animation: har-notification-enter var(--motion-duration-slow) var(--motion-ease-standard) both;
+  animation: har-notification-enter var(--motion-duration-280) var(--motion-ease-emphasized) both;
 
   > .status-icon {
     display: grid;
@@ -58,6 +58,8 @@
     flex-shrink: 0;
     width: var(--size-icon-lg);
     height: var(--size-icon-lg);
+    animation: har-notification-icon-draw var(--motion-duration-360) var(--motion-ease-emphasized)
+      var(--motion-duration-100) both;
   }
 
   &.information > .status-icon {
@@ -134,8 +136,20 @@
   }
 }
 
+/* Caner: durum ikonu soldan sağa çizilerek gelir */
+@keyframes har-notification-icon-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .har-notification-item {
+  .har-notification-item,
+  .har-notification-item > .status-icon {
     animation: none;
   }
 }

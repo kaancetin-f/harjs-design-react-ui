@@ -81,8 +81,7 @@
     max-width: 100%;
     overflow: visible;
     border-radius: var(--radius-full);
-    transition: width var(--motion-duration-slower)
-      var(--motion-ease-emphasized);
+    transition: width var(--motion-duration-240) var(--motion-ease-emphasized);
 
     > .shine {
       position: absolute;
@@ -102,7 +101,7 @@
           var(--white-alpha-50),
           transparent
         );
-        animation: har-progress-shine 2.4s ease-in-out infinite;
+        animation: har-progress-shine var(--motion-duration-2400) ease-in-out infinite;
       }
     }
 
@@ -123,8 +122,8 @@
       pointer-events: none;
       z-index: 1;
       transition:
-        opacity var(--motion-duration-quick) ease,
-        transform var(--motion-duration-quick) ease;
+        opacity var(--motion-duration-160) ease,
+        transform var(--motion-duration-160) ease;
 
       &::before {
         content: "";
@@ -148,7 +147,7 @@
   }
 
   &.is-visible-value > .value > span:not(.shine) {
-    animation: har-progress-label 2.8s ease-in-out infinite;
+    animation: har-progress-label var(--motion-duration-2800) ease-in-out infinite;
   }
 
   &.is-idle > .value > span:not(.shine) {
@@ -158,7 +157,7 @@
 
   &.is-idle > .bar::after {
     opacity: 0.28;
-    animation: har-progress-idle 2.8s ease-in-out infinite;
+    animation: har-progress-idle var(--motion-duration-2800) ease-in-out infinite;
   }
 
   &.is-idle > .value,
@@ -263,7 +262,7 @@
         box-shadow: none;
         stroke-dasharray: 100;
         stroke-dashoffset: calc(100 - var(--har-progress-value));
-        transition: stroke-dashoffset var(--motion-duration-slower)
+        transition: stroke-dashoffset var(--motion-duration-420)
           var(--motion-ease-emphasized);
       }
 
@@ -276,8 +275,8 @@
             (min(18, var(--har-progress-value)) - var(--har-progress-value))
         );
         animation:
-          har-progress-circle-sheen-move 2.6s linear infinite,
-          har-progress-circle-sheen-fade 2.6s linear infinite;
+          har-progress-circle-sheen-move var(--motion-duration-2600) linear infinite,
+          har-progress-circle-sheen-fade var(--motion-duration-2600) linear infinite;
       }
     }
 
@@ -298,7 +297,7 @@
       white-space: nowrap;
       opacity: 0;
       pointer-events: none;
-      transition: opacity var(--motion-duration-quick) ease;
+      transition: opacity var(--motion-duration-160) ease;
     }
 
     &.size-xs > .percent,
@@ -331,7 +330,7 @@
     &.is-idle > svg > .shine {
       stroke-dasharray: 14 86;
       stroke-dashoffset: 0;
-      animation: har-progress-circle-idle 2.8s ease-in-out infinite;
+      animation: har-progress-circle-idle var(--motion-duration-2800) ease-in-out infinite;
     }
 
     &.is-complete > svg > .value {

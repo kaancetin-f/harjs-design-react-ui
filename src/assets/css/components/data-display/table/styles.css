@@ -19,10 +19,10 @@
   color: var(--color-text-primary);
   overflow: hidden;
   transition:
-    background-color var(--motion-duration-quick) ease,
-    border-color var(--motion-duration-quick) ease,
-    box-shadow var(--motion-duration-quick) ease,
-    color var(--motion-duration-quick) ease;
+    background-color var(--motion-duration-160) ease,
+    border-color var(--motion-duration-160) ease,
+    box-shadow var(--motion-duration-160) ease,
+    color var(--motion-duration-160) ease;
 
   &:not(:has(> .header)) {
     > .content {
@@ -376,7 +376,7 @@
       > tbody {
         > tr {
           border-bottom: var(--stroke-1) solid var(--color-border-subtle);
-          transition: background-color var(--motion-duration-quick) ease;
+          transition: background-color var(--motion-duration-160) ease;
 
           /* Figma Table Row: hover Neutral %12, seçili Brand/Weakest */
           &:hover > td {
@@ -576,7 +576,7 @@
                 border-right-color: var(--color-icon-brand);
                 transform: rotate(45deg);
                 cursor: pointer;
-                transition: transform var(--motion-duration-fast) ease-in-out;
+                transition: transform var(--motion-duration-120) ease-in-out;
 
                 &.opened {
                   transform: rotate(135deg);

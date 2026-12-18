@@ -31,7 +31,7 @@
           color: var(--color-icon-primary);
           cursor: pointer;
           outline: var(--stroke-2) solid transparent;
-          transition: background-color var(--motion-duration-quick) var(--motion-ease-standard);
+          transition: background-color var(--motion-duration-160) var(--motion-ease-standard);
 
           &:hover {
             background-color: var(--color-transparent-neutral-8);

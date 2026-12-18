@@ -327,7 +327,7 @@
     border-width: var(--stroke-4) 0 var(--stroke-4) var(--space-6);
     border-color: transparent transparent transparent currentColor;
     transform: rotate(90deg);
-    transition: transform var(--motion-duration-fast) ease;
+    transition: transform var(--motion-duration-120) ease;
   }
 
   .ar-gantt-collapse.is-collapsed .ar-gantt-collapse-icon {

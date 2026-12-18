@@ -221,7 +221,7 @@ export default Button;
   | Semantic (Figma, Light/Dark) | `tokens/semantic.css` | `--color-text-primary`, `--color-background-canvas`, `--color-border-subtle`, `--color-background-brand-default` |
   | Tipografi (Figma text style) | `tokens/typography.css` | `--font-size-14`, `--line-height-20`, `--letter-spacing-minus-1`, `.har-type-body-md` |
   | Efekt (Figma) | `tokens/effects.css` | `--shadow-subtle`, `--shadow-default` |
-  | Ölçek (Figma dışı kararlar) | `scale.css` | `--size-control-md`, `--size-icon-sm`, `--size-320`, `--z-index-popup`, `--motion-duration-base` |
+  | Ölçek (Figma dışı kararlar) | `scale.css` | `--size-control-md`, `--size-icon-sm`, `--size-320`, `--z-index-popup`, `--motion-duration-220` |
 
 - `tokens/` altındaki dosyalar `src/scripts/tokens/tokens.json` kaynağından `npm run tokens` ile üretilir ve elle düzenlenmez. Figma'da bir değişken değiştiğinde önce `tokens.json` güncellenir.
 - Renk seçerken önce semantic token kullanılır (`--color-text-*`, `--color-icon-*`, `--color-background-*`, `--color-border-*`). Kullanıcının seçtiği renk varyantlarında (`color="blue"`) uyarlanır rampa kullanılır: `--color-<renk>-<ton>` (ör. `--color-blue-500`). Rampa light'ta aynı tonu, dark'ta aynalanmış tonu verir (50↔950, 100↔900 ...); 400–600 iki temada da sabittir.

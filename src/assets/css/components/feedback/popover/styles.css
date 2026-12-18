@@ -14,7 +14,7 @@
   flex-direction: column;
   visibility: hidden;
   opacity: 0;
-  transform: translateY(var(--space-4)) scale(0.98);
+  transform: translateY(calc(var(--space-4) * -1));
   background-color: var(--color-background-floating);
   width: var(--size-280);
   max-width: calc(100vw - var(--space-16));
@@ -30,9 +30,9 @@
   z-index: var(--z-index-popover);
   outline: none;
   transition:
-    opacity var(--motion-duration-quick) ease,
-    transform var(--motion-duration-quick) ease,
-    visibility var(--motion-duration-quick) ease;
+    opacity var(--motion-duration-160) var(--motion-ease-emphasized),
+    transform var(--motion-duration-160) var(--motion-ease-emphasized),
+    visibility var(--motion-duration-160) var(--motion-ease-emphasized);
 
   &.is-confirm {
     width: var(--size-280);

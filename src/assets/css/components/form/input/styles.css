@@ -25,9 +25,12 @@
       top: var(--space-8);
       left: var(--space-8);
       color: var(--color-text-secondary);
+      /* Caner: yüzen etiket 160ms ease */
       transition:
-        top var(--motion-duration-base) ease-in-out,
-        transform var(--motion-duration-base) ease-in-out;
+        top var(--motion-duration-160) ease,
+        font-size var(--motion-duration-160) ease,
+        line-height var(--motion-duration-160) ease,
+        transform var(--motion-duration-160) ease;
       z-index: 1;
 
       &.visible {
@@ -50,7 +53,7 @@
     > .input {
       position: relative;
       user-select: none;
-      transition: box-shadow var(--motion-duration-base) ease-in-out;
+      transition: box-shadow var(--motion-duration-220) ease-in-out;
 
       &:hover {
         > .handle-number-button {
@@ -82,10 +85,6 @@
         outline: var(--stroke-2) solid transparent;
         outline-offset: var(--stroke-1);
         box-sizing: border-box;
-        transition:
-          background-color var(--motion-duration-quick) var(--motion-ease-standard),
-          border-color var(--motion-duration-quick) var(--motion-ease-standard),
-          outline-color var(--motion-duration-quick) var(--motion-ease-standard);
 
         &::placeholder {
           color: var(--color-text-tertiary);
@@ -119,7 +118,7 @@
         border-top-right-radius: var(--radius-2);
         border-bottom-right-radius: var(--radius-2);
         overflow: hidden;
-        transition: width var(--motion-duration-base) ease-in-out;
+        transition: width var(--motion-duration-220) ease-in-out;
 
         &::after {
           content: "";

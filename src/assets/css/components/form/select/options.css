@@ -17,10 +17,7 @@
   letter-spacing: var(--letter-spacing-minus-1);
   overflow: hidden;
   z-index: var(--z-index-popup);
-  transition:
-    visibility var(--motion-duration-base),
-    opacity var(--motion-duration-base),
-    transform var(--motion-duration-base) ease-in-out;
+  /* Caner: Select Menu geçişsiz açılır */
 
   &.top {
     box-shadow: var(--shadow-default);
@@ -54,10 +51,6 @@
     user-select: none;
     outline: var(--stroke-2) solid transparent;
     outline-offset: var(--stroke-1);
-    transition:
-      background-color var(--motion-duration-quick) ease,
-      border-color var(--motion-duration-quick) ease,
-      color var(--motion-duration-quick) ease;
 
     &:hover {
       background-color: var(--color-background-neutral-weaker);

@@ -398,6 +398,7 @@ const DatePicker: React.FC<Props> = ({
 
     calendarEl.style.visibility = "visible";
     calendarEl.style.opacity = "1";
+    calendarEl.style.translate = "0 0";
     calendarEl.style.top = `${clamped.top}px`;
     calendarEl.style.left = `${clamped.left + leftOverhang}px`;
   };

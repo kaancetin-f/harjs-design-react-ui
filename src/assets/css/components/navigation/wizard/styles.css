@@ -28,6 +28,7 @@
 
     > .steps,
     ol.steps {
+      position: relative;
       display: flex;
       flex-direction: column;
       gap: var(--space-4);
@@ -36,12 +37,30 @@
       list-style: none;
     }
 
+    /* Caner: aktif adım zemini Canvas/default, Radius/8; 260ms emphasized ile kayar */
+    .active-indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: var(--radius-8);
+      background-color: var(--color-background-canvas);
+      pointer-events: none;
+      transition:
+        transform var(--motion-duration-260) var(--motion-ease-emphasized),
+        width var(--motion-duration-260) var(--motion-ease-emphasized),
+        height var(--motion-duration-260) var(--motion-ease-emphasized);
+
+      &.is-instant {
+        transition: none;
+      }
+    }
+
     .step-item {
+      position: relative;
+      z-index: 1;
       margin: 0;
 
       &.is-current > .step-trigger {
-        background-color: var(--color-background-canvas);
-
         > .step-title {
           color: var(--color-text-primary);
           font-weight: var(--font-weight-strong);
@@ -64,9 +83,6 @@
       text-align: left;
       cursor: pointer;
       border-radius: var(--radius-8);
-      transition:
-        background-color var(--motion-duration-quick) ease,
-        color var(--motion-duration-quick) ease;
 
       &:disabled {
         cursor: not-allowed;
@@ -87,7 +103,7 @@
     }
 
     .step-item.is-current > .step-trigger:not(:disabled):hover {
-      background-color: var(--color-background-canvas);
+      background-color: transparent;
     }
 
     .step-title {
@@ -113,7 +129,7 @@
 
     .status-icon .is-spinning {
       transform-origin: 50% 50%;
-      animation: har-wizard-spin 1s linear infinite;
+      animation: har-wizard-spin var(--motion-duration-1000) linear infinite;
     }
   }
 
@@ -175,7 +191,7 @@
             height: 100%;
             background: var(--color-background-brand-default);
             border-radius: inherit;
-            transition: width var(--motion-duration-base) ease-in-out;
+            transition: width var(--motion-duration-260) var(--motion-ease-emphasized);
           }
         }
       }
@@ -186,10 +202,6 @@
       min-height: 0;
       padding: var(--space-24);
       overflow-y: auto;
-
-      > .panel-body {
-        animation: har-wizard-panel-in var(--motion-duration-quick) ease;
-      }
     }
 
     > .footer {
@@ -241,9 +253,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     > .side-bar .status-icon .is-spinning,
-    > .panel > .content > .panel-body,
     > .panel > .header .progress > .track > .fill,
-    > .side-bar .step-trigger {
+    > .side-bar .active-indicator {
       animation: none;
       transition: none;
     }
@@ -256,16 +267,5 @@
   }
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes har-wizard-panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(var(--space-4));
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }

@@ -68,8 +68,8 @@
           color: var(--color-text-secondary);
           cursor: pointer;
           transition:
-            color var(--motion-duration-quick) ease,
-            background-color var(--motion-duration-quick) ease;
+            color var(--motion-duration-160) ease,
+            background-color var(--motion-duration-160) ease;
 
           &:hover {
             background-color: var(--color-transparent-neutral-8);

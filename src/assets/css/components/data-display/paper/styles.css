@@ -10,10 +10,10 @@
   font-family: var(--font-family-interface);
   color: var(--color-text-primary);
   transition:
-    background-color var(--motion-duration-quick) ease,
-    border-color var(--motion-duration-quick) ease,
-    box-shadow var(--motion-duration-quick) ease,
-    color var(--motion-duration-quick) ease;
+    background-color var(--motion-duration-160) ease,
+    border-color var(--motion-duration-160) ease,
+    box-shadow var(--motion-duration-160) ease,
+    color var(--motion-duration-160) ease;
 
   > .header {
     display: flex;

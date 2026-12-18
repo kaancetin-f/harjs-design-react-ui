@@ -13,7 +13,7 @@
   box-shadow: var(--shadow-default);
   overflow: hidden;
   z-index: var(--z-index-overlay);
-  animation: har-table-popup var(--motion-duration-quick) ease;
+  animation: har-table-popup var(--motion-duration-160) ease;
 
   > .content {
     display: flex;

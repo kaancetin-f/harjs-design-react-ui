@@ -13,6 +13,7 @@
   }
 
   > .tabs > .container {
+    position: relative;
     display: flex;
     align-items: stretch;
     min-width: 0;
@@ -46,10 +47,6 @@
     letter-spacing: var(--letter-spacing-minus-1);
     white-space: nowrap;
     cursor: pointer;
-    transition:
-      color var(--motion-duration-quick) ease,
-      background-color var(--motion-duration-quick) ease,
-      border-color var(--motion-duration-quick) ease;
 
     > .icon {
       display: inline-flex;
@@ -285,15 +282,30 @@
     }
   }
 
+  /* Caner: seçili göstergesi 200ms emphasized eğriyle yeni sekmeye kayar */
+  > .tabs > .container > .indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      left var(--motion-duration-200) var(--motion-ease-emphasized),
+      width var(--motion-duration-200) var(--motion-ease-emphasized),
+      top var(--motion-duration-200) var(--motion-ease-emphasized),
+      height var(--motion-duration-200) var(--motion-ease-emphasized);
+
+    &.is-instant {
+      transition: none;
+    }
+  }
+
   &.underline.is-horizontal > .tabs {
     border-bottom: var(--stroke-1) solid var(--color-border-subtle);
 
-    > .container > .item.is-active::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      bottom: calc(var(--stroke-1) * -1);
-      left: 0;
+    > .container > .indicator {
+      top: auto;
+      bottom: 0;
       height: var(--stroke-2);
       border-radius: var(--radius-4);
       background: var(--color-background-brand-default);
@@ -303,12 +315,9 @@
   &.underline.is-vertical > .tabs {
     border-right: var(--stroke-1) solid var(--color-border-subtle);
 
-    > .container > .item.is-active::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: calc(var(--stroke-1) * -1);
-      bottom: 0;
+    > .container > .indicator {
+      left: auto;
+      right: 0;
       width: var(--stroke-2);
       border-radius: var(--radius-4);
       background: var(--color-background-brand-default);
@@ -378,13 +387,17 @@
   }
 
   &.segmented > .tabs > .container > .item {
+    z-index: 1;
     border: var(--stroke-1) solid transparent;
     border-radius: var(--radius-8);
+  }
 
-    &.is-active {
-      background: var(--color-background-floating);
-      border-color: var(--color-border-subtle);
-    }
+  /* Segmented seçili zemini: Canvas/floating, Border subtle, Radius/8 */
+  &.segmented > .tabs > .container > .indicator {
+    box-sizing: border-box;
+    border: var(--stroke-1) solid var(--color-border-subtle);
+    border-radius: var(--radius-8);
+    background: var(--color-background-floating);
   }
 
   &.folder.is-horizontal > .tabs {
@@ -448,7 +461,8 @@
   }
 
   .har-tabs > .tabs > .nav,
-  .har-tabs > .tabs > .container > .item {
+  .har-tabs > .tabs > .container > .item,
+  .har-tabs > .tabs > .container > .indicator {
     transition: none;
   }
 

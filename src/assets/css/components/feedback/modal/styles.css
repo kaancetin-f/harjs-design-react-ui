@@ -22,7 +22,7 @@
     inset: 0;
     background-color: var(--color-overlay);
     opacity: 0;
-    transition: opacity var(--motion-duration-base) ease;
+    transition: opacity var(--motion-duration-200) ease;
   }
 
   &.opened {
@@ -48,9 +48,10 @@
     letter-spacing: var(--letter-spacing-minus-1);
     transform: translate3d(0, var(--space-8), 0) scale(0.98);
     opacity: 0;
+    /* Caner'in overlay ailesi (Drawer): zemin 200ms ease, yüzey 260ms emphasized */
     transition:
-      transform var(--motion-duration-base) ease,
-      opacity var(--motion-duration-base) ease;
+      transform var(--motion-duration-260) var(--motion-ease-emphasized),
+      opacity var(--motion-duration-200) ease;
 
     &.size-full {
       width: 100%;
@@ -68,9 +69,6 @@
     > .har-modal {
       transform: translate3d(0, 0, 0) scale(1);
       opacity: 1;
-      transition:
-        transform var(--motion-duration-slow) cubic-bezier(0.32, 0.72, 0, 1),
-        opacity var(--motion-duration-base) ease;
     }
   }
 

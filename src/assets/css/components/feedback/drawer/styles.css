@@ -16,7 +16,7 @@
     inset: 0;
     background-color: var(--black-alpha-50);
     opacity: 0;
-    transition: opacity var(--motion-duration-base) ease;
+    transition: opacity var(--motion-duration-200) ease;
   }
 
   > .har-drawer {
@@ -61,8 +61,7 @@
   &.is-entered {
     > .har-drawer {
       transform: translate3d(0, 0, 0);
-      transition: transform var(--motion-duration-slow)
-        cubic-bezier(0.32, 0.72, 0, 1);
+      transition: transform var(--motion-duration-260) var(--motion-ease-emphasized);
       will-change: transform;
     }
   }

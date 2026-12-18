@@ -16,7 +16,7 @@ const FOCUSABLE =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const BASE_Z = 1050;
-const EXIT_MS = 220;
+const EXIT_MS = 260;
 
 const overlayIsClear = () => {
   const empty = (className: string) => document.getElementsByClassName(className).length === 0;

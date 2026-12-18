@@ -35,10 +35,10 @@
       opacity: 0;
       visibility: hidden;
       transition:
-        opacity var(--motion-duration-quick) ease,
-        visibility var(--motion-duration-quick) ease,
-        background-color var(--motion-duration-quick) ease,
-        border-color var(--motion-duration-quick) ease;
+        opacity var(--motion-duration-160) ease,
+        visibility var(--motion-duration-160) ease,
+        background-color var(--motion-duration-160) ease,
+        border-color var(--motion-duration-160) ease;
 
       &.is-visible {
         opacity: 1;
@@ -151,9 +151,9 @@
       scroll-snap-align: start;
       user-select: none;
       transition:
-        border-color var(--motion-duration-quick) ease,
-        background-color var(--motion-duration-quick) ease,
-        box-shadow var(--motion-duration-quick) ease;
+        border-color var(--motion-duration-160) ease,
+        background-color var(--motion-duration-160) ease,
+        box-shadow var(--motion-duration-160) ease;
 
       /* Figma Kanban: bırakma hedefi Border/brand kesikli çizgi + Brand/Weakest */
       &.is-drop-target {
@@ -282,7 +282,7 @@
             var(--color-background-canvas) 100%
           );
           background-size: 200% 100%;
-          animation: har-kanban-shimmer 1.2s ease-in-out infinite;
+          animation: har-kanban-shimmer var(--motion-duration-1600) linear infinite;
         }
 
         .loading-more {
@@ -297,7 +297,7 @@
           border: var(--stroke-2) solid var(--color-transparent-neutral-12);
           border-right-color: currentColor;
           border-radius: var(--radius-full);
-          animation: har-kanban-spin 0.65s linear infinite;
+          animation: har-kanban-spin var(--motion-duration-650) linear infinite;
         }
       }
     }
@@ -319,9 +319,9 @@
         font-weight: var(--font-weight-default);
         line-height: var(--line-height-20);
         transition:
-          border-color var(--motion-duration-quick) ease,
-          box-shadow var(--motion-duration-quick) ease,
-          transform var(--motion-duration-quick) ease;
+          border-color var(--motion-duration-160) ease,
+          box-shadow var(--motion-duration-160) ease,
+          transform var(--motion-duration-160) ease;
 
         &:has(.har-card) {
           padding: 0;
@@ -473,9 +473,9 @@
     line-height: var(--line-height-20);
     cursor: pointer;
     transition:
-      background-color var(--motion-duration-quick) ease,
-      border-color var(--motion-duration-quick) ease,
-      color var(--motion-duration-quick) ease;
+      background-color var(--motion-duration-160) ease,
+      border-color var(--motion-duration-160) ease,
+      color var(--motion-duration-160) ease;
 
     &:hover {
       background: var(--color-transparent-neutral-8);
@@ -514,7 +514,7 @@
     > .chevron {
       display: inline-flex;
       color: var(--color-icon-secondary);
-      transition: transform var(--motion-duration-quick) ease;
+      transition: transform var(--motion-duration-160) ease;
     }
 
     &.is-open > .chevron {
@@ -536,7 +536,7 @@
     border-radius: var(--radius-8);
     background: var(--color-background-floating);
     box-shadow: var(--shadow-default);
-    animation: har-kanban-dropdown var(--motion-duration-quick) ease;
+    animation: har-kanban-dropdown var(--motion-duration-160) ease;
   }
 
   .options,

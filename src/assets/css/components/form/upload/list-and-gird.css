@@ -38,8 +38,8 @@
       background-color: var(--color-background-canvas);
       color: var(--color-text-primary);
       transition:
-        background-color var(--motion-duration-quick) var(--motion-ease-standard),
-        border-color var(--motion-duration-quick) var(--motion-ease-standard);
+        background-color var(--motion-duration-160) var(--motion-ease-standard),
+        border-color var(--motion-duration-160) var(--motion-ease-standard);
 
       > .file-thumb {
         display: grid;

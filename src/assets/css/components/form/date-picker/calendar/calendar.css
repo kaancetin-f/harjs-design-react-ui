@@ -16,9 +16,11 @@
   font-family: var(--font-family-interface);
   letter-spacing: var(--letter-spacing-minus-1);
   z-index: var(--z-index-floating);
+  /* Caner: popup 180ms içinde 8px yukarıdan opaklıkla gelir */
+  translate: 0 calc(var(--space-8) * -1);
   transition:
-    visibility var(--motion-duration-base),
-    opacity var(--motion-duration-base) var(--motion-ease-standard);
+    opacity var(--motion-duration-180) var(--motion-ease-emphasized),
+    translate var(--motion-duration-180) var(--motion-ease-emphasized);
 
   /* Hazır aralıklar paneli: popup'ın solunda aynı yüzey */
   > .shortcut-buttons {
@@ -51,5 +53,12 @@
         justify-content: flex-start;
       }
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .har-date-calendar {
+    translate: none;
+    transition: none;
   }
 }

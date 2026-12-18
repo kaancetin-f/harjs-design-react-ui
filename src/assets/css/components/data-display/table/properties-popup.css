@@ -10,7 +10,7 @@
   border-radius: var(--radius-8);
   box-shadow: var(--shadow-default);
   z-index: var(--z-index-popup);
-  animation: har-table-popup var(--motion-duration-quick) ease;
+  animation: har-table-popup var(--motion-duration-160) ease;
 
   > [role="menuitem"] {
     display: flex;
@@ -27,7 +27,7 @@
     letter-spacing: var(--letter-spacing-minus-1);
     text-align: left;
     cursor: pointer;
-    transition: background-color var(--motion-duration-quick) ease;
+    transition: background-color var(--motion-duration-160) ease;
 
     &:hover {
       background-color: var(--color-background-subtle);

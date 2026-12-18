@@ -13,9 +13,9 @@
   font-family: var(--font-family-interface);
   letter-spacing: var(--letter-spacing-minus-1);
   transition:
-    background-color var(--motion-duration-quick) ease,
-    border-color var(--motion-duration-quick) ease,
-    color var(--motion-duration-quick) ease;
+    background-color var(--motion-duration-160) ease,
+    border-color var(--motion-duration-160) ease,
+    color var(--motion-duration-160) ease;
 
   &.dashed {
     border-style: dashed;

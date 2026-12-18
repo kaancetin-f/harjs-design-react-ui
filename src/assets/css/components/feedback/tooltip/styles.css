@@ -22,20 +22,11 @@
   visibility: hidden;
   opacity: 0;
   z-index: var(--z-index-popup);
-  transform: translateY(var(--space-4));
-  transition:
-    opacity var(--motion-duration-quick) ease,
-    transform var(--motion-duration-quick) ease,
-    visibility var(--motion-duration-quick) ease;
 
+  /* Caner: tooltip geçişsiz, konumu ölçülür ölçülmez görünür */
   &.is-ready {
     visibility: visible;
     opacity: 1;
-    transform: none;
-  }
-
-  &.bottom:not(.is-ready) {
-    transform: translateY(calc(var(--space-4) * -1));
   }
 
   &.left:not(.is-ready) {
@@ -98,10 +89,5 @@
     left: 100%;
     transform: translateY(-50%);
     border-left-color: var(--color-background-inverse);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-    transform: none;
   }
 }

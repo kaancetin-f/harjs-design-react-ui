@@ -16,11 +16,14 @@
   font-weight: var(--font-weight-strong);
   letter-spacing: var(--letter-spacing-minus-1);
   cursor: pointer;
-  transition:
-    background-color var(--motion-duration-quick) var(--motion-ease-standard),
-    border-color var(--motion-duration-quick) var(--motion-ease-standard),
-    color var(--motion-duration-quick) var(--motion-ease-standard);
+  transform-origin: center;
+  /* Caner: renk değişimi anlık, basılıyken 160ms içinde 0.97'ye küçülür */
+  transition: transform var(--motion-duration-160) var(--motion-ease-emphasized);
   outline: none;
+
+  &:active:not(:disabled, .disabled, .loading) {
+    transform: scale(0.97);
+  }
 
   &.dashed {
     border-style: dashed;
@@ -59,5 +62,15 @@
 
   &.align-right > .text {
     justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .har-button {
+    transition: none;
+
+    &:active:not(:disabled, .disabled, .loading) {
+      transform: none;
+    }
   }
 }

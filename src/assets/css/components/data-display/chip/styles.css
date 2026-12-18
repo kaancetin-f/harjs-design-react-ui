@@ -20,9 +20,9 @@
   white-space: nowrap;
   user-select: none;
   transition:
-    background-color var(--motion-duration-quick) ease,
-    border-color var(--motion-duration-quick) ease,
-    color var(--motion-duration-quick) ease;
+    background-color var(--motion-duration-160) ease,
+    border-color var(--motion-duration-160) ease,
+    color var(--motion-duration-160) ease;
 
   &.dashed {
     border-style: dashed;
@@ -71,7 +71,7 @@
     background: transparent;
     cursor: pointer;
     line-height: 0;
-    transition: background-color var(--motion-duration-quick) ease;
+    transition: background-color var(--motion-duration-160) ease;
 
     /* Dokunma alanı en az 24px */
     &::before {

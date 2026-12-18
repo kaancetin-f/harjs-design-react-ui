@@ -78,8 +78,8 @@
               line-height: var(--line-height-20);
               font-variant-numeric: tabular-nums;
               transition:
-                background-color var(--motion-duration-quick) var(--motion-ease-standard),
-                color var(--motion-duration-quick) var(--motion-ease-standard);
+                background-color var(--motion-duration-160) var(--motion-ease-standard),
+                color var(--motion-duration-160) var(--motion-ease-standard);
             }
           }
 

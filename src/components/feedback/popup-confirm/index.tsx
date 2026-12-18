@@ -22,7 +22,7 @@ const { Title, Paragraph } = Typography;
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-const EXIT_MS = 180;
+const EXIT_MS = 260;
 
 let lockCount = 0;
 

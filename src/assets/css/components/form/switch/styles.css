@@ -50,8 +50,8 @@
       border: var(--stroke-1) solid transparent;
       background-color: var(--color-background-neutral-weak);
       transition:
-        background-color var(--motion-duration-quick) var(--motion-ease-standard),
-        border-color var(--motion-duration-quick) var(--motion-ease-standard);
+        background-color var(--motion-duration-150) ease,
+        border-color var(--motion-duration-150) ease;
 
       /* Figma Thumb: Background/Control/indicator */
       > .handle {
@@ -63,7 +63,10 @@
         background-color: var(--color-background-control-indicator);
         transform: translateY(-50%);
         z-index: 2;
-        transition: left var(--motion-duration-quick) var(--motion-ease-emphasized);
+        transition:
+          left var(--motion-duration-150) ease,
+          transform var(--motion-duration-150) ease,
+          translate var(--motion-duration-150) ease;
       }
 
       > .icon {
@@ -98,6 +101,15 @@
     > input:checked + .har-switch > .handle {
       left: calc(100% - var(--stroke-1));
       transform: translate(-100%, -50%);
+    }
+
+    /* Caner: basılıyken başparmak karşı tarafa 2px kayar */
+    &:active > input:not(:checked, :disabled) + .har-switch > .handle {
+      translate: var(--stroke-2) 0;
+    }
+
+    &:active > input:checked:not(:disabled) + .har-switch > .handle {
+      translate: calc(var(--stroke-2) * -1) 0;
     }
 
     &:hover > input:not(:checked, :disabled) + .har-switch {
@@ -145,5 +157,6 @@
   .har-switch-wrapper > label > .har-switch,
   .har-switch-wrapper > label > .har-switch > .handle {
     transition: none;
+    translate: none;
   }
 }

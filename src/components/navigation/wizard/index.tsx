@@ -53,6 +53,10 @@ const WizardInner = function <TData extends object>({
 }: IProps<TData>) {
   // refs
   const _navigating = useRef(false);
+  const _stepList = useRef<HTMLOListElement>(null);
+  const _stepItems = useRef<(HTMLLIElement | null)[]>([]);
+  const _indicator = useRef<HTMLLIElement>(null);
+  const _indicatorPlaced = useRef(false);
 
   // variables
   const isControlled = typeof currentStep === "number";
@@ -172,6 +176,16 @@ const WizardInner = function <TData extends object>({
     [data, errors, hasValidation],
   );
 
+  // Caner: aktif adım zemini yeni adıma kayar (260ms emphasized).
+  const placeIndicator = useCallback(() => {
+    const indicator = _indicator.current;
+    const target = _stepItems.current[activeStep];
+    if (!indicator || !target) return;
+    indicator.style.transform = `translate(${target.offsetLeft}px, ${target.offsetTop}px)`;
+    indicator.style.width = `${target.offsetWidth}px`;
+    indicator.style.height = `${target.offsetHeight}px`;
+  }, [activeStep]);
+
   // useEffects
   useEffect(() => {
     if (isControlled || typeof window === "undefined") return;
@@ -183,6 +197,25 @@ const WizardInner = function <TData extends object>({
     if (!isControlled) return;
     persistStep(activeStep);
   }, [activeStep, isControlled, persistStep]);
+
+  // İlk yerleşim geçişsiz; liste boyutu değişince gösterge yeniden ölçülür.
+  useEffect(() => {
+    placeIndicator();
+    const list = _stepList.current;
+    const observer = list ? new ResizeObserver(() => placeIndicator()) : null;
+    if (list && observer) observer.observe(list);
+
+    const frame = _indicatorPlaced.current
+      ? 0
+      : window.requestAnimationFrame(() => {
+          _indicator.current?.classList.remove("is-instant");
+          _indicatorPlaced.current = true;
+        });
+    return () => {
+      observer?.disconnect();
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [placeIndicator, stepCount]);
 
   // variables
   const current = steps[activeStep];
@@ -208,7 +241,8 @@ const WizardInner = function <TData extends object>({
           {stepCount === 0 ? (
             <Paragraph size="sm">{t("Wizard.Empty")}</Paragraph>
           ) : (
-            <ol className="steps" aria-label={t("Wizard.Steps")}>
+            <ol ref={_stepList} className="steps" aria-label={t("Wizard.Steps")}>
+              <li ref={_indicator} className="active-indicator is-instant" role="presentation" aria-hidden />
               {steps.map((step, index) => {
                 const status = getStepStatus(activeStep, index);
                 const action = getStepClickAction(index, activeStep, { hasValidation });
@@ -217,7 +251,13 @@ const WizardInner = function <TData extends object>({
                 const statusText = t(STATUS_LOCALE[status]);
 
                 return (
-                  <li key={step.key || step.title || index} className={`step-item ${status}${isCurrent ? " is-current" : ""}`}>
+                  <li
+                    key={step.key || step.title || index}
+                    ref={(element) => {
+                      _stepItems.current[index] = element;
+                    }}
+                    className={`step-item ${status}${isCurrent ? " is-current" : ""}`}
+                  >
                     <button
                       type="button"
                       className="step-trigger"

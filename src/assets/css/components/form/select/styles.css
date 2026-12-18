@@ -130,9 +130,6 @@
         letter-spacing: var(--letter-spacing-minus-1);
         outline: var(--stroke-2) solid transparent;
         outline-offset: var(--stroke-1);
-        transition:
-          border-color var(--motion-duration-quick) var(--motion-ease-standard),
-          outline-color var(--motion-duration-quick) var(--motion-ease-standard);
 
         &:hover:not(:focus-within) {
           border-color: var(--color-border-strong);
@@ -199,9 +196,12 @@
           font-weight: var(--font-weight-default);
           font-family: var(--font-family-interface);
           z-index: 1;
+          /* Caner: yüzen etiket 160ms ease */
           transition:
-            top var(--motion-duration-base) ease-in-out,
-            transform var(--motion-duration-base) ease-in-out;
+            top var(--motion-duration-160) ease,
+            font-size var(--motion-duration-160) ease,
+            line-height var(--motion-duration-160) ease,
+            transform var(--motion-duration-160) ease;
 
           &.visible {
             visibility: visible;
@@ -256,7 +256,7 @@
         height: var(--space-12);
         cursor: pointer;
         transform-origin: center;
-        transition: transform var(--motion-duration-base) ease-in-out;
+        transition: transform var(--motion-duration-150) ease;
 
         &.opened {
           transform: translateY(-50%) scaleY(-1);
