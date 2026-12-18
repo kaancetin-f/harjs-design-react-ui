@@ -9,7 +9,6 @@ import Checkbox from "../checkbox";
 import { Option } from "../../../libs/infrastructure/types/index";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import ReactDOM from "react-dom";
-import Button from "../button";
 import { Icon } from "../../icons";
 import { useTranslation } from "@harjs/translation";
 import ISelectLocale from "../../../libs/core/application/locales/select/ISelectLocale";
@@ -388,6 +387,20 @@ const Select: React.FC<Props> = (props) => {
                       />
                     ))}
               </div>
+              {config?.clear === true && value.length > 0 && !disabled && !readOnly && (
+                <button
+                  type="button"
+                  className="clear"
+                  aria-label={t("Select.Clear.Text")}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    handleCleanSelection();
+                  }}
+                >
+                  <Icon icon="X" size={16} />
+                </button>
+              )}
+
               <span className="toggle-arrow" aria-hidden="true">
                 {optionsOpen ? <Icon icon="ChevronUp" size={16} /> : <Icon icon="ChevronDown" size={16} />}
               </span>
@@ -407,98 +420,58 @@ const Select: React.FC<Props> = (props) => {
             </span>
           </div>
         ) : (
-          <Input
-            ref={_singleInput}
-            style={{ ...style }}
-            variant={variant}
-            color={!Utils.IsNullOrEmpty(validation?.text) ? "red" : color}
-            border={{ radius: border.radius }}
-            size={size}
-            value={singleInputText}
-            onClick={() => {
-              onClick && onClick();
-              setOptionsOpen((prev) => !prev);
-            }}
-            onChange={(event) => {
-              !optionsOpen && setOptionsOpen(true);
-              if (upperCase) event.target.value = convertToUpperCase(event.target.value);
-              setSingleInputText(event.target.value);
-            }}
-            onKeyUp={(event) => {
-              if (event.key === "Enter") return;
-              setSearchText(event.currentTarget.value);
-            }}
-            placeholder={placeholder}
-            validation={{
-              ...validation,
-              text: config.validation?.text === "visible" ? validation?.text : "",
-            }}
-            disabled={disabled}
-            readOnly={readOnly}
-          >
-            {config?.clear === true && (
-              <Input.AddonAfter>
-                <Button
-                  variant="borderless"
-                  color="red"
-                  border={border}
-                  size={size}
-                  shape="square"
-                  icon={{
-                    element: <Icon icon="X" size={16} fill="var(--color-red-500)" />,
-                  }}
+          <div className="single">
+            <Input
+              ref={_singleInput}
+              style={{ ...style }}
+              variant={variant}
+              color={!Utils.IsNullOrEmpty(validation?.text) ? "red" : color}
+              border={{ radius: border.radius }}
+              size={size}
+              value={singleInputText}
+              onClick={() => {
+                onClick && onClick();
+                setOptionsOpen((prev) => !prev);
+              }}
+              onChange={(event) => {
+                !optionsOpen && setOptionsOpen(true);
+                if (upperCase) event.target.value = convertToUpperCase(event.target.value);
+                setSingleInputText(event.target.value);
+              }}
+              onKeyUp={(event) => {
+                if (event.key === "Enter") return;
+                setSearchText(event.currentTarget.value);
+              }}
+              placeholder={placeholder}
+              validation={{
+                ...validation,
+                text: config.validation?.text === "visible" ? validation?.text : "",
+              }}
+              disabled={disabled}
+              readOnly={readOnly}
+            ></Input>
+
+            <span className="actions">
+              {config?.clear === true && value && !disabled && !readOnly && (
+                <button
+                  type="button"
+                  className="clear"
+                  aria-label={t("Select.Clear.Text")}
                   onClick={(event) => {
-                    if (disabled) return;
                     event.stopPropagation();
                     handleCleanSelection();
                   }}
-                />
-              </Input.AddonAfter>
-            )}
+                >
+                  <Icon icon="X" size={16} />
+                </button>
+              )}
 
-            <Input.AddonAfter>
-              <Button
-                variant="borderless"
-                color={color}
-                border={border}
-                size={size}
-                shape="square"
-                icon={{
-                  element: optionsOpen ? <Icon icon="ChevronUp" size={16} /> : <Icon icon="ChevronDown" size={16} />,
-                }}
-                onClick={(event) => {
-                  if (disabled) return;
-                  onClick && onClick();
-                  event.stopPropagation();
-                  setOptionsOpen((prev) => !prev);
-                }}
-              />
-            </Input.AddonAfter>
-          </Input>
+              <span className="toggle-arrow" aria-hidden="true">
+                {optionsOpen ? <Icon icon="ChevronUp" size={16} /> : <Icon icon="ChevronDown" size={16} />}
+              </span>
+            </span>
+          </div>
         )}
-
-        {/* <div className="buttons">
-          {config?.clear === true && (
-            <span
-              className={`button-clear ${!disabled && (multiple ? value.length > 0 : value) ? "opened" : "closed"}`}
-              onClick={(event) => {
-                if (disabled) return;
-                event.stopPropagation();
-                handleCleanSelection();
-              }}
-            />
-          )}
-
-          <span
-            className={`angel-down ${!disabled && optionsOpen ? "opened" : "closed"}`}
-            onClick={(event) => {
-              if (disabled) return;
-              onClick && onClick();
-              event.stopPropagation();
-              setOptionsOpen((prev) => !prev);
-            }}
-          />
-        </div> */}
 
         {multiple && validation && config.validation?.text === "visible" && (
           <span className="har-validation-text">{validation.text}</span>
@@ -539,7 +512,7 @@ const Select: React.FC<Props> = (props) => {
                   handleSelectAll();
                 }}
               >
-                <Checkbox checked={!!allFilteredSelected} color={allFilteredSelected ? "blue" : "gray"} disabled />
+                <Checkbox checked={!!allFilteredSelected} readOnly tabIndex={-1} aria-hidden />
                 <span className="label">
                   {allFilteredSelected ? t("Select.ClearAll.Text") : t("Select.SelectAll.Text")}
                 </span>
@@ -550,11 +523,12 @@ const Select: React.FC<Props> = (props) => {
             )}
 
             {filteredOptions.length > 0 ? (
-              <ul>
+              <ul role="listbox" aria-multiselectable={multiple || undefined}>
                 {onCreate && !isSearchTextEqual && searchText.length > 0 && <li>{createField()}</li>}
 
                 {filteredOptions.map((option, index) => {
                   const isItem = multiple && value.some((_value) => _value.value === option.value);
+                  const isSelected = multiple ? isItem : value?.value === option.value;
 
                   return (
                     <li
@@ -563,13 +537,15 @@ const Select: React.FC<Props> = (props) => {
                         if (!element) return;
                         _optionItems.current[index] = element;
                       }}
-                      className={option === value ? "selectedItem" : ""}
+                      role="option"
+                      aria-selected={isSelected}
+                      className={isSelected ? "selected" : undefined}
                       onClick={(event) => {
                         event.stopPropagation();
                         handleItemSelected(option);
                       }}
                     >
-                      {multiple && <Checkbox checked={isItem} color={isItem ? "blue" : "gray"} disabled />}
+                      {multiple && <Checkbox checked={isItem} readOnly tabIndex={-1} aria-hidden />}
                       <span>{option.text}</span>
                     </li>
                   );

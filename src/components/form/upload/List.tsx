@@ -39,16 +39,19 @@ const List = ({
         return (
           <li
             key={selectedFile.name}
-            className={[
-              status === "uploading" ? "is-uploading" : undefined,
-              status === "success" ? "is-success" : undefined,
-              status === "error" || message ? "is-error" : undefined,
-            ]
-              .filter(Boolean)
-              .join(" ")}
+            className={
+              status === "error" || message
+                ? "is-error"
+                : status === "uploading"
+                  ? "is-uploading"
+                  : status === "success"
+                    ? "is-success"
+                    : "is-ready"
+            }
           >
-            <div className="file-thumb" style={{ backgroundColor: fileInfo.color }}>
-              <FileIcon mimeType={selectedFile.type as MimeTypes} fill="var(--white)" size={18} />
+            {/* Figma File Item: ikon yüzeyi yaşam döngüsü durumuna göre semantic rol alır (CSS) */}
+            <div className="file-thumb" aria-hidden="true">
+              <FileIcon mimeType={selectedFile.type as MimeTypes} size={24} />
             </div>
 
             <div className="file-body">
@@ -67,8 +70,8 @@ const List = ({
               </div>
 
               {message && (
-                <div className="error">
-                  <WarningDiamondIcon fill="var(--color-red-500)" size={14} />
+                <div className="error" role="alert">
+                  <WarningDiamondIcon size={16} />
                   <span>{message}</span>
                 </div>
               )}
@@ -76,7 +79,11 @@ const List = ({
               <FileProgress progress={fileProgress} locale={locale} />
             </div>
 
-            <Buttons selectedFile={selectedFile} handleFileRemove={handleFileRemove} />
+            <Buttons
+              selectedFile={selectedFile}
+              locale={locale}
+              handleFileRemove={handleFileRemove}
+            />
           </li>
         );
       })}

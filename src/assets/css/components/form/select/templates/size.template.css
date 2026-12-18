@@ -1,19 +1,21 @@
 &.__SIZE__ {
-  min-height: __SIZE_NUMBER__ !important;
-  font-size: __FONT_SIZE__;
+  min-height: var(__HEIGHT__);
+  padding: var(--space-4) var(__PX__);
+  font-size: var(__FONT__);
+  line-height: var(__LINE__);
 
   > .items > .har-chip {
-    height: __CHIP_HEIGHT__;
-    padding: 0 __CHIP_PADDING__;
-    font-size: __CHIP_FONT_SIZE__;
+    height: var(__CHIP_HEIGHT__);
+    padding: 0 var(__CHIP_PADDING__);
+    font-size: var(__CHIP_FONT__);
 
     > .har-chip-delete {
-      width: __CHIP_DELETE_SIZE__;
-      height: __CHIP_DELETE_SIZE__;
+      width: var(__CHIP_DELETE__);
+      height: var(__CHIP_DELETE__);
 
       > svg {
-        width: __CHIP_SVG_SIZE__;
-        height: __CHIP_SVG_SIZE__;
+        width: var(__CHIP_SVG__);
+        height: var(__CHIP_SVG__);
       }
     }
   }

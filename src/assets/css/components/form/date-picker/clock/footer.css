@@ -5,8 +5,7 @@
       justify-content: center;
       align-items: center;
       flex: 0 0 auto;
-      min-height: var(--footer-height);
-      padding: 0 var(--space-6);
+      padding: var(--space-8);
       border-top: solid var(--stroke-1) var(--color-border-subtle);
 
       > .har-flex,

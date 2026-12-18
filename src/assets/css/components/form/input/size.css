@@ -2,132 +2,312 @@
   &.size-xs {
     > .addon-before,
     > .addon-after {
-      height: var(--size-control-xs);
+      height: var(--space-32);
+      padding: 0 var(--space-8);
       font-size: var(--font-size-12);
     }
 
     > .har-input {
-      > .input {
-        > input {
-          height: var(--size-control-xs);
-          font-size: var(--font-size-12);
+      > .input > input {
+        height: var(--space-32);
+        padding: 0 var(--space-8);
+        font-size: var(--font-size-12);
+        line-height: var(--line-height-16);
+      }
+
+      > label.visible {
+        left: calc(var(--space-8) - var(--space-4));
+      }
+
+      > .icon-element > .icon {
+        width: var(--size-icon-sm);
+        height: var(--size-icon-sm);
+
+        &.start {
+          margin-left: var(--space-8);
         }
+
+        &.end {
+          margin-right: var(--space-8);
+        }
+      }
+
+      &:has(> .icon-element > .start) > .input > input {
+        padding-left: calc(
+          var(--space-8) + var(--size-icon-sm) + var(--space-8)
+        );
+      }
+
+      &:has(> .icon-element > .end) > .input > input {
+        padding-right: calc(
+          var(--space-8) + var(--size-icon-sm) + var(--space-8)
+        );
       }
     }
 
     &.pin-input {
-      width: var(--size-control-xs);
-      height: var(--size-control-xs);
+      width: var(--space-32);
+      height: var(--space-32);
     }
   }
 
   &.size-sm {
     > .addon-before,
     > .addon-after {
-      height: var(--size-control-sm);
-      font-size: var(--font-size-12);
+      height: var(--space-40);
+      padding: 0 var(--space-12);
+      font-size: var(--font-size-14);
     }
 
     > .har-input {
-      > .input {
-        > input {
-          height: var(--size-control-sm);
-          font-size: var(--font-size-12);
+      > .input > input {
+        height: var(--space-40);
+        padding: 0 var(--space-12);
+        font-size: var(--font-size-14);
+        line-height: var(--line-height-20);
+      }
+
+      > label.visible {
+        left: calc(var(--space-12) - var(--space-4));
+      }
+
+      > .icon-element > .icon {
+        width: var(--size-icon-sm);
+        height: var(--size-icon-sm);
+
+        &.start {
+          margin-left: var(--space-12);
         }
+
+        &.end {
+          margin-right: var(--space-12);
+        }
+      }
+
+      &:has(> .icon-element > .start) > .input > input {
+        padding-left: calc(
+          var(--space-12) + var(--size-icon-sm) + var(--space-8)
+        );
+      }
+
+      &:has(> .icon-element > .end) > .input > input {
+        padding-right: calc(
+          var(--space-12) + var(--size-icon-sm) + var(--space-8)
+        );
       }
     }
 
     &.pin-input {
-      width: var(--size-control-sm);
-      height: var(--size-control-sm);
+      width: var(--space-40);
+      height: var(--space-40);
     }
   }
 
   &.size-md {
     > .addon-before,
     > .addon-after {
-      height: var(--size-control-md);
+      height: var(--space-52);
+      padding: 0 var(--space-16);
       font-size: var(--font-size-14);
     }
 
     > .har-input {
-      > .input {
-        > input {
-          height: var(--size-control-md);
-          font-size: var(--font-size-14);
+      > .input > input {
+        height: var(--space-52);
+        padding: 0 var(--space-16);
+        font-size: var(--font-size-14);
+        line-height: var(--line-height-20);
+      }
+
+      > label.visible {
+        left: calc(var(--space-16) - var(--space-4));
+      }
+
+      > .icon-element > .icon {
+        width: var(--size-icon-md);
+        height: var(--size-icon-md);
+
+        &.start {
+          margin-left: var(--space-16);
         }
+
+        &.end {
+          margin-right: var(--space-16);
+        }
+      }
+
+      &:has(> .icon-element > .start) > .input > input {
+        padding-left: calc(
+          var(--space-16) + var(--size-icon-md) + var(--space-8)
+        );
+      }
+
+      &:has(> .icon-element > .end) > .input > input {
+        padding-right: calc(
+          var(--space-16) + var(--size-icon-md) + var(--space-8)
+        );
       }
     }
 
     &.pin-input {
-      width: var(--size-control-md);
-      height: var(--size-control-md);
+      width: var(--space-52);
+      height: var(--space-52);
     }
   }
 
   &.size-lg {
     > .addon-before,
     > .addon-after {
-      height: var(--size-control-lg);
-      font-size: var(--font-size-14);
+      height: var(--space-60);
+      padding: 0 var(--space-16);
+      font-size: var(--font-size-16);
     }
 
     > .har-input {
-      > .input {
-        > input {
-          height: var(--size-control-lg);
-          font-size: var(--font-size-14);
+      > .input > input {
+        height: var(--space-60);
+        padding: 0 var(--space-16);
+        font-size: var(--font-size-16);
+        line-height: var(--line-height-24);
+      }
+
+      > label.visible {
+        left: calc(var(--space-16) - var(--space-4));
+      }
+
+      > .icon-element > .icon {
+        width: var(--size-icon-md);
+        height: var(--size-icon-md);
+
+        &.start {
+          margin-left: var(--space-16);
         }
+
+        &.end {
+          margin-right: var(--space-16);
+        }
+      }
+
+      &:has(> .icon-element > .start) > .input > input {
+        padding-left: calc(
+          var(--space-16) + var(--size-icon-md) + var(--space-8)
+        );
+      }
+
+      &:has(> .icon-element > .end) > .input > input {
+        padding-right: calc(
+          var(--space-16) + var(--size-icon-md) + var(--space-8)
+        );
       }
     }
 
     &.pin-input {
-      width: var(--size-control-lg);
-      height: var(--size-control-lg);
+      width: var(--space-60);
+      height: var(--space-60);
     }
   }
 
   &.size-xl {
     > .addon-before,
     > .addon-after {
-      height: var(--size-control-xl);
+      height: var(--space-68);
+      padding: 0 var(--space-20);
       font-size: var(--font-size-16);
     }
 
     > .har-input {
-      > .input {
-        > input {
-          height: var(--size-control-xl);
-          font-size: var(--font-size-16);
+      > .input > input {
+        height: var(--space-68);
+        padding: 0 var(--space-20);
+        font-size: var(--font-size-16);
+        line-height: var(--line-height-24);
+      }
+
+      > label.visible {
+        left: calc(var(--space-20) - var(--space-4));
+      }
+
+      > .icon-element > .icon {
+        width: var(--size-icon-lg);
+        height: var(--size-icon-lg);
+
+        &.start {
+          margin-left: var(--space-20);
         }
+
+        &.end {
+          margin-right: var(--space-20);
+        }
+      }
+
+      &:has(> .icon-element > .start) > .input > input {
+        padding-left: calc(
+          var(--space-20) + var(--size-icon-lg) + var(--space-8)
+        );
+      }
+
+      &:has(> .icon-element > .end) > .input > input {
+        padding-right: calc(
+          var(--space-20) + var(--size-icon-lg) + var(--space-8)
+        );
       }
     }
 
     &.pin-input {
-      width: var(--size-control-xl);
-      height: var(--size-control-xl);
+      width: var(--space-68);
+      height: var(--space-68);
     }
   }
 
   &.size-2xl {
     > .addon-before,
     > .addon-after {
-      height: var(--size-control-2xl);
+      height: var(--space-72);
+      padding: 0 var(--space-20);
       font-size: var(--font-size-18);
     }
 
     > .har-input {
-      > .input {
-        > input {
-          height: var(--size-control-2xl);
-          font-size: var(--font-size-18);
+      > .input > input {
+        height: var(--space-72);
+        padding: 0 var(--space-20);
+        font-size: var(--font-size-18);
+        line-height: var(--line-height-26);
+      }
+
+      > label.visible {
+        left: calc(var(--space-20) - var(--space-4));
+      }
+
+      > .icon-element > .icon {
+        width: var(--size-icon-lg);
+        height: var(--size-icon-lg);
+
+        &.start {
+          margin-left: var(--space-20);
         }
+
+        &.end {
+          margin-right: var(--space-20);
+        }
+      }
+
+      &:has(> .icon-element > .start) > .input > input {
+        padding-left: calc(
+          var(--space-20) + var(--size-icon-lg) + var(--space-8)
+        );
+      }
+
+      &:has(> .icon-element > .end) > .input > input {
+        padding-right: calc(
+          var(--space-20) + var(--size-icon-lg) + var(--space-8)
+        );
       }
     }
 
     &.pin-input {
-      width: var(--size-control-2xl);
-      height: var(--size-control-2xl);
+      width: var(--space-72);
+      height: var(--space-72);
     }
   }
 }

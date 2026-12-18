@@ -3,11 +3,18 @@
   opacity: 0;
   position: absolute;
   top: 0;
-  background-color: var(--color-background-floating);
+  /* Figma _Select Menu: Radius/16, 8px padding, subtle border, Shadow/default */
+  box-sizing: border-box;
+  padding: var(--space-8);
+  background-color: var(--color-background-canvas);
   border: solid var(--stroke-1) var(--color-border-subtle);
-  border-radius: var(--radius-4);
-  box-shadow: 0 0 var(--space-16) calc(var(--stroke-2) * -1)
-    var(--black-alpha-10);
+  border-radius: var(--radius-16);
+  box-shadow: var(--shadow-default);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  letter-spacing: var(--letter-spacing-minus-1);
   overflow: hidden;
   z-index: var(--z-index-popup);
   transition:
@@ -40,48 +47,38 @@
     background-color: var(--color-background-neutral-weakest);
     color: var(--color-text-primary);
     font-weight: var(--font-weight-strong);
-    font-size: var(--font-size-13);
-    letter-spacing: var(--letter-spacing-normal);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+    letter-spacing: var(--letter-spacing-minus-1);
     cursor: pointer;
     user-select: none;
-    outline: none;
+    outline: var(--stroke-2) solid transparent;
+    outline-offset: var(--stroke-1);
     transition:
       background-color var(--motion-duration-quick) ease,
       border-color var(--motion-duration-quick) ease,
-      color var(--motion-duration-quick) ease,
-      box-shadow var(--motion-duration-quick) ease;
+      color var(--motion-duration-quick) ease;
 
-    &:hover,
-    &:focus-visible {
-      background-color: color-mix(
-        in srgb,
-        var(--color-blue-500) 8%,
-        var(--color-background-neutral-weakest)
-      );
-      border-color: color-mix(
-        in srgb,
-        var(--color-blue-500) 35%,
-        var(--color-border-subtle)
-      );
+    &:hover {
+      background-color: var(--color-background-neutral-weaker);
     }
 
     &:focus-visible {
-      box-shadow: 0 0 0 var(--stroke-3)
-        color-mix(in srgb, var(--color-blue-500) 18%, transparent);
+      outline-color: var(--color-border-focus);
     }
 
     &.selected {
-      background-color: color-mix(
-        in srgb,
-        var(--color-blue-500) 12%,
-        var(--color-background-neutral-weakest)
-      );
-      border-color: color-mix(
-        in srgb,
-        var(--color-blue-500) 40%,
-        var(--color-border-subtle)
-      );
-      color: var(--color-blue-700);
+      background-color: var(--color-transparent-brand-8);
+      border-color: var(--color-border-brand);
+      color: var(--color-text-brand);
+
+      &:hover {
+        background-color: var(--color-transparent-brand-12);
+      }
+    }
+
+    > .har-checkbox-wrapper {
+      pointer-events: none;
     }
 
     > .label {
@@ -96,18 +93,14 @@
       background-color: var(--color-background-surface);
       color: var(--color-text-secondary);
       font-size: var(--font-size-12);
+      line-height: var(--line-height-16);
       font-weight: var(--font-weight-strong);
-      line-height: var(--line-height-snug);
       font-variant-numeric: tabular-nums;
     }
 
     &.selected > .count {
-      background-color: color-mix(
-        in srgb,
-        var(--color-blue-500) 18%,
-        transparent
-      );
-      color: var(--color-blue-700);
+      background-color: var(--color-transparent-brand-12);
+      color: var(--color-text-brand);
     }
   }
 
@@ -122,47 +115,40 @@
     > .add-item {
       display: flex;
       align-items: center;
-      position: relative;
-      background-color: color-mix(
-        in srgb,
-        var(--color-blue-500) 5%,
-        transparent
-      );
-      padding: var(--space-4) var(--space-8);
-      border-radius: var(--radius-4);
-      border-left: solid var(--stroke-2) var(--color-blue-500);
-      color: var(--color-blue-500);
+      gap: var(--space-8);
+      padding: var(--space-8) var(--space-12);
+      border-radius: var(--radius-8);
+      background-color: var(--color-transparent-brand-8);
+      color: var(--color-text-brand);
       cursor: pointer;
 
-      &::before {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        left: 0;
-        content: "";
-        border: solid var(--space-4) transparent;
-        border-left-color: var(--color-blue-500);
+      &:hover {
+        background-color: var(--color-transparent-brand-12);
       }
 
       > .plus {
-        display: inline-block;
-        position: relative;
-        background-color: var(--color-blue-500);
-        min-width: var(--space-16);
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: var(--space-16);
         height: var(--space-16);
-        margin-right: var(--space-4);
         border-radius: var(--radius-full);
-        color: var(--white);
-        text-align: center;
+        background-color: var(--color-background-brand-default);
+        color: var(--color-text-on-dark);
         line-height: var(--line-height-16);
       }
     }
   }
 
+  /* Figma _Select Option Md: 40px, padding 8/12, Radius/8; seçili satır nötr yüzey + Strong ağırlık. */
   > ul {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
     width: 100%;
-    max-height: calc(var(--size-control-md) * 5);
+    max-height: calc(var(--space-40) * 6);
+    margin: 0;
+    padding: 0;
     overflow-x: hidden;
     overflow-y: auto;
     list-style: none;
@@ -170,20 +156,40 @@
     > li {
       display: flex;
       align-items: center;
-      gap: 0 var(--space-8);
-      padding: var(--space-8) var(--space-16);
-      min-height: var(--size-control-md);
+      gap: var(--space-8);
+      box-sizing: border-box;
+      min-height: var(--space-40);
+      padding: var(--space-8) var(--space-12);
+      border-radius: var(--radius-8);
+      background-color: var(--color-background-canvas);
       cursor: pointer;
 
-      &:hover {
-        background-color: var(--color-background-surface);
-      }
-
+      &:hover,
       &.navigate-with-arrow-keys {
         background-color: var(--color-background-subtle);
       }
 
+      &:active {
+        background-color: var(--color-background-surface);
+      }
+
+      &.selected {
+        background-color: var(--color-background-surface);
+        font-weight: var(--font-weight-strong);
+
+        &:hover,
+        &:active {
+          background-color: var(--color-background-elevated);
+        }
+      }
+
+      &.disabled {
+        color: var(--color-text-disabled);
+        cursor: not-allowed;
+      }
+
       > .har-checkbox-wrapper {
+        pointer-events: none;
         flex-shrink: 0;
         flex-direction: row;
         gap: 0;
@@ -193,7 +199,6 @@
       > span {
         flex: 1;
         min-width: 0;
-        line-height: var(--line-height-snug);
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
@@ -202,49 +207,6 @@
       > .no-options-field {
         width: 100%;
         padding: 0;
-
-        > .text {
-          color: var(--color-text-tertiary);
-        }
-
-        > .add-item {
-          display: flex;
-          align-items: center;
-          position: relative;
-          background-color: color-mix(
-            in srgb,
-            var(--color-blue-500) 5%,
-            transparent
-          );
-          padding: var(--space-4) var(--space-8);
-          border-radius: var(--radius-4);
-          border-left: solid var(--stroke-2) var(--color-blue-500);
-          color: var(--color-blue-500);
-          cursor: pointer;
-
-          &::before {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            left: 0;
-            content: "";
-            border: solid var(--space-4) transparent;
-            border-left-color: var(--color-blue-500);
-          }
-
-          > .plus {
-            display: inline-block;
-            position: relative;
-            background-color: var(--color-blue-500);
-            min-width: var(--space-16);
-            height: var(--space-16);
-            margin-right: var(--space-4);
-            border-radius: var(--radius-full);
-            color: var(--white);
-            text-align: center;
-            line-height: var(--line-height-16);
-          }
-        }
       }
     }
   }

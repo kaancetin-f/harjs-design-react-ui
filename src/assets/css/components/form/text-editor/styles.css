@@ -6,115 +6,138 @@
   position: relative;
   width: 100%;
   font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
 
   > .har-text-editor {
-    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0;
+    gap: var(--space-4);
     width: 100%;
 
+    /* Figma Label: alanın üstünde Body/md, Text/primary */
     > label {
-      visibility: hidden;
-      opacity: 0;
-      position: absolute;
-      top: var(--space-8);
-      left: var(--space-8);
-      color: var(--color-text-secondary);
-      letter-spacing: var(--letter-spacing-widest);
-      line-height: var(--line-height-none);
-      transition:
-        top var(--motion-duration-base) ease-in-out,
-        transform var(--motion-duration-base) ease-in-out;
-      z-index: 1;
-
-      &.visible {
-        visibility: visible;
-        opacity: 1;
-        top: 0;
-        transform: translateY(-50%);
-        left: var(--space-8);
-        padding: 0 var(--space-8);
-        font-size: var(--font-size-12);
-        line-height: var(--line-height-none);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        display: block;
-      }
-    }
-
-    > iframe {
-      width: 100%;
+      overflow: hidden;
       color: var(--color-text-primary);
-      color-scheme: inherit;
-      border: solid var(--stroke-1) transparent;
-      outline: none;
-      box-sizing: border-box;
-      transition:
-        background var(--motion-duration-base),
-        border var(--motion-duration-base),
-        box-shadow var(--motion-duration-base) ease-in-out;
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-20);
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
 
-    > .toolbar {
+    /* Figma alan: Canvas zemin, Border default; hover Strong; odakta focus çerçevesi + 2px halka */
+    > .field {
       display: flex;
-      flex-direction: row;
-      gap: var(--space-4);
-      margin-top: calc(var(--stroke-1) * -1);
-      border: solid var(--stroke-1) transparent;
+      flex-direction: column;
+      overflow: hidden;
+      border: var(--stroke-1) solid var(--color-border-default);
+      background-color: var(--color-background-canvas);
+      outline: var(--stroke-2) solid transparent;
+      outline-offset: var(--stroke-1);
+      transition:
+        border-color var(--motion-duration-quick) var(--motion-ease-standard),
+        outline-color var(--motion-duration-quick) var(--motion-ease-standard);
 
-      &[hidden] {
-        display: none;
+      &:hover:not(:focus-within) {
+        border-color: var(--color-border-strong);
       }
 
-      &[hidden] + .resize {
-        margin-top: calc(var(--stroke-1) * -1);
+      /* Araç çubuğu: Canvas surface, Sm Icon Button'lar, altında subtle ayırıcı */
+      > .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-4);
+        padding: var(--space-4) var(--space-8);
+        border-bottom: var(--stroke-1) solid var(--color-border-subtle);
+        background-color: var(--color-background-surface);
+
+        &[hidden] {
+          display: none;
+        }
+
+        .har-button {
+          color: var(--color-icon-primary);
+
+          /* Seçili biçim: Neutral Weaker zemin + 1px iç kontur (Border default) */
+          &.is-active {
+            background-color: var(--color-background-neutral-weaker);
+            box-shadow: inset 0 0 0 var(--stroke-1) var(--color-border-default);
+          }
+        }
       }
-    }
 
-    > .resize {
-      position: relative;
-      background-color: var(--color-background-subtle);
-      width: 100%;
-      height: var(--space-24);
-      border: solid var(--stroke-1) transparent;
-      cursor: ns-resize;
+      > iframe {
+        display: block;
+        width: 100%;
+        min-height: var(--size-120);
+        border: none;
+        outline: none;
+        background-color: transparent;
+        color-scheme: inherit;
+      }
 
-      &::before {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        background-color: var(--color-gray-500);
-        width: var(--space-24);
-        height: var(--stroke-1-5);
-        box-shadow:
-          0 calc(var(--space-4) * -1) 0 0 var(--color-gray-500),
-          0 var(--space-4) 0 0 var(--color-gray-500);
+      /* Yeniden boyutlandırma tutamacı */
+      > .resize {
+        position: relative;
+        height: var(--space-12);
+        cursor: ns-resize;
+
+        &::before {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: var(--space-24);
+          height: var(--stroke-1);
+          transform: translate(-50%, -50%);
+          background-color: var(--color-icon-tertiary);
+          box-shadow: 0 calc(var(--space-2) * -1) 0 0 var(--color-icon-tertiary);
+          content: "";
+        }
       }
     }
 
     > .har-validation-text {
-      position: absolute;
-      top: 100%;
-      left: 0;
+      color: var(--color-text-danger);
+      font-size: var(--font-size-12);
+      line-height: var(--line-height-16);
     }
   }
 
-  &.disabled {
-    > .har-text-editor {
-      > iframe {
-        background-color: var(--color-background-subtle) !important;
-        cursor: default;
-      }
+  &:is(.filled, .surface-borderless) > .har-text-editor > .field {
+    border-color: transparent;
+    background-color: var(--color-background-neutral-weaker);
+  }
+
+  &.dashed > .har-text-editor > .field {
+    border-style: dashed;
+  }
+
+  &.borderless > .har-text-editor > .field {
+    border-color: transparent;
+  }
+
+  &.red > .har-text-editor > .field:not(:focus-within) {
+    border-color: var(--color-border-danger);
+  }
+
+  /* Figma Disabled: Border/disabled, etkileşim kapalı */
+  &.disabled > .har-text-editor {
+    > label {
+      color: var(--color-text-disabled);
+    }
+
+    > .field {
+      border-color: var(--color-border-disabled);
+      cursor: not-allowed;
 
       > .toolbar,
       > .resize {
+        opacity: var(--opacity-disabled);
         pointer-events: none;
-        opacity: 0.6;
-        cursor: no-drop;
+      }
+
+      > iframe {
+        opacity: var(--opacity-disabled);
       }
     }
   }
@@ -131,11 +154,8 @@
   overflow: hidden;
   background-color: var(--color-background-floating);
   border: solid var(--stroke-1) var(--color-border-subtle);
-  border-radius: var(--radius-8);
-  box-shadow:
-    0 var(--space-16) var(--space-40) calc(var(--space-16) * -1)
-      var(--black-alpha-10),
-    0 0 0 var(--stroke-1) var(--black-alpha-10);
+  border-radius: var(--radius-16);
+  box-shadow: var(--shadow-default);
   color: var(--color-text-primary);
   font-family: var(--font-family-interface);
   contain: content;
@@ -176,9 +196,9 @@
     min-width: 0;
     overflow: hidden;
     color: var(--color-text-secondary);
-    font-size: var(--font-size-13);
+    font-size: var(--font-size-12);
     font-weight: var(--font-weight-strong);
-    letter-spacing: var(--letter-spacing-normal);
+    letter-spacing: var(--letter-spacing-minus-1);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -192,7 +212,7 @@
     font-size: var(--font-size-12);
     font-weight: var(--font-weight-strong);
     font-variant-numeric: tabular-nums;
-    line-height: var(--line-height-snug);
+    line-height: var(--line-height-16);
   }
 
   > .har-alias-panel__list {
@@ -226,17 +246,12 @@
     outline: none;
     transition: background-color var(--motion-duration-fast) ease;
 
-    &:hover,
-    &.is-active {
-      background-color: color-mix(
-        in srgb,
-        var(--color-blue-500) 10%,
-        var(--color-background-neutral-weakest)
-      );
+    &:hover {
+      background-color: var(--color-background-subtle);
     }
 
     &.is-active {
-      box-shadow: inset var(--space-2) 0 0 var(--color-blue-500);
+      background-color: var(--color-background-surface);
     }
   }
 
@@ -249,71 +264,42 @@
     height: var(--space-28);
     border-radius: var(--radius-full);
     font-size: var(--font-size-12);
-    font-weight: var(--font-weight-stronger);
-    letter-spacing: var(--letter-spacing-wide);
+    font-weight: var(--font-weight-strong);
     line-height: var(--line-height-none);
 
     &.is-blue {
-      background-color: color-mix(
-        in srgb,
-        var(--color-blue-500) 16%,
-        var(--color-background-neutral-weakest)
-      );
-      color: var(--color-blue-700);
+      background-color: var(--color-background-blue-weaker);
+      color: var(--color-text-blue);
     }
 
     &.is-purple {
-      background-color: color-mix(
-        in srgb,
-        var(--color-purple-500) 16%,
-        var(--color-background-neutral-weakest)
-      );
-      color: var(--color-purple-700);
+      background-color: var(--color-background-purple-weaker);
+      color: var(--color-text-purple);
     }
 
     &.is-pink {
-      background-color: color-mix(
-        in srgb,
-        var(--color-pink-500) 16%,
-        var(--color-background-neutral-weakest)
-      );
-      color: var(--color-pink-700);
+      background-color: var(--color-background-pink-weaker);
+      color: var(--color-text-pink);
     }
 
     &.is-teal {
-      background-color: color-mix(
-        in srgb,
-        var(--color-teal-500) 16%,
-        var(--color-background-neutral-weakest)
-      );
-      color: var(--color-teal-700);
+      background-color: var(--color-background-teal-weaker);
+      color: var(--color-text-teal);
     }
 
     &.is-cyan {
-      background-color: color-mix(
-        in srgb,
-        var(--color-cyan-500) 16%,
-        var(--color-background-neutral-weakest)
-      );
-      color: var(--color-cyan-700);
+      background-color: var(--color-background-cyan-weaker);
+      color: var(--color-text-cyan);
     }
 
     &.is-green {
-      background-color: color-mix(
-        in srgb,
-        var(--color-green-500) 16%,
-        var(--color-background-neutral-weakest)
-      );
-      color: var(--color-green-700);
+      background-color: var(--color-background-green-weaker);
+      color: var(--color-text-green);
     }
 
     &.is-orange {
-      background-color: color-mix(
-        in srgb,
-        var(--color-orange-500) 16%,
-        var(--color-background-neutral-weakest)
-      );
-      color: var(--color-orange-700);
+      background-color: var(--color-background-orange-weaker);
+      color: var(--color-text-orange);
     }
   }
 
@@ -321,20 +307,20 @@
     min-width: 0;
     overflow: hidden;
     font-size: var(--font-size-14);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-default);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .har-alias-panel__match {
-    color: var(--color-blue-700);
-    font-weight: var(--font-weight-stronger);
+    color: var(--color-text-brand);
+    font-weight: var(--font-weight-strong);
   }
 
   > .har-alias-panel__empty {
     padding: var(--space-16) var(--space-12);
     color: var(--color-text-tertiary);
-    font-size: var(--font-size-13);
+    font-size: var(--font-size-12);
     text-align: center;
   }
 
@@ -347,8 +333,8 @@
     background-color: var(--color-background-neutral-weakest);
     color: var(--color-text-tertiary);
     font-size: var(--font-size-12);
-    font-weight: var(--font-weight-medium);
-    letter-spacing: var(--letter-spacing-normal);
+    font-weight: var(--font-weight-default);
+    letter-spacing: var(--letter-spacing-minus-1);
   }
 }
 

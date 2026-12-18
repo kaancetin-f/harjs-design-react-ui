@@ -2,33 +2,45 @@
   > .container {
     > .inputs-field {
       &.size-xs {
-        height: var(--size-control-xs);
+        min-height: var(--space-32);
+        padding: 0 var(--space-8);
         font-size: var(--font-size-12);
+        line-height: var(--line-height-16);
       }
 
       &.size-sm {
-        height: var(--size-control-sm);
-        font-size: var(--font-size-12);
+        min-height: var(--space-40);
+        padding: 0 var(--space-12);
+        font-size: var(--font-size-14);
+        line-height: var(--line-height-20);
       }
 
       &.size-md {
-        height: var(--size-control-md);
+        min-height: var(--space-52);
+        padding: 0 var(--space-16);
         font-size: var(--font-size-14);
+        line-height: var(--line-height-20);
       }
 
       &.size-lg {
-        height: var(--size-control-lg);
-        font-size: var(--font-size-14);
+        min-height: var(--space-60);
+        padding: 0 var(--space-16);
+        font-size: var(--font-size-16);
+        line-height: var(--line-height-24);
       }
 
       &.size-xl {
-        height: var(--size-control-xl);
+        min-height: var(--space-68);
+        padding: 0 var(--space-20);
         font-size: var(--font-size-16);
+        line-height: var(--line-height-24);
       }
 
       &.size-2xl {
-        height: var(--size-control-2xl);
+        min-height: var(--space-72);
+        padding: 0 var(--space-20);
         font-size: var(--font-size-18);
+        line-height: var(--line-height-26);
       }
     }
   }

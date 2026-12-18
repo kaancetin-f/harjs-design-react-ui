@@ -25,8 +25,6 @@
       top: var(--space-8);
       left: var(--space-8);
       color: var(--color-text-secondary);
-      letter-spacing: var(--letter-spacing-widest);
-      line-height: var(--line-height-none);
       transition:
         top var(--motion-duration-base) ease-in-out,
         transform var(--motion-duration-base) ease-in-out;
@@ -37,10 +35,11 @@
         opacity: 1;
         top: 0;
         transform: translateY(-50%);
-        left: var(--space-8);
-        padding: 0 var(--space-8);
+        left: var(--space-12);
+        padding: 0 var(--space-4);
         font-size: var(--font-size-12);
-        line-height: var(--line-height-none);
+        line-height: var(--line-height-16);
+        letter-spacing: var(--letter-spacing-minus-1);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -61,32 +60,40 @@
         }
       }
 
-      /* Firefox  */
+      /* Firefox: tarih alanını düz metin alanı gibi gösterir; metin Figma'daki gibi başa hizalanır */
       > input[type="date"],
       > input[type="datetime-local"] {
         -moz-appearance: textfield;
-        text-align: center;
       }
 
+      /* Figma Standard Text Input: Background/Canvas, Border - Stroke/default; hover Strong; odakta focus çerçevesi + 2px halka */
       > input {
-        background-color: transparent;
         width: 100%;
-        height: var(--size-control-md);
-        padding: 0 var(--space-8);
-        border: solid var(--stroke-1) transparent;
+        height: var(--space-52);
+        padding: 0 var(--space-16);
+        border: var(--stroke-1) solid var(--color-border-default);
+        background-color: var(--color-background-canvas);
         color: var(--color-text-primary);
         font-family: var(--font-family-interface);
         font-size: var(--font-size-14);
-        outline: none;
+        font-weight: var(--font-weight-default);
+        line-height: var(--line-height-20);
+        letter-spacing: var(--letter-spacing-minus-1);
+        outline: var(--stroke-2) solid transparent;
+        outline-offset: var(--stroke-1);
         box-sizing: border-box;
         transition:
-          background var(--motion-duration-base),
-          border var(--motion-duration-base),
-          box-shadow var(--motion-duration-base) ease-in-out;
+          background-color var(--motion-duration-quick) var(--motion-ease-standard),
+          border-color var(--motion-duration-quick) var(--motion-ease-standard),
+          outline-color var(--motion-duration-quick) var(--motion-ease-standard);
 
         &::placeholder {
-          color: var(--color-text-disabled);
-          font-weight: var(--font-weight-subtle);
+          color: var(--color-text-tertiary);
+          opacity: 1;
+        }
+
+        &:hover:not(:focus, :disabled) {
+          border-color: var(--color-border-strong);
         }
 
         /* Chrome, Safari, Edge and Opera */
@@ -138,19 +145,55 @@
       }
     }
 
-    &.disabled {
-      > .input {
-        > input {
-          background-color: var(--color-background-subtle) !important;
-          cursor: no-drop;
-        }
+    /* Figma Disabled: Border - Stroke/disabled, metin Text/disabled; değer okunur kalır, opacity uygulanmaz. */
+    &.disabled > .input > input,
+    > .input > input:disabled {
+      border-color: var(--color-border-disabled);
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+
+      &::placeholder {
+        color: var(--color-text-disabled);
       }
     }
 
     > .har-validation-text {
       position: absolute;
-      top: 100%;
+      top: calc(100% + var(--space-4));
       left: 0;
+      color: var(--color-text-danger);
+      font-size: var(--font-size-12);
+      line-height: var(--line-height-16);
+    }
+  }
+
+  /* Variant'lar: Figma Outlined varsayılandır; Filled nötr zemin kullanır. */
+  &:is(.filled, .surface-borderless) > .har-input > .input > input {
+    border-color: transparent;
+    background-color: var(--color-background-neutral-weaker);
+  }
+
+  &.filled > .har-input > .input > input:hover:not(:focus, :disabled) {
+    border-color: var(--color-border-strong);
+  }
+
+  &.dashed > .har-input > .input > input {
+    border-style: dashed;
+  }
+
+  &.borderless > .har-input > .input > input {
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  /* Figma Validation = Error: çerçeve ve etiket Danger, değer Text/primary kalır. */
+  &.red > .har-input {
+    > .input > input:not(:disabled) {
+      border-color: var(--color-border-danger);
+    }
+
+    > label {
+      color: var(--color-text-danger);
     }
   }
 

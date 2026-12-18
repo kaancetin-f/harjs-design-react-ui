@@ -5,6 +5,7 @@ const SelectTR: ISelectLocale = {
   "Select.Empty.Text": "Herhangi bir kayıt bulunamadı.",
   "Select.Search.Placeholder": "Ara...",
   "Select.SelectAll.Text": "Tümünü Seç",
+  "Select.Clear.Text": "Seçimi temizle",
   "Select.ClearAll.Text": "Tümünü Kaldır",
 };
 

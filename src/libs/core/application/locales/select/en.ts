@@ -5,6 +5,7 @@ const SelectEN: ISelectLocale = {
   "Select.Empty.Text": "No records found.",
   "Select.Search.Placeholder": "Search...",
   "Select.SelectAll.Text": "Select all",
+  "Select.Clear.Text": "Clear selection",
   "Select.ClearAll.Text": "Clear all",
 };
 

@@ -15,6 +15,96 @@
     position: relative;
     width: 100%;
 
+    /* Figma Select: temizle ve aç/kapa ikonları alanın içinde, ayrı kutu olmadan durur. */
+    > .single {
+      position: relative;
+      width: 100%;
+
+      .har-input > .input > input {
+        padding-right: calc(var(--space-16) + var(--space-24) * 2 + var(--space-4));
+        cursor: pointer;
+      }
+
+      > .actions {
+        position: absolute;
+        top: 0;
+        right: var(--space-16);
+        display: flex;
+        align-items: center;
+        gap: var(--space-4);
+        height: var(--space-52);
+        pointer-events: none;
+
+        > .clear {
+          pointer-events: auto;
+        }
+      }
+
+      &:has(.har-input-wrapper.size-xs) > .actions {
+        right: var(--space-8);
+        height: var(--space-32);
+      }
+
+      &:has(.har-input-wrapper.size-sm) > .actions {
+        right: var(--space-12);
+        height: var(--space-40);
+      }
+
+      &:has(.har-input-wrapper.size-lg) > .actions {
+        right: var(--space-16);
+        height: var(--space-60);
+      }
+
+      &:has(.har-input-wrapper.size-xl) > .actions {
+        right: var(--space-20);
+        height: var(--space-68);
+      }
+
+      &:has(.har-input-wrapper.size-2xl) > .actions {
+        right: var(--space-20);
+        height: var(--space-72);
+      }
+    }
+
+    :is(.single > .actions, .wrapper > .selections) {
+      > .clear {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: var(--space-24);
+        height: var(--space-24);
+        padding: 0;
+        border: none;
+        border-radius: var(--radius-4);
+        background: transparent;
+        color: var(--color-icon-secondary);
+        cursor: pointer;
+        outline: var(--stroke-2) solid transparent;
+
+        &:hover {
+          background-color: var(--color-transparent-neutral-8);
+          color: var(--color-icon-primary);
+        }
+
+        &:focus-visible {
+          outline-color: var(--color-border-focus);
+        }
+      }
+
+      > .toggle-arrow {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: var(--space-24);
+        height: var(--space-24);
+        color: var(--color-icon-secondary);
+        line-height: 0;
+        pointer-events: none;
+      }
+    }
+
     > .wrapper {
       display: flex;
       flex-wrap: nowrap;
@@ -23,14 +113,48 @@
       width: 100%;
       min-height: var(--size-control-md);
 
+      /* Figma Multiple Select alanı: Input ile aynı Canvas zemin, Border default / strong / focus. */
       > .selections {
         display: flex;
         flex-wrap: nowrap;
         align-items: center;
-        gap: var(--space-6);
+        gap: var(--space-8);
+        box-sizing: border-box;
         width: 100%;
-        min-height: var(--size-control-md);
-        padding: var(--space-4) var(--space-8);
+        min-height: var(--space-52);
+        padding: var(--space-4) var(--space-16);
+        border: var(--stroke-1) solid var(--color-border-default);
+        background-color: var(--color-background-canvas);
+        color: var(--color-text-primary);
+        font-family: var(--font-family-interface);
+        letter-spacing: var(--letter-spacing-minus-1);
+        outline: var(--stroke-2) solid transparent;
+        outline-offset: var(--stroke-1);
+        transition:
+          border-color var(--motion-duration-quick) var(--motion-ease-standard),
+          outline-color var(--motion-duration-quick) var(--motion-ease-standard);
+
+        &:hover:not(:focus-within) {
+          border-color: var(--color-border-strong);
+        }
+
+        &:is(.filled, .surface-borderless) {
+          border-color: transparent;
+          background-color: var(--color-background-neutral-weaker);
+        }
+
+        &.dashed {
+          border-style: dashed;
+        }
+
+        &.borderless {
+          border-color: transparent;
+          background-color: transparent;
+        }
+
+        &.red:not(:focus-within) {
+          border-color: var(--color-border-danger);
+        }
 
         > .items {
           display: flex;
@@ -45,23 +169,9 @@
             overflow: hidden;
             color: var(--color-text-secondary);
             font-weight: var(--font-weight-default);
-            line-height: var(--line-height-tight);
             white-space: nowrap;
             text-overflow: ellipsis;
           }
-        }
-
-        > .toggle-arrow {
-          display: inline-flex;
-          flex-shrink: 0;
-          align-items: center;
-          justify-content: center;
-          align-self: center;
-          width: var(--space-24);
-          height: var(--space-24);
-          margin-left: auto;
-          line-height: 0;
-          pointer-events: none;
         }
 
         > ul {
@@ -83,10 +193,10 @@
           position: absolute;
           top: 50%;
           transform: translateY(-50%);
-          left: var(--space-8);
-          color: var(--color-text-disabled);
+          left: var(--space-16);
+          color: var(--color-text-tertiary);
           font-size: var(--font-size-14);
-          font-weight: var(--font-weight-subtle);
+          font-weight: var(--font-weight-default);
           font-family: var(--font-family-interface);
           z-index: 1;
           transition:
@@ -98,12 +208,12 @@
             opacity: 1;
             top: 0;
             transform: translateY(-50%);
-            left: var(--space-8);
-            padding: 0 var(--space-8);
-            color: var(--color-text-tertiary);
+            left: var(--space-12);
+            padding: 0 var(--space-4);
+            background-color: var(--color-background-canvas);
+            color: var(--color-text-secondary);
             font-size: var(--font-size-12);
-            line-height: var(--line-height-none);
-            letter-spacing: var(--letter-spacing-widest);
+            line-height: var(--line-height-16);
           }
         }
       }
@@ -167,10 +277,10 @@
           border-right-style: dashed;
           border-bottom-style: solid;
           border-left-style: solid;
-          border-top-color: var(--black-alpha-10);
-          border-right-color: var(--black-alpha-10);
-          border-bottom-color: var(--black-alpha-50);
-          border-left-color: var(--black-alpha-50);
+          border-top-color: transparent;
+          border-right-color: transparent;
+          border-bottom-color: var(--color-icon-secondary);
+          border-left-color: var(--color-icon-secondary);
           transform: rotate(-45deg);
         }
       }
@@ -199,8 +309,8 @@
         }
 
         &::before {
-          content: "x";
-          color: var(--color-red-500);
+          content: "×";
+          color: var(--color-icon-primary);
           font-size: var(--font-size-12);
         }
       }

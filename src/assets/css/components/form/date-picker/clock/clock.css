@@ -2,24 +2,24 @@
   > .clock {
     position: absolute;
     top: calc(var(--stroke-1) * -1);
-    right: calc(var(--space-120) * -1);
+    left: calc(100% + var(--space-8));
     display: flex;
     flex-direction: column;
     background-color: var(--color-background-floating);
     width: var(--size-120);
     border: solid var(--stroke-1) var(--color-border-subtle);
-    border-radius: var(--radius-4);
-    box-shadow: 0 0 var(--space-10) calc(var(--space-4) * -1)
-      var(--black-alpha-30);
+    border-radius: var(--radius-16);
+    box-shadow: var(--shadow-default);
     z-index: var(--z-index-floating);
     user-select: none;
     overflow: hidden;
   }
 
   &.only-clock {
+    min-width: 0;
     width: var(--size-160);
-    border-radius: var(--radius-8);
-    box-shadow: var(--shadow-default);
+    padding: 0;
+    overflow: hidden;
 
     > .clock {
       position: relative;
@@ -33,11 +33,10 @@
       > .header {
         min-height: var(--space-60);
         padding: 0 var(--space-8);
-        background-color: var(--color-background-neutral-weakest);
-        color: var(--color-text-secondary);
+        color: var(--color-text-primary);
         font-size: var(--font-size-16);
-        font-weight: var(--font-weight-stronger);
-        letter-spacing: var(--letter-spacing-wider);
+        font-weight: var(--font-weight-strong);
+        line-height: var(--line-height-24);
         font-variant-numeric: tabular-nums;
       }
 
@@ -46,9 +45,7 @@
       }
 
       > .footer {
-        min-height: var(--footer-height);
-        padding: var(--space-4) var(--space-6);
-        background-color: var(--color-background-neutral-weakest);
+        padding: var(--space-8);
 
         > .har-flex {
           width: 100%;

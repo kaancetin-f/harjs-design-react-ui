@@ -18,37 +18,46 @@ const resolveSharedScript = () => {
 
 const { finalizeGeneratedCss } = require(resolveSharedScript());
 
-const colors = ["blue", "purple", "pink", "red", "orange", "yellow", "green", "teal", "cyan", "gray", "white"];
+// Figma Input: renk ekseni yok; color prop'u yalnızca odak çerçevesini ve halkasını belirler.
+// Brand / Neutral odakta Border - Stroke/focus, Danger (validation) Border - Stroke/danger kullanır.
+const colors = {
+  primary: "--color-border-focus",
+  gray: "--color-border-focus",
+  white: "--color-border-focus",
+  red: "--color-border-danger",
+  ...Object.fromEntries(
+    ["blue", "purple", "pink", "orange", "yellow", "green", "teal", "cyan"].map((hue) => [hue, `--color-border-${hue}`]),
+  ),
+};
 const radiuses = ["0", "2", "4", "6", "8", "12", "16", "20", "40", "full"];
+// Figma Standard Text Input: Sm 40px (padding 12), Md 52px (padding 16); değer Body/md 14/20, ikon 16 / 20.
 const sizes = [
-  { name: "xs", height: "var(--size-control-xs)", fontSize: "var(--font-size-12)" },
-  { name: "sm", height: "var(--size-control-sm)", fontSize: "var(--font-size-12)" },
-  { name: "md", height: "var(--size-control-md)", fontSize: "var(--font-size-14)" },
-  { name: "lg", height: "var(--size-control-lg)", fontSize: "var(--font-size-14)" },
-  { name: "xl", height: "var(--size-control-xl)", fontSize: "var(--font-size-16)" },
-  { name: "2xl", height: "var(--size-control-2xl)", fontSize: "var(--font-size-18)" },
+  { name: "xs", height: "--space-32", px: "--space-8", font: "--font-size-12", line: "--line-height-16", icon: "--size-icon-sm" },
+  { name: "sm", height: "--space-40", px: "--space-12", font: "--font-size-14", line: "--line-height-20", icon: "--size-icon-sm" },
+  { name: "md", height: "--space-52", px: "--space-16", font: "--font-size-14", line: "--line-height-20", icon: "--size-icon-md" },
+  { name: "lg", height: "--space-60", px: "--space-16", font: "--font-size-16", line: "--line-height-24", icon: "--size-icon-md" },
+  { name: "xl", height: "--space-68", px: "--space-20", font: "--font-size-16", line: "--line-height-24", icon: "--size-icon-lg" },
+  { name: "2xl", height: "--space-72", px: "--space-20", font: "--font-size-18", line: "--line-height-26", icon: "--size-icon-lg" },
 ];
 
-const colorTemplate = fs.readFileSync("templates/color.template.css", "utf-8");
-const colorWhiteTemplate = fs.readFileSync("templates/color.white.template.css", "utf-8");
-const colorAddonTemplate = fs.readFileSync("templates/color.addon.template.css", "utf-8");
-const colorAddonWhiteTemplate = fs.readFileSync("templates/color.addon.white.template.css", "utf-8");
-const radiusTemplate = fs.readFileSync("templates/radius.template.css", "utf-8");
-const sizeTemplate = fs.readFileSync("templates/size.template.css", "utf-8");
+const read = (file) => fs.readFileSync(`templates/${file}`, "utf-8");
+const each = (template) =>
+  Object.entries(colors)
+    .map(([name, focus]) => template.replace(/__COLOR__/g, name).replace(/__FOCUS__/g, focus))
+    .join("\n");
 
-const renderColor = (color) => (color === "white" ? colorWhiteTemplate : colorTemplate.replace(/__COLOR__/g, color));
-const renderAddonColor = (color) =>
-  color === "white" ? colorAddonWhiteTemplate : colorAddonTemplate.replace(/__COLOR__/g, color);
-
-let colorOutput = `.har-input-wrapper {${colors.map(renderColor).join("\n")}}`;
-let colorAddonOutput = `.har-input-wrapper {${colors.map(renderAddonColor).join("\n")}}`;
-let radiusOutput = `.har-input-wrapper {${radiuses.map((radius) => radiusTemplate.replace(/__RADIUS__/g, radius)).join("\n")}}`;
+let colorOutput = `.har-input-wrapper {${each(read("color.template.css"))}}`;
+let colorAddonOutput = `.har-input-wrapper {${each(read("color.addon.template.css"))}}`;
+let radiusOutput = `.har-input-wrapper {${radiuses.map((radius) => read("radius.template.css").replace(/__RADIUS__/g, radius)).join("\n")}}`;
 let sizeOutput = `.har-input-wrapper {${sizes
   .map((size) =>
-    sizeTemplate
+    read("size.template.css")
       .replace(/__SIZE__/g, `size-${size.name}`)
-      .replace(/__SIZE_NUMBER__/g, size.height)
-      .replace(/__FONT_SIZE__/g, size.fontSize),
+      .replace(/__HEIGHT__/g, size.height)
+      .replace(/__PX__/g, size.px)
+      .replace(/__FONT__/g, size.font)
+      .replace(/__LINE__/g, size.line)
+      .replace(/__ICON__/g, size.icon),
   )
   .join("\n")}}`;
 

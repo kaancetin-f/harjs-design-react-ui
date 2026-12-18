@@ -23,6 +23,10 @@ const DatePickerTR: IDatePickerLocale = {
   "DatePicker.December": "Aralık",
 
   "DatePicker.Alert.1.Text": "Ay veya yıl seçimi yapmanız gerekmektedir.",
+  "DatePicker.PrevYear": "Önceki yıl",
+  "DatePicker.PrevMonth": "Önceki ay",
+  "DatePicker.NextMonth": "Sonraki ay",
+  "DatePicker.NextYear": "Sonraki yıl",
 
   "DatePicker.Shortcuts.Today": "Bugün",
   "DatePicker.Shortcuts.Yesterday": "Dün",

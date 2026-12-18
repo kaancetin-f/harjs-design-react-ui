@@ -23,6 +23,10 @@ const DatePickerEN: IDatePickerLocale = {
   "DatePicker.December": "December",
 
   "DatePicker.Alert.1.Text": "You need to select either the month or year.",
+  "DatePicker.PrevYear": "Previous year",
+  "DatePicker.PrevMonth": "Previous month",
+  "DatePicker.NextMonth": "Next month",
+  "DatePicker.NextYear": "Next year",
 
   "DatePicker.Shortcuts.Today": "Today",
   "DatePicker.Shortcuts.Yesterday": "Yesterday",

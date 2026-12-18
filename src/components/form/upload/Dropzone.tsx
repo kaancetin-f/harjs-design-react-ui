@@ -8,8 +8,10 @@ import Buttons from "./Buttons";
 import FileProgress from "./FileProgress";
 import { FileIcon, WarningDiamondIcon } from "./FileIcon";
 import { formatFileSize } from "./helpers";
-import Button from "../button";
-import { Icon } from "../../icons";
+import { useTranslation } from "@harjs/translation";
+import IUploadLocale from "../../../libs/core/application/locales/upload/IUploadLocale";
+import UploadTR from "../../../libs/core/application/locales/upload/tr";
+import UploadEN from "../../../libs/core/application/locales/upload/en";
 
 interface IProps {
   selectedFiles: File[]; // Tekli de olabilir çoklu da
@@ -26,6 +28,12 @@ const Dropzone = ({ selectedFiles, validationErrors = [], progress, locale, hand
   const [selectedFileBase64, setSelectedFileBase64] = useState<string | undefined>(undefined);
   const [fileBase64Map, setFileBase64Map] = useState<Record<string, string>>({});
 
+  // hooks
+  const { t } = useTranslation<IUploadLocale>(String(locale ?? "tr"), {
+    tr: { ...UploadTR },
+    en: { ...UploadEN },
+  });
+
   // methods
   const handleSelectFile = (file: File) => {
     setSelectedFile(file);
@@ -33,7 +41,6 @@ const Dropzone = ({ selectedFiles, validationErrors = [], progress, locale, hand
   };
 
   const renderFileCard = (file: File) => {
-    const fileInfo = Utils.GetFileTypeInformation(file.type as MimeTypes);
     const message = validationErrors.find((v) => v.fileName === file.name)?.message;
     const base64 = fileBase64Map[file.name];
     const fileProgress = progress?.[file.name];
@@ -68,16 +75,12 @@ const Dropzone = ({ selectedFiles, validationErrors = [], progress, locale, hand
           handleSelectFile(file);
         }}
       >
-        <div className="thumb" style={!isImage ? { backgroundColor: fileInfo.color } : undefined}>
-          {isImage ? (
-            <img src={base64} alt="" />
-          ) : (
-            <FileIcon mimeType={file.type as MimeTypes} fill="var(--white)" size={18} />
-          )}
+        <div className="thumb">
+          {isImage ? <img src={base64} alt="" /> : <FileIcon mimeType={file.type as MimeTypes} size={20} />}
 
           {message && (
             <div className="error" title={message}>
-              <WarningDiamondIcon fill="var(--white)" size={12} />
+              <WarningDiamondIcon size={12} />
             </div>
           )}
         </div>
@@ -91,20 +94,7 @@ const Dropzone = ({ selectedFiles, validationErrors = [], progress, locale, hand
           </span>
         </div>
 
-        <Button
-          variant="borderless"
-          color="red"
-          aria-label={`Remove ${file.name}`}
-          size="xs"
-          shape="square"
-          icon={{
-            element: <Icon icon="Trash-Fill" size={16} />,
-          }}
-          onClick={(event) => {
-            event.stopPropagation();
-            handleFileRemove(file);
-          }}
-        />
+        <Buttons selectedFile={file} locale={locale} actions={["remove"]} handleFileRemove={handleFileRemove} />
       </div>
     );
   };
@@ -158,14 +148,14 @@ const Dropzone = ({ selectedFiles, validationErrors = [], progress, locale, hand
           <img src={selectedFileBase64} className="selected-image" alt={selectedFile.name} />
         ) : (
           <div className="preview-fallback">
-            <span className="preview-fallback-icon" style={{ backgroundColor: previewInfo?.color }}>
-              <FileIcon mimeType={selectedFile.type as MimeTypes} fill="var(--white)" size={28} />
+            <span className="preview-fallback-icon">
+              <FileIcon mimeType={selectedFile.type as MimeTypes} size={32} />
             </span>
-            <span>No preview</span>
+            <span>{t("Upload.NoPreview")}</span>
           </div>
         )}
 
-        <Buttons selectedFile={selectedFile} handleFileRemove={handleFileRemove} />
+        <Buttons selectedFile={selectedFile} locale={locale} handleFileRemove={handleFileRemove} />
 
         <div className="informations">
           <div className="file-copy">
@@ -199,8 +189,13 @@ const Dropzone = ({ selectedFiles, validationErrors = [], progress, locale, hand
       </div>
 
       {selectedFiles.length > 1 && (
-        <div className="items" role="listbox" aria-label="Selected files" onClick={(event) => event.stopPropagation()}>
-          <div className="items-header">{selectedFiles.length} files</div>
+        <div
+          className="items"
+          role="listbox"
+          aria-label={t("Upload.Files", selectedFiles.length)}
+          onClick={(event) => event.stopPropagation()}
+        >
+          <div className="items-header">{t("Upload.Files", selectedFiles.length)}</div>
           {selectedFiles.map((file) => renderFileCard(file))}
         </div>
       )}
