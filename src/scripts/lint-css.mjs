@@ -97,7 +97,7 @@ for (const file of files) {
     declaration = null;
 
     // Bileşenler palete doğrudan bağlanmaz: semantic ya da --color-<renk>-<ton> rampası kullanılır.
-    if (/var\(--(gray|white|red|orange|yellow|green|teal|cyan|blue|purple|pink|light|dark)-\d+\b/.test(value))
+    if (/var\(--(gray|primary|white|red|orange|yellow|green|teal|cyan|blue|purple|pink|light|dark)-\d+\b/.test(value))
       problems.push(
         `${rel}:${lineNo}  ${prop}: ${value.trim()}  (ham palet token'ı)`,
       );

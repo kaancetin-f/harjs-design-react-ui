@@ -217,7 +217,7 @@ export default Button;
 
   | Katman | Dosya | Örnek |
   | --- | --- | --- |
-  | Primitive (Figma) | `tokens/primitives.css` | `--space-12`, `--radius-4`, `--stroke-1`, `--gray-500`, `--color-primary-600`, `--font-weight-strong` |
+  | Primitive (Figma) | `tokens/primitives.css` | `--space-12`, `--radius-4`, `--stroke-1`, `--gray-500`, `--primary-600`, `--font-weight-strong` |
   | Semantic (Figma, Light/Dark) | `tokens/semantic.css` | `--color-text-primary`, `--color-background-canvas`, `--color-border-subtle`, `--color-background-brand-default` |
   | Tipografi (Figma text style) | `tokens/typography.css` | `--font-size-14`, `--line-height-20`, `--type-body-md-strong-weight`, `.har-type-body-md` |
   | Efekt (Figma) | `tokens/effects.css` | `--shadow-subtle`, `--shadow-default` |
@@ -225,8 +225,8 @@ export default Button;
 
 - `tokens/` altındaki dosyalar `src/scripts/tokens/tokens.json` kaynağından `npm run tokens` ile üretilir ve elle düzenlenmez. Figma'da bir değişken değiştiğinde önce `tokens.json` güncellenir.
 - Renk seçerken önce semantic token kullanılır (`--color-text-*`, `--color-icon-*`, `--color-background-*`, `--color-border-*`). Kullanıcının seçtiği renk varyantlarında (`color="blue"`) uyarlanır rampa kullanılır: `--color-<renk>-<ton>` (ör. `--color-blue-500`). Rampa light'ta aynı tonu, dark'ta aynalanmış tonu verir (50↔950, 100↔900 ...); 400–600 iki temada da sabittir.
-- Bileşen CSS'i ham palet token'ına (`--gray-800`, `--blue-500`, `--white-500`) bağlanmaz; `npm run lint:css` bunu da yakalar. Palet adları (`--gray-*`, `--color-primary-*`) temadan bağımsız primitive'lerdir ve dark'ta değişmez. `--white-alpha-*` / `--black-alpha-*` yalnızca tema dışı katmanlar (overlay, dolu zemin üstü metin) için kullanılır.
-- Tema `<html data-theme="light|dark">` ile seçilir; nitelik yoksa sistem tercihi (`prefers-color-scheme`) uygulanır. Marka `data-brand="trt-brand|kasif"` ile bir alt ağaca da verilebilir.
+- Bileşen CSS'i ham palet token'ına (`--gray-800`, `--blue-500`, `--white-500`) bağlanmaz; `npm run lint:css` bunu da yakalar. Tek kalıp geçerlidir: `--<aile>-<ton>` (`--gray-500`, `--primary-600`) temadan bağımsız ham palettir ve dark'ta değişmez; temaya göre değişen her renk `--color-*` adını taşır (`--color-text-primary`, `--color-primary-600`). `--white-alpha-*` / `--black-alpha-*` yalnızca tema dışı katmanlar (overlay, dolu zemin üstü metin) için kullanılır.
+- Tema `<html data-theme="light|dark">` ile seçilir; nitelik yoksa sistem tercihi (`prefers-color-scheme`) uygulanır.
 - Boşluk ve küçük ölçüler (≤ 80px) `--space-*`, daha büyük genişlik/yükseklikler `--size-*`, kontrol yükseklikleri `--size-control-*`, ikonlar `--size-icon-*` ile yazılır. Ölçekte olmayan bir değer gerekiyorsa en yakın token seçilir; gerçekten ölçek dışı bir sınır (ör. çizim tuvali) gerekiyorsa bileşen kökünde `--_<ad>-<amaç>: 8000px;` olarak tanımlanır ve kullanımda `var()` ile çağrılır.
 - `em` ve `%` gibi göreli birimler ile `@media` kırılım değerleri serbesttir.
 - Yeni bir ortak değer gerekiyorsa bileşene gömülmez; `scale.css` dosyasına (ya da Figma değişkeniyse `tokens.json` dosyasına) eklenir.
