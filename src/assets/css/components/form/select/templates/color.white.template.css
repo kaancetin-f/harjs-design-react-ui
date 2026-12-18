@@ -1,56 +1,56 @@
 &.white {
-  color: var(--gray-700);
+  color: var(--color-text-secondary);
 
   &.filled {
-    background-color: var(--white-500);
-    border: var(--stroke-1) solid var(--gray-300);
+    background-color: var(--color-background-floating);
+    border: var(--stroke-1) solid var(--color-border-default);
 
     &:focus {
-      border: var(--stroke-1) solid var(--gray-400);
-      box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
+      border: var(--stroke-1) solid var(--color-border-strong);
+      box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
     }
 
     &::placeholder {
-      color: var(--gray-400);
+      color: var(--color-text-disabled);
     }
   }
 
   &.surface-borderless {
-    background-color: var(--white-500);
+    background-color: var(--color-background-floating);
 
     &:focus {
       background-color: transparent;
-      box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
+      box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
     }
 
     &::placeholder {
-      color: var(--gray-400);
+      color: var(--color-text-disabled);
     }
   }
 
   &.outlined {
     background-color: transparent;
-    border: var(--stroke-1) solid var(--gray-300);
+    border: var(--stroke-1) solid var(--color-border-default);
 
     &:focus {
-      box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
+      box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
     }
 
     &::placeholder {
-      color: var(--gray-400);
+      color: var(--color-text-disabled);
     }
   }
 
   &.dashed {
     background-color: transparent;
-    border: var(--stroke-1) dashed var(--gray-300);
+    border: var(--stroke-1) dashed var(--color-border-default);
 
     &:focus {
-      box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
+      box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
     }
 
     &::placeholder {
-      color: var(--gray-400);
+      color: var(--color-text-disabled);
     }
   }
 
@@ -59,7 +59,7 @@
     border: var(--stroke-1) solid transparent;
 
     &::placeholder {
-      color: var(--gray-400);
+      color: var(--color-text-disabled);
     }
   }
 }

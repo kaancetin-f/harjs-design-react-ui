@@ -39,12 +39,12 @@
   align-items: start;
   column-gap: var(--space-16);
   row-gap: var(--space-8);
-  background-color: var(--white-500);
+  background-color: var(--color-background-floating);
   width: var(--size-420);
   max-width: 100%;
   max-height: calc(100vh - var(--space-32));
   padding: var(--space-24);
-  border: solid var(--stroke-1) var(--gray-200);
+  border: solid var(--stroke-1) var(--color-border-subtle);
   border-radius: var(--radius-8);
   box-shadow: var(--shadow-default);
   overflow: hidden;
@@ -66,7 +66,8 @@
     box-shadow:
       0 var(--space-12) var(--space-40) calc(var(--space-12) * -1)
         var(--black-alpha-30),
-      0 0 0 var(--stroke-2) color-mix(in srgb, var(--blue-500) 35%, transparent);
+      0 0 0 var(--stroke-2)
+        color-mix(in srgb, var(--color-blue-500) 35%, transparent);
   }
 
   > .icon {
@@ -86,48 +87,48 @@
 
     &.success,
     &.save {
-      color: var(--green-500);
+      color: var(--color-green-500);
       background-color: color-mix(
         in srgb,
-        var(--green-500) 14%,
-        var(--white-500)
+        var(--color-green-500) 14%,
+        var(--color-background-floating)
       );
       box-shadow: 0 0 0 var(--space-4)
-        color-mix(in srgb, var(--green-500) 8%, transparent);
+        color-mix(in srgb, var(--color-green-500) 8%, transparent);
     }
 
     &.warning {
-      color: var(--orange-500);
+      color: var(--color-orange-500);
       background-color: color-mix(
         in srgb,
-        var(--orange-500) 14%,
-        var(--white-500)
+        var(--color-orange-500) 14%,
+        var(--color-background-floating)
       );
       box-shadow: 0 0 0 var(--space-4)
-        color-mix(in srgb, var(--orange-500) 8%, transparent);
+        color-mix(in srgb, var(--color-orange-500) 8%, transparent);
     }
 
     &.information {
-      color: var(--blue-500);
+      color: var(--color-blue-500);
       background-color: color-mix(
         in srgb,
-        var(--blue-500) 14%,
-        var(--white-500)
+        var(--color-blue-500) 14%,
+        var(--color-background-floating)
       );
       box-shadow: 0 0 0 var(--space-4)
-        color-mix(in srgb, var(--blue-500) 8%, transparent);
+        color-mix(in srgb, var(--color-blue-500) 8%, transparent);
     }
 
     &.error,
     &.delete {
-      color: var(--red-500);
+      color: var(--color-red-500);
       background-color: color-mix(
         in srgb,
-        var(--red-500) 14%,
-        var(--white-500)
+        var(--color-red-500) 14%,
+        var(--color-background-floating)
       );
       box-shadow: 0 0 0 var(--space-4)
-        color-mix(in srgb, var(--red-500) 8%, transparent);
+        color-mix(in srgb, var(--color-red-500) 8%, transparent);
     }
   }
 
@@ -139,17 +140,17 @@
     gap: var(--space-8);
     min-width: 0;
     padding: var(--space-4) 0 0;
-    color: var(--gray-700);
+    color: var(--color-text-secondary);
 
     > .title {
       margin: 0;
-      color: var(--gray-800);
+      color: var(--color-text-primary);
       text-align: left;
     }
 
     > .message {
       margin: 0;
-      color: var(--gray-600);
+      color: var(--color-text-secondary);
       text-align: left;
       overflow-wrap: anywhere;
     }
@@ -166,7 +167,7 @@
     width: 100%;
     margin-top: var(--space-8);
     padding-top: var(--space-16);
-    border-top: solid var(--stroke-1) var(--gray-200);
+    border-top: solid var(--stroke-1) var(--color-border-subtle);
   }
 
   @media only screen and (max-width: 480px) {

@@ -20,7 +20,7 @@
       position: absolute;
       top: var(--space-8);
       left: var(--space-8);
-      color: var(--gray-600);
+      color: var(--color-text-secondary);
       letter-spacing: var(--letter-spacing-widest);
       line-height: var(--line-height-none);
       transition:
@@ -46,7 +46,7 @@
 
     > iframe {
       width: 100%;
-      color: var(--gray-800);
+      color: var(--color-text-primary);
       color-scheme: inherit;
       border: solid var(--stroke-1) transparent;
       outline: none;
@@ -75,7 +75,7 @@
 
     > .resize {
       position: relative;
-      background-color: var(--gray-100);
+      background-color: var(--color-background-subtle);
       width: 100%;
       height: var(--space-24);
       border: solid var(--stroke-1) transparent;
@@ -87,12 +87,12 @@
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        background-color: var(--gray-500);
+        background-color: var(--color-gray-500);
         width: var(--space-24);
         height: var(--stroke-1-5);
         box-shadow:
-          0 calc(var(--space-4) * -1) 0 0 var(--gray-500),
-          0 var(--space-4) 0 0 var(--gray-500);
+          0 calc(var(--space-4) * -1) 0 0 var(--color-gray-500),
+          0 var(--space-4) 0 0 var(--color-gray-500);
       }
     }
 
@@ -106,7 +106,7 @@
   &.disabled {
     > .har-text-editor {
       > iframe {
-        background-color: var(--gray-100) !important;
+        background-color: var(--color-background-subtle) !important;
         cursor: default;
       }
 
@@ -129,14 +129,14 @@
   min-width: var(--size-260);
   max-width: min(var(--size-320), calc(100vw - var(--space-16)));
   overflow: hidden;
-  background-color: var(--white-500);
-  border: solid var(--stroke-1) var(--gray-200);
+  background-color: var(--color-background-floating);
+  border: solid var(--stroke-1) var(--color-border-subtle);
   border-radius: var(--radius-8);
   box-shadow:
     0 var(--space-16) var(--space-40) calc(var(--space-16) * -1)
       var(--black-alpha-10),
     0 0 0 var(--stroke-1) var(--black-alpha-10);
-  color: var(--gray-800);
+  color: var(--color-text-primary);
   font-family: var(--font-family-interface);
   contain: content;
   z-index: var(--z-index-popup);
@@ -168,14 +168,14 @@
     gap: var(--space-12);
     min-height: var(--space-36);
     padding: var(--space-6) var(--space-12);
-    border-bottom: solid var(--stroke-1) var(--gray-200);
-    background-color: var(--gray-50);
+    border-bottom: solid var(--stroke-1) var(--color-border-subtle);
+    background-color: var(--color-background-neutral-weakest);
   }
 
   > .har-alias-panel__header > .har-alias-panel__query {
     min-width: 0;
     overflow: hidden;
-    color: var(--gray-700);
+    color: var(--color-text-secondary);
     font-size: var(--font-size-13);
     font-weight: var(--font-weight-strong);
     letter-spacing: var(--letter-spacing-normal);
@@ -187,8 +187,8 @@
     flex-shrink: 0;
     padding: var(--space-2) var(--space-8);
     border-radius: var(--radius-full);
-    background-color: var(--gray-200);
-    color: var(--gray-600);
+    background-color: var(--color-background-surface);
+    color: var(--color-text-secondary);
     font-size: var(--font-size-12);
     font-weight: var(--font-weight-strong);
     font-variant-numeric: tabular-nums;
@@ -220,7 +220,7 @@
     align-items: center;
     gap: var(--space-10);
     padding: 0 var(--space-12);
-    color: var(--gray-800);
+    color: var(--color-text-primary);
     cursor: pointer;
     user-select: none;
     outline: none;
@@ -228,11 +228,15 @@
 
     &:hover,
     &.is-active {
-      background-color: color-mix(in srgb, var(--blue-500) 10%, var(--gray-50));
+      background-color: color-mix(
+        in srgb,
+        var(--color-blue-500) 10%,
+        var(--color-background-neutral-weakest)
+      );
     }
 
     &.is-active {
-      box-shadow: inset var(--space-2) 0 0 var(--blue-500);
+      box-shadow: inset var(--space-2) 0 0 var(--color-blue-500);
     }
   }
 
@@ -250,50 +254,66 @@
     line-height: var(--line-height-none);
 
     &.is-blue {
-      background-color: color-mix(in srgb, var(--blue-500) 16%, var(--gray-50));
-      color: var(--blue-700);
+      background-color: color-mix(
+        in srgb,
+        var(--color-blue-500) 16%,
+        var(--color-background-neutral-weakest)
+      );
+      color: var(--color-blue-700);
     }
 
     &.is-purple {
       background-color: color-mix(
         in srgb,
-        var(--purple-500) 16%,
-        var(--gray-50)
+        var(--color-purple-500) 16%,
+        var(--color-background-neutral-weakest)
       );
-      color: var(--purple-700);
+      color: var(--color-purple-700);
     }
 
     &.is-pink {
-      background-color: color-mix(in srgb, var(--pink-500) 16%, var(--gray-50));
-      color: var(--pink-700);
+      background-color: color-mix(
+        in srgb,
+        var(--color-pink-500) 16%,
+        var(--color-background-neutral-weakest)
+      );
+      color: var(--color-pink-700);
     }
 
     &.is-teal {
-      background-color: color-mix(in srgb, var(--teal-500) 16%, var(--gray-50));
-      color: var(--teal-700);
+      background-color: color-mix(
+        in srgb,
+        var(--color-teal-500) 16%,
+        var(--color-background-neutral-weakest)
+      );
+      color: var(--color-teal-700);
     }
 
     &.is-cyan {
-      background-color: color-mix(in srgb, var(--cyan-500) 16%, var(--gray-50));
-      color: var(--cyan-700);
+      background-color: color-mix(
+        in srgb,
+        var(--color-cyan-500) 16%,
+        var(--color-background-neutral-weakest)
+      );
+      color: var(--color-cyan-700);
     }
 
     &.is-green {
       background-color: color-mix(
         in srgb,
-        var(--green-500) 16%,
-        var(--gray-50)
+        var(--color-green-500) 16%,
+        var(--color-background-neutral-weakest)
       );
-      color: var(--green-700);
+      color: var(--color-green-700);
     }
 
     &.is-orange {
       background-color: color-mix(
         in srgb,
-        var(--orange-500) 16%,
-        var(--gray-50)
+        var(--color-orange-500) 16%,
+        var(--color-background-neutral-weakest)
       );
-      color: var(--orange-700);
+      color: var(--color-orange-700);
     }
   }
 
@@ -307,13 +327,13 @@
   }
 
   .har-alias-panel__match {
-    color: var(--blue-700);
+    color: var(--color-blue-700);
     font-weight: var(--font-weight-stronger);
   }
 
   > .har-alias-panel__empty {
     padding: var(--space-16) var(--space-12);
-    color: var(--gray-500);
+    color: var(--color-text-tertiary);
     font-size: var(--font-size-13);
     text-align: center;
   }
@@ -323,9 +343,9 @@
     flex-wrap: wrap;
     gap: var(--space-12);
     padding: var(--space-6) var(--space-12);
-    border-top: solid var(--stroke-1) var(--gray-200);
-    background-color: var(--gray-50);
-    color: var(--gray-500);
+    border-top: solid var(--stroke-1) var(--color-border-subtle);
+    background-color: var(--color-background-neutral-weakest);
+    color: var(--color-text-tertiary);
     font-size: var(--font-size-12);
     font-weight: var(--font-weight-medium);
     letter-spacing: var(--letter-spacing-normal);

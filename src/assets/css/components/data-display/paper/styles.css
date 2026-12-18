@@ -3,12 +3,12 @@
   flex-direction: column;
   min-width: 0;
   padding: var(--space-20);
-  border: var(--stroke-1) solid var(--gray-200);
+  border: var(--stroke-1) solid var(--color-border-subtle);
   border-radius: var(--radius-12);
-  background: var(--white-500);
+  background: var(--color-background-floating);
   box-shadow: none;
   font-family: var(--font-family-interface);
-  color: var(--gray-800);
+  color: var(--color-text-primary);
   transition:
     background-color var(--motion-duration-quick) ease,
     border-color var(--motion-duration-quick) ease,
@@ -27,7 +27,7 @@
       min-width: 0;
       margin: 0;
       overflow: hidden;
-      color: var(--gray-800);
+      color: var(--color-text-primary);
       font-size: var(--font-size-16);
       font-weight: var(--font-weight-strong);
       letter-spacing: var(--letter-spacing-tight);
@@ -48,12 +48,12 @@
   > .header + .content {
     margin-top: var(--space-16);
     padding-top: var(--space-16);
-    border-top: var(--stroke-1) solid var(--gray-200);
+    border-top: var(--stroke-1) solid var(--color-border-subtle);
   }
 
   > .content {
     min-width: 0;
-    color: var(--gray-500);
+    color: var(--color-text-tertiary);
     font-size: var(--font-size-14);
     font-weight: var(--font-weight-default);
     letter-spacing: var(--letter-spacing-snug);

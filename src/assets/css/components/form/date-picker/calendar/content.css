@@ -18,7 +18,7 @@
 
         > span {
           width: calc(100% / 7);
-          color: var(--gray-600);
+          color: var(--color-text-secondary);
           font-size: var(--font-size-13);
           font-weight: var(--font-weight-stronger);
           letter-spacing: var(--letter-spacing-wider);
@@ -44,15 +44,15 @@
           &:not(.empty-day):not(.selection-day):not(.disabled-day) {
             &:hover {
               > span {
-                background-color: var(--gray-200);
-                color: var(--gray-800);
+                background-color: var(--color-background-surface);
+                color: var(--color-text-primary);
                 transform: scale(1.06);
               }
             }
 
             &:active {
               > span {
-                background-color: var(--gray-300);
+                background-color: var(--color-background-elevated);
                 transform: scale(0.92);
               }
             }
@@ -63,22 +63,22 @@
             pointer-events: none;
 
             > span {
-              color: var(--gray-300);
+              color: var(--color-text-disabled);
               opacity: 0.55;
             }
           }
 
           &.selection-day {
             > span {
-              background-color: var(--blue-500);
+              background-color: var(--color-blue-500);
               color: var(--white-alpha-100);
               font-weight: var(--font-weight-stronger);
               letter-spacing: var(--letter-spacing-wider);
               font-variant-numeric: tabular-nums;
               transform: scale(1.08);
               box-shadow:
-                0 0 0 var(--space-2) var(--white-500),
-                0 0 0 var(--stroke-4) var(--blue-500);
+                0 0 0 var(--space-2) var(--color-background-floating),
+                0 0 0 var(--stroke-4) var(--color-blue-500);
               animation: har-clock-select var(--motion-duration-base) ease-out;
             }
 
@@ -90,11 +90,11 @@
           }
 
           &.in-range-day {
-            background-color: var(--blue-50);
+            background-color: var(--color-blue-50);
             border-radius: var(--radius-0);
 
             > span {
-              color: var(--blue-700);
+              color: var(--color-blue-700);
               font-weight: var(--font-weight-stronger);
             }
           }
@@ -106,7 +106,7 @@
             width: 75%;
             height: 75%;
             border-radius: var(--radius-4);
-            color: var(--gray-700);
+            color: var(--color-text-secondary);
             font-size: var(--font-size-14);
             font-weight: var(--font-weight-stronger);
             letter-spacing: var(--letter-spacing-wider);

@@ -1,9 +1,9 @@
 .ar-steps {
-  --steps-current: var(--blue-500);
-  --steps-completed: var(--green-500);
-  --steps-pending: var(--gray-300);
+  --steps-current: var(--color-blue-500);
+  --steps-completed: var(--color-green-500);
+  --steps-pending: var(--color-gray-300);
   --steps-connector-angle: 90deg;
-  color: var(--gray-700);
+  color: var(--color-text-secondary);
   font-family: var(--font-family-interface);
 
   > .sr-only {
@@ -20,8 +20,8 @@
 
   &.is-header {
     padding: var(--space-24) var(--space-28) var(--space-20);
-    background-color: var(--white-500);
-    border: var(--stroke-1) solid var(--gray-200);
+    background-color: var(--color-background-floating);
+    border: var(--stroke-1) solid var(--color-border-subtle);
     border-radius: var(--radius-16);
 
     > .header {
@@ -50,7 +50,7 @@
         min-width: 0;
 
         > .step {
-          color: var(--gray-400);
+          color: var(--color-text-disabled);
           font-size: var(--font-size-12);
           font-weight: var(--font-weight-strong);
           letter-spacing: var(--letter-spacing-widest);
@@ -58,7 +58,7 @@
         }
 
         > .title {
-          color: var(--gray-900);
+          color: var(--color-text-primary);
           font-size: var(--font-size-24);
           font-weight: var(--font-weight-stronger);
           letter-spacing: var(--letter-spacing-tight);
@@ -76,7 +76,7 @@
         height: var(--space-4);
         overflow: hidden;
         border-radius: var(--radius-full);
-        background-color: var(--gray-200);
+        background-color: var(--color-background-surface);
 
         > .fill {
           display: block;
@@ -154,17 +154,17 @@
             color var(--motion-duration-quick) ease;
 
           &.pending {
-            color: var(--gray-700);
+            color: var(--color-text-secondary);
             background-color: color-mix(
               in srgb,
               var(--steps-pending) 22%,
-              var(--white-500)
+              var(--color-background-floating)
             );
             border-color: var(--steps-pending);
           }
 
           &.in-progress {
-            color: var(--white-500);
+            color: var(--color-text-inverse);
             background-color: var(--steps-current);
             border-color: var(--steps-current);
             box-shadow: 0 0 0 var(--stroke-4)
@@ -172,7 +172,7 @@
           }
 
           &.completed {
-            color: var(--white-500);
+            color: var(--color-text-inverse);
             background-color: var(--steps-completed);
             border-color: var(--steps-completed);
             box-shadow: 0 0 0 var(--stroke-4)
@@ -196,7 +196,7 @@
           min-width: 0;
 
           > .step {
-            color: var(--gray-500);
+            color: var(--color-text-tertiary);
             font-size: var(--font-size-12);
             font-weight: var(--font-weight-strong);
             letter-spacing: var(--letter-spacing-wider);
@@ -204,7 +204,7 @@
           }
 
           > .title {
-            color: var(--gray-700);
+            color: var(--color-text-secondary);
             font-size: var(--font-size-16);
             font-weight: var(--font-weight-strong);
             letter-spacing: var(--letter-spacing-normal);
@@ -236,7 +236,7 @@
       }
 
       &.is-current > .step-trigger > .item-informations > .title {
-        color: var(--gray-900);
+        color: var(--color-text-primary);
       }
     }
   }
@@ -244,7 +244,7 @@
   &.is-horizontal > nav > .steps {
     flex-direction: row;
     align-items: flex-start;
-    border-bottom: solid var(--stroke-1) var(--gray-200);
+    border-bottom: solid var(--stroke-1) var(--color-border-subtle);
 
     > .item {
       flex: 1 1 0;
@@ -281,7 +281,7 @@
       height: var(--space-4);
       overflow: hidden;
       border-radius: var(--radius-full);
-      background-color: var(--gray-200);
+      background-color: var(--color-background-surface);
 
       > .fill {
         display: block;
@@ -308,7 +308,7 @@
       gap: var(--space-12);
       margin-top: var(--space-32);
       padding-top: var(--space-24);
-      border-top: solid var(--stroke-1) var(--gray-200);
+      border-top: solid var(--stroke-1) var(--color-border-subtle);
     }
   }
 

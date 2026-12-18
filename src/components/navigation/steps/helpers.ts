@@ -25,7 +25,8 @@ export const resolveStepsOrientation = (
 
 export const resolveStepThemeColor = (value?: string) => {
   if (!value) return undefined;
-  if (COLOR_TOKENS.has(value)) return `var(--${value}-500)`;
+  if (value === "white") return "var(--white)";
+  if (COLOR_TOKENS.has(value)) return `var(--color-${value}-500)`;
   return value;
 };
 

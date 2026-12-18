@@ -1,5 +1,5 @@
 .har-typography-paragraph {
-  color: var(--gray-800);
+  color: var(--color-text-primary);
   font-weight: var(--font-weight-default);
   letter-spacing: var(--letter-spacing-snug);
 

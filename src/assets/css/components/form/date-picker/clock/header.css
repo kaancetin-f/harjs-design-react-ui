@@ -7,8 +7,8 @@
       flex: 0 0 auto;
       min-height: var(--space-60);
       padding: 0 var(--space-8);
-      border-bottom: solid var(--stroke-1) var(--gray-200);
-      color: var(--gray-700);
+      border-bottom: solid var(--stroke-1) var(--color-border-subtle);
+      color: var(--color-text-secondary);
       font-size: var(--font-size-16);
       font-weight: var(--font-weight-stronger);
       letter-spacing: var(--letter-spacing-wider);

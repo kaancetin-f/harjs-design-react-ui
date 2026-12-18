@@ -22,9 +22,9 @@
   --_badge-height: var(--space-20);
   --_badge-font: var(--space-12);
   --_badge-dot: var(--space-8);
-  --_badge-accent: var(--red-500);
-  --_badge-accent-hover: var(--red-400);
-  --_badge-fg: var(--red-700);
+  --_badge-accent: var(--color-red-500);
+  --_badge-accent-hover: var(--color-red-400);
+  --_badge-fg: var(--color-red-700);
   --_badge-radius: var(--radius-full);
 
   display: inline-flex;
@@ -55,39 +55,39 @@
   }
 
   &.primary {
-    --_badge-accent: var(--blue-500);
-    --_badge-accent-hover: var(--blue-400);
-    --_badge-fg: var(--blue-700);
+    --_badge-accent: var(--color-blue-500);
+    --_badge-accent-hover: var(--color-blue-400);
+    --_badge-fg: var(--color-blue-700);
   }
 
   &.success {
-    --_badge-accent: var(--green-500);
-    --_badge-accent-hover: var(--green-400);
-    --_badge-fg: var(--green-700);
+    --_badge-accent: var(--color-green-500);
+    --_badge-accent-hover: var(--color-green-400);
+    --_badge-fg: var(--color-green-700);
   }
 
   &.warning {
-    --_badge-accent: var(--orange-500);
-    --_badge-accent-hover: var(--orange-400);
-    --_badge-fg: var(--orange-700);
+    --_badge-accent: var(--color-orange-500);
+    --_badge-accent-hover: var(--color-orange-400);
+    --_badge-fg: var(--color-orange-700);
   }
 
   &.danger {
-    --_badge-accent: var(--red-500);
-    --_badge-accent-hover: var(--red-400);
-    --_badge-fg: var(--red-700);
+    --_badge-accent: var(--color-red-500);
+    --_badge-accent-hover: var(--color-red-400);
+    --_badge-fg: var(--color-red-700);
   }
 
   &.information {
-    --_badge-accent: var(--blue-500);
-    --_badge-accent-hover: var(--blue-400);
-    --_badge-fg: var(--blue-700);
+    --_badge-accent: var(--color-blue-500);
+    --_badge-accent-hover: var(--color-blue-400);
+    --_badge-fg: var(--color-blue-700);
   }
 
   &.secondary {
-    --_badge-accent: var(--gray-400);
-    --_badge-accent-hover: var(--gray-300);
-    --_badge-fg: var(--gray-700);
+    --_badge-accent: var(--color-gray-400);
+    --_badge-accent-hover: var(--color-gray-300);
+    --_badge-fg: var(--color-gray-700);
   }
 
   &.radius-0 {
@@ -128,7 +128,7 @@
     min-width: var(--_badge-height);
     height: var(--_badge-height);
     padding: 0 var(--space-4);
-    border: var(--stroke-2) solid var(--gray-50);
+    border: var(--stroke-2) solid var(--color-border-subtle);
     border-radius: var(--_badge-radius);
     background-color: var(--_badge-accent);
     color: var(--white-alpha-100);
@@ -144,7 +144,7 @@
     display: block;
     width: var(--_badge-dot);
     height: var(--_badge-dot);
-    border: var(--stroke-2) solid var(--gray-50);
+    border: var(--stroke-2) solid var(--color-border-subtle);
     border-radius: var(--radius-full);
     background-color: var(--_badge-accent);
     box-sizing: content-box;
@@ -240,7 +240,7 @@
       background-color: color-mix(
         in srgb,
         var(--_badge-accent) 12%,
-        var(--gray-50)
+        var(--color-background-neutral-weakest)
       );
       border: solid var(--stroke-1)
         color-mix(in srgb, var(--_badge-accent) 22%, transparent);
@@ -251,7 +251,7 @@
         background-color: color-mix(
           in srgb,
           var(--_badge-accent) 18%,
-          var(--gray-50)
+          var(--color-background-neutral-weakest)
         );
       }
     }
@@ -261,7 +261,7 @@
     }
 
     &.outlined {
-      background-color: var(--gray-50);
+      background-color: var(--color-background-neutral-weakest);
       border: solid var(--stroke-1)
         color-mix(in srgb, var(--_badge-accent) 38%, transparent);
       color: var(--_badge-fg);
@@ -289,7 +289,7 @@
   font-family: var(--font-family-interface);
   font-size: var(--font-size-14);
   line-height: var(--line-height-tight);
-  color: var(--gray-800);
+  color: var(--color-text-primary);
 
   > .har-badge.dot {
     --_badge-dot: var(--space-8);
@@ -318,28 +318,28 @@
 }
 
 .har-badge-ribbon-host {
-  --_badge-accent: var(--red-500);
+  --_badge-accent: var(--color-red-500);
   position: relative;
   display: block;
   width: 100%;
 
   &.primary {
-    --_badge-accent: var(--blue-500);
+    --_badge-accent: var(--color-blue-500);
   }
   &.success {
-    --_badge-accent: var(--green-500);
+    --_badge-accent: var(--color-green-500);
   }
   &.warning {
-    --_badge-accent: var(--orange-500);
+    --_badge-accent: var(--color-orange-500);
   }
   &.danger {
-    --_badge-accent: var(--red-500);
+    --_badge-accent: var(--color-red-500);
   }
   &.information {
-    --_badge-accent: var(--cyan-500);
+    --_badge-accent: var(--color-cyan-500);
   }
   &.secondary {
-    --_badge-accent: var(--gray-500);
+    --_badge-accent: var(--color-gray-500);
   }
 
   > .har-badge-ribbon {
@@ -383,12 +383,12 @@
     border-inline-end-color: color-mix(
       in srgb,
       var(--_badge-accent) 70%,
-      var(--gray-900)
+      var(--color-gray-900)
     );
     border-bottom-color: color-mix(
       in srgb,
       var(--_badge-accent) 70%,
-      var(--gray-900)
+      var(--color-gray-900)
     );
     transform: rotate(180deg) translate(0, calc(var(--space-2) * -1));
   }
@@ -398,12 +398,12 @@
     border-inline-start-color: color-mix(
       in srgb,
       var(--_badge-accent) 70%,
-      var(--gray-900)
+      var(--color-gray-900)
     );
     border-bottom-color: color-mix(
       in srgb,
       var(--_badge-accent) 70%,
-      var(--gray-900)
+      var(--color-gray-900)
     );
     transform: rotate(180deg) translate(0, calc(var(--space-2) * -1));
   }

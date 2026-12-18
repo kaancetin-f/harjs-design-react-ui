@@ -27,16 +27,16 @@
   }
 
   &.disabled {
-    color: var(--gray-500) !important;
+    color: var(--color-text-tertiary) !important;
     cursor: no-drop;
 
     &:hover {
-      background-color: var(--gray-100) !important;
+      background-color: var(--color-background-subtle) !important;
     }
 
     &:active {
-      background-color: var(--gray-100) !important;
-      border: solid var(--stroke-1) var(--gray-100) !important;
+      background-color: var(--color-background-subtle) !important;
+      border: solid var(--stroke-1) var(--color-border-subtle) !important;
     }
   }
 

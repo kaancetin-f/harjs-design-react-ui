@@ -75,7 +75,7 @@ export const resolveAliasTokenColors = (
     const accent = readToken(`--${token}-500`) || accentFallback;
     const text =
       token === "white" || token === "gray"
-        ? readToken("--gray-700") || "#374151"
+        ? readToken("--color-text-secondary") || "#374151"
         : readToken(`--${token}-700`) || accent;
 
     return { accent, text };
@@ -85,8 +85,8 @@ export const resolveAliasTokenColors = (
   if (custom) return { accent: custom, text: custom };
 
   return {
-    accent: readToken("--blue-500") || "#3b82f6",
-    text: readToken("--blue-700") || "#1d4ed8",
+    accent: readToken("--color-blue-500") || "#3b82f6",
+    text: readToken("--color-blue-700") || "#1d4ed8",
   };
 };
 

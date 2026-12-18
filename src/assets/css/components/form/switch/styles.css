@@ -34,7 +34,7 @@
           background-color: var(--white-alpha-100);
           width: var(--space-16);
           height: var(--space-16);
-          border: solid var(--stroke-1) var(--gray-300);
+          border: solid var(--stroke-1) var(--color-border-default);
           box-shadow: 0 0 0 0 var(--black-alpha-20);
           z-index: 2;
           transition:
@@ -93,7 +93,7 @@
       }
 
       &.white > .icon {
-        color: var(--gray-700);
+        color: var(--color-text-secondary);
       }
 
       &.surface > .icon,

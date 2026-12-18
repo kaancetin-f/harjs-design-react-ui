@@ -445,7 +445,7 @@ const Select: React.FC<Props> = (props) => {
                   size={size}
                   shape="square"
                   icon={{
-                    element: <Icon icon="X" size={16} fill="var(--red-500)" />,
+                    element: <Icon icon="X" size={16} fill="var(--color-red-500)" />,
                   }}
                   onClick={(event) => {
                     if (disabled) return;

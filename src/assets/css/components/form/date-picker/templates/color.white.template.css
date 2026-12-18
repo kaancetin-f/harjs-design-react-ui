@@ -1,45 +1,45 @@
 &.white {
-  color: var(--gray-700);
+  color: var(--color-text-secondary);
 
   &.filled {
-    background-color: var(--white-500);
-    border: var(--stroke-1) solid var(--gray-300);
+    background-color: var(--color-background-floating);
+    border: var(--stroke-1) solid var(--color-border-default);
 
     &:focus-within {
-      border: var(--stroke-1) solid var(--gray-400);
-      box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
+      border: var(--stroke-1) solid var(--color-border-strong);
+      box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
     }
   }
 
   &.surface-borderless {
-    background-color: var(--white-500);
+    background-color: var(--color-background-floating);
 
     &:focus-within {
-      background-color: var(--white-500);
-      box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
+      background-color: var(--color-background-floating);
+      box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
     }
   }
 
   &.outlined {
-    background-color: var(--white-500);
-    border: var(--stroke-1) solid var(--gray-300);
+    background-color: var(--color-background-floating);
+    border: var(--stroke-1) solid var(--color-border-default);
 
     &:focus-within {
-      box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
+      box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
     }
   }
 
   &.dashed {
-    background-color: var(--white-500);
-    border: var(--stroke-1) dashed var(--gray-300);
+    background-color: var(--color-background-floating);
+    border: var(--stroke-1) dashed var(--color-border-default);
 
     &:focus-within {
-      box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
+      box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
     }
   }
 
   &.borderless {
-    background-color: var(--white-500);
+    background-color: var(--color-background-floating);
     border: var(--stroke-1) solid transparent;
   }
 }

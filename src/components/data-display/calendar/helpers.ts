@@ -218,12 +218,12 @@ export const computeEventLayout = <T>(
 
 export const getEventColor = (id: string | number) => {
   const colors = [
-    { bg: "var(--blue-500)", border: "var(--blue-600)" },
-    { bg: "var(--green-500)", border: "var(--green-600)" },
-    { bg: "var(--orange-500)", border: "var(--orange-600)" },
-    { bg: "var(--purple-500)", border: "var(--purple-600)" },
-    { bg: "var(--pink-500)", border: "var(--pink-600)" },
-    { bg: "var(--cyan-500)", border: "var(--cyan-600)" },
+    { bg: "var(--color-blue-500)", border: "var(--color-blue-600)" },
+    { bg: "var(--color-green-500)", border: "var(--color-green-600)" },
+    { bg: "var(--color-orange-500)", border: "var(--color-orange-600)" },
+    { bg: "var(--color-purple-500)", border: "var(--color-purple-600)" },
+    { bg: "var(--color-pink-500)", border: "var(--color-pink-600)" },
+    { bg: "var(--color-cyan-500)", border: "var(--color-cyan-600)" },
   ];
 
   let hash = 0;

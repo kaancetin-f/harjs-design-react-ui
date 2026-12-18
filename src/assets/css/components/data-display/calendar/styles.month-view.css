@@ -6,18 +6,18 @@
     min-height: 0;
     flex: 1 1 auto;
     overflow: hidden;
-    background-color: var(--white-500);
-    border: var(--stroke-1) solid var(--gray-200);
+    background-color: var(--color-background-floating);
+    border: var(--stroke-1) solid var(--color-border-subtle);
     border-radius: var(--radius-8);
 
     > .weekdays {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      border-bottom: var(--stroke-1) solid var(--gray-200);
+      border-bottom: var(--stroke-1) solid var(--color-border-subtle);
 
       > span {
         padding: var(--space-10) var(--space-8);
-        color: var(--gray-400);
+        color: var(--color-text-disabled);
         font-size: var(--font-size-12);
         font-weight: var(--font-weight-strong);
         letter-spacing: var(--letter-spacing-wider);
@@ -36,7 +36,7 @@
         grid-template-columns: repeat(7, minmax(0, 1fr));
         flex: 1 1 auto;
         min-height: var(--size-120);
-        border-bottom: var(--stroke-1) solid var(--gray-100);
+        border-bottom: var(--stroke-1) solid var(--color-border-subtle);
 
         &:last-child {
           border-bottom: 0;
@@ -49,7 +49,7 @@
           min-width: 0;
           min-height: var(--size-120);
           padding: var(--space-8);
-          border-left: var(--stroke-1) solid var(--gray-100);
+          border-left: var(--stroke-1) solid var(--color-border-subtle);
           background: transparent;
           text-align: left;
           cursor: pointer;
@@ -59,7 +59,7 @@
           }
 
           &:hover {
-            background-color: var(--gray-50);
+            background-color: var(--color-background-neutral-weakest);
           }
 
           > .date {
@@ -69,7 +69,7 @@
             align-self: flex-end;
             width: var(--space-28);
             height: var(--space-28);
-            color: var(--gray-800);
+            color: var(--color-text-primary);
             font-size: var(--font-size-13);
             font-weight: var(--font-weight-strong);
             border-radius: var(--radius-full);
@@ -103,22 +103,22 @@
 
             > .more {
               padding: 0 var(--space-6);
-              color: var(--gray-500);
+              color: var(--color-text-tertiary);
               font-size: var(--font-size-12);
               font-weight: var(--font-weight-strong);
             }
           }
 
           &.is-outside {
-            background-color: var(--gray-50);
+            background-color: var(--color-background-neutral-weakest);
 
             > .date {
-              color: var(--gray-400);
+              color: var(--color-text-disabled);
             }
           }
 
           &.is-today > .date {
-            background-color: var(--blue-500);
+            background-color: var(--color-blue-500);
             color: var(--white-alpha-100);
           }
         }

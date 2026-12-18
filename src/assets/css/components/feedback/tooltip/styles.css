@@ -62,7 +62,7 @@
 
     > .bullet {
       flex-shrink: 0;
-      color: var(--gray-400);
+      color: var(--color-text-disabled);
     }
   }
 

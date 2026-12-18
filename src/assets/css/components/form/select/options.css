@@ -3,8 +3,8 @@
   opacity: 0;
   position: absolute;
   top: 0;
-  background-color: var(--white-500);
-  border: solid var(--stroke-1) var(--gray-200);
+  background-color: var(--color-background-floating);
+  border: solid var(--stroke-1) var(--color-border-subtle);
   border-radius: var(--radius-4);
   box-shadow: 0 0 var(--space-16) calc(var(--stroke-2) * -1)
     var(--black-alpha-10);
@@ -25,7 +25,7 @@
 
   > .search-field {
     padding: var(--space-8);
-    border-bottom: solid var(--stroke-1) var(--gray-200);
+    border-bottom: solid var(--stroke-1) var(--color-border-subtle);
   }
 
   > .select-all {
@@ -35,10 +35,10 @@
     margin: var(--space-8);
     padding: 0 var(--space-12);
     min-height: calc(var(--input-height) + var(--space-2));
-    border: solid var(--stroke-1) var(--gray-200);
+    border: solid var(--stroke-1) var(--color-border-subtle);
     border-radius: var(--radius-6);
-    background-color: var(--gray-50);
-    color: var(--gray-800);
+    background-color: var(--color-background-neutral-weakest);
+    color: var(--color-text-primary);
     font-weight: var(--font-weight-strong);
     font-size: var(--font-size-13);
     letter-spacing: var(--letter-spacing-normal);
@@ -53,19 +53,35 @@
 
     &:hover,
     &:focus-visible {
-      background-color: color-mix(in srgb, var(--blue-500) 8%, var(--gray-50));
-      border-color: color-mix(in srgb, var(--blue-500) 35%, var(--gray-200));
+      background-color: color-mix(
+        in srgb,
+        var(--color-blue-500) 8%,
+        var(--color-background-neutral-weakest)
+      );
+      border-color: color-mix(
+        in srgb,
+        var(--color-blue-500) 35%,
+        var(--color-border-subtle)
+      );
     }
 
     &:focus-visible {
       box-shadow: 0 0 0 var(--stroke-3)
-        color-mix(in srgb, var(--blue-500) 18%, transparent);
+        color-mix(in srgb, var(--color-blue-500) 18%, transparent);
     }
 
     &.selected {
-      background-color: color-mix(in srgb, var(--blue-500) 12%, var(--gray-50));
-      border-color: color-mix(in srgb, var(--blue-500) 40%, var(--gray-200));
-      color: var(--blue-700);
+      background-color: color-mix(
+        in srgb,
+        var(--color-blue-500) 12%,
+        var(--color-background-neutral-weakest)
+      );
+      border-color: color-mix(
+        in srgb,
+        var(--color-blue-500) 40%,
+        var(--color-border-subtle)
+      );
+      color: var(--color-blue-700);
     }
 
     > .label {
@@ -77,8 +93,8 @@
       flex-shrink: 0;
       padding: var(--space-2) var(--space-8);
       border-radius: var(--radius-full);
-      background-color: var(--gray-200);
-      color: var(--gray-600);
+      background-color: var(--color-background-surface);
+      color: var(--color-text-secondary);
       font-size: var(--font-size-12);
       font-weight: var(--font-weight-strong);
       line-height: var(--line-height-snug);
@@ -86,8 +102,12 @@
     }
 
     &.selected > .count {
-      background-color: color-mix(in srgb, var(--blue-500) 18%, transparent);
-      color: var(--blue-700);
+      background-color: color-mix(
+        in srgb,
+        var(--color-blue-500) 18%,
+        transparent
+      );
+      color: var(--color-blue-700);
     }
   }
 
@@ -96,18 +116,22 @@
     padding: var(--space-8) var(--space-16);
 
     > .text {
-      color: var(--gray-500);
+      color: var(--color-text-tertiary);
     }
 
     > .add-item {
       display: flex;
       align-items: center;
       position: relative;
-      background-color: color-mix(in srgb, var(--blue-500) 5%, transparent);
+      background-color: color-mix(
+        in srgb,
+        var(--color-blue-500) 5%,
+        transparent
+      );
       padding: var(--space-4) var(--space-8);
       border-radius: var(--radius-4);
-      border-left: solid var(--stroke-2) var(--blue-500);
-      color: var(--blue-500);
+      border-left: solid var(--stroke-2) var(--color-blue-500);
+      color: var(--color-blue-500);
       cursor: pointer;
 
       &::before {
@@ -117,13 +141,13 @@
         left: 0;
         content: "";
         border: solid var(--space-4) transparent;
-        border-left-color: var(--blue-500);
+        border-left-color: var(--color-blue-500);
       }
 
       > .plus {
         display: inline-block;
         position: relative;
-        background-color: var(--blue-500);
+        background-color: var(--color-blue-500);
         min-width: var(--space-16);
         height: var(--space-16);
         margin-right: var(--space-4);
@@ -152,11 +176,11 @@
       cursor: pointer;
 
       &:hover {
-        background-color: var(--gray-200);
+        background-color: var(--color-background-surface);
       }
 
       &.navigate-with-arrow-keys {
-        background-color: var(--gray-100);
+        background-color: var(--color-background-subtle);
       }
 
       > .har-checkbox-wrapper {
@@ -180,18 +204,22 @@
         padding: 0;
 
         > .text {
-          color: var(--gray-500);
+          color: var(--color-text-tertiary);
         }
 
         > .add-item {
           display: flex;
           align-items: center;
           position: relative;
-          background-color: color-mix(in srgb, var(--blue-500) 5%, transparent);
+          background-color: color-mix(
+            in srgb,
+            var(--color-blue-500) 5%,
+            transparent
+          );
           padding: var(--space-4) var(--space-8);
           border-radius: var(--radius-4);
-          border-left: solid var(--stroke-2) var(--blue-500);
-          color: var(--blue-500);
+          border-left: solid var(--stroke-2) var(--color-blue-500);
+          color: var(--color-blue-500);
           cursor: pointer;
 
           &::before {
@@ -201,13 +229,13 @@
             left: 0;
             content: "";
             border: solid var(--space-4) transparent;
-            border-left-color: var(--blue-500);
+            border-left-color: var(--color-blue-500);
           }
 
           > .plus {
             display: inline-block;
             position: relative;
-            background-color: var(--blue-500);
+            background-color: var(--color-blue-500);
             min-width: var(--space-16);
             height: var(--space-16);
             margin-right: var(--space-4);

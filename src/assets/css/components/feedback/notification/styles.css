@@ -8,7 +8,7 @@
   display: flex;
   flex-direction: row;
   gap: 0 var(--space-8);
-  background-color: var(--white-500);
+  background-color: var(--color-background-floating);
   width: var(--size-352);
   height: var(--size-120);
   border-radius: var(--radius-8);
@@ -45,8 +45,8 @@
       justify-content: center;
       background-color: color-mix(
         in srgb,
-        var(--blue-500) 10%,
-        var(--white-500)
+        var(--color-blue-500) 10%,
+        var(--color-background-floating)
       );
     }
 
@@ -90,19 +90,19 @@
       }
 
       &.success {
-        background-color: var(--green-500);
+        background-color: var(--color-green-500);
       }
 
       &.warning {
-        background-color: var(--orange-500);
+        background-color: var(--color-orange-500);
       }
 
       &.information {
-        background-color: var(--cyan-500);
+        background-color: var(--color-cyan-500);
       }
 
       &.error {
-        background-color: var(--red-500);
+        background-color: var(--color-red-500);
       }
     }
   }
@@ -114,14 +114,14 @@
     gap: var(--space-12) 0;
     width: 100%;
     padding: 0 var(--space-16);
-    color: var(--gray-700);
+    color: var(--color-text-secondary);
 
     > .title {
       font-size: var(--font-size-20);
     }
 
     > .message {
-      color: var(--gray-600);
+      color: var(--color-text-secondary);
     }
   }
 
@@ -136,7 +136,7 @@
       content: "";
       width: var(--space-2);
       height: var(--space-16);
-      background-color: var(--gray-500);
+      background-color: var(--color-gray-500);
       transform-origin: center;
       transform: rotate(45deg);
     }

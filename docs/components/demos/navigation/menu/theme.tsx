@@ -9,16 +9,16 @@ export function MenuTheme() {
       <Menu
         data={menuDemoData}
         theme={{
-          textColor: "var(--cyan-700)",
-          iconColor: "var(--cyan-600)",
+          textColor: "var(--color-cyan-700)",
+          iconColor: "var(--color-cyan-600)",
           hover: {
-            backgroundColor: "color-mix(in srgb, var(--cyan-500) 12%, transparent)",
-            textColor: "var(--cyan-800)",
+            backgroundColor: "color-mix(in srgb, var(--color-cyan-500) 12%, transparent)",
+            textColor: "var(--color-cyan-800)",
           },
           selected: {
             color: "var(--white-alpha-100)",
-            backgroundColor: "var(--cyan-500)",
-            ringColor: "color-mix(in srgb, var(--cyan-500) 35%, transparent)",
+            backgroundColor: "var(--color-cyan-500)",
+            ringColor: "color-mix(in srgb, var(--color-cyan-500) 35%, transparent)",
           },
         }}
       />

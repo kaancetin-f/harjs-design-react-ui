@@ -10,9 +10,9 @@
   left: 0;
   display: flex;
   flex-direction: column;
-  background-color: var(--white-500);
+  background-color: var(--color-background-floating);
   padding: var(--space-4);
-  border: solid var(--stroke-1) var(--gray-200);
+  border: solid var(--stroke-1) var(--color-border-subtle);
   border-radius: var(--radius-4);
   box-shadow: 0 0 var(--space-16) calc(var(--stroke-2) * -1)
     var(--black-alpha-10);

@@ -1,10 +1,9 @@
-/* Token katmanları: Figma'dan üretilenler önce, el ile tanımlanan ölçekler ve legacy palet sonra. */
+/* Token katmanları: Figma'dan üretilenler önce, el ile tanımlanan ölçekler sonra. Renkler yalnızca semantic katmandan gelir. */
 @import url("./tokens/primitives.css");
 @import url("./tokens/semantic.css");
 @import url("./tokens/typography.css");
 @import url("./tokens/effects.css");
 @import url("./scale.css");
-@import url("./color-palette.css");
 @import url("./utils.css");
 
 *,

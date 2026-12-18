@@ -3,8 +3,8 @@
     > .addon-before,
     > .addon-after {
       &:has(input, select, button, textarea) {
-        background-color: var(--__COLOR__-100);
-        border: var(--stroke-1) solid var(--__COLOR__-300);
+        background-color: var(--color-__COLOR__-100);
+        border: var(--stroke-1) solid var(--color-__COLOR__-300);
       }
 
       &:has(.har-select, .har-input) {
@@ -17,7 +17,7 @@
     > .addon-before,
     > .addon-after {
       &:has(input, select, button, textarea) {
-        background-color: var(--__COLOR__-100);
+        background-color: var(--color-__COLOR__-100);
       }
 
       &:has(.har-select, .har-input) {
@@ -31,7 +31,7 @@
     > .addon-after {
       &:has(input, select, button, textarea) {
         background-color: transparent;
-        border: var(--stroke-1) solid var(--__COLOR__-300);
+        border: var(--stroke-1) solid var(--color-__COLOR__-300);
       }
 
       &:has(.har-select, .har-input) {
@@ -45,7 +45,7 @@
     > .addon-after {
       &:has(input, select, button, textarea) {
         background-color: transparent;
-        border: var(--stroke-1) dashed var(--__COLOR__-300);
+        border: var(--stroke-1) dashed var(--color-__COLOR__-300);
       }
 
       &:has(.har-select, .har-input) {

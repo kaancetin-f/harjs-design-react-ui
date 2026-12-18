@@ -9,7 +9,7 @@
       flex-shrink: 0;
       min-height: var(--space-56);
       padding: var(--space-16) var(--space-20);
-      border-bottom: solid var(--stroke-1) var(--gray-200);
+      border-bottom: solid var(--stroke-1) var(--color-border-subtle);
 
       > .heading {
         min-width: 0;

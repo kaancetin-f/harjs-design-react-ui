@@ -3,23 +3,23 @@
     &.filled {
       > .har-text-editor {
         > label {
-          color: var(--blue-500);
+          color: var(--color-blue-500);
         }
 
         > iframe {
-          background-color: var(--blue-100);
-          border: var(--stroke-1) solid var(--blue-300);
+          background-color: var(--color-blue-100);
+          border: var(--stroke-1) solid var(--color-blue-300);
 
           &.focused {
-            border: var(--stroke-1) solid var(--blue-500);
+            border: var(--stroke-1) solid var(--color-blue-500);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--blue-300);
-          border-right-color: var(--blue-300);
-          border-bottom-color: var(--blue-300);
+          border-left-color: var(--color-blue-300);
+          border-right-color: var(--color-blue-300);
+          border-bottom-color: var(--color-blue-300);
         }
       }
     }
@@ -27,16 +27,16 @@
     &.surface-borderless {
       > .har-text-editor {
         > label {
-          color: var(--blue-500);
+          color: var(--color-blue-500);
         }
 
         > iframe {
-          background-color: var(--blue-100);
+          background-color: var(--color-blue-100);
           border: var(--stroke-1) solid transparent;
 
           &.focused {
             background-color: transparent;
-            box-shadow: 0 0 0 var(--stroke-2) var(--blue-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-blue-200);
           }
         }
 
@@ -52,23 +52,23 @@
     &.outlined {
       > .har-text-editor {
         > label {
-          color: var(--blue-500);
+          color: var(--color-blue-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) solid var(--blue-300);
+          border: var(--stroke-1) solid var(--color-blue-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--blue-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-blue-200);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--blue-300);
-          border-right-color: var(--blue-300);
-          border-bottom-color: var(--blue-300);
+          border-left-color: var(--color-blue-300);
+          border-right-color: var(--color-blue-300);
+          border-bottom-color: var(--color-blue-300);
         }
       }
     }
@@ -76,15 +76,15 @@
     &.dashed {
       > .har-text-editor {
         > label {
-          color: var(--blue-500);
+          color: var(--color-blue-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) dashed var(--blue-300);
+          border: var(--stroke-1) dashed var(--color-blue-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--blue-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-blue-200);
           }
         }
 
@@ -93,9 +93,9 @@
           border-left-style: dashed;
           border-right-style: dashed;
           border-bottom-style: dashed;
-          border-left-color: var(--blue-300);
-          border-right-color: var(--blue-300);
-          border-bottom-color: var(--blue-300);
+          border-left-color: var(--color-blue-300);
+          border-right-color: var(--color-blue-300);
+          border-bottom-color: var(--color-blue-300);
         }
       }
     }
@@ -103,7 +103,7 @@
     &.borderless {
       > .har-text-editor {
         > label {
-          color: var(--blue-500);
+          color: var(--color-blue-500);
         }
 
         > iframe {
@@ -125,23 +125,23 @@
     &.filled {
       > .har-text-editor {
         > label {
-          color: var(--purple-500);
+          color: var(--color-purple-500);
         }
 
         > iframe {
-          background-color: var(--purple-100);
-          border: var(--stroke-1) solid var(--purple-300);
+          background-color: var(--color-purple-100);
+          border: var(--stroke-1) solid var(--color-purple-300);
 
           &.focused {
-            border: var(--stroke-1) solid var(--purple-500);
+            border: var(--stroke-1) solid var(--color-purple-500);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--purple-300);
-          border-right-color: var(--purple-300);
-          border-bottom-color: var(--purple-300);
+          border-left-color: var(--color-purple-300);
+          border-right-color: var(--color-purple-300);
+          border-bottom-color: var(--color-purple-300);
         }
       }
     }
@@ -149,16 +149,16 @@
     &.surface-borderless {
       > .har-text-editor {
         > label {
-          color: var(--purple-500);
+          color: var(--color-purple-500);
         }
 
         > iframe {
-          background-color: var(--purple-100);
+          background-color: var(--color-purple-100);
           border: var(--stroke-1) solid transparent;
 
           &.focused {
             background-color: transparent;
-            box-shadow: 0 0 0 var(--stroke-2) var(--purple-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-purple-200);
           }
         }
 
@@ -174,23 +174,23 @@
     &.outlined {
       > .har-text-editor {
         > label {
-          color: var(--purple-500);
+          color: var(--color-purple-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) solid var(--purple-300);
+          border: var(--stroke-1) solid var(--color-purple-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--purple-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-purple-200);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--purple-300);
-          border-right-color: var(--purple-300);
-          border-bottom-color: var(--purple-300);
+          border-left-color: var(--color-purple-300);
+          border-right-color: var(--color-purple-300);
+          border-bottom-color: var(--color-purple-300);
         }
       }
     }
@@ -198,15 +198,15 @@
     &.dashed {
       > .har-text-editor {
         > label {
-          color: var(--purple-500);
+          color: var(--color-purple-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) dashed var(--purple-300);
+          border: var(--stroke-1) dashed var(--color-purple-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--purple-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-purple-200);
           }
         }
 
@@ -215,9 +215,9 @@
           border-left-style: dashed;
           border-right-style: dashed;
           border-bottom-style: dashed;
-          border-left-color: var(--purple-300);
-          border-right-color: var(--purple-300);
-          border-bottom-color: var(--purple-300);
+          border-left-color: var(--color-purple-300);
+          border-right-color: var(--color-purple-300);
+          border-bottom-color: var(--color-purple-300);
         }
       }
     }
@@ -225,7 +225,7 @@
     &.borderless {
       > .har-text-editor {
         > label {
-          color: var(--purple-500);
+          color: var(--color-purple-500);
         }
 
         > iframe {
@@ -247,23 +247,23 @@
     &.filled {
       > .har-text-editor {
         > label {
-          color: var(--pink-500);
+          color: var(--color-pink-500);
         }
 
         > iframe {
-          background-color: var(--pink-100);
-          border: var(--stroke-1) solid var(--pink-300);
+          background-color: var(--color-pink-100);
+          border: var(--stroke-1) solid var(--color-pink-300);
 
           &.focused {
-            border: var(--stroke-1) solid var(--pink-500);
+            border: var(--stroke-1) solid var(--color-pink-500);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--pink-300);
-          border-right-color: var(--pink-300);
-          border-bottom-color: var(--pink-300);
+          border-left-color: var(--color-pink-300);
+          border-right-color: var(--color-pink-300);
+          border-bottom-color: var(--color-pink-300);
         }
       }
     }
@@ -271,16 +271,16 @@
     &.surface-borderless {
       > .har-text-editor {
         > label {
-          color: var(--pink-500);
+          color: var(--color-pink-500);
         }
 
         > iframe {
-          background-color: var(--pink-100);
+          background-color: var(--color-pink-100);
           border: var(--stroke-1) solid transparent;
 
           &.focused {
             background-color: transparent;
-            box-shadow: 0 0 0 var(--stroke-2) var(--pink-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-pink-200);
           }
         }
 
@@ -296,23 +296,23 @@
     &.outlined {
       > .har-text-editor {
         > label {
-          color: var(--pink-500);
+          color: var(--color-pink-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) solid var(--pink-300);
+          border: var(--stroke-1) solid var(--color-pink-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--pink-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-pink-200);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--pink-300);
-          border-right-color: var(--pink-300);
-          border-bottom-color: var(--pink-300);
+          border-left-color: var(--color-pink-300);
+          border-right-color: var(--color-pink-300);
+          border-bottom-color: var(--color-pink-300);
         }
       }
     }
@@ -320,15 +320,15 @@
     &.dashed {
       > .har-text-editor {
         > label {
-          color: var(--pink-500);
+          color: var(--color-pink-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) dashed var(--pink-300);
+          border: var(--stroke-1) dashed var(--color-pink-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--pink-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-pink-200);
           }
         }
 
@@ -337,9 +337,9 @@
           border-left-style: dashed;
           border-right-style: dashed;
           border-bottom-style: dashed;
-          border-left-color: var(--pink-300);
-          border-right-color: var(--pink-300);
-          border-bottom-color: var(--pink-300);
+          border-left-color: var(--color-pink-300);
+          border-right-color: var(--color-pink-300);
+          border-bottom-color: var(--color-pink-300);
         }
       }
     }
@@ -347,7 +347,7 @@
     &.borderless {
       > .har-text-editor {
         > label {
-          color: var(--pink-500);
+          color: var(--color-pink-500);
         }
 
         > iframe {
@@ -369,23 +369,23 @@
     &.filled {
       > .har-text-editor {
         > label {
-          color: var(--red-500);
+          color: var(--color-red-500);
         }
 
         > iframe {
-          background-color: var(--red-100);
-          border: var(--stroke-1) solid var(--red-300);
+          background-color: var(--color-red-100);
+          border: var(--stroke-1) solid var(--color-red-300);
 
           &.focused {
-            border: var(--stroke-1) solid var(--red-500);
+            border: var(--stroke-1) solid var(--color-red-500);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--red-300);
-          border-right-color: var(--red-300);
-          border-bottom-color: var(--red-300);
+          border-left-color: var(--color-red-300);
+          border-right-color: var(--color-red-300);
+          border-bottom-color: var(--color-red-300);
         }
       }
     }
@@ -393,16 +393,16 @@
     &.surface-borderless {
       > .har-text-editor {
         > label {
-          color: var(--red-500);
+          color: var(--color-red-500);
         }
 
         > iframe {
-          background-color: var(--red-100);
+          background-color: var(--color-red-100);
           border: var(--stroke-1) solid transparent;
 
           &.focused {
             background-color: transparent;
-            box-shadow: 0 0 0 var(--stroke-2) var(--red-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-red-200);
           }
         }
 
@@ -418,23 +418,23 @@
     &.outlined {
       > .har-text-editor {
         > label {
-          color: var(--red-500);
+          color: var(--color-red-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) solid var(--red-300);
+          border: var(--stroke-1) solid var(--color-red-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--red-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-red-200);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--red-300);
-          border-right-color: var(--red-300);
-          border-bottom-color: var(--red-300);
+          border-left-color: var(--color-red-300);
+          border-right-color: var(--color-red-300);
+          border-bottom-color: var(--color-red-300);
         }
       }
     }
@@ -442,15 +442,15 @@
     &.dashed {
       > .har-text-editor {
         > label {
-          color: var(--red-500);
+          color: var(--color-red-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) dashed var(--red-300);
+          border: var(--stroke-1) dashed var(--color-red-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--red-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-red-200);
           }
         }
 
@@ -459,9 +459,9 @@
           border-left-style: dashed;
           border-right-style: dashed;
           border-bottom-style: dashed;
-          border-left-color: var(--red-300);
-          border-right-color: var(--red-300);
-          border-bottom-color: var(--red-300);
+          border-left-color: var(--color-red-300);
+          border-right-color: var(--color-red-300);
+          border-bottom-color: var(--color-red-300);
         }
       }
     }
@@ -469,7 +469,7 @@
     &.borderless {
       > .har-text-editor {
         > label {
-          color: var(--red-500);
+          color: var(--color-red-500);
         }
 
         > iframe {
@@ -491,23 +491,23 @@
     &.filled {
       > .har-text-editor {
         > label {
-          color: var(--orange-500);
+          color: var(--color-orange-500);
         }
 
         > iframe {
-          background-color: var(--orange-100);
-          border: var(--stroke-1) solid var(--orange-300);
+          background-color: var(--color-orange-100);
+          border: var(--stroke-1) solid var(--color-orange-300);
 
           &.focused {
-            border: var(--stroke-1) solid var(--orange-500);
+            border: var(--stroke-1) solid var(--color-orange-500);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--orange-300);
-          border-right-color: var(--orange-300);
-          border-bottom-color: var(--orange-300);
+          border-left-color: var(--color-orange-300);
+          border-right-color: var(--color-orange-300);
+          border-bottom-color: var(--color-orange-300);
         }
       }
     }
@@ -515,16 +515,16 @@
     &.surface-borderless {
       > .har-text-editor {
         > label {
-          color: var(--orange-500);
+          color: var(--color-orange-500);
         }
 
         > iframe {
-          background-color: var(--orange-100);
+          background-color: var(--color-orange-100);
           border: var(--stroke-1) solid transparent;
 
           &.focused {
             background-color: transparent;
-            box-shadow: 0 0 0 var(--stroke-2) var(--orange-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-orange-200);
           }
         }
 
@@ -540,23 +540,23 @@
     &.outlined {
       > .har-text-editor {
         > label {
-          color: var(--orange-500);
+          color: var(--color-orange-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) solid var(--orange-300);
+          border: var(--stroke-1) solid var(--color-orange-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--orange-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-orange-200);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--orange-300);
-          border-right-color: var(--orange-300);
-          border-bottom-color: var(--orange-300);
+          border-left-color: var(--color-orange-300);
+          border-right-color: var(--color-orange-300);
+          border-bottom-color: var(--color-orange-300);
         }
       }
     }
@@ -564,15 +564,15 @@
     &.dashed {
       > .har-text-editor {
         > label {
-          color: var(--orange-500);
+          color: var(--color-orange-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) dashed var(--orange-300);
+          border: var(--stroke-1) dashed var(--color-orange-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--orange-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-orange-200);
           }
         }
 
@@ -581,9 +581,9 @@
           border-left-style: dashed;
           border-right-style: dashed;
           border-bottom-style: dashed;
-          border-left-color: var(--orange-300);
-          border-right-color: var(--orange-300);
-          border-bottom-color: var(--orange-300);
+          border-left-color: var(--color-orange-300);
+          border-right-color: var(--color-orange-300);
+          border-bottom-color: var(--color-orange-300);
         }
       }
     }
@@ -591,7 +591,7 @@
     &.borderless {
       > .har-text-editor {
         > label {
-          color: var(--orange-500);
+          color: var(--color-orange-500);
         }
 
         > iframe {
@@ -613,23 +613,23 @@
     &.filled {
       > .har-text-editor {
         > label {
-          color: var(--yellow-500);
+          color: var(--color-yellow-500);
         }
 
         > iframe {
-          background-color: var(--yellow-100);
-          border: var(--stroke-1) solid var(--yellow-300);
+          background-color: var(--color-yellow-100);
+          border: var(--stroke-1) solid var(--color-yellow-300);
 
           &.focused {
-            border: var(--stroke-1) solid var(--yellow-500);
+            border: var(--stroke-1) solid var(--color-yellow-500);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--yellow-300);
-          border-right-color: var(--yellow-300);
-          border-bottom-color: var(--yellow-300);
+          border-left-color: var(--color-yellow-300);
+          border-right-color: var(--color-yellow-300);
+          border-bottom-color: var(--color-yellow-300);
         }
       }
     }
@@ -637,16 +637,16 @@
     &.surface-borderless {
       > .har-text-editor {
         > label {
-          color: var(--yellow-500);
+          color: var(--color-yellow-500);
         }
 
         > iframe {
-          background-color: var(--yellow-100);
+          background-color: var(--color-yellow-100);
           border: var(--stroke-1) solid transparent;
 
           &.focused {
             background-color: transparent;
-            box-shadow: 0 0 0 var(--stroke-2) var(--yellow-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-yellow-200);
           }
         }
 
@@ -662,23 +662,23 @@
     &.outlined {
       > .har-text-editor {
         > label {
-          color: var(--yellow-500);
+          color: var(--color-yellow-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) solid var(--yellow-300);
+          border: var(--stroke-1) solid var(--color-yellow-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--yellow-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-yellow-200);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--yellow-300);
-          border-right-color: var(--yellow-300);
-          border-bottom-color: var(--yellow-300);
+          border-left-color: var(--color-yellow-300);
+          border-right-color: var(--color-yellow-300);
+          border-bottom-color: var(--color-yellow-300);
         }
       }
     }
@@ -686,15 +686,15 @@
     &.dashed {
       > .har-text-editor {
         > label {
-          color: var(--yellow-500);
+          color: var(--color-yellow-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) dashed var(--yellow-300);
+          border: var(--stroke-1) dashed var(--color-yellow-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--yellow-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-yellow-200);
           }
         }
 
@@ -703,9 +703,9 @@
           border-left-style: dashed;
           border-right-style: dashed;
           border-bottom-style: dashed;
-          border-left-color: var(--yellow-300);
-          border-right-color: var(--yellow-300);
-          border-bottom-color: var(--yellow-300);
+          border-left-color: var(--color-yellow-300);
+          border-right-color: var(--color-yellow-300);
+          border-bottom-color: var(--color-yellow-300);
         }
       }
     }
@@ -713,7 +713,7 @@
     &.borderless {
       > .har-text-editor {
         > label {
-          color: var(--yellow-500);
+          color: var(--color-yellow-500);
         }
 
         > iframe {
@@ -735,23 +735,23 @@
     &.filled {
       > .har-text-editor {
         > label {
-          color: var(--green-500);
+          color: var(--color-green-500);
         }
 
         > iframe {
-          background-color: var(--green-100);
-          border: var(--stroke-1) solid var(--green-300);
+          background-color: var(--color-green-100);
+          border: var(--stroke-1) solid var(--color-green-300);
 
           &.focused {
-            border: var(--stroke-1) solid var(--green-500);
+            border: var(--stroke-1) solid var(--color-green-500);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--green-300);
-          border-right-color: var(--green-300);
-          border-bottom-color: var(--green-300);
+          border-left-color: var(--color-green-300);
+          border-right-color: var(--color-green-300);
+          border-bottom-color: var(--color-green-300);
         }
       }
     }
@@ -759,16 +759,16 @@
     &.surface-borderless {
       > .har-text-editor {
         > label {
-          color: var(--green-500);
+          color: var(--color-green-500);
         }
 
         > iframe {
-          background-color: var(--green-100);
+          background-color: var(--color-green-100);
           border: var(--stroke-1) solid transparent;
 
           &.focused {
             background-color: transparent;
-            box-shadow: 0 0 0 var(--stroke-2) var(--green-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-green-200);
           }
         }
 
@@ -784,23 +784,23 @@
     &.outlined {
       > .har-text-editor {
         > label {
-          color: var(--green-500);
+          color: var(--color-green-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) solid var(--green-300);
+          border: var(--stroke-1) solid var(--color-green-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--green-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-green-200);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--green-300);
-          border-right-color: var(--green-300);
-          border-bottom-color: var(--green-300);
+          border-left-color: var(--color-green-300);
+          border-right-color: var(--color-green-300);
+          border-bottom-color: var(--color-green-300);
         }
       }
     }
@@ -808,15 +808,15 @@
     &.dashed {
       > .har-text-editor {
         > label {
-          color: var(--green-500);
+          color: var(--color-green-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) dashed var(--green-300);
+          border: var(--stroke-1) dashed var(--color-green-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--green-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-green-200);
           }
         }
 
@@ -825,9 +825,9 @@
           border-left-style: dashed;
           border-right-style: dashed;
           border-bottom-style: dashed;
-          border-left-color: var(--green-300);
-          border-right-color: var(--green-300);
-          border-bottom-color: var(--green-300);
+          border-left-color: var(--color-green-300);
+          border-right-color: var(--color-green-300);
+          border-bottom-color: var(--color-green-300);
         }
       }
     }
@@ -835,7 +835,7 @@
     &.borderless {
       > .har-text-editor {
         > label {
-          color: var(--green-500);
+          color: var(--color-green-500);
         }
 
         > iframe {
@@ -857,23 +857,23 @@
     &.filled {
       > .har-text-editor {
         > label {
-          color: var(--teal-500);
+          color: var(--color-teal-500);
         }
 
         > iframe {
-          background-color: var(--teal-100);
-          border: var(--stroke-1) solid var(--teal-300);
+          background-color: var(--color-teal-100);
+          border: var(--stroke-1) solid var(--color-teal-300);
 
           &.focused {
-            border: var(--stroke-1) solid var(--teal-500);
+            border: var(--stroke-1) solid var(--color-teal-500);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--teal-300);
-          border-right-color: var(--teal-300);
-          border-bottom-color: var(--teal-300);
+          border-left-color: var(--color-teal-300);
+          border-right-color: var(--color-teal-300);
+          border-bottom-color: var(--color-teal-300);
         }
       }
     }
@@ -881,16 +881,16 @@
     &.surface-borderless {
       > .har-text-editor {
         > label {
-          color: var(--teal-500);
+          color: var(--color-teal-500);
         }
 
         > iframe {
-          background-color: var(--teal-100);
+          background-color: var(--color-teal-100);
           border: var(--stroke-1) solid transparent;
 
           &.focused {
             background-color: transparent;
-            box-shadow: 0 0 0 var(--stroke-2) var(--teal-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-teal-200);
           }
         }
 
@@ -906,23 +906,23 @@
     &.outlined {
       > .har-text-editor {
         > label {
-          color: var(--teal-500);
+          color: var(--color-teal-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) solid var(--teal-300);
+          border: var(--stroke-1) solid var(--color-teal-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--teal-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-teal-200);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--teal-300);
-          border-right-color: var(--teal-300);
-          border-bottom-color: var(--teal-300);
+          border-left-color: var(--color-teal-300);
+          border-right-color: var(--color-teal-300);
+          border-bottom-color: var(--color-teal-300);
         }
       }
     }
@@ -930,15 +930,15 @@
     &.dashed {
       > .har-text-editor {
         > label {
-          color: var(--teal-500);
+          color: var(--color-teal-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) dashed var(--teal-300);
+          border: var(--stroke-1) dashed var(--color-teal-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--teal-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-teal-200);
           }
         }
 
@@ -947,9 +947,9 @@
           border-left-style: dashed;
           border-right-style: dashed;
           border-bottom-style: dashed;
-          border-left-color: var(--teal-300);
-          border-right-color: var(--teal-300);
-          border-bottom-color: var(--teal-300);
+          border-left-color: var(--color-teal-300);
+          border-right-color: var(--color-teal-300);
+          border-bottom-color: var(--color-teal-300);
         }
       }
     }
@@ -957,7 +957,7 @@
     &.borderless {
       > .har-text-editor {
         > label {
-          color: var(--teal-500);
+          color: var(--color-teal-500);
         }
 
         > iframe {
@@ -979,23 +979,23 @@
     &.filled {
       > .har-text-editor {
         > label {
-          color: var(--cyan-500);
+          color: var(--color-cyan-500);
         }
 
         > iframe {
-          background-color: var(--cyan-100);
-          border: var(--stroke-1) solid var(--cyan-300);
+          background-color: var(--color-cyan-100);
+          border: var(--stroke-1) solid var(--color-cyan-300);
 
           &.focused {
-            border: var(--stroke-1) solid var(--cyan-500);
+            border: var(--stroke-1) solid var(--color-cyan-500);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--cyan-300);
-          border-right-color: var(--cyan-300);
-          border-bottom-color: var(--cyan-300);
+          border-left-color: var(--color-cyan-300);
+          border-right-color: var(--color-cyan-300);
+          border-bottom-color: var(--color-cyan-300);
         }
       }
     }
@@ -1003,16 +1003,16 @@
     &.surface-borderless {
       > .har-text-editor {
         > label {
-          color: var(--cyan-500);
+          color: var(--color-cyan-500);
         }
 
         > iframe {
-          background-color: var(--cyan-100);
+          background-color: var(--color-cyan-100);
           border: var(--stroke-1) solid transparent;
 
           &.focused {
             background-color: transparent;
-            box-shadow: 0 0 0 var(--stroke-2) var(--cyan-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-cyan-200);
           }
         }
 
@@ -1028,23 +1028,23 @@
     &.outlined {
       > .har-text-editor {
         > label {
-          color: var(--cyan-500);
+          color: var(--color-cyan-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) solid var(--cyan-300);
+          border: var(--stroke-1) solid var(--color-cyan-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--cyan-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-cyan-200);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--cyan-300);
-          border-right-color: var(--cyan-300);
-          border-bottom-color: var(--cyan-300);
+          border-left-color: var(--color-cyan-300);
+          border-right-color: var(--color-cyan-300);
+          border-bottom-color: var(--color-cyan-300);
         }
       }
     }
@@ -1052,15 +1052,15 @@
     &.dashed {
       > .har-text-editor {
         > label {
-          color: var(--cyan-500);
+          color: var(--color-cyan-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) dashed var(--cyan-300);
+          border: var(--stroke-1) dashed var(--color-cyan-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--cyan-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-cyan-200);
           }
         }
 
@@ -1069,9 +1069,9 @@
           border-left-style: dashed;
           border-right-style: dashed;
           border-bottom-style: dashed;
-          border-left-color: var(--cyan-300);
-          border-right-color: var(--cyan-300);
-          border-bottom-color: var(--cyan-300);
+          border-left-color: var(--color-cyan-300);
+          border-right-color: var(--color-cyan-300);
+          border-bottom-color: var(--color-cyan-300);
         }
       }
     }
@@ -1079,7 +1079,7 @@
     &.borderless {
       > .har-text-editor {
         > label {
-          color: var(--cyan-500);
+          color: var(--color-cyan-500);
         }
 
         > iframe {
@@ -1101,23 +1101,23 @@
     &.filled {
       > .har-text-editor {
         > label {
-          color: var(--gray-500);
+          color: var(--color-gray-500);
         }
 
         > iframe {
-          background-color: var(--gray-100);
-          border: var(--stroke-1) solid var(--gray-300);
+          background-color: var(--color-gray-100);
+          border: var(--stroke-1) solid var(--color-gray-300);
 
           &.focused {
-            border: var(--stroke-1) solid var(--gray-500);
+            border: var(--stroke-1) solid var(--color-gray-500);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--gray-300);
-          border-right-color: var(--gray-300);
-          border-bottom-color: var(--gray-300);
+          border-left-color: var(--color-gray-300);
+          border-right-color: var(--color-gray-300);
+          border-bottom-color: var(--color-gray-300);
         }
       }
     }
@@ -1125,16 +1125,16 @@
     &.surface-borderless {
       > .har-text-editor {
         > label {
-          color: var(--gray-500);
+          color: var(--color-gray-500);
         }
 
         > iframe {
-          background-color: var(--gray-100);
+          background-color: var(--color-gray-100);
           border: var(--stroke-1) solid transparent;
 
           &.focused {
             background-color: transparent;
-            box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
           }
         }
 
@@ -1150,23 +1150,23 @@
     &.outlined {
       > .har-text-editor {
         > label {
-          color: var(--gray-500);
+          color: var(--color-gray-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) solid var(--gray-300);
+          border: var(--stroke-1) solid var(--color-gray-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--gray-300);
-          border-right-color: var(--gray-300);
-          border-bottom-color: var(--gray-300);
+          border-left-color: var(--color-gray-300);
+          border-right-color: var(--color-gray-300);
+          border-bottom-color: var(--color-gray-300);
         }
       }
     }
@@ -1174,15 +1174,15 @@
     &.dashed {
       > .har-text-editor {
         > label {
-          color: var(--gray-500);
+          color: var(--color-gray-500);
         }
 
         > iframe {
           background-color: transparent;
-          border: var(--stroke-1) dashed var(--gray-300);
+          border: var(--stroke-1) dashed var(--color-gray-300);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
           }
         }
 
@@ -1191,9 +1191,9 @@
           border-left-style: dashed;
           border-right-style: dashed;
           border-bottom-style: dashed;
-          border-left-color: var(--gray-300);
-          border-right-color: var(--gray-300);
-          border-bottom-color: var(--gray-300);
+          border-left-color: var(--color-gray-300);
+          border-right-color: var(--color-gray-300);
+          border-bottom-color: var(--color-gray-300);
         }
       }
     }
@@ -1201,7 +1201,7 @@
     &.borderless {
       > .har-text-editor {
         > label {
-          color: var(--gray-500);
+          color: var(--color-gray-500);
         }
 
         > iframe {
@@ -1223,25 +1223,25 @@
     &.filled {
       > .har-text-editor {
         > label {
-          color: var(--gray-700);
+          color: var(--color-text-secondary);
         }
 
         > iframe {
-          color: var(--gray-700);
-          background-color: var(--white-500);
-          border: var(--stroke-1) solid var(--gray-300);
+          color: var(--color-text-secondary);
+          background-color: var(--color-background-floating);
+          border: var(--stroke-1) solid var(--color-border-default);
 
           &.focused {
-            border: var(--stroke-1) solid var(--gray-400);
-            box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
+            border: var(--stroke-1) solid var(--color-border-strong);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--gray-300);
-          border-right-color: var(--gray-300);
-          border-bottom-color: var(--gray-300);
+          border-left-color: var(--color-border-default);
+          border-right-color: var(--color-border-default);
+          border-bottom-color: var(--color-border-default);
         }
       }
     }
@@ -1249,17 +1249,17 @@
     &.surface-borderless {
       > .har-text-editor {
         > label {
-          color: var(--gray-700);
+          color: var(--color-text-secondary);
         }
 
         > iframe {
-          color: var(--gray-700);
-          background-color: var(--white-500);
+          color: var(--color-text-secondary);
+          background-color: var(--color-background-floating);
           border: var(--stroke-1) solid transparent;
 
           &.focused {
             background-color: transparent;
-            box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
           }
         }
 
@@ -1275,24 +1275,24 @@
     &.outlined {
       > .har-text-editor {
         > label {
-          color: var(--gray-700);
+          color: var(--color-text-secondary);
         }
 
         > iframe {
-          color: var(--gray-700);
+          color: var(--color-text-secondary);
           background-color: transparent;
-          border: var(--stroke-1) solid var(--gray-300);
+          border: var(--stroke-1) solid var(--color-border-default);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
           }
         }
 
         > .toolbar,
         > .resize {
-          border-left-color: var(--gray-300);
-          border-right-color: var(--gray-300);
-          border-bottom-color: var(--gray-300);
+          border-left-color: var(--color-border-default);
+          border-right-color: var(--color-border-default);
+          border-bottom-color: var(--color-border-default);
         }
       }
     }
@@ -1300,16 +1300,16 @@
     &.dashed {
       > .har-text-editor {
         > label {
-          color: var(--gray-700);
+          color: var(--color-text-secondary);
         }
 
         > iframe {
-          color: var(--gray-700);
+          color: var(--color-text-secondary);
           background-color: transparent;
-          border: var(--stroke-1) dashed var(--gray-300);
+          border: var(--stroke-1) dashed var(--color-border-default);
 
           &.focused {
-            box-shadow: 0 0 0 var(--stroke-2) var(--gray-200);
+            box-shadow: 0 0 0 var(--stroke-2) var(--color-gray-200);
           }
         }
 
@@ -1318,9 +1318,9 @@
           border-left-style: dashed;
           border-right-style: dashed;
           border-bottom-style: dashed;
-          border-left-color: var(--gray-300);
-          border-right-color: var(--gray-300);
-          border-bottom-color: var(--gray-300);
+          border-left-color: var(--color-border-default);
+          border-right-color: var(--color-border-default);
+          border-bottom-color: var(--color-border-default);
         }
       }
     }
@@ -1328,11 +1328,11 @@
     &.borderless {
       > .har-text-editor {
         > label {
-          color: var(--gray-700);
+          color: var(--color-text-secondary);
         }
 
         > iframe {
-          color: var(--gray-700);
+          color: var(--color-text-secondary);
           background-color: transparent;
           border: var(--stroke-1) solid transparent;
         }

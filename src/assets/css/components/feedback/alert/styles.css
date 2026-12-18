@@ -9,7 +9,7 @@
   border: solid var(--stroke-1) transparent;
   border-radius: var(--radius-8);
   background: transparent;
-  color: var(--_alert-fg, var(--gray-800));
+  color: var(--_alert-fg, var(--color-text-primary));
   font-family: var(--font-family-interface);
   font-size: var(--font-size-14);
   font-weight: var(--font-weight-default);

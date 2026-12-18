@@ -183,7 +183,7 @@ export const productionTasks: Task[] = [
     end: "2026-10-02T14:00:00",
     status: "paused",
     resourceId: "cnc-01",
-    color: "var(--gray-500)",
+    color: "var(--color-gray-500)",
   },
 ];
 

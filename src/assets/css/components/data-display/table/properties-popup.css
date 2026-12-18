@@ -4,9 +4,9 @@
   flex-direction: column;
   min-width: var(--size-224);
   padding: var(--space-6);
-  background-color: var(--gray-50);
-  color: var(--gray-800);
-  border: var(--stroke-1) solid var(--gray-200);
+  background-color: var(--color-background-neutral-weakest);
+  color: var(--color-text-primary);
+  border: var(--stroke-1) solid var(--color-border-subtle);
   border-radius: var(--radius-8);
   box-shadow:
     0 var(--stroke-4) var(--space-8)
@@ -34,17 +34,17 @@
     transition: background-color var(--motion-duration-quick) ease;
 
     &:hover {
-      background-color: var(--gray-100);
+      background-color: var(--color-background-subtle);
     }
 
     &:focus-visible {
-      outline: var(--stroke-2) solid var(--blue-500);
+      outline: var(--stroke-2) solid var(--color-blue-500);
       outline-offset: var(--stroke-2);
     }
 
     > span:first-child {
       display: inline-flex;
-      color: var(--gray-500);
+      color: var(--color-text-tertiary);
     }
   }
 }

@@ -2,23 +2,23 @@
   &.filled {
     > .har-text-editor {
       > label {
-        color: var(--__COLOR__-500);
+        color: var(--color-__COLOR__-500);
       }
 
       > iframe {
-        background-color: var(--__COLOR__-100);
-        border: var(--stroke-1) solid var(--__COLOR__-300);
+        background-color: var(--color-__COLOR__-100);
+        border: var(--stroke-1) solid var(--color-__COLOR__-300);
 
         &.focused {
-          border: var(--stroke-1) solid var(--__COLOR__-500);
+          border: var(--stroke-1) solid var(--color-__COLOR__-500);
         }
       }
 
       > .toolbar,
       > .resize {
-        border-left-color: var(--__COLOR__-300);
-        border-right-color: var(--__COLOR__-300);
-        border-bottom-color: var(--__COLOR__-300);
+        border-left-color: var(--color-__COLOR__-300);
+        border-right-color: var(--color-__COLOR__-300);
+        border-bottom-color: var(--color-__COLOR__-300);
       }
     }
   }
@@ -26,16 +26,16 @@
   &.surface-borderless {
     > .har-text-editor {
       > label {
-        color: var(--__COLOR__-500);
+        color: var(--color-__COLOR__-500);
       }
 
       > iframe {
-        background-color: var(--__COLOR__-100);
+        background-color: var(--color-__COLOR__-100);
         border: var(--stroke-1) solid transparent;
 
         &.focused {
           background-color: transparent;
-          box-shadow: 0 0 0 var(--stroke-2) var(--__COLOR__-200);
+          box-shadow: 0 0 0 var(--stroke-2) var(--color-__COLOR__-200);
         }
       }
 
@@ -51,23 +51,23 @@
   &.outlined {
     > .har-text-editor {
       > label {
-        color: var(--__COLOR__-500);
+        color: var(--color-__COLOR__-500);
       }
 
       > iframe {
         background-color: transparent;
-        border: var(--stroke-1) solid var(--__COLOR__-300);
+        border: var(--stroke-1) solid var(--color-__COLOR__-300);
 
         &.focused {
-          box-shadow: 0 0 0 var(--stroke-2) var(--__COLOR__-200);
+          box-shadow: 0 0 0 var(--stroke-2) var(--color-__COLOR__-200);
         }
       }
 
       > .toolbar,
       > .resize {
-        border-left-color: var(--__COLOR__-300);
-        border-right-color: var(--__COLOR__-300);
-        border-bottom-color: var(--__COLOR__-300);
+        border-left-color: var(--color-__COLOR__-300);
+        border-right-color: var(--color-__COLOR__-300);
+        border-bottom-color: var(--color-__COLOR__-300);
       }
     }
   }
@@ -75,15 +75,15 @@
   &.dashed {
     > .har-text-editor {
       > label {
-        color: var(--__COLOR__-500);
+        color: var(--color-__COLOR__-500);
       }
 
       > iframe {
         background-color: transparent;
-        border: var(--stroke-1) dashed var(--__COLOR__-300);
+        border: var(--stroke-1) dashed var(--color-__COLOR__-300);
 
         &.focused {
-          box-shadow: 0 0 0 var(--stroke-2) var(--__COLOR__-200);
+          box-shadow: 0 0 0 var(--stroke-2) var(--color-__COLOR__-200);
         }
       }
 
@@ -92,9 +92,9 @@
         border-left-style: dashed;
         border-right-style: dashed;
         border-bottom-style: dashed;
-        border-left-color: var(--__COLOR__-300);
-        border-right-color: var(--__COLOR__-300);
-        border-bottom-color: var(--__COLOR__-300);
+        border-left-color: var(--color-__COLOR__-300);
+        border-right-color: var(--color-__COLOR__-300);
+        border-bottom-color: var(--color-__COLOR__-300);
       }
     }
   }
@@ -102,7 +102,7 @@
   &.borderless {
     > .har-text-editor {
       > label {
-        color: var(--__COLOR__-500);
+        color: var(--color-__COLOR__-500);
       }
 
       > iframe {

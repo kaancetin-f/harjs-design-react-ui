@@ -26,10 +26,14 @@
       width: var(--space-32);
       height: var(--space-32);
       padding: 0;
-      border: var(--stroke-1) solid var(--gray-200);
+      border: var(--stroke-1) solid var(--color-border-subtle);
       border-radius: var(--radius-full);
-      background: color-mix(in srgb, var(--white-500) 92%, transparent);
-      color: var(--gray-800);
+      background: color-mix(
+        in srgb,
+        var(--color-background-floating) 92%,
+        transparent
+      );
+      color: var(--color-text-primary);
       box-shadow:
         0 var(--stroke-1) var(--space-2)
           color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
@@ -51,11 +55,11 @@
       }
 
       &:hover {
-        background: var(--white-500);
+        background: var(--color-background-floating);
       }
 
       &:focus-visible {
-        outline: var(--stroke-2) solid var(--blue-500);
+        outline: var(--stroke-2) solid var(--color-blue-500);
         outline-offset: var(--stroke-2);
       }
     }
@@ -88,11 +92,11 @@
   padding: var(--space-12);
   overflow-x: auto;
   overflow-y: hidden;
-  border: var(--stroke-1) solid var(--gray-200);
+  border: var(--stroke-1) solid var(--color-border-subtle);
   border-radius: var(--radius-12);
-  background: var(--gray-100);
+  background: var(--color-background-subtle);
   font-family: var(--font-family-interface);
-  color: var(--gray-800);
+  color: var(--color-text-primary);
   scrollbar-gutter: stable;
 
   &::-webkit-scrollbar {
@@ -105,11 +109,11 @@
   }
 
   &::-webkit-scrollbar-thumb {
-    background: color-mix(in srgb, var(--gray-500) 45%, transparent);
+    background: color-mix(in srgb, var(--color-gray-500) 45%, transparent);
     border-radius: var(--radius-full);
 
     &:hover {
-      background: var(--gray-500);
+      background: var(--color-gray-500);
     }
   }
 
@@ -147,10 +151,10 @@
       min-height: 0;
       max-height: 100%;
       padding: var(--space-12);
-      border: var(--stroke-1) solid var(--gray-200);
+      border: var(--stroke-1) solid var(--color-border-subtle);
       border-radius: var(--radius-12);
-      background: var(--gray-50);
-      color: var(--blue-500);
+      background: var(--color-background-neutral-weakest);
+      color: var(--color-blue-500);
       scroll-snap-align: start;
       user-select: none;
       transition:
@@ -163,7 +167,7 @@
         background: color-mix(
           in srgb,
           color-mix(in srgb, currentColor 10%, transparent) 70%,
-          var(--gray-50)
+          var(--color-background-neutral-weakest)
         );
         box-shadow: inset 0 0 0 var(--stroke-1)
           color-mix(in srgb, currentColor 48%, transparent);
@@ -181,7 +185,7 @@
         row-gap: var(--space-4);
         margin-bottom: var(--space-12);
         padding: 0 0 var(--space-12);
-        border-bottom: var(--stroke-1) solid var(--gray-200);
+        border-bottom: var(--stroke-1) solid var(--color-border-subtle);
         flex-shrink: 0;
 
         .accent {
@@ -210,7 +214,7 @@
           height: var(--space-20);
           margin: 0;
           overflow: hidden;
-          color: var(--gray-800);
+          color: var(--color-text-primary);
           font-size: var(--font-size-14);
           font-weight: var(--font-weight-strong);
           letter-spacing: var(--letter-spacing-tight);
@@ -229,8 +233,8 @@
           height: var(--space-20);
           padding: 0 var(--space-6);
           border-radius: var(--radius-full);
-          background: var(--gray-200);
-          color: var(--gray-500);
+          background: var(--color-background-surface);
+          color: var(--color-text-tertiary);
           font-size: var(--font-size-12);
           font-weight: var(--font-weight-strong);
           letter-spacing: var(--letter-spacing-wide);
@@ -240,7 +244,7 @@
         .description {
           grid-area: description;
           margin: 0;
-          color: var(--gray-500);
+          color: var(--color-text-tertiary);
           font-size: var(--font-size-12);
           font-weight: var(--font-weight-default);
           letter-spacing: var(--letter-spacing-snug);
@@ -266,12 +270,12 @@
           gap: var(--space-8);
           min-height: var(--size-136);
           padding: var(--space-16);
-          color: var(--gray-500);
+          color: var(--color-text-tertiary);
           text-align: center;
         }
 
         > .empty {
-          border: var(--stroke-1) dashed var(--gray-200);
+          border: var(--stroke-1) dashed var(--color-border-subtle);
           border-radius: var(--radius-8);
           font-size: var(--font-size-13);
           font-weight: var(--font-weight-medium);
@@ -295,9 +299,14 @@
           border-radius: var(--radius-8);
           background: linear-gradient(
             90deg,
-            var(--gray-200) 0%,
-            color-mix(in srgb, var(--gray-500) 16%, var(--white-500)) 50%,
-            var(--gray-200) 100%
+            var(--color-background-surface) 0%,
+            color-mix(
+                in srgb,
+                var(--color-gray-500) 16%,
+                var(--color-background-floating)
+              )
+              50%,
+            var(--color-background-surface) 100%
           );
           background-size: 200% 100%;
           animation: har-kanban-shimmer 1.2s ease-in-out infinite;
@@ -330,15 +339,15 @@
       > .content {
         min-width: 0;
         padding: var(--space-12) var(--space-16);
-        border: var(--stroke-1) solid var(--gray-200);
+        border: var(--stroke-1) solid var(--color-border-subtle);
         border-radius: var(--radius-8);
-        background: var(--white-500);
+        background: var(--color-background-floating);
         box-shadow:
           0 var(--stroke-1) var(--space-2)
             color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
           0 var(--space-10) var(--space-24) calc(var(--space-16) * -1)
             color-mix(in srgb, var(--black-alpha-100) 18%, transparent);
-        color: var(--gray-800);
+        color: var(--color-text-primary);
         font-size: var(--font-size-13);
         font-weight: var(--font-weight-medium);
         letter-spacing: var(--letter-spacing-snug);
@@ -357,7 +366,11 @@
       }
 
       &:hover > .content {
-        border-color: color-mix(in srgb, var(--_accent) 28%, var(--gray-200));
+        border-color: color-mix(
+          in srgb,
+          var(--_accent) 28%,
+          var(--color-border-subtle)
+        );
 
         &:has(.har-card) {
           border-color: transparent;
@@ -366,7 +379,7 @@
             border-color: color-mix(
               in srgb,
               var(--_accent) 28%,
-              var(--gray-200)
+              var(--color-border-subtle)
             );
           }
         }
@@ -430,15 +443,15 @@
     > .item > .content {
       min-width: 0;
       padding: var(--space-12) var(--space-16);
-      border: var(--stroke-1) solid var(--gray-200);
+      border: var(--stroke-1) solid var(--color-border-subtle);
       border-radius: var(--radius-8);
-      background: var(--white-500);
+      background: var(--color-background-floating);
       box-shadow:
         0 var(--space-8) var(--space-16) calc(var(--space-8) * -1)
           color-mix(in srgb, var(--black-alpha-100) 28%, transparent),
         0 var(--space-16) var(--space-40) calc(var(--space-16) * -1)
           color-mix(in srgb, var(--black-alpha-100) 32%, transparent);
-      color: var(--gray-800);
+      color: var(--color-text-primary);
       font-size: var(--font-size-13);
       font-weight: var(--font-weight-medium);
 
@@ -472,9 +485,9 @@
   gap: var(--space-10);
   margin-bottom: var(--space-12);
   padding: var(--space-8);
-  border: var(--stroke-1) solid var(--gray-200);
+  border: var(--stroke-1) solid var(--color-border-subtle);
   border-radius: var(--radius-8);
-  background: var(--gray-50);
+  background: var(--color-background-neutral-weakest);
   z-index: 6;
 
   > .search {
@@ -501,10 +514,10 @@
     gap: var(--space-6);
     height: var(--space-32);
     padding: 0 var(--space-10);
-    border: var(--stroke-1) solid var(--gray-200);
+    border: var(--stroke-1) solid var(--color-border-subtle);
     border-radius: var(--radius-6);
     background: transparent;
-    color: var(--gray-700);
+    color: var(--color-text-secondary);
     font-family: var(--font-family-interface);
     font-size: var(--font-size-13);
     font-weight: var(--font-weight-medium);
@@ -517,19 +530,19 @@
       color var(--motion-duration-quick) ease;
 
     &:hover {
-      background: var(--gray-50);
+      background: var(--color-background-neutral-weakest);
     }
 
     &:focus-visible {
-      outline: var(--stroke-2) solid var(--blue-500);
+      outline: var(--stroke-2) solid var(--color-blue-500);
       outline-offset: var(--stroke-2);
     }
 
     &.is-open,
     &.is-active {
-      border-color: color-mix(in srgb, var(--blue-500) 35%, transparent);
-      background: color-mix(in srgb, var(--blue-500) 8%, transparent);
-      color: var(--gray-800);
+      border-color: color-mix(in srgb, var(--color-blue-500) 35%, transparent);
+      background: color-mix(in srgb, var(--color-blue-500) 8%, transparent);
+      color: var(--color-text-primary);
     }
 
     > .label {
@@ -544,7 +557,7 @@
       height: var(--space-20);
       padding: 0 var(--space-4);
       border-radius: var(--radius-full);
-      background: var(--blue-500);
+      background: var(--color-blue-500);
       color: var(--white-alpha-100);
       font-size: var(--font-size-12);
       font-weight: var(--font-weight-stronger);
@@ -552,7 +565,7 @@
 
     > .chevron {
       display: inline-flex;
-      color: var(--gray-500);
+      color: var(--color-text-tertiary);
       transition: transform var(--motion-duration-quick) ease;
     }
 
@@ -571,9 +584,9 @@
     min-width: var(--size-264);
     max-width: var(--size-320);
     padding: var(--space-8);
-    border: var(--stroke-1) solid var(--gray-200);
+    border: var(--stroke-1) solid var(--color-border-subtle);
     border-radius: var(--radius-8);
-    background: var(--gray-50);
+    background: var(--color-background-neutral-weakest);
     box-shadow:
       0 var(--space-8) var(--space-16) calc(var(--space-12) * -1)
         color-mix(in srgb, var(--black-alpha-100) 18%, transparent),

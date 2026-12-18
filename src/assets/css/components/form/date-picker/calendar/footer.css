@@ -7,6 +7,6 @@
     gap: 0 var(--space-8);
     height: var(--footer-height);
     padding: 0 var(--space-8);
-    border-top: solid var(--stroke-1) var(--gray-200);
+    border-top: solid var(--stroke-1) var(--color-border-subtle);
   }
 }

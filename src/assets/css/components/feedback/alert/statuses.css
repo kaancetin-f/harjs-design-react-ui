@@ -1,29 +1,29 @@
 .har-alert {
   &.information {
-    --_alert-accent: var(--blue-500);
-    --_alert-fg: var(--blue-700);
-    --_alert-soft: var(--blue-100);
-    --_alert-line: var(--blue-200);
+    --_alert-accent: var(--color-blue-500);
+    --_alert-fg: var(--color-blue-700);
+    --_alert-soft: var(--color-blue-100);
+    --_alert-line: var(--color-blue-200);
   }
 
   &.success {
-    --_alert-accent: var(--green-500);
-    --_alert-fg: var(--green-700);
-    --_alert-soft: var(--green-100);
-    --_alert-line: var(--green-200);
+    --_alert-accent: var(--color-green-500);
+    --_alert-fg: var(--color-green-700);
+    --_alert-soft: var(--color-green-100);
+    --_alert-line: var(--color-green-200);
   }
 
   &.warning {
-    --_alert-accent: var(--orange-500);
-    --_alert-fg: var(--orange-700);
-    --_alert-soft: var(--orange-100);
-    --_alert-line: var(--orange-200);
+    --_alert-accent: var(--color-orange-500);
+    --_alert-fg: var(--color-orange-700);
+    --_alert-soft: var(--color-orange-100);
+    --_alert-line: var(--color-orange-200);
   }
 
   &.danger {
-    --_alert-accent: var(--red-500);
-    --_alert-fg: var(--red-700);
-    --_alert-soft: var(--red-100);
-    --_alert-line: var(--red-200);
+    --_alert-accent: var(--color-red-500);
+    --_alert-fg: var(--color-red-700);
+    --_alert-soft: var(--color-red-100);
+    --_alert-line: var(--color-red-200);
   }
 }

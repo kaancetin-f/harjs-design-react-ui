@@ -7,10 +7,10 @@ export const menuPreviewStyle: CSSProperties = {
   width: "16.5rem",
   maxWidth: "100%",
   padding: "var(--space-8)",
-  border: "var(--stroke-1) solid var(--gray-200)",
+  border: "var(--stroke-1) solid var(--color-gray-200)",
   borderRadius: "var(--radius-8)",
   // white-alpha sabit beyaz kalır; dark modda yüzey token kullan.
-  backgroundColor: "var(--white-100)",
+  backgroundColor: "var(--color-background-floating)",
 };
 
 export function MenuPreview({

@@ -78,7 +78,7 @@ export function StepsResponsive() {
       config={{
         locale: "en",
         header: true,
-        theme: { current: "var(--blue-800)", completed: "var(--green-500)" },
+        theme: { current: "var(--color-blue-800)", completed: "var(--color-green-500)" },
       }}
       steps={[
         {
@@ -118,11 +118,11 @@ export function StepsResponsive() {
             >
               <Flex flexDirection="column" gap="var(--space-12)">
                 <Flex alignItems="center" gap="var(--space-8)">
-                  <Icon icon="CreditCard" size={18} fill="var(--blue-800)" />
+                  <Icon icon="CreditCard" size={18} fill="var(--color-blue-800)" />
                   <Paragraph>Card</Paragraph>
                 </Flex>
                 <Flex alignItems="center" gap="var(--space-8)">
-                  <Icon icon="Inbox-Fill" size={18} fill="var(--gray-500)" />
+                  <Icon icon="Inbox-Fill" size={18} fill="var(--color-gray-500)" />
                   <Paragraph color="gray-500">Bank transfer</Paragraph>
                 </Flex>
               </Flex>

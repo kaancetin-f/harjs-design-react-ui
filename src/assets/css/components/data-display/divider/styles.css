@@ -3,7 +3,7 @@
   border: none;
   min-width: 0;
   min-height: 0;
-  color: var(--gray-200);
+  color: var(--color-gray-200);
 
   > .line {
     display: block;
@@ -15,7 +15,7 @@
 
   > .label {
     flex: 0 0 auto;
-    color: var(--gray-500);
+    color: var(--color-text-tertiary);
     font-family: var(--font-family-interface);
     font-size: var(--font-size-12);
     font-weight: var(--font-weight-medium);
@@ -25,90 +25,90 @@
   }
 
   &.blue {
-    color: var(--blue-400);
+    color: var(--color-blue-400);
 
     > .label {
-      color: var(--blue-600);
+      color: var(--color-blue-600);
     }
   }
 
   &.purple {
-    color: var(--purple-400);
+    color: var(--color-purple-400);
 
     > .label {
-      color: var(--purple-600);
+      color: var(--color-purple-600);
     }
   }
 
   &.pink {
-    color: var(--pink-400);
+    color: var(--color-pink-400);
 
     > .label {
-      color: var(--pink-600);
+      color: var(--color-pink-600);
     }
   }
 
   &.red {
-    color: var(--red-400);
+    color: var(--color-red-400);
 
     > .label {
-      color: var(--red-600);
+      color: var(--color-red-600);
     }
   }
 
   &.orange {
-    color: var(--orange-400);
+    color: var(--color-orange-400);
 
     > .label {
-      color: var(--orange-600);
+      color: var(--color-orange-600);
     }
   }
 
   &.yellow {
-    color: var(--yellow-400);
+    color: var(--color-yellow-400);
 
     > .label {
-      color: var(--yellow-600);
+      color: var(--color-yellow-600);
     }
   }
 
   &.green {
-    color: var(--green-400);
+    color: var(--color-green-400);
 
     > .label {
-      color: var(--green-600);
+      color: var(--color-green-600);
     }
   }
 
   &.teal {
-    color: var(--teal-400);
+    color: var(--color-teal-400);
 
     > .label {
-      color: var(--teal-600);
+      color: var(--color-teal-600);
     }
   }
 
   &.cyan {
-    color: var(--cyan-400);
+    color: var(--color-cyan-400);
 
     > .label {
-      color: var(--cyan-600);
+      color: var(--color-cyan-600);
     }
   }
 
   &.gray {
-    color: var(--gray-200);
+    color: var(--color-gray-200);
 
     > .label {
-      color: var(--gray-500);
+      color: var(--color-text-tertiary);
     }
   }
 
   &.white {
-    color: var(--white-600);
+    color: var(--color-text-inverse);
 
     > .label {
-      color: var(--white-700);
+      color: var(--color-text-inverse);
     }
   }
 

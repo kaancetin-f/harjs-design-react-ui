@@ -5,14 +5,14 @@ import "../../../assets/css/components/data-display/badge/styles.css";
 import IProps from "./IProps";
 import BadgeRibbon from "./Ribbon";
 import Utils from "../../../libs/infrastructure/shared/Utils";
-import { DEFAULT_OVERFLOW_COUNT, formatBadgeCount, shouldShowBadgeCount } from "./helpers";
+import { DEFAULT_OVERFLOW_COUNT, badgeColorToken, formatBadgeCount, shouldShowBadgeCount } from "./helpers";
 
 const accentStyle = (color?: IProps["color"]): React.CSSProperties | undefined =>
   color
     ? {
-        ["--_badge-accent" as string]: `var(--${color}-500)`,
-        ["--_badge-accent-hover" as string]: `var(--${color}-400)`,
-        ["--_badge-fg" as string]: `var(--${color}-700)`,
+        ["--_badge-accent" as string]: badgeColorToken(color, 500),
+        ["--_badge-accent-hover" as string]: badgeColorToken(color, 400),
+        ["--_badge-fg" as string]: badgeColorToken(color, 700),
       }
     : undefined;
 

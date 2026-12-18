@@ -336,6 +336,27 @@
   --font-weight-stronger: var(--font-weight-700);
 
   --opacity-disabled: 0.5;
+
+  --white-alpha-10: color-mix(in srgb, var(--primitive-white) 10%, transparent);
+  --white-alpha-20: color-mix(in srgb, var(--primitive-white) 20%, transparent);
+  --white-alpha-30: color-mix(in srgb, var(--primitive-white) 30%, transparent);
+  --white-alpha-40: color-mix(in srgb, var(--primitive-white) 40%, transparent);
+  --white-alpha-50: color-mix(in srgb, var(--primitive-white) 50%, transparent);
+  --white-alpha-60: color-mix(in srgb, var(--primitive-white) 60%, transparent);
+  --white-alpha-70: color-mix(in srgb, var(--primitive-white) 70%, transparent);
+  --white-alpha-80: color-mix(in srgb, var(--primitive-white) 80%, transparent);
+  --white-alpha-90: color-mix(in srgb, var(--primitive-white) 90%, transparent);
+  --white-alpha-100: var(--primitive-white);
+  --black-alpha-10: color-mix(in srgb, var(--primitive-black) 10%, transparent);
+  --black-alpha-20: color-mix(in srgb, var(--primitive-black) 20%, transparent);
+  --black-alpha-30: color-mix(in srgb, var(--primitive-black) 30%, transparent);
+  --black-alpha-40: color-mix(in srgb, var(--primitive-black) 40%, transparent);
+  --black-alpha-50: color-mix(in srgb, var(--primitive-black) 50%, transparent);
+  --black-alpha-60: color-mix(in srgb, var(--primitive-black) 60%, transparent);
+  --black-alpha-70: color-mix(in srgb, var(--primitive-black) 70%, transparent);
+  --black-alpha-80: color-mix(in srgb, var(--primitive-black) 80%, transparent);
+  --black-alpha-90: color-mix(in srgb, var(--primitive-black) 90%, transparent);
+  --black-alpha-100: var(--primitive-black);
 }
 
 /* Marka: trt-brand */

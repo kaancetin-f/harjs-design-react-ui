@@ -3,10 +3,10 @@
 @import url("./dropzone.css");
 
 .har-upload {
-  --upload-accent-300: var(--blue-300);
-  --upload-accent-400: var(--blue-400);
-  --upload-accent-500: var(--blue-500);
-  --upload-accent-600: var(--blue-600);
+  --upload-accent-300: var(--color-blue-300);
+  --upload-accent-400: var(--color-blue-400);
+  --upload-accent-500: var(--color-blue-500);
+  --upload-accent-600: var(--color-blue-600);
 
   position: relative;
 
@@ -49,7 +49,7 @@
       align-items: center;
       gap: var(--space-16);
       height: var(--size-136);
-      border: dashed var(--stroke-1) var(--gray-300);
+      border: dashed var(--stroke-1) var(--color-border-default);
       border-radius: var(--radius-4);
       cursor: pointer;
       user-select: none;
@@ -198,7 +198,7 @@
             }
 
             > .file-type {
-              background-color: var(--orange-500);
+              background-color: var(--color-orange-500);
               padding: var(--space-4);
               border-radius: var(--radius-4);
               color: var(--black);
@@ -239,14 +239,14 @@
             &.success {
               > .file-progress-meta > .label,
               > .file-progress-meta > .percent {
-                color: var(--green-400);
+                color: var(--color-green-400);
               }
             }
 
             &.error {
               > .file-progress-meta > .label,
               > .file-progress-meta > .percent {
-                color: var(--red-400);
+                color: var(--color-red-400);
               }
             }
 
@@ -274,11 +274,11 @@
           font-size: var(--font-size-14);
 
           > .max-size {
-            color: var(--gray-500);
+            color: var(--color-text-tertiary);
           }
 
           > .allow-types {
-            color: var(--gray-500);
+            color: var(--color-text-tertiary);
           }
         }
       }

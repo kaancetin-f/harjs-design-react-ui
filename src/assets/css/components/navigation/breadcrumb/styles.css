@@ -1,7 +1,7 @@
 .har-breadcrumb {
   min-width: 0;
   max-width: 100%;
-  color: var(--gray-600);
+  color: var(--color-text-secondary);
   font-family: var(--font-family-interface);
   font-size: var(--font-size-14);
   line-height: var(--line-height-snug);
@@ -25,7 +25,7 @@
       > .separator {
         flex-shrink: 0;
         margin-inline: var(--space-8);
-        color: var(--gray-400);
+        color: var(--color-text-disabled);
         line-height: var(--line-height-none);
         user-select: none;
 
@@ -61,29 +61,29 @@
         }
 
         > .link {
-          color: var(--gray-600);
+          color: var(--color-text-secondary);
           cursor: pointer;
           transition: color var(--motion-duration-quick) ease;
 
           &:hover {
-            color: var(--gray-800);
+            color: var(--color-text-primary);
           }
 
           &:focus-visible {
             outline: none;
             box-shadow: 0 0 0 var(--stroke-2)
-              color-mix(in srgb, var(--blue-500) 35%, transparent);
+              color-mix(in srgb, var(--color-blue-500) 35%, transparent);
           }
         }
 
         > .current {
-          color: var(--gray-800);
+          color: var(--color-text-primary);
           font-weight: var(--font-weight-medium);
         }
       }
 
       &.is-disabled > .crumb > .label {
-        color: var(--gray-400);
+        color: var(--color-text-disabled);
         cursor: not-allowed;
       }
 
@@ -125,11 +125,11 @@
   max-height: min(var(--size-256), calc(100vh - var(--space-16)));
   overflow: auto;
   padding: var(--space-4);
-  border: solid var(--stroke-1) var(--gray-200);
+  border: solid var(--stroke-1) var(--color-border-subtle);
   border-radius: var(--radius-8);
-  background-color: var(--white-500);
+  background-color: var(--color-background-floating);
   box-shadow: var(--shadow-default);
-  color: var(--gray-800);
+  color: var(--color-text-primary);
 
   > .link,
   > .label,
@@ -146,7 +146,7 @@
     overflow: hidden;
     border-radius: var(--radius-4);
     padding: var(--space-6) var(--space-8);
-    color: var(--gray-700);
+    color: var(--color-text-secondary);
     font-family: var(--font-family-interface);
     font-size: var(--font-size-14);
     line-height: var(--line-height-snug);
@@ -161,19 +161,19 @@
 
     &:hover,
     &:focus-visible {
-      background-color: var(--gray-100);
-      color: var(--gray-800);
+      background-color: var(--color-background-subtle);
+      color: var(--color-text-primary);
     }
 
     &:focus-visible {
       outline: none;
       box-shadow: 0 0 0 var(--stroke-2)
-        color-mix(in srgb, var(--blue-500) 35%, transparent);
+        color-mix(in srgb, var(--color-blue-500) 35%, transparent);
     }
   }
 
   > .label[aria-disabled="true"] {
-    color: var(--gray-400);
+    color: var(--color-text-disabled);
     cursor: not-allowed;
   }
 }

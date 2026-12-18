@@ -10,7 +10,7 @@
   min-height: 0;
   height: var(--size-576);
   font-family: var(--font-family-interface);
-  color: var(--gray-800);
+  color: var(--color-text-primary);
 
   > .header {
     display: flex;
@@ -24,7 +24,7 @@
 
       > .title {
         margin: 0;
-        color: var(--gray-800);
+        color: var(--color-text-primary);
         font-size: var(--font-size-20);
         font-weight: var(--font-weight-strong);
         letter-spacing: var(--letter-spacing-tight);

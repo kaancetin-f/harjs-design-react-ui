@@ -6,7 +6,7 @@
   gap: var(--space-8) var(--space-16);
   width: 100%;
   min-width: 0;
-  color: var(--gray-700);
+  color: var(--color-text-secondary);
   font-family: var(--font-family-interface);
   font-size: var(--font-size-13);
   font-weight: var(--font-weight-default);
@@ -29,7 +29,7 @@
     min-width: 0;
 
     > .page-size-label {
-      color: var(--gray-500);
+      color: var(--color-text-tertiary);
       white-space: nowrap;
     }
 
@@ -42,7 +42,7 @@
   }
 
   > .meta > .total {
-    color: var(--gray-500);
+    color: var(--color-text-tertiary);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -64,7 +64,7 @@
       align-items: center;
       justify-content: center;
       margin: 0;
-      color: var(--gray-700);
+      color: var(--color-text-secondary);
       line-height: var(--line-height-none);
       user-select: none;
     }
@@ -79,7 +79,7 @@
     > li > .har-button:focus-visible {
       outline: none;
       box-shadow: 0 0 0 var(--stroke-2)
-        color-mix(in srgb, var(--blue-500) 35%, transparent);
+        color-mix(in srgb, var(--color-blue-500) 35%, transparent);
     }
 
     > li.page-number > .har-button {
@@ -94,25 +94,25 @@
     }
 
     > li.selection-page > .har-button:hover {
-      background-color: var(--blue-500);
+      background-color: var(--color-blue-500);
       color: var(--white-alpha-100);
     }
 
     > li.passive {
-      color: var(--gray-400);
+      color: var(--color-text-disabled);
     }
 
     > li.start-ellipsis,
     > li.end-ellipsis {
       min-width: var(--space-20);
-      color: var(--gray-400);
+      color: var(--color-text-disabled);
       pointer-events: none;
       cursor: default;
     }
 
     > li.page-status {
       display: none;
-      color: var(--gray-600);
+      color: var(--color-text-secondary);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
@@ -123,7 +123,7 @@
     flex: 0 0 auto;
     align-items: center;
     gap: var(--space-8);
-    color: var(--gray-500);
+    color: var(--color-text-tertiary);
     white-space: nowrap;
 
     > .har-input-wrapper {

@@ -3,7 +3,7 @@
     > .button.dropzone {
       &.has-file {
         padding: 0;
-        border: solid var(--stroke-1) var(--gray-200);
+        border: solid var(--stroke-1) var(--color-border-subtle);
         overflow: hidden;
       }
 
@@ -20,7 +20,7 @@
         align-items: center;
         min-width: 0;
         height: 100%;
-        background-color: var(--gray-900);
+        background-color: var(--color-background-neutral-strong);
 
         > .selected-image {
           width: 100%;
@@ -186,14 +186,14 @@
             &.success {
               > .file-progress-meta > .label,
               > .file-progress-meta > .percent {
-                color: var(--green-400);
+                color: var(--color-green-400);
               }
             }
 
             &.error {
               > .file-progress-meta > .label,
               > .file-progress-meta > .percent {
-                color: var(--red-400);
+                color: var(--color-red-400);
               }
             }
 
@@ -215,16 +215,16 @@
         width: var(--size-200);
         height: 100%;
         padding: var(--space-8);
-        border-left: solid var(--stroke-1) var(--gray-200);
-        background-color: var(--gray-50);
+        border-left: solid var(--stroke-1) var(--color-border-subtle);
+        background-color: var(--color-background-neutral-weakest);
         overflow-x: hidden;
         overflow-y: auto;
         scrollbar-width: thin;
-        scrollbar-color: var(--gray-300) transparent;
+        scrollbar-color: var(--color-gray-300) transparent;
 
         > .items-header {
           padding: 0 var(--space-2) var(--space-2);
-          color: var(--gray-500);
+          color: var(--color-text-tertiary);
           font-family: var(--font-family-interface);
           font-size: var(--font-size-10);
           font-weight: var(--font-weight-stronger);
@@ -250,8 +250,8 @@
             box-shadow var(--motion-duration-quick) ease-in-out;
 
           &:hover {
-            background-color: var(--white-500);
-            border-color: var(--gray-200);
+            background-color: var(--color-background-floating);
+            border-color: var(--color-border-subtle);
           }
 
           &:focus-visible {
@@ -260,11 +260,11 @@
           }
 
           &.is-selected {
-            background-color: var(--white-500);
+            background-color: var(--color-background-floating);
             border-color: color-mix(
               in srgb,
               var(--upload-accent-500) 45%,
-              var(--gray-200)
+              var(--color-border-subtle)
             );
             box-shadow: 0 0 0 var(--stroke-1)
               color-mix(in srgb, var(--upload-accent-500) 18%, transparent);
@@ -277,16 +277,16 @@
           &.is-error {
             border-color: color-mix(
               in srgb,
-              var(--red-400) 55%,
-              var(--gray-200)
+              var(--color-red-400) 55%,
+              var(--color-border-subtle)
             );
           }
 
           &.is-success {
             border-color: color-mix(
               in srgb,
-              var(--green-400) 55%,
-              var(--gray-200)
+              var(--color-green-400) 55%,
+              var(--color-border-subtle)
             );
           }
 
@@ -299,7 +299,7 @@
             width: var(--space-36);
             height: var(--space-36);
             border-radius: var(--radius-4);
-            background-color: var(--gray-200);
+            background-color: var(--color-background-surface);
             overflow: hidden;
 
             > img {
@@ -317,7 +317,7 @@
               align-items: center;
               background-color: color-mix(
                 in srgb,
-                var(--red-500) 82%,
+                var(--color-red-500) 82%,
                 transparent
               );
               pointer-events: none;
@@ -332,7 +332,7 @@
             min-width: 0;
 
             > .item-name {
-              color: var(--gray-800);
+              color: var(--color-text-primary);
               font-family: var(--font-family-interface);
               font-size: var(--font-size-12);
               font-weight: var(--font-weight-strong);
@@ -343,7 +343,7 @@
             }
 
             > .item-meta {
-              color: var(--gray-500);
+              color: var(--color-text-tertiary);
               font-family: var(--font-family-interface);
               font-size: var(--font-size-10);
               font-weight: var(--font-weight-strong);
@@ -363,7 +363,7 @@
             border: 0;
             border-radius: var(--radius-full);
             background: transparent;
-            color: var(--gray-400);
+            color: var(--color-text-disabled);
             cursor: pointer;
             opacity: 0;
             transition:
@@ -372,8 +372,8 @@
               background-color var(--motion-duration-quick) ease-in-out;
 
             &:hover {
-              background-color: var(--red-50);
-              color: var(--red-500);
+              background-color: var(--color-red-50);
+              color: var(--color-red-500);
             }
           }
 

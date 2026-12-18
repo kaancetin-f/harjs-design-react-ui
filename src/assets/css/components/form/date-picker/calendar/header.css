@@ -4,7 +4,7 @@
     align-items: center;
     min-height: var(--space-60);
     padding: 0 var(--space-16);
-    border-bottom: solid var(--stroke-1) var(--gray-200);
+    border-bottom: solid var(--stroke-1) var(--color-border-subtle);
 
     > .select-field {
       position: relative;

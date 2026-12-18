@@ -2,13 +2,13 @@
   position: fixed;
   display: flex;
   flex-direction: column;
-  background-color: var(--gray-50);
-  color: var(--gray-800);
+  background-color: var(--color-background-neutral-weakest);
+  color: var(--color-text-primary);
   width: fit-content;
   min-width: var(--size-264);
   max-width: var(--size-352);
   max-height: var(--size-288);
-  border: var(--stroke-1) solid var(--gray-200);
+  border: var(--stroke-1) solid var(--color-border-subtle);
   border-radius: var(--radius-8);
   box-shadow:
     0 var(--stroke-4) var(--space-8)

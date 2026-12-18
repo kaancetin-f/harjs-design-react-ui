@@ -1,56 +1,56 @@
 &.white {
   &.filled {
-    background-color: var(--white-500);
-    border: solid var(--stroke-1) var(--gray-300);
+    background-color: var(--color-background-floating);
+    border: solid var(--stroke-1) var(--color-border-default);
 
     > .handle {
-      background-color: var(--gray-700);
+      background-color: var(--color-background-neutral-default);
     }
 
     &:hover {
-      background-color: var(--white-400);
+      background-color: var(--color-background-subtle);
     }
 
     &:active {
-      background-color: var(--white-600);
+      background-color: var(--color-background-surface);
     }
   }
 
   &.surface {
-    background-color: var(--white-500);
-    border: solid var(--stroke-1) var(--gray-300);
-    color: var(--gray-700);
+    background-color: var(--color-background-floating);
+    border: solid var(--stroke-1) var(--color-border-default);
+    color: var(--color-text-secondary);
 
     > .handle {
-      background-color: var(--gray-700);
+      background-color: var(--color-background-neutral-default);
     }
 
     &:hover {
-      background-color: var(--white-400);
+      background-color: var(--color-background-subtle);
     }
 
     &:active {
-      background-color: var(--white-600);
-      border: solid var(--stroke-1) var(--gray-400);
+      background-color: var(--color-background-surface);
+      border: solid var(--stroke-1) var(--color-border-strong);
     }
   }
 
   &.surface-borderless {
-    background-color: var(--white-500);
+    background-color: var(--color-background-floating);
     border: solid var(--stroke-1) transparent;
-    color: var(--gray-700);
+    color: var(--color-text-secondary);
 
     > .handle {
-      background-color: var(--gray-700);
+      background-color: var(--color-background-neutral-default);
     }
 
     &:hover {
-      background-color: var(--white-400);
+      background-color: var(--color-background-subtle);
     }
 
     &:active {
-      background-color: var(--white-600);
-      border: solid var(--stroke-1) var(--gray-300);
+      background-color: var(--color-background-surface);
+      border: solid var(--stroke-1) var(--color-border-default);
     }
   }
 }

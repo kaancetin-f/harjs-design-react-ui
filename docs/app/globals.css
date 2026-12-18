@@ -176,7 +176,8 @@ html:has(.docs-root) body {
   height: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
+  padding: 0 max(24px, env(safe-area-inset-right)) 0
+    max(24px, env(safe-area-inset-left));
 }
 
 .docs-logo {
@@ -1165,8 +1166,8 @@ html[data-theme="dark"] .docs-grid-cell {
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
-  background: var(--blue-500);
-  box-shadow: 0 0 0 2px var(--white-500);
+  background: var(--color-blue-500);
+  box-shadow: 0 0 0 2px var(--color-border-focus-contrast);
   pointer-events: none;
 }
 
@@ -1255,8 +1256,16 @@ html[data-theme="dark"] .docs-grid-cell {
   grid-template-rows: auto 1fr auto;
   overflow-x: clip;
   background:
-    radial-gradient(1200px 640px at 88% -10%, color-mix(in srgb, var(--logo-mid) 24%, transparent), transparent 62%),
-    radial-gradient(900px 520px at -8% 18%, color-mix(in srgb, var(--logo-tip) 18%, transparent), transparent 58%),
+    radial-gradient(
+      1200px 640px at 88% -10%,
+      color-mix(in srgb, var(--logo-mid) 24%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      900px 520px at -8% 18%,
+      color-mix(in srgb, var(--logo-tip) 18%, transparent),
+      transparent 58%
+    ),
     var(--bg);
 }
 
@@ -1281,8 +1290,16 @@ html[data-theme="dark"] .docs-grid-cell {
   max-width: 100%;
   z-index: -1;
   background:
-    radial-gradient(ellipse 50% 55% at 72% 32%, color-mix(in srgb, var(--logo-mid) 28%, transparent), transparent 70%),
-    radial-gradient(ellipse 40% 45% at 28% 8%, color-mix(in srgb, var(--logo-tip) 22%, transparent), transparent 68%);
+    radial-gradient(
+      ellipse 50% 55% at 72% 32%,
+      color-mix(in srgb, var(--logo-mid) 28%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 45% at 28% 8%,
+      color-mix(in srgb, var(--logo-tip) 22%, transparent),
+      transparent 68%
+    );
   filter: blur(12px);
   animation: landing-aurora 14s ease-in-out infinite;
   pointer-events: none;
@@ -1431,7 +1448,12 @@ html[data-theme="dark"] .landing-grain {
 .hero h1 em {
   display: block;
   font-style: normal;
-  background: linear-gradient(180deg, var(--logo-tip) 0%, var(--logo-mid) 58%, var(--logo-base));
+  background: linear-gradient(
+    180deg,
+    var(--logo-tip) 0%,
+    var(--logo-mid) 58%,
+    var(--logo-base)
+  );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1515,7 +1537,8 @@ html[data-theme="dark"] .landing-grain {
 }
 
 .hero-stage-card {
-  border: 1px solid color-mix(in srgb, var(--line-strong) 78%, var(--logo-mid) 22%);
+  border: 1px solid
+    color-mix(in srgb, var(--line-strong) 78%, var(--logo-mid) 22%);
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(18px);
   box-shadow:
@@ -1583,9 +1606,14 @@ html[data-theme="dark"] .landing-grain {
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--logo-tip) 35%, var(--logo-mid)), var(--logo-mid));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--logo-tip) 35%, var(--logo-mid)),
+    var(--logo-mid)
+  );
   color: #fff;
-  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--logo-mid) 80%, transparent);
+  box-shadow: 0 10px 24px -12px
+    color-mix(in srgb, var(--logo-mid) 80%, transparent);
 }
 
 .btn-primary:hover {
@@ -1713,7 +1741,11 @@ html[data-theme="dark"] .landing-grain {
   border: 1px solid color-mix(in srgb, var(--logo-mid) 22%, var(--line));
   border-radius: 24px;
   background:
-    radial-gradient(ellipse at 0% 50%, color-mix(in srgb, var(--logo-mid) 16%, transparent), transparent 55%),
+    radial-gradient(
+      ellipse at 0% 50%,
+      color-mix(in srgb, var(--logo-mid) 16%, transparent),
+      transparent 55%
+    ),
     color-mix(in srgb, var(--surface) 82%, transparent);
 }
 
@@ -1882,11 +1914,11 @@ html[data-theme="dark"] .landing-grain {
   white-space: nowrap;
 
   &.verified {
-    color: var(--teal-700);
+    color: var(--color-teal-700);
   }
 
   &.unsupported {
-    color: var(--red-700);
+    color: var(--color-red-700);
   }
 }
 
@@ -2105,7 +2137,8 @@ html[data-theme="dark"] .landing-grain {
 
   .docs-header-inner {
     gap: 10px;
-    padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+    padding: 0 max(16px, env(safe-area-inset-right)) 0
+      max(16px, env(safe-area-inset-left));
   }
 
   .docs-header-actions {
@@ -2164,7 +2197,8 @@ html[data-theme="dark"] .landing-grain {
   }
 
   .main {
-    padding: 24px max(16px, env(safe-area-inset-right)) 72px max(16px, env(safe-area-inset-left));
+    padding: 24px max(16px, env(safe-area-inset-right)) 72px
+      max(16px, env(safe-area-inset-left));
   }
 
   .cards {

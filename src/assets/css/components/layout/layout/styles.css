@@ -45,14 +45,20 @@
     max-height: var(--har-layout-sider-max-height, 100%);
     min-width: var(--har-layout-sider-width, var(--size-280));
     max-width: var(--har-layout-sider-width, var(--size-280));
-    background-color: var(--har-layout-sider-bg, var(--white-500));
+    background-color: var(
+      --har-layout-sider-bg,
+      var(--color-background-floating)
+    );
     color: var(--har-layout-sider-text, inherit);
     box-sizing: border-box;
     user-select: none;
     box-shadow: var(--shadow-subtle);
     border: 0;
     border-inline-end: var(--stroke-1) solid
-      var(--har-layout-sider-border, var(--har-layout-border, var(--gray-200)));
+      var(
+        --har-layout-sider-border,
+        var(--har-layout-border, var(--color-border-subtle))
+      );
     transition:
       min-width var(--motion-duration-base) ease-in-out,
       max-width var(--motion-duration-base) ease-in-out,
@@ -83,8 +89,11 @@
       height: var(--space-28);
       padding: 0;
       border: 0;
-      background-color: var(--har-layout-sider-lock-bg, var(--white-500));
-      color: var(--har-layout-sider-lock-color, var(--gray-400));
+      background-color: var(
+        --har-layout-sider-lock-bg,
+        var(--color-background-floating)
+      );
+      color: var(--har-layout-sider-lock-color, var(--color-text-disabled));
       border-radius: var(--radius-4);
       box-shadow: var(
         --har-layout-sider-lock-shadow,
@@ -108,7 +117,7 @@
 
     > .har-sider-toggle:focus-visible,
     > .har-sider-close:focus-visible {
-      outline: var(--stroke-2) solid var(--blue-500);
+      outline: var(--stroke-2) solid var(--color-blue-500);
       outline-offset: var(--stroke-2);
     }
 
@@ -133,7 +142,7 @@
       border-bottom: var(--stroke-1) solid
         var(
           --har-layout-sider-logo-divider,
-          var(--har-layout-border, var(--gray-200))
+          var(--har-layout-border, var(--color-border-subtle))
         );
       background: transparent;
       color: inherit;
@@ -200,10 +209,13 @@
     box-sizing: border-box;
     height: var(--har-layout-header-height, var(--space-72));
     padding-inline: var(--har-layout-header-padding-inline, var(--space-40));
-    background-color: var(--har-layout-header-bg, var(--white-500));
+    background-color: var(
+      --har-layout-header-bg,
+      var(--color-background-floating)
+    );
     color: var(--har-layout-header-text, inherit);
     border-bottom: var(--stroke-1) solid
-      var(--har-layout-border, var(--gray-200));
+      var(--har-layout-border, var(--color-border-subtle));
     box-shadow: var(--shadow-subtle);
     z-index: 10;
 
@@ -223,7 +235,7 @@
     }
 
     > .har-header-menu-toggle:focus-visible {
-      outline: var(--stroke-2) solid var(--blue-500);
+      outline: var(--stroke-2) solid var(--color-blue-500);
       outline-offset: var(--stroke-2);
     }
 
@@ -244,7 +256,10 @@
     min-width: 0;
     min-height: 0;
     overflow: auto;
-    background-color: var(--har-layout-content-bg, var(--gray-50, #f8fafc));
+    background-color: var(
+      --har-layout-content-bg,
+      var(--color-background-canvas)
+    );
   }
 
   > .har-section,
@@ -268,7 +283,8 @@
     background-color: var(--har-layout-footer-bg, transparent);
     color: var(--har-layout-footer-text, inherit);
     padding: var(--har-layout-footer-padding, var(--space-12) var(--space-32));
-    border-top: var(--stroke-1) solid var(--har-layout-border, var(--gray-200));
+    border-top: var(--stroke-1) solid
+      var(--har-layout-border, var(--color-border-subtle));
   }
 
   @media (min-width: 768px) {
@@ -358,7 +374,7 @@
   &.is-wireframe {
     gap: var(--space-8);
     padding: var(--space-8);
-    background-color: var(--gray-100);
+    background-color: var(--color-background-subtle);
     min-height: 0;
 
     &.has-sider {
@@ -382,8 +398,8 @@
       justify-content: center;
       border: 0;
       box-shadow: none;
-      background-color: var(--gray-200);
-      color: var(--gray-600);
+      background-color: var(--color-background-surface);
+      color: var(--color-text-secondary);
       font-size: var(--font-size-12);
       font-weight: var(--font-weight-strong);
       letter-spacing: var(--letter-spacing-wide);

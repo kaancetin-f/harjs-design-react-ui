@@ -4,8 +4,8 @@
   position: relative;
   display: flex;
   align-items: center;
-  background: var(--white-500);
-  border: solid var(--stroke-1) var(--gray-200);
+  background: var(--color-background-floating);
+  border: solid var(--stroke-1) var(--color-border-subtle);
   border-radius: var(--radius-8);
   box-shadow: var(--shadow-default);
   overflow: hidden;
@@ -31,7 +31,7 @@
     > .content {
       flex: 1 1 auto;
       min-width: 0;
-      color: var(--gray-800);
+      color: var(--color-text-primary);
     }
   }
 }
@@ -47,7 +47,7 @@
   }
 
   > span {
-    color: var(--gray-700);
+    color: var(--color-text-secondary);
     font-family: var(--font-family-interface);
     font-size: var(--font-size-13);
     font-weight: var(--font-weight-strong);

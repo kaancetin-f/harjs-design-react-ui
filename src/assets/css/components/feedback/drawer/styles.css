@@ -26,7 +26,7 @@
     flex-direction: column;
     height: 100%;
     max-width: 100%;
-    background-color: var(--white-500);
+    background-color: var(--color-background-floating);
     transform: translate3d(var(--har-drawer-off), 0, 0);
     backface-visibility: hidden;
 

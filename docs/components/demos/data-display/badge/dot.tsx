@@ -14,8 +14,8 @@ function Host() {
         width: 40,
         height: 40,
         borderRadius: 'var(--radius-8)',
-        background: 'var(--gray-200)',
-        color: 'var(--gray-700)',
+        background: 'var(--color-gray-200)',
+        color: 'var(--color-gray-700)',
       }}
     >
       <Icon icon="Inbox-Fill" size={18} />
@@ -30,7 +30,7 @@ export function BadgeDot() {
         <Host />
       </Badge>
       <Badge dot>
-        <a href="#badge-dot" style={{ color: 'var(--blue-600)' }}>
+        <a href="#badge-dot" style={{ color: 'var(--color-blue-600)' }}>
           Link
         </a>
       </Badge>

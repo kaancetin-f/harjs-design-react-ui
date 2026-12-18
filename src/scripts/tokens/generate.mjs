@@ -97,6 +97,14 @@ primitives += block(":root", [
   ...weightRoles,
   "",
   ...Object.entries(tokens.opacity).map(([k, v]) => `--opacity-${k}: ${v};`),
+  "",
+  ...Object.entries(tokens.alpha).flatMap(([base, steps]) =>
+    steps.map((s) =>
+      s === 100
+        ? `--${base}-alpha-${s}: var(--primitive-${base});`
+        : `--${base}-alpha-${s}: color-mix(in srgb, var(--primitive-${base}) ${s}%, transparent);`,
+    ),
+  ),
 ]);
 
 for (const [brand, overrides] of Object.entries(tokens.brands)) {
@@ -132,7 +140,15 @@ function semanticValue(ref) {
     : `color-mix(in srgb, ${value} ${alpha}%, transparent)`;
 }
 
-const semanticEntries = Object.entries(tokens.semantic);
+// Uyarlanır palet rampaları: --color-<renk>-<ton> light'ta aynı tonu, dark'ta aynalanmış tonu kullanır.
+const { hues, darkMirror, darkMirrorExtra } = tokens.adaptive;
+const adaptiveEntries = hues.flatMap((hue) =>
+  Object.keys(color[hue]).map((step) => {
+    const mirrored = darkMirrorExtra[hue]?.[step] ?? darkMirror[step] ?? step;
+    return [`color-${hue}-${step}`, [`${hue}-${step}`, `${hue}-${mirrored}`]];
+  }),
+);
+const semanticEntries = [...Object.entries(tokens.semantic), ...adaptiveEntries];
 const light = semanticEntries.map(([n, [l]]) => `--${n}: ${semanticValue(l)};`);
 const dark = semanticEntries
   .filter(([, [l, d]]) => l !== d)
@@ -141,7 +157,7 @@ const dark = semanticEntries
 let semantic = HEADER;
 semantic +=
   "\n/* Light (varsayılan). [data-brand] alt ağaçlarında alias'lar yeni marka primitive'leriyle yeniden çözülür. */\n";
-semantic += block(':root,\n[data-theme="light"],\n[data-brand]', light);
+semantic += block(':root,\n[data-theme="light"],\n[data-brand]', ["color-scheme: light;", ...light]);
 semantic += "\n/* Dark */\n";
 semantic += block('[data-theme="dark"],\n[data-theme="dark"] [data-brand]', [
   "color-scheme: dark;",
@@ -149,7 +165,7 @@ semantic += block('[data-theme="dark"],\n[data-theme="dark"] [data-brand]', [
 ]);
 semantic += "\n@media (prefers-color-scheme: dark) {\n";
 semantic += block(
-  ':root:not([data-theme="light"])',
+  ':root:not([data-theme="light"]),\n  :root:not([data-theme="light"]) [data-brand]:not([data-theme="light"])',
   ["color-scheme: dark;", ...dark],
   "  ",
 );
@@ -220,5 +236,5 @@ writeFileSync(resolve(outDir, "effects.css"), effects);
 execSync(`npx prettier --write "${outDir}"`, { stdio: "ignore" });
 
 console.log(
-  `${semanticEntries.length} semantic token, ${styles.length} text style, ${Object.keys(tokens.effects).length} efekt üretildi.`,
+  `${semanticEntries.length} semantic/rampa token, ${styles.length} text style, ${Object.keys(tokens.effects).length} efekt üretildi.`,
 );

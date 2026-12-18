@@ -9,7 +9,7 @@
       flex-shrink: 0;
       height: var(--space-56);
       padding: 0 var(--space-20);
-      border-bottom: solid var(--stroke-1) var(--gray-200);
+      border-bottom: solid var(--stroke-1) var(--color-border-subtle);
 
       > .har-typography-title {
         min-width: 0;

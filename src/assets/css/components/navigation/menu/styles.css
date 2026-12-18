@@ -2,14 +2,14 @@
   width: 100%;
   min-width: 0;
   padding: 0;
-  color: var(--menu-color, var(--gray-700));
+  color: var(--menu-color, var(--color-text-secondary));
   font-family: var(--font-family-interface);
   font-size: var(--font-size-14);
   font-weight: var(--font-weight-default);
   line-height: var(--line-height-tight);
-  --menu-hover-bg: color-mix(in srgb, var(--gray-500) 8%, transparent);
+  --menu-hover-bg: color-mix(in srgb, var(--color-gray-500) 8%, transparent);
   --menu-submenu-surface: transparent;
-  --menu-submenu-line: var(--gray-200);
+  --menu-submenu-line: var(--color-gray-200);
 
   > ul {
     display: flex;
@@ -95,7 +95,7 @@
       }
 
       li:not(.selected) > .item-render {
-        color: var(--menu-color, var(--gray-600));
+        color: var(--menu-color, var(--color-text-secondary));
       }
     }
 
@@ -124,14 +124,17 @@
 
       &:hover {
         background-color: var(--menu-hover-bg);
-        color: var(--menu-hover-color, var(--menu-color, var(--gray-800)));
+        color: var(
+          --menu-hover-color,
+          var(--menu-color, var(--color-text-primary))
+        );
       }
 
       &:hover > .icon,
       &:hover > .submenu-arrow {
         color: var(
           --menu-hover-color,
-          var(--menu-icon-color, var(--menu-color, var(--gray-800)))
+          var(--menu-icon-color, var(--menu-color, var(--color-text-primary)))
         );
         border-color: currentColor;
       }
@@ -139,7 +142,7 @@
       &:focus-visible {
         outline: none;
         box-shadow: 0 0 0 var(--stroke-2)
-          color-mix(in srgb, var(--blue-500) 35%, transparent);
+          color-mix(in srgb, var(--color-blue-500) 35%, transparent);
       }
 
       &.align-center {
@@ -158,7 +161,10 @@
         margin: var(--space-4) 0;
         border: none;
         border-bottom: var(--stroke-1) solid
-          var(--menu-icon-color, var(--menu-submenu-line, var(--gray-200)));
+          var(
+            --menu-icon-color,
+            var(--menu-submenu-line, var(--color-border-subtle))
+          );
       }
 
       > .icon {
@@ -171,7 +177,10 @@
         height: var(--space-20);
         min-height: var(--space-20);
         border-radius: var(--radius-4);
-        color: var(--menu-icon-color, var(--menu-color, var(--gray-500)));
+        color: var(
+          --menu-icon-color,
+          var(--menu-color, var(--color-text-tertiary))
+        );
         transition: color var(--motion-duration-quick) ease;
 
         svg {
@@ -189,7 +198,7 @@
           border-radius: var(--radius-full);
           background-color: var(
             --menu-icon-color,
-            var(--menu-color, var(--gray-300))
+            var(--menu-color, var(--color-background-elevated))
           );
         }
 
@@ -222,9 +231,9 @@
         height: var(--space-6);
         margin-left: auto;
         border-right: var(--stroke-1-5) solid
-          var(--menu-icon-color, var(--menu-color, var(--gray-400)));
+          var(--menu-icon-color, var(--menu-color, var(--color-border-strong)));
         border-bottom: var(--stroke-1-5) solid
-          var(--menu-icon-color, var(--menu-color, var(--gray-400)));
+          var(--menu-icon-color, var(--menu-color, var(--color-border-strong)));
         transform: rotate(-45deg);
         transition:
           transform var(--motion-duration-quick) ease,
@@ -245,17 +254,23 @@
 
     &.has-submenu > .item-render.with-submenu.opened {
       background-color: transparent;
-      color: var(--menu-color, var(--gray-800));
+      color: var(--menu-color, var(--color-text-primary));
     }
 
     &.has-submenu > .item-render.with-submenu.opened:hover {
       background-color: var(--menu-hover-bg);
-      color: var(--menu-hover-color, var(--menu-color, var(--gray-800)));
+      color: var(
+        --menu-hover-color,
+        var(--menu-color, var(--color-text-primary))
+      );
     }
 
     &.has-submenu > .item-render.with-submenu.opened > .icon,
     &.has-submenu > .item-render.with-submenu.opened > .submenu-arrow {
-      color: var(--menu-icon-color, var(--menu-color, var(--gray-800)));
+      color: var(
+        --menu-icon-color,
+        var(--menu-color, var(--color-text-primary))
+      );
       border-color: currentColor;
     }
 
@@ -263,27 +278,30 @@
     &.has-submenu > .item-render.with-submenu.opened:hover > .submenu-arrow {
       color: var(
         --menu-hover-color,
-        var(--menu-icon-color, var(--menu-color, var(--gray-800)))
+        var(--menu-icon-color, var(--menu-color, var(--color-text-primary)))
       );
       border-color: currentColor;
     }
 
     &.divider {
-      color: var(--menu-icon-color, var(--menu-color, var(--gray-300)));
+      color: var(
+        --menu-icon-color,
+        var(--menu-color, var(--color-text-disabled))
+      );
       pointer-events: none;
     }
 
     &.selected {
-      color: var(--selected-icon-color, var(--blue-700));
+      color: var(--selected-icon-color, var(--color-blue-700));
 
       > .item-render {
         background-color: var(
           --selected-icon-bg-color,
-          color-mix(in srgb, var(--blue-500) 12%, transparent)
+          color-mix(in srgb, var(--color-blue-500) 12%, transparent)
         );
         box-shadow: inset 0 0 0 var(--stroke-1)
           var(--selected-icon-ring-color, transparent);
-        color: var(--selected-icon-color, var(--blue-700));
+        color: var(--selected-icon-color, var(--color-blue-700));
         font-weight: var(--font-weight-medium);
       }
 
@@ -301,14 +319,14 @@
       > .item-render:hover {
         background-color: var(
           --selected-icon-bg-color,
-          color-mix(in srgb, var(--blue-500) 16%, transparent)
+          color-mix(in srgb, var(--color-blue-500) 16%, transparent)
         );
-        color: var(--selected-icon-color, var(--blue-700));
+        color: var(--selected-icon-color, var(--color-blue-700));
       }
 
       > .item-render:hover > .icon,
       > .item-render:hover > .submenu-arrow {
-        color: var(--selected-icon-color, var(--blue-700));
+        color: var(--selected-icon-color, var(--color-blue-700));
         border-color: currentColor;
       }
 
@@ -317,7 +335,7 @@
           inset 0 0 0 var(--stroke-1)
             var(--selected-icon-ring-color, transparent),
           0 0 0 var(--stroke-2)
-            color-mix(in srgb, var(--blue-500) 35%, transparent);
+            color-mix(in srgb, var(--color-blue-500) 35%, transparent);
       }
 
       .icon,

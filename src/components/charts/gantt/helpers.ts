@@ -61,16 +61,16 @@ export const DENSITY_ROW_HEIGHT: Record<GanttDensity, number> = {
 };
 
 export const DEFAULT_STATUS_COLORS: Record<GanttTaskStatus | "default" | "critical" | "milestone", string> = {
-  default: "var(--blue-500)",
-  planned: "var(--gray-500)",
-  released: "var(--cyan-500)",
-  "in-progress": "var(--blue-500)",
-  completed: "var(--green-500)",
-  paused: "var(--orange-500)",
-  cancelled: "var(--gray-400)",
-  delayed: "var(--red-500)",
-  critical: "var(--red-600)",
-  milestone: "var(--purple-500)",
+  default: "var(--color-blue-500)",
+  planned: "var(--color-gray-500)",
+  released: "var(--color-cyan-500)",
+  "in-progress": "var(--color-blue-500)",
+  completed: "var(--color-green-500)",
+  paused: "var(--color-orange-500)",
+  cancelled: "var(--color-gray-400)",
+  delayed: "var(--color-red-500)",
+  critical: "var(--color-red-600)",
+  milestone: "var(--color-purple-500)",
 };
 
 export const DEFAULT_WORKING_DAYS = [1, 2, 3, 4, 5];
@@ -78,12 +78,12 @@ export const DEFAULT_WORKING_DAYS = [1, 2, 3, 4, 5];
 export const DEFAULT_SHIFTS = [{ start: "08:00", end: "17:00" }];
 
 const FALLBACK_COLORS = [
-  "var(--blue-500)",
-  "var(--green-500)",
-  "var(--orange-500)",
-  "var(--purple-500)",
-  "var(--cyan-500)",
-  "var(--teal-500)",
+  "var(--color-blue-500)",
+  "var(--color-green-500)",
+  "var(--color-orange-500)",
+  "var(--color-purple-500)",
+  "var(--color-cyan-500)",
+  "var(--color-teal-500)",
 ];
 
 

@@ -76,7 +76,7 @@
     transform: translateY(-50%);
     left: var(--space-8);
     padding: 0 var(--space-8);
-    color: var(--gray-600);
+    color: var(--color-text-secondary);
     font-size: var(--font-size-12);
     line-height: var(--line-height-none);
     letter-spacing: var(--letter-spacing-widest);
@@ -88,7 +88,7 @@
   }
 
   &.invalid > label {
-    color: var(--red-500);
+    color: var(--color-red-500);
   }
 
   /* Native picker: restore the OS calendar control that Input hides on desktop. */
@@ -117,7 +117,7 @@
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      color: var(--gray-800);
+      color: var(--color-text-primary);
       font-variant-numeric: tabular-nums;
       font-size: var(--font-size-12);
       line-height: var(--line-height-none);
@@ -128,7 +128,7 @@
       padding: 0 var(--space-2);
 
       &.placeholder {
-        color: var(--gray-400);
+        color: var(--color-text-disabled);
         font-weight: var(--font-weight-subtle);
       }
     }

@@ -21,12 +21,20 @@
 
       &::before {
         top: 0;
-        background: linear-gradient(to bottom, var(--white-500), transparent);
+        background: linear-gradient(
+          to bottom,
+          var(--color-background-floating),
+          transparent
+        );
       }
 
       &::after {
         bottom: 0;
-        background: linear-gradient(to top, var(--white-500), transparent);
+        background: linear-gradient(
+          to top,
+          var(--color-background-floating),
+          transparent
+        );
       }
 
       > ul {
@@ -41,7 +49,7 @@
         }
 
         &:nth-child(2) {
-          border-left: solid var(--stroke-1) var(--gray-200);
+          border-left: solid var(--stroke-1) var(--color-border-subtle);
         }
 
         > li {
@@ -54,12 +62,12 @@
 
           &:not(.selection-time):not(.disabled-time) {
             &:hover {
-              background-color: var(--gray-50);
+              background-color: var(--color-background-neutral-weakest);
 
               > span {
                 > span {
-                  background-color: var(--gray-200);
-                  color: var(--gray-800);
+                  background-color: var(--color-background-surface);
+                  color: var(--color-text-primary);
                   transform: scale(1.06);
                 }
               }
@@ -69,14 +77,14 @@
               > span {
                 > span {
                   transform: scale(0.92);
-                  background-color: var(--gray-300);
+                  background-color: var(--color-background-elevated);
                 }
               }
             }
 
             > span {
               > span {
-                color: var(--gray-600);
+                color: var(--color-text-secondary);
                 font-size: var(--font-size-14);
                 font-weight: var(--font-weight-stronger);
                 letter-spacing: var(--letter-spacing-wider);
@@ -92,7 +100,7 @@
 
             > span {
               > span {
-                color: var(--gray-400);
+                color: var(--color-text-disabled);
               }
             }
           }
@@ -100,15 +108,15 @@
           &.selection-time {
             > span {
               > span {
-                background-color: var(--green-500);
+                background-color: var(--color-green-500);
                 color: var(--white-alpha-100);
                 font-weight: var(--font-weight-stronger);
                 letter-spacing: var(--letter-spacing-wider);
                 font-variant-numeric: tabular-nums;
                 transform: scale(1.08);
                 box-shadow:
-                  0 0 0 var(--space-2) var(--white-500),
-                  0 0 0 var(--stroke-4) var(--green-500);
+                  0 0 0 var(--space-2) var(--color-background-floating),
+                  0 0 0 var(--stroke-4) var(--color-green-500);
                 animation: har-clock-select var(--motion-duration-base) ease-out;
               }
             }

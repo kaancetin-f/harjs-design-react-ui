@@ -17,7 +17,7 @@ export function LayoutFixedSider() {
               Sticky sider keeps navigation in view while content scrolls.
             </p>
             {paragraphs.map((item) => (
-              <p key={item} style={{ margin: "0 0 12px", fontSize: 14, lineHeight: 1.6, color: "var(--gray-600)" }}>
+              <p key={item} style={{ margin: "0 0 12px", fontSize: 14, lineHeight: 1.6, color: "var(--color-gray-600)" }}>
                 Block {item}. Long content to demonstrate a fixed sider beside a scrolling workspace.
               </p>
             ))}

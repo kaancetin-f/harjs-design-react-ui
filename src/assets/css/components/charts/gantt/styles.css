@@ -15,7 +15,7 @@
   );
   --gantt-row-hover: rgba(37, 99, 235, 0.06);
   --gantt-row-selected: rgba(37, 99, 235, 0.1);
-  --gantt-weekend: var(--red-500);
+  --gantt-weekend: var(--color-red-500);
   --gantt-non-working: color-mix(
     in srgb,
     var(--color-text-primary) 4%,
@@ -37,7 +37,7 @@
   background: var(--white-alpha-100);
   overflow: hidden;
   font-family: var(--font-family-interface);
-  color: var(--gray-800);
+  color: var(--color-text-primary);
 
   &.is-loading {
     opacity: 0.72;
@@ -80,7 +80,7 @@
   }
 
   .ar-gantt-title {
-    color: var(--gray-900);
+    color: var(--color-text-primary);
     font-size: var(--font-size-14);
     font-weight: var(--font-weight-strong);
     letter-spacing: var(--letter-spacing-snug);
@@ -88,7 +88,7 @@
   }
 
   .ar-gantt-description {
-    color: var(--gray-500);
+    color: var(--color-text-tertiary);
     font-size: var(--font-size-12);
     line-height: var(--line-height-snug);
   }
@@ -158,7 +158,7 @@
   .ar-gantt-panel-header-cell {
     font-size: var(--font-size-12);
     font-weight: var(--font-weight-strong);
-    color: var(--gray-500);
+    color: var(--color-text-tertiary);
     text-transform: uppercase;
     letter-spacing: var(--letter-spacing-wider);
   }
@@ -237,7 +237,7 @@
 
       .ar-gantt-panel-text {
         font-weight: var(--font-weight-strong);
-        color: var(--gray-900);
+        color: var(--color-text-primary);
       }
     }
 
@@ -291,12 +291,12 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     font-size: var(--font-size-13);
-    color: var(--gray-800);
+    color: var(--color-text-primary);
     line-height: var(--line-height-tight);
   }
 
   .ar-gantt-muted {
-    color: var(--gray-400);
+    color: var(--color-text-disabled);
     font-size: var(--font-size-12);
   }
 
@@ -306,7 +306,7 @@
     border: 0;
     border-radius: var(--radius-4);
     background: transparent;
-    color: var(--gray-500);
+    color: var(--color-text-tertiary);
     cursor: pointer;
     flex: 0 0 auto;
     padding: 0;
@@ -316,7 +316,7 @@
 
     &:hover {
       background: color-mix(in srgb, var(--color-text-primary) 6%, transparent);
-      color: var(--gray-800);
+      color: var(--color-text-primary);
     }
   }
 
@@ -357,8 +357,8 @@
     background: var(--color-background-surface);
   }
   .ar-gantt-status--released {
-    color: var(--cyan-700);
-    background: var(--cyan-100);
+    color: var(--color-cyan-700);
+    background: var(--color-cyan-100);
   }
   .ar-gantt-status--in-progress {
     color: var(--color-text-info);
@@ -425,7 +425,7 @@
     justify-content: center;
     height: 100%;
     min-height: var(--size-120);
-    color: var(--gray-500);
+    color: var(--color-text-tertiary);
     font-size: var(--font-size-13);
   }
 
@@ -440,11 +440,11 @@
     box-shadow: var(--shadow-default);
     pointer-events: none;
     font-size: var(--font-size-12);
-    color: var(--gray-700);
+    color: var(--color-text-secondary);
   }
 
   .ar-gantt-tooltip-type {
-    color: var(--gray-500);
+    color: var(--color-text-tertiary);
     font-size: var(--font-size-10);
     text-transform: uppercase;
     letter-spacing: var(--letter-spacing-wider);
@@ -453,7 +453,7 @@
 
   .ar-gantt-tooltip-title {
     font-weight: var(--font-weight-strong);
-    color: var(--gray-900);
+    color: var(--color-text-primary);
     margin-bottom: var(--space-6);
   }
 
@@ -472,7 +472,7 @@
     border-top: var(--stroke-1) solid var(--black-alpha-10);
     padding: var(--space-12) var(--space-16);
     font-size: var(--font-size-12);
-    color: var(--gray-600);
+    color: var(--color-text-secondary);
 
     > .ar-pagination {
       flex: 1 1 auto;

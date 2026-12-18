@@ -8,8 +8,8 @@
     min-height: 0;
     flex: 1 1 auto;
     overflow: hidden;
-    background-color: var(--white-500);
-    border: var(--stroke-1) solid var(--gray-200);
+    background-color: var(--color-background-floating);
+    border: var(--stroke-1) solid var(--color-border-subtle);
     border-radius: var(--radius-8);
 
     > .head,
@@ -22,8 +22,8 @@
     > .head {
       flex-shrink: 0;
       z-index: 2;
-      background-color: var(--white-500);
-      border-bottom: var(--stroke-1) solid var(--gray-200);
+      background-color: var(--color-background-floating);
+      border-bottom: var(--stroke-1) solid var(--color-border-subtle);
 
       > .gutter {
         min-width: 0;
@@ -33,7 +33,7 @@
         display: grid;
         grid-template-columns: repeat(var(--calendar-columns), minmax(0, 1fr));
         min-width: 0;
-        border-left: var(--stroke-1) solid var(--gray-200);
+        border-left: var(--stroke-1) solid var(--color-border-subtle);
 
         > .item {
           display: flex;
@@ -43,14 +43,14 @@
           gap: var(--space-4);
           min-width: 0;
           padding: var(--space-10) 0;
-          border-left: var(--stroke-1) solid var(--gray-100);
+          border-left: var(--stroke-1) solid var(--color-border-subtle);
 
           &:first-child {
             border-left: 0;
           }
 
           > .day-name {
-            color: var(--gray-400);
+            color: var(--color-text-disabled);
             font-size: var(--font-size-12);
             font-weight: var(--font-weight-strong);
             letter-spacing: var(--letter-spacing-wider);
@@ -64,7 +64,7 @@
             justify-content: center;
             width: var(--space-28);
             height: var(--space-28);
-            color: var(--gray-800);
+            color: var(--color-text-primary);
             font-size: var(--font-size-16);
             font-weight: var(--font-weight-strong);
             font-variant-numeric: tabular-nums;
@@ -74,11 +74,11 @@
 
           &.is-today {
             > .day-name {
-              color: var(--blue-600);
+              color: var(--color-blue-600);
             }
 
             > .date {
-              background-color: var(--blue-500);
+              background-color: var(--color-blue-500);
               color: var(--white-alpha-100);
             }
           }
@@ -106,8 +106,8 @@
             top: 0;
             right: var(--space-8);
             padding: 0 var(--space-2);
-            background-color: var(--white-500);
-            color: var(--gray-400);
+            background-color: var(--color-background-floating);
+            color: var(--color-text-disabled);
             font-size: var(--font-size-12);
             font-variant-numeric: tabular-nums;
             line-height: var(--line-height-none);
@@ -125,7 +125,7 @@
         position: relative;
         min-width: 0;
         height: calc(24 * var(--space-60));
-        border-left: var(--stroke-1) solid var(--gray-200);
+        border-left: var(--stroke-1) solid var(--color-border-subtle);
 
         > .lines {
           display: flex;
@@ -143,8 +143,8 @@
 
             > .cell {
               min-width: 0;
-              border-top: var(--stroke-1) solid var(--gray-100);
-              border-left: var(--stroke-1) solid var(--gray-100);
+              border-top: var(--stroke-1) solid var(--color-border-subtle);
+              border-left: var(--stroke-1) solid var(--color-border-subtle);
 
               &:first-child {
                 border-left: 0;
@@ -166,7 +166,7 @@
           > .now-line {
             position: absolute;
             height: var(--space-2);
-            background-color: var(--red-500);
+            background-color: var(--color-red-500);
             pointer-events: none;
             z-index: 12;
 
@@ -178,7 +178,7 @@
               width: var(--space-8);
               height: var(--space-8);
               border-radius: var(--radius-full);
-              background-color: var(--red-500);
+              background-color: var(--color-red-500);
               transform: translate(-50%, -50%);
             }
           }

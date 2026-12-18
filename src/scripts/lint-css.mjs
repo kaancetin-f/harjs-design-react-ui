@@ -18,7 +18,6 @@ const cssRoot = join(root, "src/assets/css");
 const IGNORED = [
   /^core\/tokens\//,
   /^core\/scale\.css$/,
-  /^core\/color-palette\.css$/,
   /\/templates\//,
 ];
 
@@ -96,6 +95,12 @@ for (const file of files) {
 
     const { prop, value, line: lineNo } = declaration;
     declaration = null;
+
+    // Bileşenler palete doğrudan bağlanmaz: semantic ya da --color-<renk>-<ton> rampası kullanılır.
+    if (/var\(--(gray|white|red|orange|yellow|green|teal|cyan|blue|purple|pink|light|dark)-\d+\b/.test(value))
+      problems.push(
+        `${rel}:${lineNo}  ${prop}: ${value.trim()}  (ham palet token'ı)`,
+      );
 
     if (prop.startsWith("--")) return;
     const clean = value
