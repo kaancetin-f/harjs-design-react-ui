@@ -1,9 +1,8 @@
 /* src/scripts/tokens/tokens.json kaynağından üretildi (npm run tokens). Elle düzenlemeyin. */
 
-/* Light (varsayılan). [data-brand] alt ağaçlarında alias'lar yeni marka primitive'leriyle yeniden çözülür. */
+/* Light (varsayılan) */
 :root,
-[data-theme="light"],
-[data-brand] {
+[data-theme="light"] {
   color-scheme: light;
   --color-text-primary: var(--primitive-gray-950);
   --color-text-secondary: var(--primitive-gray-600);
@@ -242,8 +241,7 @@
 }
 
 /* Dark */
-[data-theme="dark"],
-[data-theme="dark"] [data-brand] {
+[data-theme="dark"] {
   color-scheme: dark;
   --color-text-primary: var(--primitive-gray-50);
   --color-text-secondary: var(--primitive-gray-400);
@@ -392,8 +390,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]),
-  :root:not([data-theme="light"]) [data-brand]:not([data-theme="light"]) {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
     --color-text-primary: var(--primitive-gray-50);
     --color-text-secondary: var(--primitive-gray-400);

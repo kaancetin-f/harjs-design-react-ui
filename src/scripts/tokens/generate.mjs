@@ -1,7 +1,7 @@
 // Tasarım token kaynağından (tokens.json) core token CSS dosyalarını üretir.
 // Çalıştırma: npm run tokens  (ya da node src/scripts/tokens/generate.mjs)
 //
-// tokens.json, Figma'daki "HarJS Design System" dosyasının Primitive (Default / TRT Brand / Kaşif)
+// tokens.json, Figma'daki "HarJS Design System" dosyasının Primitive (Default)
 // ve Semantic (Light / Dark) koleksiyonlarının birebir karşılığıdır. CSS adları Figma'daki
 // WEB code syntax değerleriyle aynıdır (ör. Text/primary -> --color-text-primary).
 // Çıktılar src/assets/css/core/tokens/ altına yazılır ve elle düzenlenmez.
@@ -107,28 +107,6 @@ primitives += block(":root", [
   ),
 ]);
 
-for (const [brand, overrides] of Object.entries(tokens.brands)) {
-  const lines = [...colorLines(overrides.color ?? {})];
-  for (const [k, v] of Object.entries(overrides.fontFamily ?? {}))
-    lines.push(`--primitive-font-family-${k}: ${family(v, k)};`);
-  for (const [k, v] of Object.entries(overrides.fontWeight ?? {}))
-    lines.push(`--primitive-font-weight-${k}: ${v};`);
-  // Alt ağaçta kullanılan markada alias'lar yeniden çözülsün diye public adlar da tekrar yazılır.
-  lines.push("", ...publicColorLines(overrides.color ?? {}));
-  lines.push(
-    ...Object.keys(fontFamily).map(
-      (k) => `--font-family-${k}: var(--primitive-font-family-${k});`,
-    ),
-  );
-  lines.push(
-    ...Object.keys(fontWeight).map(
-      (k) => `--font-weight-${k}: var(--primitive-font-weight-${k});`,
-    ),
-  );
-  lines.push(...weightRoles);
-  primitives +=
-    `\n/* Marka: ${brand} */\n` + block(`[data-brand="${brand}"]`, lines);
-}
 // #endregion
 
 // #region Semantic
@@ -156,16 +134,16 @@ const dark = semanticEntries
 
 let semantic = HEADER;
 semantic +=
-  "\n/* Light (varsayılan). [data-brand] alt ağaçlarında alias'lar yeni marka primitive'leriyle yeniden çözülür. */\n";
-semantic += block(':root,\n[data-theme="light"],\n[data-brand]', ["color-scheme: light;", ...light]);
+  "\n/* Light (varsayılan) */\n";
+semantic += block(':root,\n[data-theme="light"]', ["color-scheme: light;", ...light]);
 semantic += "\n/* Dark */\n";
-semantic += block('[data-theme="dark"],\n[data-theme="dark"] [data-brand]', [
+semantic += block('[data-theme="dark"]', [
   "color-scheme: dark;",
   ...dark,
 ]);
 semantic += "\n@media (prefers-color-scheme: dark) {\n";
 semantic += block(
-  ':root:not([data-theme="light"]),\n  :root:not([data-theme="light"]) [data-brand]:not([data-theme="light"])',
+  ':root:not([data-theme="light"])',
   ["color-scheme: dark;", ...dark],
   "  ",
 );
