@@ -20,7 +20,7 @@
         color: var(--color-text-disabled);
         font-size: var(--font-size-12);
         font-weight: var(--font-weight-strong);
-        letter-spacing: var(--letter-spacing-wider);
+        letter-spacing: var(--letter-spacing-2);
         text-align: center;
       }
     }
@@ -35,7 +35,7 @@
         display: grid;
         grid-template-columns: repeat(7, minmax(0, 1fr));
         flex: 1 1 auto;
-        min-height: var(--size-120);
+        min-height: var(--space-120);
         border-bottom: var(--stroke-1) solid var(--color-border-subtle);
 
         &:last-child {
@@ -47,7 +47,7 @@
           flex-direction: column;
           gap: var(--space-4);
           min-width: 0;
-          min-height: var(--size-120);
+          min-height: var(--space-120);
           padding: var(--space-8);
           border-left: var(--stroke-1) solid var(--color-border-subtle);
           background: transparent;
@@ -93,7 +93,7 @@
               font-family: inherit;
               font-size: var(--font-size-12);
               font-weight: var(--font-weight-medium);
-              line-height: var(--line-height-snug);
+              line-height: var(--line-height-16);
               text-align: left;
               overflow: hidden;
               text-overflow: ellipsis;

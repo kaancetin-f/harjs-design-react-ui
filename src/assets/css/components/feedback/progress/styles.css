@@ -98,7 +98,7 @@
         background: linear-gradient(
           90deg,
           transparent,
-          var(--white-alpha-50),
+          color-mix(in srgb, var(--color-text-on-dark) 50%, transparent),
           transparent
         );
         animation: har-progress-shine var(--motion-duration-2400) ease-in-out infinite;

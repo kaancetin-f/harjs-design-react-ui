@@ -20,7 +20,7 @@
   > .har-modal-bg {
     position: fixed;
     inset: 0;
-    background-color: var(--color-overlay);
+    background-color: var(--color-transparent-overlay);
     opacity: 0;
     transition: opacity var(--motion-duration-200) ease;
   }

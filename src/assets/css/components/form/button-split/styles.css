@@ -38,6 +38,6 @@
 
   /* Dolu zeminde iki parça arasında ince ayraç kalır */
   > .har-button.split-trigger.filled {
-    border-left-color: var(--white-alpha-30);
+    border-left-color: color-mix(in srgb, var(--color-text-on-dark) 30%, transparent);
   }
 }

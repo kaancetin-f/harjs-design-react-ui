@@ -10,7 +10,7 @@ import { Icons } from "../../../libs/infrastructure/types";
 const STATUS_ICON: Record<string, Icons> = {
   information: "Info",
   success: "CheckCircle",
-  warning: "Warning",
+  warning: "ExclamationCircle",
   danger: "XCircle",
 };
 

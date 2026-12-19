@@ -63,9 +63,9 @@ const Progress: React.FC<IProps> = ({
                 x2="100%"
                 y2="0%"
               >
-                <stop offset="0%" stopColor="var(--white-alpha-50)" stopOpacity="0" />
-                <stop offset="50%" stopColor="var(--white-alpha-50)" />
-                <stop offset="100%" stopColor="var(--white-alpha-50)" stopOpacity="0" />
+                <stop offset="0%" stopColor="var(--color-text-on-dark)" stopOpacity="0" />
+                <stop offset="50%" stopColor="var(--color-text-on-dark)" stopOpacity="0.5" />
+                <stop offset="100%" stopColor="var(--color-text-on-dark)" stopOpacity="0" />
               </linearGradient>
             </defs>
             <circle className="bar" cx="18" cy="18" r="16" pathLength="100" />

@@ -235,8 +235,8 @@
               }
 
               &.color-red {
-                color: var(--color-text-red);
-                background-color: var(--color-background-red-weakest);
+                color: var(--color-text-danger);
+                background-color: var(--color-background-danger-weakest);
                 border-color: var(--color-red-300);
               }
 

@@ -69,7 +69,7 @@ export function CardImage() {
           </Button>
         }
       >
-        <Paragraph color="var(--white-alpha-80)">
+        <Paragraph color="var(--color-text-on-dark)">
           Overlay puts the title and body on the photograph. A gradient keeps the type readable.
         </Paragraph>
       </Card>

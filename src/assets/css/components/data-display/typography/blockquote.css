@@ -13,7 +13,7 @@
   font-family: var(--font-family-interface);
   font-style: italic;
   font-weight: var(--font-weight-default);
-  letter-spacing: var(--letter-spacing-snug);
+  letter-spacing: var(--letter-spacing-minus-1);
   text-wrap: pretty;
 
   > .cite {
@@ -23,8 +23,8 @@
     font-size: var(--font-size-13);
     font-style: normal;
     font-weight: var(--font-weight-medium);
-    letter-spacing: var(--letter-spacing-normal);
-    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-0);
+    line-height: var(--line-height-16);
   }
 
   &.left {

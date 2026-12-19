@@ -31,7 +31,7 @@
         font-family: inherit;
         font-size: var(--font-size-14);
         font-weight: var(--font-weight-strong);
-        letter-spacing: var(--letter-spacing-snug);
+        letter-spacing: var(--letter-spacing-minus-1);
         cursor: pointer;
 
         &:hover {

@@ -118,7 +118,7 @@
     }
 
     .har-alert-tag {
-      background-color: var(--white-alpha-20);
+      background-color: color-mix(in srgb, var(--color-text-on-dark) 20%, transparent);
     }
   }
 

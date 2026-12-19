@@ -201,7 +201,7 @@
             max-width: 100%;
             color: var(--color-text-secondary);
             font-family: var(--font-family-interface);
-            line-height: var(--line-height-tight);
+            line-height: var(--line-height-16);
             pointer-events: none;
           }
 
@@ -223,7 +223,7 @@
             color: var(--color-text-primary);
             font-size: var(--font-size-13);
             font-weight: var(--font-weight-strong);
-            letter-spacing: var(--letter-spacing-snug);
+            letter-spacing: var(--letter-spacing-minus-1);
             white-space: nowrap;
 
             &.is-accent {
@@ -291,7 +291,7 @@
             color: var(--color-text-secondary);
             font-size: var(--font-size-13);
             font-weight: var(--font-weight-strong);
-            letter-spacing: var(--letter-spacing-tight);
+            letter-spacing: var(--letter-spacing-minus-2);
             white-space: nowrap;
           }
 

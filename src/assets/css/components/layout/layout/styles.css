@@ -97,7 +97,7 @@
       border-radius: var(--radius-4);
       box-shadow: var(
         --har-layout-sider-lock-shadow,
-        0 0 var(--space-10) calc(var(--space-4) * -1) var(--black-alpha-30)
+        var(--shadow-subtle)
       );
       cursor: pointer;
       z-index: 1;
@@ -402,7 +402,7 @@
       color: var(--color-text-secondary);
       font-size: var(--font-size-12);
       font-weight: var(--font-weight-strong);
-      letter-spacing: var(--letter-spacing-wide);
+      letter-spacing: var(--letter-spacing-2);
     }
 
     > .har-header,
@@ -463,7 +463,7 @@
     z-index: 30;
     padding: 0;
     border: 0;
-    background: var(--black-alpha-30);
+    background: var(--color-transparent-overlay);
     cursor: pointer;
   }
 }

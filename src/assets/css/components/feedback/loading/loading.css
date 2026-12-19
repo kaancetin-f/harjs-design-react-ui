@@ -5,7 +5,7 @@
   align-items: center;
   position: fixed;
   inset: 0;
-  background-color: var(--color-overlay);
+  background-color: var(--color-transparent-overlay);
   z-index: var(--z-index-floating);
 
   /* Caner: overlay spinner'ı 900ms linear döner, overlay geçişsiz gelir */

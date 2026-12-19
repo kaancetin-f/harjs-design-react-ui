@@ -1,7 +1,7 @@
 .har-typography-paragraph {
   color: var(--color-text-primary);
   font-weight: var(--font-weight-default);
-  letter-spacing: var(--letter-spacing-snug);
+  letter-spacing: var(--letter-spacing-minus-1);
 
   &.size-xs {
     font-size: var(--font-size-12);

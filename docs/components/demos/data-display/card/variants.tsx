@@ -35,7 +35,7 @@ export function CardVariants() {
         <div key={item.variant} style={{ flex: "1 1 16rem", minWidth: 0 }}>
           <Card title={item.title} variant={item.variant} color="blue">
             <Flex flexDirection="column" gap="var(--space-12)">
-              <Paragraph color={item.variant === "filled" ? "var(--white-alpha-80)" : undefined}>{item.body}</Paragraph>
+              <Paragraph color={item.variant === "filled" ? "var(--color-text-on-dark)" : undefined}>{item.body}</Paragraph>
             </Flex>
           </Card>
         </div>

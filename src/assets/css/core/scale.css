@@ -5,27 +5,6 @@
 */
 
 :root {
-  /* #region Çizgi */
-  --stroke-0: 0px;
-  /* #endregion */
-
-  /* #region Line height (oransal) */
-  --line-height-none: 1;
-  --line-height-tight: 1.25;
-  --line-height-snug: 1.35;
-  --line-height-normal: 1.5;
-  /* #endregion */
-
-  /* #region Letter spacing */
-  --letter-spacing-tighter: -0.03em;
-  --letter-spacing-tight: -0.02em;
-  --letter-spacing-snug: -0.01em;
-  --letter-spacing-normal: 0em;
-  --letter-spacing-wide: 0.02em;
-  --letter-spacing-wider: 0.04em;
-  --letter-spacing-widest: 0.08em;
-  /* #endregion */
-
   /* #region Kontrol ölçüleri (Button, Icon Button, segment, chip ...) */
   --size-control-xs: 24px;
   --size-control-sm: 28px;
@@ -42,7 +21,6 @@
   --size-88: 88px;
   --size-96: 96px;
   --size-112: 112px;
-  --size-120: 120px;
   --size-128: 128px;
   --size-136: 136px;
   --size-144: 144px;
@@ -65,7 +43,6 @@
   --size-280: 280px;
   --size-288: 288px;
   --size-296: 296px;
-  --size-320: 320px;
   --size-328: 328px;
   --size-336: 336px;
   --size-352: 352px;

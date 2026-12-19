@@ -58,15 +58,13 @@ export function PrimitivePalette() {
   );
 }
 
-const SEMANTIC_GROUPS = ["text", "icon", "background", "border", "transparent", "data", "overlay"];
+const SEMANTIC_GROUPS = ["text", "icon", "background", "border", "transparent"];
 
 export function SemanticColors() {
   return (
     <div className="ds-foundation">
       {SEMANTIC_GROUPS.map((group) => {
-        const entries = Object.entries(semantic).filter(([name]) =>
-          group === "overlay" ? name === "color-overlay" : name.startsWith(`color-${group}-`),
-        );
+        const entries = Object.entries(semantic).filter(([name]) => name.startsWith(`color-${group}-`));
         if (!entries.length) return null;
         return (
           <section key={group} className="ds-semantic">

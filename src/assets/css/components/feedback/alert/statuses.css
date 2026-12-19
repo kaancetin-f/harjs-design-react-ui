@@ -84,8 +84,8 @@
     }
 
     &.filled {
-      background-color: var(--color-background-red-default);
-      border-color: var(--color-background-red-default);
+      background-color: var(--color-background-danger-default);
+      border-color: var(--color-background-danger-default);
     }
 
     &.has-bar::before {

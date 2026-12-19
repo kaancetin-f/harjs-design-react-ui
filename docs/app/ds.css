@@ -177,7 +177,7 @@
 }
 
 .ds-narrow {
-  width: min(100%, var(--size-320));
+  width: min(100%, var(--space-320));
 }
 
 .ds-badge-host {
@@ -414,7 +414,7 @@
   position: fixed;
   top: var(--space-20);
   right: var(--space-20);
-  width: var(--size-320);
+  width: var(--space-320);
   max-height: calc(100vh - var(--space-40));
   overflow: auto;
   padding: var(--space-16);
@@ -712,7 +712,7 @@
 
 .ds-scale-row {
   display: grid;
-  grid-template-columns: var(--size-120) var(--space-64) minmax(0, 1fr);
+  grid-template-columns: var(--space-120) var(--space-64) minmax(0, 1fr);
   align-items: center;
   gap: var(--space-16);
   font-size: var(--font-size-12);
