@@ -77,6 +77,8 @@ export type MenuItemVariants = "vertical" | "horizontal";
 export interface StepProps {
   key: string;
   title: string;
+  /** Başlığın altındaki Body/md açıklama. */
+  description?: string;
   content: React.ReactNode;
   icon?: Icons;
 }
@@ -388,6 +390,12 @@ export type Icons =
   | "TextAlingLeft"
   | "TextAlingRight"
   | "DotsThree"
+  | "SquaresFour"
+  | "ListBullets"
+  | "Envelope"
+  | "Bell"
+  | "MagnifyingGlass"
+  | "User"
   | "ThreeDotsVertical"
   | "TickCircle"
   | "Trash-Fill"

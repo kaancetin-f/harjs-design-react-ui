@@ -1,0 +1,188 @@
+/* Caner Accordion: başlık 48px, 0/16 iç boşluk, Body/md Strong; öğeler Border subtle ile ayrılır */
+.har-accordion {
+  font-family: var(--font-family-interface);
+  color: var(--color-text-primary);
+
+  > .item:not(:last-child) {
+    border-bottom: var(--stroke-1) solid var(--color-border-subtle);
+  }
+
+  > .item > .header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    width: 100%;
+    min-height: var(--space-48);
+    margin: 0;
+    padding: 0 var(--space-16);
+    border: 0;
+    background: transparent;
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-strong);
+    line-height: var(--line-height-20);
+    letter-spacing: var(--letter-spacing-minus-1);
+    text-align: left;
+    cursor: pointer;
+
+    > .title {
+      flex: 1;
+      min-width: 0;
+    }
+
+    > .indicator {
+      display: inline-grid;
+      flex: none;
+      place-items: center;
+      width: var(--size-icon-sm);
+      height: var(--size-icon-sm);
+      color: var(--color-icon-primary);
+
+      > svg {
+        display: block;
+        transition: transform var(--motion-duration-220) var(--motion-ease-standard);
+      }
+    }
+
+    &:hover:not(:disabled) {
+      background-color: var(--color-transparent-neutral-8);
+    }
+
+    &:active:not(:disabled) {
+      background-color: var(--color-transparent-neutral-12);
+    }
+
+    &:focus-visible {
+      outline: var(--stroke-2) solid var(--color-border-focus);
+      outline-offset: calc(var(--stroke-2) * -1);
+      border-radius: var(--radius-4);
+    }
+
+    &:disabled {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+
+      > .indicator {
+        color: var(--color-icon-disabled);
+      }
+    }
+  }
+
+  /* Caner: içerik yüksekliği 220ms standard eğriyle açılır; kapalı içerik odak sırasından çıkar */
+  > .item > .panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows var(--motion-duration-220) var(--motion-ease-standard),
+      visibility 0ms linear var(--motion-duration-220);
+
+    > .panel-body {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .panel-inner {
+      padding: var(--space-16);
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-20);
+      letter-spacing: var(--letter-spacing-minus-1);
+    }
+  }
+
+  > .item.is-open > .panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows var(--motion-duration-220) var(--motion-ease-standard);
+  }
+
+  /* Chevron: kapalıyken sağa, açıkken aşağı bakar */
+  &.indicator-chevron > .item.is-open > .header > .indicator > svg {
+    transform: rotate(90deg);
+  }
+
+  /* Plus / close: artı 45 derece dönerek çarpıya dönüşür */
+  &.indicator-plus > .item.is-open > .header > .indicator > svg {
+    transform: rotate(45deg);
+  }
+
+  /* Chevron / close: X'in üst yarısı chevron gibi görünür, açılınca alt yarısı uzar; başlık altı çizgi belirir */
+  &.indicator-chevron-close > .item > .header {
+    > .indicator > svg {
+      clip-path: inset(0 0 50% 0);
+      transition: clip-path var(--motion-duration-220) var(--motion-ease-standard);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      right: var(--space-16);
+      bottom: 0;
+      left: var(--space-16);
+      height: var(--stroke-1);
+      background-color: var(--color-border-default);
+      opacity: 0;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition:
+        transform var(--motion-duration-220) var(--motion-ease-standard),
+        opacity var(--motion-duration-220) var(--motion-ease-standard);
+    }
+  }
+
+  &.indicator-chevron-close > .item.is-open > .header {
+    > .indicator > svg {
+      clip-path: inset(0);
+    }
+
+    &::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+  }
+
+  /* Plus / minus: dikey çizgi maskelenir, yatay çizgi yerinde kalır */
+  > .item > .header > .indicator > .plus-minus {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    > .bar {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: var(--radius-full);
+      background-color: currentColor;
+      transform: translate(-50%, -50%);
+    }
+
+    > .horizontal {
+      width: 75%;
+      height: var(--stroke-1-5);
+    }
+
+    > .vertical {
+      width: var(--stroke-1-5);
+      height: 75%;
+      clip-path: inset(0);
+      transition: clip-path var(--motion-duration-220) var(--motion-ease-standard);
+    }
+  }
+
+  &.indicator-plus-minus > .item.is-open > .header > .indicator > .plus-minus > .vertical {
+    clip-path: inset(50% 0 50% 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .har-accordion > .item > .panel,
+  .har-accordion > .item.is-open > .panel,
+  .har-accordion > .item > .header > .indicator > svg,
+  .har-accordion > .item > .header::after,
+  .har-accordion > .item > .header > .indicator > .plus-minus > .vertical {
+    transition: none;
+  }
+}

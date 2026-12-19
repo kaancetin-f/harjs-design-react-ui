@@ -1,0 +1,41 @@
+---
+title: Empty State
+description: Explains an empty collection or a search with no results and suggests the next step.
+---
+
+Empty State centers an illustration, a title, a description and an optional action. Use `illustration="inbox"` for an empty collection and `"search"` for a search with no results, or pass your own node.
+
+## Import
+
+```tsx
+import { EmptyState } from "@harjs/react-ui";
+```
+
+## Usage
+
+Keep the title short and the description helpful. Add an action only when it resolves the situation.
+
+<Example>
+  <EmptyStateBasic />
+</Example>
+
+## Examples
+
+### No results
+
+<Example>
+  <EmptyStateSearch />
+</Example>
+
+## Accessibility
+
+The illustration is decorative. Use a real button or link with an action-specific name for `action`.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `illustration` | `"inbox" \| "search" \| ReactNode` | `"inbox"` |
+| `title` | `ReactNode` | |
+| `description` | `ReactNode` | |
+| `action` | `ReactNode` | |

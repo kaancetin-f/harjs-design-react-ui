@@ -1,0 +1,62 @@
+/* Caner Empty State: ortalı dikey düzen, 8px aralık; illüstrasyon 72×56, Brand/Weakest dolgu + Icon/brand çizgi */
+.har-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+  font-family: var(--font-family-interface);
+  text-align: center;
+
+  > .illustration-wrap {
+    display: block;
+    flex: none;
+    width: var(--space-72);
+    height: var(--space-56);
+
+    > svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .backdrop {
+      fill: var(--color-background-brand-weakest);
+    }
+
+    .drawing {
+      stroke: var(--color-icon-brand);
+    }
+  }
+
+  /* Başlık Body/md Strong, açıklama Body/lg Text/secondary; aralarında 4px */
+  > .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    max-width: 100%;
+
+    > .title {
+      margin: 0;
+      color: var(--color-text-primary);
+      font-size: var(--font-size-14);
+      font-weight: var(--font-weight-strong);
+      line-height: var(--line-height-20);
+      letter-spacing: var(--letter-spacing-minus-1);
+    }
+
+    > .description {
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-16);
+      font-weight: var(--font-weight-default);
+      line-height: var(--line-height-24);
+    }
+  }
+
+  > .action {
+    display: flex;
+    justify-content: center;
+  }
+}
