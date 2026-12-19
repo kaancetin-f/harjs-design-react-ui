@@ -1,12 +1,11 @@
 .har-date-calendar {
   > .footer {
     display: flex;
-    flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    gap: 0 var(--space-8);
-    height: var(--footer-height);
-    padding: 0 var(--space-8);
-    border-top: solid var(--stroke-1) var(--color-border-subtle);
+    gap: var(--space-8);
+    margin: var(--space-16) calc(var(--space-16) * -1) 0;
+    padding: var(--space-16) var(--space-16) 0;
+    border-top: var(--stroke-1) solid var(--color-border-subtle);
   }
 }

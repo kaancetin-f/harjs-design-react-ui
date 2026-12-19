@@ -1,34 +1,64 @@
+/* Figma _Date Picker Popup: Canvas/floating, Border subtle, Radius/16, Shadow/default */
 .har-date-calendar {
   visibility: hidden;
   opacity: 0;
   position: absolute;
   top: 0;
   left: 0;
+  box-sizing: border-box;
+  min-width: calc(var(--space-40) * 7 + var(--space-32));
+  padding: var(--space-16);
+  border: var(--stroke-1) solid var(--color-border-subtle);
+  border-radius: var(--radius-16);
   background-color: var(--color-background-floating);
-  width: var(--size-320);
-  border: solid var(--stroke-1) var(--color-border-subtle);
-  border-radius: var(--radius-4);
-  box-shadow: 0 0 var(--space-10) calc(var(--space-4) * -1)
-    var(--black-alpha-30);
+  box-shadow: var(--shadow-default);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
   z-index: var(--z-index-floating);
+  /* Caner: popup 180ms içinde 8px yukarıdan opaklıkla gelir */
+  translate: 0 calc(var(--space-8) * -1);
   transition:
-    visibility var(--motion-duration-base),
-    opacity var(--motion-duration-base) ease-in-out;
+    opacity var(--motion-duration-180) var(--motion-ease-emphasized),
+    translate var(--motion-duration-180) var(--motion-ease-emphasized);
 
+  /* Hazır aralıklar paneli: popup'ın solunda aynı yüzey */
   > .shortcut-buttons {
     position: absolute;
     top: calc(var(--stroke-1) * -1);
-    left: calc(var(--space-120) * -1);
+    right: calc(100% + var(--space-8));
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    width: var(--size-160);
+    padding: var(--space-16) var(--space-8);
+    border: var(--stroke-1) solid var(--color-border-subtle);
+    border-radius: var(--radius-16);
     background-color: var(--color-background-floating);
-    width: var(--size-120);
-    height: calc(100% + var(--space-2));
-    border: solid var(--stroke-1) var(--color-border-subtle);
-    border-radius: var(--radius-4);
-    box-shadow: 0 0 var(--space-10) calc(var(--space-4) * -1)
-      var(--black-alpha-30);
+    box-shadow: var(--shadow-default);
     z-index: var(--z-index-floating);
     user-select: none;
+
+    .har-flex {
+      gap: var(--space-2);
+      width: 100%;
+    }
+
+    .har-button {
+      width: 100%;
+      color: var(--color-text-secondary);
+      font-weight: var(--font-weight-default);
+
+      > .text {
+        justify-content: flex-start;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .har-date-calendar {
+    translate: none;
+    transition: none;
   }
 }

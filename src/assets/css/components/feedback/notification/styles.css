@@ -1,123 +1,96 @@
-.har-notification-item {
-  /* Ekran dışına kayma mesafesi (bildirim genişliğinden büyük olmalı) */
-  --_notification-offscreen: 500px;
-
-  opacity: 1;
+/* Figma Notification: köşe kapsayıcısı yığını yönetir, öğeler içeriğe göre büyür (Hug height). */
+.har-notification {
   position: fixed;
-  left: var(--space-32);
   display: flex;
-  flex-direction: row;
-  gap: 0 var(--space-8);
-  background-color: var(--color-background-floating);
-  width: var(--size-352);
-  height: var(--size-120);
-  border-radius: var(--radius-8);
-  box-shadow: var(--shadow-default);
-  transition: all var(--motion-duration-base) ease-in-out;
-  overflow: hidden;
-  /* Sırasıyla; Ad, Süre, Hız, Gecikme Süresi, Tekrar Sayısı, Yön, Bitiş Süreci */
-  animation: openedSnackbar ease-in-out var(--motion-duration-slower) 0s 1
-    normal both;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: min(var(--size-360), calc(100vw - var(--space-32)));
   z-index: var(--z-index-floating);
+  pointer-events: none;
 
-  &.previous {
-    /* Sırasıyla; Ad, Süre, Hız, Gecikme Süresi, Tekrar Sayısı, Yön, Bitiş Süreci */
-    animation: previousSnackbar ease-in-out var(--motion-duration-slower) 0s 1
-      normal both;
+  &.top-left {
+    inset: var(--space-24) auto auto var(--space-24);
   }
 
-  &.closed {
-    /* Sırasıyla; Ad, Süre, Hız, Gecikme Süresi, Tekrar Sayısı, Yön, Bitiş Süreci */
-    animation: closedSnackbar ease-in-out var(--motion-duration-slower) 0s 1
-      normal both;
+  &.top-right {
+    inset: var(--space-24) var(--space-24) auto auto;
   }
 
-  > .icon {
-    position: relative;
-    min-width: var(--space-48);
-    border-top-left-radius: var(--radius-8);
-    border-bottom-left-radius: var(--radius-8);
-    overflow: hidden;
+  &.bottom-left {
+    inset: auto auto var(--space-24) var(--space-24);
+    flex-direction: column-reverse;
+  }
 
-    &.is-pending {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: color-mix(
-        in srgb,
-        var(--color-blue-500) 10%,
-        var(--color-background-floating)
-      );
-    }
+  &.bottom-right {
+    inset: auto var(--space-24) var(--space-24) auto;
+    flex-direction: column-reverse;
+  }
 
-    &:not(.is-pending) > span {
-      position: absolute;
-      border-radius: var(--radius-full);
+  &:is(.bottom-left, .bottom-right) > .har-notification-item {
+    animation-name: har-notification-enter-up;
+  }
+}
 
-      &:nth-child(1) {
-        top: var(--space-8);
-        left: var(--space-8);
-        width: var(--space-4);
-        height: var(--space-4);
-      }
+/* Öğe: Canvas/floating, Border subtle, Radius/8, Shadow/subtle; başlık Body/md Strong, mesaj Text/secondary */
+.har-notification-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  width: 100%;
+  padding: var(--space-16) var(--space-12) var(--space-16) var(--space-16);
+  border: var(--stroke-1) solid var(--color-border-subtle);
+  border-radius: var(--radius-8);
+  background-color: var(--color-background-floating);
+  box-shadow: var(--shadow-subtle);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  letter-spacing: var(--letter-spacing-minus-1);
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+  animation: har-notification-enter var(--motion-duration-280) var(--motion-ease-emphasized) both;
 
-      &:nth-child(2) {
-        top: var(--space-24);
-        left: var(--space-8);
-        width: var(--space-8);
-        height: var(--space-8);
-      }
+  > .status-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: var(--size-icon-lg);
+    height: var(--size-icon-lg);
+    animation: har-notification-icon-draw var(--motion-duration-360) var(--motion-ease-emphasized)
+      var(--motion-duration-100) both;
+  }
 
-      &:nth-child(3) {
-        top: var(--space-32);
-        left: var(--space-28);
-        width: var(--space-16);
-        height: var(--space-16);
-      }
+  &.information > .status-icon {
+    color: var(--color-icon-info);
+  }
 
-      &:nth-child(4) {
-        bottom: calc(var(--space-24) * -1);
-        left: calc(var(--space-8) * -1);
-        width: var(--space-48);
-        height: var(--space-48);
-      }
+  &.success > .status-icon {
+    color: var(--color-icon-success);
+  }
 
-      &:nth-child(5) {
-        bottom: var(--space-20);
-        left: var(--space-16);
-        width: var(--space-8);
-        height: var(--space-8);
-      }
+  &.warning > .status-icon {
+    color: var(--color-icon-warning);
+  }
 
-      &.success {
-        background-color: var(--color-green-500);
-      }
+  &.error > .status-icon {
+    color: var(--color-icon-danger);
+  }
 
-      &.warning {
-        background-color: var(--color-orange-500);
-      }
-
-      &.information {
-        background-color: var(--color-cyan-500);
-      }
-
-      &.error {
-        background-color: var(--color-red-500);
-      }
-    }
+  &.loading > .status-icon {
+    color: var(--color-icon-brand);
   }
 
   > .content {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: var(--space-12) 0;
-    width: 100%;
-    padding: 0 var(--space-16);
-    color: var(--color-text-secondary);
+    gap: var(--space-4);
+    flex: 1;
+    min-width: 0;
 
     > .title {
-      font-size: var(--font-size-20);
+      font-weight: var(--font-weight-strong);
     }
 
     > .message {
@@ -126,97 +99,57 @@
   }
 
   > .close {
-    min-width: var(--space-40);
-
-    &::before,
-    &::after {
-      position: absolute;
-      top: var(--space-12);
-      right: var(--space-20);
-      content: "";
-      width: var(--space-2);
-      height: var(--space-16);
-      background-color: var(--color-gray-500);
-      transform-origin: center;
-      transform: rotate(45deg);
-    }
-
-    &::after {
-      transform: rotate(-45deg);
-    }
+    flex-shrink: 0;
+    margin-block: calc(var(--space-4) * -1);
   }
 }
 
-@media only screen and (max-width: 480px) {
-  .har-notification {
-    &.top-left {
-      inset: var(--space-16) var(--space-16) auto var(--space-16);
-    }
-
-    &.top-right {
-      inset: var(--space-16) var(--space-16) auto var(--space-16);
-    }
-
-    &.bottom-left {
-      inset: auto var(--space-16) var(--space-16) var(--space-16);
-    }
-
-    &.bottom-right {
-      inset: auto var(--space-16) var(--space-16) var(--space-16);
-    }
+@media (max-width: 480px) {
+  .har-notification:is(.top-left, .top-right, .bottom-left, .bottom-right) {
+    right: var(--space-16);
+    left: var(--space-16);
+    width: auto;
   }
 }
 
-.har-notification-item.top-right,
-.har-notification-item.bottom-right {
-  animation-name: openedSnackbarFromEnd;
+@keyframes har-notification-enter {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--space-20) * -1));
+  }
 
-  &.closed {
-    animation-name: closedSnackbarFromEnd;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-@keyframes openedSnackbar {
-  0% {
-    transform: translateX(calc(var(--_notification-offscreen) * -1));
+@keyframes har-notification-enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-20));
   }
-  100% {
-    transform: translateX(0);
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-@keyframes openedSnackbarFromEnd {
-  0% {
-    transform: translateX(var(--_notification-offscreen));
+/* Caner: durum ikonu soldan sağa çizilerek gelir */
+@keyframes har-notification-icon-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
   }
-  100% {
-    transform: translateX(0);
+
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 
-@keyframes previousSnackbar {
-  0% {
-    transform: translateX(0) translateY(0);
-  }
-  100% {
-    transform: translateX(0) translateY(var(--space-120));
-  }
-}
-
-@keyframes closedSnackbar {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(calc(var(--_notification-offscreen) * -1));
-  }
-}
-
-@keyframes closedSnackbarFromEnd {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(var(--_notification-offscreen));
+@media (prefers-reduced-motion: reduce) {
+  .har-notification-item,
+  .har-notification-item > .status-icon {
+    animation: none;
   }
 }

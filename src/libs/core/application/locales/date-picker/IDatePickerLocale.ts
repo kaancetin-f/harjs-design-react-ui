@@ -22,6 +22,11 @@ interface IDatePickerLocale {
 
   "DatePicker.Alert.1.Text": string;
 
+  "DatePicker.PrevYear": string;
+  "DatePicker.PrevMonth": string;
+  "DatePicker.NextMonth": string;
+  "DatePicker.NextYear": string;
+
   "DatePicker.Shortcuts.Today": string;
   "DatePicker.Shortcuts.Yesterday": string;
   "DatePicker.Shortcuts.Last7Days": string;

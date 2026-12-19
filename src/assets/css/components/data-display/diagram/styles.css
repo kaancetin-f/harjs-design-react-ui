@@ -107,7 +107,7 @@
               stroke-linecap: round;
               stroke-dasharray: 8 8;
               pointer-events: none;
-              animation: diagram-edge-flow 0.75s linear infinite;
+              animation: diagram-edge-flow var(--motion-duration-750) linear infinite;
             }
           }
         }
@@ -118,7 +118,7 @@
           stroke-width: 2;
           stroke-linecap: round;
           stroke-dasharray: 8 8;
-          animation: diagram-edge-flow 0.75s linear infinite;
+          animation: diagram-edge-flow var(--motion-duration-750) linear infinite;
         }
       }
 
@@ -143,7 +143,7 @@
             position: absolute;
             left: 50%;
             transform: translateX(-50%);
-            background-color: var(--white-alpha-100);
+            background-color: var(--white);
             width: var(--space-10);
             height: var(--space-10);
             border: solid var(--stroke-1)
@@ -212,14 +212,14 @@
             gap: var(--space-10);
             padding: var(--space-8) var(--space-12) var(--space-8)
               var(--space-8);
-            background: var(--white-alpha-100);
+            background: var(--white);
             border: var(--stroke-1) solid var(--color-border-subtle);
             border-radius: var(--radius-12);
             box-shadow:
               0 var(--stroke-1) var(--space-2)
-                color-mix(in srgb, var(--black-alpha-100) 8%, transparent),
+                color-mix(in srgb, var(--black) 8%, transparent),
               0 var(--space-6) var(--space-16)
-                color-mix(in srgb, var(--black-alpha-100) 5%, transparent);
+                color-mix(in srgb, var(--black) 5%, transparent);
             color: var(--color-text-primary);
             font-size: var(--font-size-13);
             font-weight: var(--font-weight-strong);
@@ -230,7 +230,7 @@
               background: color-mix(
                 in srgb,
                 var(--diagram-edge-color, var(--color-purple-500)) 8%,
-                var(--white-alpha-100)
+                var(--white)
               );
               border-color: color-mix(
                 in srgb,
@@ -269,7 +269,7 @@
             border-radius: var(--radius-8);
             background: var(--diagram-edge-color, var(--color-purple-500));
             box-shadow: 0 var(--stroke-1) var(--stroke-3)
-              color-mix(in srgb, var(--black-alpha-100) 12%, transparent);
+              color-mix(in srgb, var(--black) 12%, transparent);
           }
 
           .node-placeholder {
@@ -278,7 +278,7 @@
             gap: var(--space-8);
             padding: var(--space-8) var(--space-12) var(--space-8)
               var(--space-12);
-            background: var(--white-alpha-100);
+            background: var(--white);
             border: var(--stroke-1) dashed
               color-mix(
                 in srgb,
@@ -287,7 +287,7 @@
               );
             border-radius: var(--radius-12);
             box-shadow: 0 var(--stroke-1) var(--space-2)
-              color-mix(in srgb, var(--black-alpha-100) 6%, transparent);
+              color-mix(in srgb, var(--black) 6%, transparent);
             color: var(--color-text-secondary);
             font-size: var(--font-size-13);
             font-weight: var(--font-weight-strong);
@@ -316,7 +316,7 @@
     border: var(--stroke-1) solid var(--color-border-subtle);
     border-radius: var(--radius-4);
     box-shadow: 0 var(--stroke-1) var(--space-2)
-      color-mix(in srgb, var(--black-alpha-100) 10%, transparent);
+      color-mix(in srgb, var(--black) 10%, transparent);
     color: var(--color-text-primary);
     z-index: 50;
     user-select: none;

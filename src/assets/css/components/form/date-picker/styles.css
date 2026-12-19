@@ -12,11 +12,6 @@
 @import url("./clock/content.css");
 @import url("./clock/footer.css");
 
-:root {
-  --header-height: var(--space-44);
-  --footer-height: var(--space-44);
-}
-
 .har-date-picker {
   position: relative;
   max-width: 100%;
@@ -24,27 +19,52 @@
   > .container {
     display: block;
 
+    /* Figma Date field (aralık modu): Input ile aynı Canvas zemin, Border default / strong / focus. */
     > .inputs-field {
       display: flex;
       align-items: center;
-      width: 100%;
-      padding: 0 var(--space-8);
       box-sizing: border-box;
+      width: 100%;
+      border: var(--stroke-1) solid var(--color-border-default);
+      background-color: var(--color-background-canvas);
+      color: var(--color-text-primary);
+      font-family: var(--font-family-interface);
+      letter-spacing: var(--letter-spacing-minus-1);
       cursor: pointer;
-      outline: none;
-      transition:
-        background var(--motion-duration-base),
-        border var(--motion-duration-base),
-        box-shadow var(--motion-duration-base) ease-in-out;
+      outline: var(--stroke-2) solid transparent;
+      outline-offset: var(--stroke-1);
 
+      &:hover:not(:focus-within, .disabled) {
+        border-color: var(--color-border-strong);
+      }
+
+      &:is(.filled, .surface-borderless) {
+        border-color: transparent;
+        background-color: var(--color-background-neutral-weaker);
+      }
+
+      &.dashed {
+        border-style: dashed;
+      }
+
+      &.borderless {
+        border-color: transparent;
+        background-color: transparent;
+      }
+
+      &.red:not(:focus-within) {
+        border-color: var(--color-border-danger);
+      }
+
+      /* Figma Disabled: Border - Stroke/disabled ve Text/disabled, opacity kullanılmaz */
       &.disabled {
-        cursor: no-drop;
-        opacity: 0.65;
+        border-color: var(--color-border-disabled);
+        color: var(--color-text-disabled);
+        cursor: not-allowed;
       }
 
       &:has(.flex-direction-column) {
-        height: auto;
-        padding-block: var(--space-6);
+        padding-block: var(--space-8);
       }
 
       > .flex {
@@ -57,6 +77,14 @@
         min-width: 0;
         width: auto;
 
+        .har-input > .input > input {
+          height: auto;
+          padding: 0;
+          border: none;
+          outline: none;
+          background: transparent;
+        }
+
         .har-input > label,
         .har-validation-text {
           display: none;
@@ -65,30 +93,32 @@
 
       svg {
         flex-shrink: 0;
-        fill: currentColor;
+        color: var(--color-icon-secondary);
       }
     }
   }
 
+  /* Floating label: Input ile aynı konum ve tipografi */
   > label {
     position: absolute;
     top: 0;
+    left: var(--space-12);
     transform: translateY(-50%);
-    left: var(--space-8);
-    padding: 0 var(--space-8);
+    padding: 0 var(--space-4);
     color: var(--color-text-secondary);
+    font-family: var(--font-family-interface);
     font-size: var(--font-size-12);
-    line-height: var(--line-height-none);
-    letter-spacing: var(--letter-spacing-widest);
-    transition:
-      top var(--motion-duration-base) ease-in-out,
-      transform var(--motion-duration-base) ease-in-out,
-      color var(--motion-duration-base) ease-in-out;
+    line-height: var(--line-height-16);
+    letter-spacing: var(--letter-spacing-minus-1);
     z-index: 1;
   }
 
+  &:has(> .container > .inputs-field:focus-within) > label {
+    color: var(--color-text-primary);
+  }
+
   &.invalid > label {
-    color: var(--color-red-500);
+    color: var(--color-text-danger);
   }
 
   /* Native picker: restore the OS calendar control that Input hides on desktop. */
@@ -115,21 +145,20 @@
       z-index: 1;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       pointer-events: none;
       color: var(--color-text-primary);
       font-variant-numeric: tabular-nums;
-      font-size: var(--font-size-12);
-      line-height: var(--line-height-none);
-      letter-spacing: var(--letter-spacing-normal);
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-20);
+      letter-spacing: var(--letter-spacing-minus-1);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      padding: 0 var(--space-2);
+      padding: 0 var(--space-16);
 
       &.placeholder {
-        color: var(--color-text-disabled);
-        font-weight: var(--font-weight-subtle);
+        color: var(--color-text-tertiary);
       }
     }
 
@@ -178,6 +207,9 @@
 
   > .har-validation-text {
     display: block;
-    margin-top: var(--space-6);
+    margin-top: var(--space-4);
+    color: var(--color-text-danger);
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-16);
   }
 }

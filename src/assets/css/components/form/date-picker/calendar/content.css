@@ -1,123 +1,143 @@
+/* Figma _Calendar Month: 7 × 40px kolon, Weekday Caption/lg Strong, Day 40px alan + 32px yüzey */
 .har-date-calendar {
   > .content {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: var(--space-16);
-    margin: var(--space-8);
-
     > .calendar {
       display: flex;
       flex-direction: column;
-      flex-wrap: nowrap;
-      gap: var(--space-16) 0;
 
-      > .weekdays {
-        display: flex;
-        flex-wrap: nowrap;
+      > .weekdays,
+      > .days {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(var(--space-40), 1fr));
+      }
 
-        > span {
-          width: calc(100% / 7);
-          color: var(--color-text-secondary);
-          font-size: var(--font-size-13);
-          font-weight: var(--font-weight-stronger);
-          letter-spacing: var(--letter-spacing-wider);
-          text-align: center;
-          user-select: none;
-        }
+      > .weekdays > span {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-12);
+        font-weight: var(--font-weight-strong);
+        line-height: var(--line-height-24);
+        text-align: center;
+        user-select: none;
       }
 
       > .days {
-        display: flex;
-        flex-wrap: wrap;
         user-select: none;
 
-        > span {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          width: calc(100% / 7);
-          height: var(--input-height);
+        > * {
+          position: relative;
+          display: grid;
+          place-items: center;
+          height: var(--space-40);
+          padding: 0;
+          border: none;
+          background: transparent;
+          color: var(--color-text-primary);
+          font: inherit;
+          font-size: var(--font-size-14);
+          font-weight: var(--font-weight-strong);
+          line-height: var(--line-height-20);
+          font-variant-numeric: tabular-nums;
           cursor: pointer;
-          transition: background-color var(--motion-duration-quick) ease-in-out;
+          outline: none;
 
-          &:not(.empty-day):not(.selection-day):not(.disabled-day) {
-            &:hover {
-              > span {
-                background-color: var(--color-background-surface);
-                color: var(--color-text-primary);
-                transform: scale(1.06);
-              }
-            }
+          > span {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: var(--space-32);
+            height: var(--space-32);
+            border-radius: var(--radius-full);
+            transition:
+              background-color var(--motion-duration-160) var(--motion-ease-standard),
+              color var(--motion-duration-160) var(--motion-ease-standard);
+          }
 
-            &:active {
-              > span {
-                background-color: var(--color-background-elevated);
-                transform: scale(0.92);
+          /* Figma None Hover / Pressed: Neutral %8 / %12 */
+          &:not(.selection-day, :disabled):hover > span {
+            background-color: var(--color-transparent-neutral-8);
+          }
+
+          &:not(.selection-day, :disabled):active > span {
+            background-color: var(--color-transparent-neutral-12);
+          }
+
+          &:focus-visible > span {
+            outline: var(--stroke-2) solid var(--color-border-focus);
+          }
+
+          /* Figma Today: Text/brand ve kısa gösterge çizgisi */
+          &.today-day {
+            > span {
+              color: var(--color-text-brand);
+
+              &::after {
+                position: absolute;
+                bottom: var(--space-4);
+                left: 50%;
+                width: var(--space-8);
+                height: var(--stroke-2);
+                transform: translateX(-50%);
+                background-color: var(--color-background-brand-default);
+                content: "";
               }
             }
           }
 
-          &.disabled-day {
+          /* Figma Selected: Brand Default / Strong / Stronger, metin Text/on-dark */
+          &.selection-day {
+            > span {
+              background-color: var(--color-background-brand-default);
+              color: var(--color-text-on-dark);
+
+              &::after {
+                background-color: var(--color-text-on-dark);
+              }
+            }
+
+            &:hover > span {
+              background-color: var(--color-background-brand-strong);
+            }
+
+            &:active > span {
+              background-color: var(--color-background-brand-stronger);
+            }
+          }
+
+          /* Figma Range Middle: Background/Brand/Weakest + Text/brand; Start/End yarım bağlantı */
+          &.in-range-day {
+            background-color: var(--color-background-brand-weakest);
+
+            > span {
+              color: var(--color-text-brand);
+            }
+          }
+
+          &.range-start {
+            background: linear-gradient(
+              to right,
+              transparent 50%,
+              var(--color-background-brand-weakest) 50%
+            );
+          }
+
+          &.range-end {
+            background: linear-gradient(
+              to left,
+              transparent 50%,
+              var(--color-background-brand-weakest) 50%
+            );
+          }
+
+          &:disabled {
             cursor: not-allowed;
-            pointer-events: none;
 
             > span {
               color: var(--color-text-disabled);
-              opacity: 0.55;
             }
           }
 
-          &.selection-day {
-            > span {
-              background-color: var(--color-blue-500);
-              color: var(--white-alpha-100);
-              font-weight: var(--font-weight-stronger);
-              letter-spacing: var(--letter-spacing-wider);
-              font-variant-numeric: tabular-nums;
-              transform: scale(1.08);
-              box-shadow:
-                0 0 0 var(--space-2) var(--color-background-floating),
-                0 0 0 var(--stroke-4) var(--color-blue-500);
-              animation: har-clock-select var(--motion-duration-base) ease-out;
-            }
-
-            &:active {
-              > span {
-                transform: scale(0.96);
-              }
-            }
-          }
-
-          &.in-range-day {
-            background-color: var(--color-blue-50);
-            border-radius: var(--radius-0);
-
-            > span {
-              color: var(--color-blue-700);
-              font-weight: var(--font-weight-stronger);
-            }
-          }
-
-          > span {
-            display: grid;
-            justify-content: center;
-            align-content: center;
-            width: 75%;
-            height: 75%;
-            border-radius: var(--radius-4);
-            color: var(--color-text-secondary);
-            font-size: var(--font-size-14);
-            font-weight: var(--font-weight-stronger);
-            letter-spacing: var(--letter-spacing-wider);
-            font-variant-numeric: tabular-nums;
-            line-height: var(--line-height-none);
-            transition:
-              background-color var(--motion-duration-quick) ease-in-out,
-              color var(--motion-duration-quick) ease-in-out,
-              box-shadow var(--motion-duration-quick) ease-in-out,
-              transform var(--motion-duration-quick)
-                cubic-bezier(0.34, 1.4, 0.64, 1);
+          &.empty-day {
+            cursor: default;
           }
         }
       }

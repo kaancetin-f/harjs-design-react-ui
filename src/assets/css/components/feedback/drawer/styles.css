@@ -3,6 +3,8 @@
 @import url("./radius.css");
 @import url("./size.css");
 
+/* Figma Drawer: Canvas/floating, Shadow/default; başlık 20 iç boşluk, gövde 0 20 20, arka plan siyah %50 */
+
 .har-drawer-wrapper {
   position: fixed;
   inset: 0;
@@ -14,11 +16,11 @@
     inset: 0;
     background-color: var(--black-alpha-50);
     opacity: 0;
-    transition: opacity var(--motion-duration-base) ease;
+    transition: opacity var(--motion-duration-200) ease;
   }
 
   > .har-drawer {
-    --har-drawer-off: 100%;
+    --_drawer-offset: 100%;
     position: absolute;
     top: 0;
     right: 0;
@@ -27,11 +29,16 @@
     height: 100%;
     max-width: 100%;
     background-color: var(--color-background-floating);
-    transform: translate3d(var(--har-drawer-off), 0, 0);
+    box-shadow: var(--shadow-default);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-interface);
+    letter-spacing: var(--letter-spacing-minus-1);
+    outline: none;
+    transform: translate3d(var(--_drawer-offset), 0, 0);
     backface-visibility: hidden;
 
     &.is-left {
-      --har-drawer-off: -100%;
+      --_drawer-offset: -100%;
       left: 0;
       right: auto;
     }
@@ -54,8 +61,7 @@
   &.is-entered {
     > .har-drawer {
       transform: translate3d(0, 0, 0);
-      transition: transform var(--motion-duration-slow)
-        cubic-bezier(0.32, 0.72, 0, 1);
+      transition: transform var(--motion-duration-260) var(--motion-ease-emphasized);
       will-change: transform;
     }
   }

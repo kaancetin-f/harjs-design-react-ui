@@ -1,18 +1,15 @@
+/* Figma Spinner: Sm 16 / Md 20 / Lg 24, ~2px halka; Tone Brand Icon/brand, Neutral Icon/secondary, Inverse Icon/inverse */
 .har-spinner {
-  --har-spinner-size: var(--space-20);
-  --har-spinner-stroke: var(--stroke-2);
-  --har-spinner-color: var(--color-blue-500);
-
   display: inline-flex;
   flex-shrink: 0;
   justify-content: center;
   align-items: center;
   position: relative;
-  width: var(--har-spinner-size);
-  height: var(--har-spinner-size);
+  width: var(--space-20);
+  height: var(--space-20);
   margin: 0;
   padding: 0;
-  color: var(--har-spinner-color);
+  color: var(--color-icon-brand);
   vertical-align: middle;
 
   > .label {
@@ -27,65 +24,101 @@
     border: 0;
   }
 
+  /* Caner: 295 derecelik yay, 650ms linear döner */
   > .track {
     box-sizing: border-box;
     width: 100%;
     height: 100%;
-    border: var(--har-spinner-stroke) solid currentColor;
-    border-right-color: transparent;
     border-radius: var(--radius-full);
-    animation: har-spinner-rotate 0.65s linear infinite;
+    background: conic-gradient(from -90deg, currentColor 0deg 295deg, transparent 295deg 360deg);
+    mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - var(--stroke-2)),
+      currentColor calc(100% - var(--stroke-2))
+    );
+    animation: har-spinner-rotate var(--motion-duration-650) linear infinite;
   }
 
   &.size-xs {
-    --har-spinner-size: var(--space-12);
-    --har-spinner-stroke: var(--stroke-1-5);
+    width: var(--space-12);
+    height: var(--space-12);
+
+    > .track {
+      mask: radial-gradient(farthest-side, transparent calc(100% - var(--stroke-1-5)), currentColor calc(100% - var(--stroke-1-5)));
+    }
   }
 
   &.size-sm {
-    --har-spinner-size: var(--space-16);
-    --har-spinner-stroke: var(--stroke-2);
+    width: var(--space-16);
+    height: var(--space-16);
+
+    > .track {
+      mask: radial-gradient(farthest-side, transparent calc(100% - var(--stroke-2)), currentColor calc(100% - var(--stroke-2)));
+    }
   }
 
   &.size-md {
-    --har-spinner-size: var(--space-20);
-    --har-spinner-stroke: var(--stroke-2);
+    width: var(--space-20);
+    height: var(--space-20);
+
+    > .track {
+      mask: radial-gradient(farthest-side, transparent calc(100% - var(--stroke-2)), currentColor calc(100% - var(--stroke-2)));
+    }
   }
 
   &.size-lg {
-    --har-spinner-size: var(--space-24);
-    --har-spinner-stroke: var(--stroke-2);
+    width: var(--space-24);
+    height: var(--space-24);
+
+    > .track {
+      mask: radial-gradient(farthest-side, transparent calc(100% - var(--stroke-2)), currentColor calc(100% - var(--stroke-2)));
+    }
   }
 
   &.size-xl {
-    --har-spinner-size: var(--space-32);
-    --har-spinner-stroke: var(--stroke-3);
+    width: var(--space-32);
+    height: var(--space-32);
+
+    > .track {
+      mask: radial-gradient(farthest-side, transparent calc(100% - var(--stroke-3)), currentColor calc(100% - var(--stroke-3)));
+    }
   }
 
   &.size-2xl {
-    --har-spinner-size: var(--space-40);
-    --har-spinner-stroke: var(--stroke-3);
+    width: var(--space-40);
+    height: var(--space-40);
+
+    > .track {
+      mask: radial-gradient(farthest-side, transparent calc(100% - var(--stroke-3)), currentColor calc(100% - var(--stroke-3)));
+    }
   }
 
-  &.primary,
+  &.primary {
+    color: var(--color-icon-brand);
+  }
+
   &.information {
-    --har-spinner-color: var(--color-blue-500);
+    color: var(--color-icon-info);
   }
 
   &.secondary {
-    --har-spinner-color: var(--color-gray-500);
+    color: var(--color-icon-secondary);
   }
 
   &.success {
-    --har-spinner-color: var(--color-green-500);
+    color: var(--color-icon-success);
   }
 
   &.warning {
-    --har-spinner-color: var(--color-orange-500);
+    color: var(--color-icon-warning);
   }
 
   &.danger {
-    --har-spinner-color: var(--color-red-500);
+    color: var(--color-icon-danger);
+  }
+
+  &.inverse {
+    color: var(--color-icon-inverse);
   }
 }
 
@@ -98,7 +131,7 @@
 @media (prefers-reduced-motion: reduce) {
   .har-spinner > .track {
     animation: none;
-    border-right-color: currentColor;
-    opacity: 0.55;
+    background: currentColor;
+    opacity: 0.5;
   }
 }

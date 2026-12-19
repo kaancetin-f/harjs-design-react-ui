@@ -1,77 +1,38 @@
 &.__COLOR__ {
+  background-color: var(__WEAK__);
+  border-color: var(__LINE__);
+  color: var(__TEXT__);
+
+  > .icon,
+  > .har-chip-delete {
+    color: var(__ICON__);
+  }
+
+  > .har-chip-delete:hover {
+    background-color: var(__A8__);
+  }
+
   &.filled {
-    background-color: var(--color-__COLOR__-500);
-    border: solid var(--stroke-1) var(--color-__COLOR__-500);
-    color: var(--white-alpha-100);
+    background-color: var(__SOLID__);
+    border-color: var(__SOLID__);
+    color: var(__ON_SOLID__);
 
-    &:hover {
-      background-color: var(--color-__COLOR__-400);
-      border-color: var(--color-__COLOR__-400);
+    > .icon,
+    > .har-chip-delete {
+      color: var(__ON_SOLID__);
     }
   }
 
-  &.surface {
-    background-color: color-mix(
-      in srgb,
-      var(--color-__COLOR__-500) 12%,
-      var(--color-background-neutral-weakest)
-    );
-    border: solid var(--stroke-1)
-      color-mix(in srgb, var(--color-__COLOR__-500) 22%, transparent);
-    color: var(--color-__COLOR__-700);
-
-    &:hover {
-      background-color: color-mix(
-        in srgb,
-        var(--color-__COLOR__-500) 18%,
-        var(--color-background-neutral-weakest)
-      );
-    }
+  &:is(.surface, .surface-borderless) {
+    border-color: var(__SOFT__);
   }
 
-  &.surface-borderless {
-    background-color: color-mix(
-      in srgb,
-      var(--color-__COLOR__-500) 12%,
-      var(--color-background-neutral-weakest)
-    );
-    border: solid var(--stroke-1) transparent;
-    color: var(--color-__COLOR__-700);
-
-    &:hover {
-      background-color: color-mix(
-        in srgb,
-        var(--color-__COLOR__-500) 18%,
-        var(--color-background-neutral-weakest)
-      );
-    }
-  }
-
-  &.outlined {
-    background-color: var(--color-background-neutral-weakest);
-    border: solid var(--stroke-1)
-      color-mix(in srgb, var(--color-__COLOR__-500) 38%, transparent);
-    color: var(--color-__COLOR__-700);
-
-    &:hover {
-      background-color: color-mix(
-        in srgb,
-        var(--color-__COLOR__-500) 8%,
-        var(--color-background-neutral-weakest)
-      );
-    }
-  }
-
-  &.dashed {
-    background-color: transparent;
-    border: dashed var(--stroke-1)
-      color-mix(in srgb, var(--color-__COLOR__-500) 55%, transparent);
-    color: var(--color-__COLOR__-700);
-  }
-
+  &.surface-borderless,
   &.borderless {
+    border-color: transparent;
+  }
+
+  &:is(.dashed, .borderless) {
     background-color: transparent;
-    border: solid var(--stroke-1) transparent;
-    color: var(--color-__COLOR__-700);
   }
 }

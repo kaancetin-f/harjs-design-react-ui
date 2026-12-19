@@ -13,6 +13,7 @@
   }
 
   > .tabs > .container {
+    position: relative;
     display: flex;
     align-items: stretch;
     min-width: 0;
@@ -24,63 +25,77 @@
     }
   }
 
+  /* Figma Tab Item: Md 40px, 0 12 2 iç boşluk, Body/md Regular (seçimde kalınlaşmaz), Text/secondary; seçili Text/brand */
   > .tabs > .container > .item {
     position: relative;
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
+    justify-content: center;
     gap: var(--space-8);
     min-width: max-content;
-    padding: var(--space-8) var(--space-12);
+    height: var(--space-40);
+    padding: 0 var(--space-12) var(--space-2);
     border: 0;
+    border-radius: var(--radius-4) var(--radius-4) 0 0;
     background: transparent;
-    color: var(--color-text-tertiary);
+    color: var(--color-text-secondary);
     font-family: inherit;
     font-size: var(--font-size-14);
-    font-weight: var(--font-weight-medium);
-    letter-spacing: var(--letter-spacing-snug);
-    line-height: var(--line-height-tight);
+    font-weight: var(--font-weight-default);
+    line-height: var(--line-height-20);
+    letter-spacing: var(--letter-spacing-minus-1);
+    white-space: nowrap;
     cursor: pointer;
-    transition:
-      color var(--motion-duration-quick) ease,
-      background-color var(--motion-duration-quick) ease,
-      border-color var(--motion-duration-quick) ease,
-      box-shadow var(--motion-duration-quick) ease;
-
-    &:hover:not(.is-disabled):not(.is-active) {
-      color: var(--color-text-secondary);
-    }
-
-    &.is-active {
-      color: var(--color-text-primary);
-      font-weight: var(--font-weight-strong);
-    }
-
-    &.is-disabled {
-      opacity: 0.45;
-      cursor: no-drop;
-    }
-
-    &:focus-visible {
-      outline: var(--stroke-2) solid var(--color-blue-500);
-      outline-offset: var(--stroke-2);
-      z-index: 1;
-    }
 
     > .icon {
       display: inline-flex;
       flex-shrink: 0;
       align-items: center;
       justify-content: center;
-      width: var(--space-16);
-      height: var(--space-16);
-      color: currentColor;
+      color: var(--color-icon-secondary);
 
       > svg {
-        width: var(--space-16);
-        height: var(--space-16);
-        fill: currentColor;
+        width: var(--size-icon-md);
+        height: var(--size-icon-md);
       }
+    }
+
+    &:not(.is-disabled) {
+      &:hover {
+        background-color: var(--color-transparent-neutral-8);
+      }
+
+      &:active {
+        background-color: var(--color-transparent-neutral-12);
+      }
+
+      &:not(.is-active):is(:hover, :active, :focus-visible) > .icon {
+        color: var(--color-icon-primary);
+      }
+    }
+
+    &.is-active {
+      color: var(--color-text-brand);
+
+      > .icon {
+        color: var(--color-icon-brand);
+      }
+    }
+
+    &.is-disabled {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+
+      > .icon {
+        color: var(--color-icon-disabled);
+      }
+    }
+
+    &:focus-visible {
+      z-index: 1;
+      outline: var(--stroke-2) solid var(--color-border-focus);
+      outline-offset: calc(var(--stroke-2) * -1);
     }
 
     > .label {
@@ -99,36 +114,8 @@
   > .tabs > .nav {
     position: absolute;
     z-index: 3;
-    box-shadow:
-      0 var(--stroke-1) var(--space-2)
-        color-mix(in srgb, var(--color-gray-900) 6%, transparent),
-      0 var(--stroke-4) var(--space-12)
-        color-mix(in srgb, var(--color-gray-900) 8%, transparent);
-    backdrop-filter: blur(var(--space-8));
-    transition:
-      color var(--motion-duration-quick) ease,
-      background-color var(--motion-duration-quick) ease,
-      border-color var(--motion-duration-quick) ease,
-      box-shadow var(--motion-duration-quick) ease,
-      opacity var(--motion-duration-quick) ease,
-      transform var(--motion-duration-quick) ease;
-
-    &:hover:not(.disabled) {
-      box-shadow:
-        0 var(--stroke-1) var(--space-2)
-          color-mix(in srgb, var(--color-gray-900) 8%, transparent),
-        0 var(--space-6) var(--space-12)
-          color-mix(in srgb, var(--color-gray-900) 10%, transparent);
-    }
-
-    &:active:not(.disabled) {
-      transform: scale(0.96);
-    }
-
-    &.disabled {
-      opacity: 0.35;
-      box-shadow: none;
-    }
+    background-color: var(--color-background-canvas);
+    box-shadow: 0 0 0 var(--space-4) var(--color-background-canvas);
   }
 
   > .tabs.is-overflow::before,
@@ -143,7 +130,7 @@
     min-width: 0;
     color: var(--color-text-secondary);
     font-size: var(--font-size-14);
-    line-height: var(--line-height-normal);
+    line-height: var(--line-height-20);
   }
 
   &.is-horizontal {
@@ -169,9 +156,8 @@
       left: 0;
       background: linear-gradient(
         to right,
-        var(--color-background-floating) 0%,
-        color-mix(in srgb, var(--color-background-floating) 70%, transparent)
-          55%,
+        var(--color-background-canvas) 0%,
+        color-mix(in srgb, var(--color-background-canvas) 70%, transparent) 55%,
         transparent 100%
       );
     }
@@ -180,9 +166,8 @@
       right: 0;
       background: linear-gradient(
         to left,
-        var(--color-background-floating) 0%,
-        color-mix(in srgb, var(--color-background-floating) 70%, transparent)
-          55%,
+        var(--color-background-canvas) 0%,
+        color-mix(in srgb, var(--color-background-canvas) 70%, transparent) 55%,
         transparent 100%
       );
     }
@@ -233,8 +218,10 @@
     }
 
     > .tabs > .container > .item {
+      justify-content: flex-start;
       width: 100%;
       min-width: 0;
+      border-radius: var(--radius-4) 0 0 var(--radius-4);
     }
 
     > .tabs.is-overflow > .container {
@@ -252,9 +239,8 @@
       top: 0;
       background: linear-gradient(
         to bottom,
-        var(--color-background-floating) 0%,
-        color-mix(in srgb, var(--color-background-floating) 70%, transparent)
-          55%,
+        var(--color-background-canvas) 0%,
+        color-mix(in srgb, var(--color-background-canvas) 70%, transparent) 55%,
         transparent 100%
       );
     }
@@ -263,9 +249,8 @@
       bottom: 0;
       background: linear-gradient(
         to top,
-        var(--color-background-floating) 0%,
-        color-mix(in srgb, var(--color-background-floating) 70%, transparent)
-          55%,
+        var(--color-background-canvas) 0%,
+        color-mix(in srgb, var(--color-background-canvas) 70%, transparent) 55%,
         transparent 100%
       );
     }
@@ -297,33 +282,45 @@
     }
   }
 
+  /* Caner: seçili göstergesi 200ms emphasized eğriyle yeni sekmeye kayar */
+  > .tabs > .container > .indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      left var(--motion-duration-200) var(--motion-ease-emphasized),
+      width var(--motion-duration-200) var(--motion-ease-emphasized),
+      top var(--motion-duration-200) var(--motion-ease-emphasized),
+      height var(--motion-duration-200) var(--motion-ease-emphasized);
+
+    &.is-instant {
+      transition: none;
+    }
+  }
+
   &.underline.is-horizontal > .tabs {
     border-bottom: var(--stroke-1) solid var(--color-border-subtle);
 
-    > .container > .item.is-active::after {
-      content: "";
-      position: absolute;
-      right: var(--space-12);
-      bottom: calc(var(--stroke-1) * -1);
-      left: var(--space-12);
+    > .container > .indicator {
+      top: auto;
+      bottom: 0;
       height: var(--stroke-2);
-      border-radius: var(--radius-full);
-      background: var(--color-background-neutral-default);
+      border-radius: var(--radius-4);
+      background: var(--color-background-brand-default);
     }
   }
 
   &.underline.is-vertical > .tabs {
     border-right: var(--stroke-1) solid var(--color-border-subtle);
 
-    > .container > .item.is-active::after {
-      content: "";
-      position: absolute;
-      top: var(--space-8);
-      right: calc(var(--stroke-1) * -1);
-      bottom: var(--space-8);
+    > .container > .indicator {
+      left: auto;
+      right: 0;
       width: var(--stroke-2);
-      border-radius: var(--radius-full);
-      background: var(--color-background-neutral-default);
+      border-radius: var(--radius-4);
+      background: var(--color-background-brand-default);
     }
   }
 
@@ -385,22 +382,22 @@
   }
 
   &.segmented > .tabs > .nav {
-    border-color: var(--color-border-subtle);
-    background: color-mix(
-      in srgb,
-      var(--color-background-subtle) 88%,
-      var(--color-background-floating)
-    );
+    background-color: var(--color-background-subtle);
+    box-shadow: 0 0 0 var(--space-4) var(--color-background-subtle);
   }
 
   &.segmented > .tabs > .container > .item {
+    z-index: 1;
     border: var(--stroke-1) solid transparent;
     border-radius: var(--radius-8);
+  }
 
-    &.is-active {
-      background: var(--color-background-floating);
-      border-color: var(--color-border-subtle);
-    }
+  /* Segmented seçili zemini: Canvas/floating, Border subtle, Radius/8 */
+  &.segmented > .tabs > .container > .indicator {
+    box-sizing: border-box;
+    border: var(--stroke-1) solid var(--color-border-subtle);
+    border-radius: var(--radius-8);
+    background: var(--color-background-floating);
   }
 
   &.folder.is-horizontal > .tabs {
@@ -418,10 +415,10 @@
       margin-bottom: calc(var(--stroke-1) * -1);
 
       &.is-active {
-        background: var(--color-background-floating);
+        background: var(--color-background-canvas);
         border-color: var(--color-border-subtle);
         border-top-color: var(--color-border-subtle);
-        border-bottom-color: var(--color-border-focus-contrast);
+        border-bottom-color: var(--color-background-canvas);
       }
     }
   }
@@ -440,11 +437,11 @@
       margin-right: calc(var(--stroke-1) * -1);
 
       &.is-active {
-        background: var(--color-background-floating);
+        background: var(--color-background-canvas);
         border-color: var(--color-border-subtle);
         border-left-width: var(--stroke-2);
-        border-left-color: var(--color-gray-800);
-        border-right-color: var(--color-border-focus-contrast);
+        border-left-color: var(--color-background-brand-default);
+        border-right-color: var(--color-background-canvas);
       }
     }
   }
@@ -464,7 +461,8 @@
   }
 
   .har-tabs > .tabs > .nav,
-  .har-tabs > .tabs > .container > .item {
+  .har-tabs > .tabs > .container > .item,
+  .har-tabs > .tabs > .container > .indicator {
     transition: none;
   }
 

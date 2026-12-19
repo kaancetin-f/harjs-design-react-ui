@@ -9,7 +9,11 @@ import Button from "../button";
 import List from "./List";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import { areSameFiles } from "./helpers";
-import UploadIcon from "./UploadIcon";
+import { Icon } from "../../icons";
+import { useTranslation } from "@harjs/translation";
+import IUploadLocale from "../../../libs/core/application/locales/upload/IUploadLocale";
+import UploadTR from "../../../libs/core/application/locales/upload/tr";
+import UploadEN from "../../../libs/core/application/locales/upload/en";
 
 const Upload: React.FC<Props> = ({
   text,
@@ -20,7 +24,7 @@ const Upload: React.FC<Props> = ({
   type = "list",
   direction,
   size,
-  color = "blue",
+  color = "primary",
   fullWidth,
   multiple,
   progress: controlledProgress,
@@ -40,10 +44,22 @@ const Upload: React.FC<Props> = ({
   const [validationErrors, setValidationErrors] = useState<ValidationError[]>([]);
   const [internalProgress, setInternalProgress] = useState<UploadProgress>({});
 
+  // hooks
+  const { t } = useTranslation<IUploadLocale>(String(config?.locale ?? "tr"), {
+    tr: { ...UploadTR },
+    en: { ...UploadEN },
+  });
+
   // variables
   const progress: UploadProgress = { ...internalProgress, ...controlledProgress };
   const triggerColor = !Utils.IsNullOrEmpty(validation?.text) ? "red" : color;
   const resolvedDirection = direction ?? (type === "grid" ? "row" : "column");
+  const helpText = [
+    allowedTypes?.map((allowedType) => allowedType.split("/")[1].toLocaleUpperCase()).join(", "),
+    maxSize ? t("Upload.Dropzone.MaxSize", maxSize) : undefined,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   // methods
   const openFilePicker = useCallback(() => {
@@ -94,19 +110,20 @@ const Upload: React.FC<Props> = ({
 
       nextFiles.forEach((file) => {
         if (allowedTypes && !allowedTypes.includes(file.type as MimeTypes)) {
-          errors.push({ fileName: file.name, message: "Invalid file type." });
+          errors.push({ fileName: file.name, message: t("Upload.Error.Type") });
           invalidNames.push(file.name);
         }
 
         if (maxSize && file.size > maxSize * 1024 * 1024) {
-          errors.push({ fileName: file.name, message: "File is too large." });
+          errors.push({ fileName: file.name, message: t("Upload.Error.Size") });
           invalidNames.push(file.name);
         }
       });
 
       return { errors, invalidNames: Array.from(new Set(invalidNames)) };
     },
-    [allowedTypes, maxSize],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- t yalnızca locale değişince değişir, config.locale bağımlılığı yeterli
+    [allowedTypes, maxSize, config?.locale],
   );
 
   const handleFileToBase64 = useCallback((file: File): Promise<string> => {
@@ -299,7 +316,7 @@ const Upload: React.FC<Props> = ({
               type="button"
               variant="outlined"
               color={triggerColor}
-              icon={{ element: <UploadIcon fill="currentColor" /> }}
+              icon={{ element: <Icon icon="Upload" size={16} /> }}
               onClick={openFilePicker}
               fullWidth={fullWidth}
               size={size}
@@ -328,11 +345,19 @@ const Upload: React.FC<Props> = ({
           <div className="har-upload-button">
             <div
               className={className.join(" ")}
+              role={selectedFiles.length === 0 ? "button" : undefined}
+              tabIndex={selectedFiles.length === 0 && !disabled ? 0 : undefined}
+              aria-disabled={disabled || undefined}
               onDragEnter={handleDrag}
               onDragLeave={handleDrag}
               onDragOver={handleDrag}
               onDrop={handleDrop}
               onClick={openFilePicker}
+              onKeyDown={(event) => {
+                if (selectedFiles.length > 0 || (event.key !== "Enter" && event.key !== " ")) return;
+                event.preventDefault();
+                openFilePicker();
+              }}
             >
               <Dropzone
                 selectedFiles={selectedFiles}
@@ -343,24 +368,19 @@ const Upload: React.FC<Props> = ({
                 handleFileRemove={handleFileRemove}
               />
 
+              {/* Figma Upload Dropzone: ikon, başlık, "veya dosya seçin" ve izin verilen tür / boyut bilgisi */}
               {selectedFiles.length === 0 && (
-                <>
-                  <div className="upload">
-                    <UploadIcon size={32} />
+                <div className="upload">
+                  <Icon icon="Upload" size={32} />
 
-                    <div className="properies">
-                      {allowedTypes && (
-                        <div className="allow-types">
-                          {allowedTypes.map((allowedType) => allowedType.split("/")[1].toLocaleUpperCase()).join(", ")}
-                        </div>
-                      )}
-
-                      {maxSize && <div className="max-size">up to {maxSize}MB</div>}
-                    </div>
+                  <div className="copy">
+                    {text && <span className="title">{text}</span>}
+                    <span className="action">
+                      {t("Upload.Dropzone.Or")} <strong>{t("Upload.Dropzone.Choose")}</strong>
+                    </span>
+                    {helpText && <span className="help">{helpText}</span>}
                   </div>
-
-                  {text && <span>{text}</span>}
-                </>
+                </div>
               )}
             </div>
           </div>

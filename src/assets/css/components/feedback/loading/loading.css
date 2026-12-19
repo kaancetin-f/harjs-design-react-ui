@@ -1,68 +1,19 @@
+/* Figma Loading Overlay: Background/Transparent/Overlay, ortada Lg Spinner (Icon/on-dark) */
 .ar-loading {
   display: flex;
   justify-content: center;
   align-items: center;
   position: fixed;
   inset: 0;
-  background-color: var(--black-alpha-50);
-  animation: background var(--motion-duration-base) linear 0s 1 normal both;
+  background-color: var(--color-overlay);
   z-index: var(--z-index-floating);
 
-  &::before {
-    content: "";
-    width: var(--space-16);
-    height: var(--space-16);
-    border-radius: var(--radius-full);
-    transform: rotate(-135deg);
-    animation: spin 1s linear 0s infinite normal both;
-  }
-}
+  /* Caner: overlay spinner'ı 900ms linear döner, overlay geçişsiz gelir */
+  > .har-spinner {
+    color: var(--color-icon-on-dark);
 
-@keyframes background {
-  0% {
-    opacity: 0;
-    visibility: hidden;
-  }
-  100% {
-    opacity: 1;
-    visibility: visible;
-  }
-}
-
-@keyframes spin {
-  0% {
-    background-color: var(--white-alpha-100);
-  }
-  20% {
-    box-shadow:
-      calc(var(--space-20) * -1) calc(var(--space-20) * -1) 0 0
-        var(--color-orange-400),
-      var(--space-20) calc(var(--space-20) * -1) 0 0 var(--white-alpha-70),
-      calc(var(--space-20) * -1) var(--space-20) 0 0 var(--white-alpha-70),
-      var(--space-20) var(--space-20) 0 0 var(--white-alpha-70);
-  }
-  40% {
-    box-shadow:
-      calc(var(--space-20) * -1) var(--space-20) 0 0 var(--color-orange-400),
-      var(--space-20) calc(var(--space-20) * -1) 0 0 var(--white-alpha-70),
-      calc(var(--space-20) * -1) var(--space-20) 0 0 var(--color-orange-400),
-      var(--space-20) var(--space-20) 0 0 var(--white-alpha-70);
-  }
-  60% {
-    box-shadow:
-      calc(var(--space-20) * -1) var(--space-20) 0 0 var(--color-orange-400),
-      var(--space-20) calc(var(--space-20) * -1) 0 0 var(--white-alpha-70),
-      var(--space-20) var(--space-20) 0 0 var(--color-orange-400),
-      var(--space-20) var(--space-20) 0 0 var(--color-orange-400);
-  }
-  80% {
-    box-shadow:
-      calc(var(--space-20) * -1) var(--space-20) 0 0 var(--color-orange-400),
-      var(--space-20) calc(var(--space-20) * -1) 0 0 var(--color-orange-400),
-      var(--space-20) var(--space-20) 0 0 var(--color-orange-400),
-      var(--space-20) calc(var(--space-20) * -1) 0 0 var(--color-orange-400);
-  }
-  100% {
-    background-color: var(--color-orange-500);
+    > .track {
+      animation-duration: var(--motion-duration-900);
+    }
   }
 }

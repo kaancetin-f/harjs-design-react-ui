@@ -56,7 +56,7 @@
     min-width: 0;
     cursor: grab;
     user-select: none;
-    transition: opacity var(--motion-duration-quick) ease;
+    transition: opacity var(--motion-duration-160) ease;
 
     &:active {
       cursor: grabbing;
@@ -67,7 +67,7 @@
     }
 
     &.end-item {
-      animation: endItem ease-out var(--motion-duration-slower) 0s 1 normal both;
+      animation: endItem ease-out var(--motion-duration-420) 0ms 1 normal both;
     }
 
     > .move {

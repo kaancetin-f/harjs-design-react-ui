@@ -1,875 +1,529 @@
 .har-card {
-  &.blue {
-    --_color: var(--color-blue-500);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
+  &.primary {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-primary-300);
     }
 
     &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
+      border-color: var(--color-border-brand);
     }
 
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-brand-weakest);
+      border-color: var(--color-primary-300);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-brand-default);
+      border-color: var(--color-background-brand-default);
     }
   }
 
-  &.purple {
-    --_color: var(--color-purple-500);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
+  &.gray {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
     }
 
     &.dashed {
+      border-color: var(--color-border-default);
+    }
+
+    &:is(.surface, .surface-borderless) {
       background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
-    }
-
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-  }
-
-  &.pink {
-    --_color: var(--color-pink-500);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
+      border-color: var(--color-border-subtle);
     }
 
     &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
+      border-color: transparent;
     }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
-    }
-
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-  }
-
-  &.red {
-    --_color: var(--color-red-500);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
 
     &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
-    }
-
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-  }
-
-  &.orange {
-    --_color: var(--color-orange-500);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
-    }
-
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-  }
-
-  &.yellow {
-    --_color: var(--color-yellow-500);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
-    }
-
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-  }
-
-  &.green {
-    --_color: var(--color-green-500);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
-    }
-
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-  }
-
-  &.teal {
-    --_color: var(--color-teal-500);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
-    }
-
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-  }
-
-  &.cyan {
-    --_color: var(--color-cyan-500);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
-    }
-
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
     }
   }
 
   &.gray-50 {
-    --_color: var(--color-gray-50);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
     }
 
     &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
+      border-color: var(--color-border-default);
     }
 
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
     }
   }
 
   &.gray-100 {
-    --_color: var(--color-gray-100);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
     }
 
     &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
+      border-color: var(--color-border-default);
     }
 
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
     }
   }
 
   &.gray-200 {
-    --_color: var(--color-gray-200);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
     }
 
     &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
+      border-color: var(--color-border-default);
     }
 
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
     }
   }
 
   &.gray-300 {
-    --_color: var(--color-gray-300);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
     }
 
     &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
+      border-color: var(--color-border-default);
     }
 
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
     }
   }
 
   &.gray-400 {
-    --_color: var(--color-gray-400);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
     }
 
     &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
+      border-color: var(--color-border-default);
     }
 
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
     }
   }
 
   &.gray-500 {
-    --_color: var(--color-gray-500);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
     }
 
     &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
+      border-color: var(--color-border-default);
     }
 
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
     }
   }
 
   &.gray-600 {
-    --_color: var(--color-gray-600);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
     }
 
     &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
+      border-color: var(--color-border-default);
     }
 
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
     }
   }
 
   &.gray-700 {
-    --_color: var(--color-gray-700);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
     }
 
     &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
+      border-color: var(--color-border-default);
     }
 
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
     }
   }
 
   &.gray-800 {
-    --_color: var(--color-gray-800);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
     }
 
     &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
+      border-color: var(--color-border-default);
     }
 
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
     }
   }
 
   &.gray-900 {
-    --_color: var(--color-gray-900);
-    --_color-border: color-mix(in srgb, var(--_color) 38%, transparent);
-    --_color-surface: color-mix(
-      in srgb,
-      var(--_color) 8%,
-      var(--color-gray-50)
-    );
-
-    &.filled {
-      background-color: var(--_color);
-      border: solid var(--stroke-1) var(--_color);
-      color: var(--white-alpha-100);
-    }
-
-    &.surface {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
-    }
-
-    &.surface-borderless {
-      background-color: var(--_color-surface);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
-    }
-
-    &.outlined {
-      background-color: var(--color-background-neutral-weakest);
-      border: solid var(--stroke-1) var(--_color-border);
-      color: var(--color-text-primary);
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
     }
 
     &.dashed {
-      background-color: var(--color-background-neutral-weakest);
-      border: dashed var(--stroke-1) var(--_color);
-      color: var(--color-text-primary);
+      border-color: var(--color-border-default);
     }
 
-    &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-primary);
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
+    }
+  }
+
+  &.red {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-danger-weaker);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-danger);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-danger-weakest);
+      border-color: var(--color-border-danger-weaker);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-danger-default);
+      border-color: var(--color-background-danger-default);
+    }
+  }
+
+  &.blue {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-blue-300);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-blue);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-blue-weakest);
+      border-color: var(--color-blue-300);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-blue-default);
+      border-color: var(--color-background-blue-default);
+    }
+  }
+
+  &.purple {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-purple-300);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-purple);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-purple-weakest);
+      border-color: var(--color-purple-300);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-purple-default);
+      border-color: var(--color-background-purple-default);
+    }
+  }
+
+  &.pink {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-pink-300);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-pink);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-pink-weakest);
+      border-color: var(--color-pink-300);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-pink-default);
+      border-color: var(--color-background-pink-default);
+    }
+  }
+
+  &.orange {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-orange-300);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-orange);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-orange-weakest);
+      border-color: var(--color-orange-300);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-orange-default);
+      border-color: var(--color-background-orange-default);
+    }
+  }
+
+  &.yellow {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-yellow-300);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-yellow);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-yellow-weakest);
+      border-color: var(--color-yellow-300);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-yellow-default);
+      border-color: var(--color-background-yellow-default);
+    }
+  }
+
+  &.green {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-green-300);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-green);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-green-weakest);
+      border-color: var(--color-green-300);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-green-default);
+      border-color: var(--color-background-green-default);
+    }
+  }
+
+  &.teal {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-teal-300);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-teal);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-teal-weakest);
+      border-color: var(--color-teal-300);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-teal-default);
+      border-color: var(--color-background-teal-default);
+    }
+  }
+
+  &.cyan {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-cyan-300);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-cyan);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-cyan-weakest);
+      border-color: var(--color-cyan-300);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-cyan-default);
+      border-color: var(--color-background-cyan-default);
+    }
+  }
+
+  &.white {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-default);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-canvas);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-floating);
+      border-color: var(--color-background-floating);
     }
   }
 }

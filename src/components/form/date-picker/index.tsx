@@ -170,9 +170,7 @@ const DatePicker: React.FC<Props> = ({
   const setActiveSelectedMinutes = isEndActive ? setSelectedEndMinutes : setSelectedMinutes;
 
   const minRaw =
-    attributes.min === undefined || attributes.min === null || attributes.min === ""
-      ? ""
-      : String(attributes.min);
+    attributes.min === undefined || attributes.min === null || attributes.min === "" ? "" : String(attributes.min);
 
   const externalMinBound = (() => {
     if (!minRaw || multiple) return null;
@@ -200,9 +198,7 @@ const DatePicker: React.FC<Props> = ({
     _day.current !== null ? { year: _year.current, month: _month.current, day: _day.current } : null;
 
   const getEndDay = (): CalendarDay | null =>
-    _endDay.current !== null
-      ? { year: _endYear.current, month: _endMonth.current, day: _endDay.current }
-      : null;
+    _endDay.current !== null ? { year: _endYear.current, month: _endMonth.current, day: _endDay.current } : null;
 
   const getStartTime = (): ClockTime => ({ hours: _hours.current, minutes: _minutes.current });
 
@@ -402,6 +398,7 @@ const DatePicker: React.FC<Props> = ({
 
     calendarEl.style.visibility = "visible";
     calendarEl.style.opacity = "1";
+    calendarEl.style.translate = "0 0";
     calendarEl.style.top = `${clamped.top}px`;
     calendarEl.style.left = `${clamped.left + leftOverhang}px`;
   };
@@ -919,7 +916,7 @@ const DatePicker: React.FC<Props> = ({
 
   const okayButton = () => {
     return (
-      <Button variant="borderless" color="green" onClick={() => handleOk()}>
+      <Button variant="filled" color="primary" size="sm" onClick={() => handleOk()}>
         {t("DatePicker.Button.Okay")}
       </Button>
     );
@@ -1015,6 +1012,7 @@ const DatePicker: React.FC<Props> = ({
       }
 
       const minDayForDisable = getMinDayForDisable();
+      const today = new Date();
 
       for (let i = firstDayOfMonth.getDate(); i <= lastDayOfMonth.getDate(); i++) {
         let dayClassName = "";
@@ -1045,6 +1043,11 @@ const DatePicker: React.FC<Props> = ({
             dayClassName = "disabled-day";
           } else if (isStartDay || isEndDay) {
             dayClassName = "selection-day";
+            // Figma Range Start / End: aralık varsa seçili günün yarım bağlantı yüzeyi
+            if (startDate !== null && endDate !== null && startDate !== endDate) {
+              const isFirst = cellDate === Math.min(startDate, endDate);
+              dayClassName += isFirst ? " range-start" : " range-end";
+            }
           } else if (isInRange) {
             dayClassName = "in-range-day";
           }
@@ -1059,11 +1062,18 @@ const DatePicker: React.FC<Props> = ({
           }
         }
 
+        const isToday = viewYear === today.getFullYear() && viewMonth === today.getMonth() && i === today.getDate();
+        const isSelectedDay = dayClassName.includes("selection-day");
+        if (isToday) dayClassName += " today-day";
+
         days.push(
-          <span
+          <button
+            type="button"
             key={`current-${i}`}
-            className={dayClassName}
-            aria-disabled={isDayDisabled || undefined}
+            className={dayClassName.trim() || undefined}
+            disabled={isDayDisabled}
+            aria-pressed={isSelectedDay}
+            aria-current={isToday ? "date" : undefined}
             onClick={(event) => {
               event.preventDefault();
               if (isDayDisabled) return;
@@ -1103,7 +1113,7 @@ const DatePicker: React.FC<Props> = ({
             }}
           >
             <span>{i}</span>
-          </span>,
+          </button>,
         );
       }
 
@@ -1406,78 +1416,83 @@ const DatePicker: React.FC<Props> = ({
           withNativeDisplay(
             startRaw,
             <Input
-            ref={_beginDate}
-            variant={variant}
-            color={!Utils.IsNullOrEmpty(validation?.text) ? "red" : color}
-            {...attributes}
-            min={minRaw ? DATE.ParseValue(minRaw, isClock, isOnlyClock) : undefined}
-            value={DATE.ParseValue(startRaw, isClock, isOnlyClock)}
-            type={isOnlyClock ? "time" : isClock ? "datetime-local" : "date"}
-            size={size}
-            onKeyDown={(event) => {
-              if (event.code === "Space") event.preventDefault();
-              else if (event.code === "Enter") handleOk();
-            }}
-            onChange={(event) => {
-              if (attributes.disabled) return;
-              (() => {
-                if (!useNativePicker && !calendarIsOpen) setCalendarIsOpen(true);
-                const val = event.target.value;
-                if (!val) return;
+              ref={_beginDate}
+              variant={variant}
+              color={!Utils.IsNullOrEmpty(validation?.text) ? "red" : color}
+              {...attributes}
+              min={minRaw ? DATE.ParseValue(minRaw, isClock, isOnlyClock) : undefined}
+              value={DATE.ParseValue(startRaw, isClock, isOnlyClock)}
+              type={isOnlyClock ? "time" : isClock ? "datetime-local" : "date"}
+              size={size}
+              onKeyDown={(event) => {
+                if (event.code === "Space") event.preventDefault();
+                else if (event.code === "Enter") handleOk();
+              }}
+              onChange={(event) => {
+                if (attributes.disabled) return;
+                (() => {
+                  if (!useNativePicker && !calendarIsOpen) setCalendarIsOpen(true);
+                  const val = event.target.value;
+                  if (!val) return;
 
-                if (isOnlyClock) {
-                  const [hours, minutes] = val.split(":").map(Number);
-                  _hours.current = Number.isFinite(hours) ? hours : 0;
-                  _minutes.current = Number.isFinite(minutes) ? minutes : 0;
+                  if (isOnlyClock) {
+                    const [hours, minutes] = val.split(":").map(Number);
+                    _hours.current = Number.isFinite(hours) ? hours : 0;
+                    _minutes.current = Number.isFinite(minutes) ? minutes : 0;
+                    clampSingleToMin();
+                    setSelectedHours(_hours.current);
+                    setSelectedMinutes(_minutes.current);
+                    setTimeChanged((prev) => !prev);
+                    onChange(DATE.FormatTime(_hours.current, _minutes.current));
+                    return;
+                  }
+
+                  const [date, time] = val.split("T");
+                  const [year, month, day] = date.split("-").map(Number);
+                  const hours = time ? time.split(".")[0].split(":").map(Number)[0] : 0;
+                  const minutes = time ? time.split(".")[0].split(":").map(Number)[1] : 0;
+
+                  _year.current = year;
+                  _month.current = month - 1;
+                  _day.current = day;
+
+                  if (hours || minutes) {
+                    _hours.current = hours;
+                    _minutes.current = minutes;
+                  }
+
                   clampSingleToMin();
+                  setSelectedYear(_year.current);
+                  setSelectedMonth(_month.current);
+                  setSelectedDay(_day.current);
                   setSelectedHours(_hours.current);
                   setSelectedMinutes(_minutes.current);
+                  setViewYear(_year.current);
+                  setViewMonth(_month.current);
+                  setDateChanged((prev) => !prev);
                   setTimeChanged((prev) => !prev);
-                  onChange(DATE.FormatTime(_hours.current, _minutes.current));
-                  return;
-                }
-
-                const [date, time] = val.split("T");
-                const [year, month, day] = date.split("-").map(Number);
-                const hours = time ? time.split(".")[0].split(":").map(Number)[0] : 0;
-                const minutes = time ? time.split(".")[0].split(":").map(Number)[1] : 0;
-
-                _year.current = year;
-                _month.current = month - 1;
-                _day.current = day;
-
-                if (hours || minutes) {
-                  _hours.current = hours;
-                  _minutes.current = minutes;
-                }
-
-                clampSingleToMin();
-                setSelectedYear(_year.current);
-                setSelectedMonth(_month.current);
-                setSelectedDay(_day.current);
-                setSelectedHours(_hours.current);
-                setSelectedMinutes(_minutes.current);
-                setViewYear(_year.current);
-                setViewMonth(_month.current);
-                setDateChanged((prev) => !prev);
-                setTimeChanged((prev) => !prev);
-                onChange(
-                  new Date(
-                    Date.UTC(
-                      _year.current,
-                      _month.current,
-                      _day.current!,
-                      !isClock ? 0 : _hours.current,
-                      !isClock ? 0 : _minutes.current,
-                      0,
-                    ),
-                  ).toISOString(),
-                );
-              })();
-            }}
-            onClick={(event) => handleInputClick(event)}
-            autoComplete="off"
-          />,
+                  onChange(
+                    new Date(
+                      Date.UTC(
+                        _year.current,
+                        _month.current,
+                        _day.current!,
+                        !isClock ? 0 : _hours.current,
+                        !isClock ? 0 : _minutes.current,
+                        0,
+                      ),
+                    ).toISOString(),
+                  );
+                })();
+              }}
+              onClick={(event) => handleInputClick(event)}
+              autoComplete="off"
+            >
+              {/* Figma Date field: trailing takvim ikonu dekoratiftir, alanın kendisi popup'ı açar */}
+              <Input.Icon position="end" aria-hidden>
+                <Icon icon={isOnlyClock ? "Clock" : "Calendar"} size={20} />
+              </Input.Icon>
+            </Input>,
           )
         )}
       </div>
@@ -1493,32 +1508,32 @@ const DatePicker: React.FC<Props> = ({
                 {config?.isShortcutButtons !== false && (
                   <div className="shortcut-buttons">
                     <Flex flexDirection="column" justifyContent="space-between" alignItems="flex-start">
-                      <Button variant="borderless" onClick={() => applyShortcut("today")}>
+                      <Button variant="borderless" color="gray" onClick={() => applyShortcut("today")}>
                         {t("DatePicker.Shortcuts.Today") || "Bugün"}
                       </Button>
-                      <Button variant="borderless" onClick={() => applyShortcut("yesterday")}>
+                      <Button variant="borderless" color="gray" onClick={() => applyShortcut("yesterday")}>
                         {t("DatePicker.Shortcuts.Yesterday") || "Dün"}
                       </Button>
 
                       {/* Aşağıdaki butonlar sadece Multiple (Tarih Aralığı) seçiliyken gösterilir */}
                       {multiple && (
                         <>
-                          <Button variant="borderless" onClick={() => applyShortcut("last7days")}>
+                          <Button variant="borderless" color="gray" onClick={() => applyShortcut("last7days")}>
                             {t("DatePicker.Shortcuts.Last7Days") || "Son 7 Gün"}
                           </Button>
-                          <Button variant="borderless" onClick={() => applyShortcut("last30days")}>
+                          <Button variant="borderless" color="gray" onClick={() => applyShortcut("last30days")}>
                             {t("DatePicker.Shortcuts.Last30Days") || "Son 30 Gün"}
                           </Button>
-                          <Button variant="borderless" onClick={() => applyShortcut("thisWeek")}>
+                          <Button variant="borderless" color="gray" onClick={() => applyShortcut("thisWeek")}>
                             {t("DatePicker.Shortcuts.ThisWeek") || "Bu Hafta"}
                           </Button>
-                          <Button variant="borderless" onClick={() => applyShortcut("thisMonth")}>
+                          <Button variant="borderless" color="gray" onClick={() => applyShortcut("thisMonth")}>
                             {t("DatePicker.Shortcuts.ThisMonth") || "Bu Ay"}
                           </Button>
-                          <Button variant="borderless" onClick={() => applyShortcut("lastMonth")}>
+                          <Button variant="borderless" color="gray" onClick={() => applyShortcut("lastMonth")}>
                             {t("DatePicker.Shortcuts.LastMonth") || "Geçen Ay"}
                           </Button>
-                          <Button variant="borderless" onClick={() => applyShortcut("thisYear")}>
+                          <Button variant="borderless" color="gray" onClick={() => applyShortcut("thisYear")}>
                             {t("DatePicker.Shortcuts.ThisYear") || "Bu Yıl"}
                           </Button>
                         </>
@@ -1531,21 +1546,21 @@ const DatePicker: React.FC<Props> = ({
                   <div className="select-field">
                     <div className="prev">
                       {/* Önceki Yıl */}
-                      <Icon
-                        icon="CaretDoubleLeft"
-                        size={16}
-                        fill="currentColor"
+                      <button
+                        type="button"
+                        aria-label={t("DatePicker.PrevYear")}
                         onClick={() => {
                           setViewYear((prev) => prev - 1);
                           setDateChanged((prev) => !prev);
                         }}
-                      />
+                      >
+                        <Icon icon="CaretDoubleLeft" size={16} fill="currentColor" />
+                      </button>
 
                       {/* Önceki Ay */}
-                      <Icon
-                        icon="CaretLeft"
-                        size={16}
-                        fill="currentColor"
+                      <button
+                        type="button"
+                        aria-label={t("DatePicker.PrevMonth")}
                         onClick={() => {
                           if (viewMonth <= 0) {
                             setViewYear((prev) => prev - 1);
@@ -1555,10 +1570,12 @@ const DatePicker: React.FC<Props> = ({
                           }
                           setDateChanged((prev) => !prev);
                         }}
-                      />
+                      >
+                        <Icon icon="CaretLeft" size={16} fill="currentColor" />
+                      </button>
                     </div>
 
-                    <div className="selects">
+                    <div className="selects" aria-live="polite">
                       <div>
                         <span>{months.find((month) => month.value === viewMonth)?.text}</span>
                       </div>
@@ -1569,10 +1586,9 @@ const DatePicker: React.FC<Props> = ({
 
                     <div className="next">
                       {/* Sonraki Ay */}
-                      <Icon
-                        icon="CaretRight"
-                        size={16}
-                        fill="currentColor"
+                      <button
+                        type="button"
+                        aria-label={t("DatePicker.NextMonth")}
                         onClick={() => {
                           if (viewMonth >= 11) {
                             setViewYear((prev) => prev + 1);
@@ -1582,18 +1598,21 @@ const DatePicker: React.FC<Props> = ({
                           }
                           setDateChanged((prev) => !prev);
                         }}
-                      />
+                      >
+                        <Icon icon="CaretRight" size={16} fill="currentColor" />
+                      </button>
 
                       {/* Sonraki Yıl */}
-                      <Icon
-                        icon="CaretDoubleRight"
-                        size={16}
-                        fill="currentColor"
+                      <button
+                        type="button"
+                        aria-label={t("DatePicker.NextYear")}
                         onClick={() => {
                           setViewYear((prev) => prev + 1);
                           setDateChanged((prev) => !prev);
                         }}
-                      />
+                      >
+                        <Icon icon="CaretDoubleRight" size={16} fill="currentColor" />
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -1616,10 +1635,10 @@ const DatePicker: React.FC<Props> = ({
                 {config?.isFooterButton !== false && (
                   <div ref={_calendarFooter} className="footer">
                     <Flex flexDirection="row" alignItems="center">
-                      <Button variant="borderless" color="red" onClick={() => setClearButton()}>
+                      <Button variant="borderless" color="red" size="sm" onClick={() => setClearButton()}>
                         {t("DatePicker.Button.Clear")}
                       </Button>
-                      <Button variant="borderless" onClick={() => setNowButton()}>
+                      <Button variant="borderless" color="gray" size="sm" onClick={() => setNowButton()}>
                         {t("DatePicker.Button.Now")}
                       </Button>
                     </Flex>

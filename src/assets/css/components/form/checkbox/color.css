@@ -1,0 +1,612 @@
+/* Seçili kontrolün renkleri (Figma Selection = Checked / Indeterminate / Selected). */
+.har-checkbox-wrapper > label {
+  > input:is(:checked, [type="checkbox"]:indeterminate) + span > .har-checkbox {
+    &.primary {
+      &.filled {
+        background-color: var(--color-background-brand-default);
+        border-color: var(--color-border-brand);
+        color: var(--color-icon-on-dark);
+      }
+
+      &:is(.outlined, .dashed) {
+        background-color: var(--color-transparent-brand-0);
+        border-color: var(--color-border-brand);
+        color: var(--color-icon-brand);
+      }
+
+      &:is(.surface, .surface-borderless) {
+        background-color: var(--color-background-brand-weakest);
+        border-color: var(--color-border-brand);
+        color: var(--color-icon-brand);
+      }
+
+      &.surface-borderless {
+        border-color: transparent;
+      }
+    }
+
+    &.gray {
+      &.filled {
+        background-color: var(--color-background-neutral-default);
+        border-color: var(--color-border-strong);
+        color: var(--color-icon-on-dark);
+      }
+
+      &:is(.outlined, .dashed) {
+        background-color: var(--color-transparent-neutral-0);
+        border-color: var(--color-border-strong);
+        color: var(--color-icon-primary);
+      }
+
+      &:is(.surface, .surface-borderless) {
+        background-color: var(--color-background-neutral-weaker);
+        border-color: var(--color-border-strong);
+        color: var(--color-icon-primary);
+      }
+
+      &.surface-borderless {
+        border-color: transparent;
+      }
+    }
+
+    &.red {
+      &.filled {
+        background-color: var(--color-background-danger-default);
+        border-color: var(--color-border-danger);
+        color: var(--color-icon-on-dark);
+      }
+
+      &:is(.outlined, .dashed) {
+        background-color: var(--color-transparent-danger-0);
+        border-color: var(--color-border-danger);
+        color: var(--color-icon-danger);
+      }
+
+      &:is(.surface, .surface-borderless) {
+        background-color: var(--color-background-danger-weakest);
+        border-color: var(--color-border-danger);
+        color: var(--color-icon-danger);
+      }
+
+      &.surface-borderless {
+        border-color: transparent;
+      }
+    }
+
+    &.blue {
+      &.filled {
+        background-color: var(--color-background-blue-default);
+        border-color: var(--color-border-blue);
+        color: var(--color-icon-on-dark);
+      }
+
+      &:is(.outlined, .dashed) {
+        background-color: var(--color-transparent-blue-0);
+        border-color: var(--color-border-blue);
+        color: var(--color-icon-blue);
+      }
+
+      &:is(.surface, .surface-borderless) {
+        background-color: var(--color-background-blue-weakest);
+        border-color: var(--color-border-blue);
+        color: var(--color-icon-blue);
+      }
+
+      &.surface-borderless {
+        border-color: transparent;
+      }
+    }
+
+    &.purple {
+      &.filled {
+        background-color: var(--color-background-purple-default);
+        border-color: var(--color-border-purple);
+        color: var(--color-icon-on-dark);
+      }
+
+      &:is(.outlined, .dashed) {
+        background-color: var(--color-transparent-purple-0);
+        border-color: var(--color-border-purple);
+        color: var(--color-icon-purple);
+      }
+
+      &:is(.surface, .surface-borderless) {
+        background-color: var(--color-background-purple-weakest);
+        border-color: var(--color-border-purple);
+        color: var(--color-icon-purple);
+      }
+
+      &.surface-borderless {
+        border-color: transparent;
+      }
+    }
+
+    &.pink {
+      &.filled {
+        background-color: var(--color-background-pink-default);
+        border-color: var(--color-border-pink);
+        color: var(--color-icon-on-dark);
+      }
+
+      &:is(.outlined, .dashed) {
+        background-color: var(--color-transparent-pink-0);
+        border-color: var(--color-border-pink);
+        color: var(--color-icon-pink);
+      }
+
+      &:is(.surface, .surface-borderless) {
+        background-color: var(--color-background-pink-weakest);
+        border-color: var(--color-border-pink);
+        color: var(--color-icon-pink);
+      }
+
+      &.surface-borderless {
+        border-color: transparent;
+      }
+    }
+
+    &.orange {
+      &.filled {
+        background-color: var(--color-background-orange-default);
+        border-color: var(--color-border-orange);
+        color: var(--color-icon-on-dark);
+      }
+
+      &:is(.outlined, .dashed) {
+        background-color: var(--color-transparent-orange-0);
+        border-color: var(--color-border-orange);
+        color: var(--color-icon-orange);
+      }
+
+      &:is(.surface, .surface-borderless) {
+        background-color: var(--color-background-orange-weakest);
+        border-color: var(--color-border-orange);
+        color: var(--color-icon-orange);
+      }
+
+      &.surface-borderless {
+        border-color: transparent;
+      }
+    }
+
+    &.yellow {
+      &.filled {
+        background-color: var(--color-background-yellow-default);
+        border-color: var(--color-border-yellow);
+        color: var(--color-icon-on-dark);
+      }
+
+      &:is(.outlined, .dashed) {
+        background-color: var(--color-transparent-yellow-0);
+        border-color: var(--color-border-yellow);
+        color: var(--color-icon-yellow);
+      }
+
+      &:is(.surface, .surface-borderless) {
+        background-color: var(--color-background-yellow-weakest);
+        border-color: var(--color-border-yellow);
+        color: var(--color-icon-yellow);
+      }
+
+      &.surface-borderless {
+        border-color: transparent;
+      }
+    }
+
+    &.green {
+      &.filled {
+        background-color: var(--color-background-green-default);
+        border-color: var(--color-border-green);
+        color: var(--color-icon-on-dark);
+      }
+
+      &:is(.outlined, .dashed) {
+        background-color: var(--color-transparent-green-0);
+        border-color: var(--color-border-green);
+        color: var(--color-icon-green);
+      }
+
+      &:is(.surface, .surface-borderless) {
+        background-color: var(--color-background-green-weakest);
+        border-color: var(--color-border-green);
+        color: var(--color-icon-green);
+      }
+
+      &.surface-borderless {
+        border-color: transparent;
+      }
+    }
+
+    &.teal {
+      &.filled {
+        background-color: var(--color-background-teal-default);
+        border-color: var(--color-border-teal);
+        color: var(--color-icon-on-dark);
+      }
+
+      &:is(.outlined, .dashed) {
+        background-color: var(--color-transparent-teal-0);
+        border-color: var(--color-border-teal);
+        color: var(--color-icon-teal);
+      }
+
+      &:is(.surface, .surface-borderless) {
+        background-color: var(--color-background-teal-weakest);
+        border-color: var(--color-border-teal);
+        color: var(--color-icon-teal);
+      }
+
+      &.surface-borderless {
+        border-color: transparent;
+      }
+    }
+
+    &.cyan {
+      &.filled {
+        background-color: var(--color-background-cyan-default);
+        border-color: var(--color-border-cyan);
+        color: var(--color-icon-on-dark);
+      }
+
+      &:is(.outlined, .dashed) {
+        background-color: var(--color-transparent-cyan-0);
+        border-color: var(--color-border-cyan);
+        color: var(--color-icon-cyan);
+      }
+
+      &:is(.surface, .surface-borderless) {
+        background-color: var(--color-background-cyan-weakest);
+        border-color: var(--color-border-cyan);
+        color: var(--color-icon-cyan);
+      }
+
+      &.surface-borderless {
+        border-color: transparent;
+      }
+    }
+
+    &.white {
+      &.filled {
+        background-color: var(--color-background-canvas);
+        border-color: var(--color-border-default);
+        color: var(--color-icon-on-dark);
+      }
+
+      &:is(.outlined, .dashed) {
+        background-color: var(--color-transparent-neutral-0);
+        border-color: var(--color-border-default);
+        color: var(--color-icon-primary);
+      }
+
+      &:is(.surface, .surface-borderless) {
+        background-color: var(--color-background-canvas);
+        border-color: var(--color-border-default);
+        color: var(--color-icon-primary);
+      }
+
+      &.surface-borderless {
+        border-color: transparent;
+      }
+    }
+  }
+  &:hover
+    > input:is(:checked, [type="checkbox"]:indeterminate):not(:disabled)
+    + span
+    > .har-checkbox {
+    &.primary {
+      &.filled {
+        background-color: var(--color-background-brand-strong);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-brand-8),
+          var(--color-transparent-brand-8)
+        );
+      }
+    }
+
+    &.gray {
+      &.filled {
+        background-color: var(--color-background-neutral-strong);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-neutral-8),
+          var(--color-transparent-neutral-8)
+        );
+      }
+    }
+
+    &.red {
+      &.filled {
+        background-color: var(--color-background-danger-strong);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-danger-8),
+          var(--color-transparent-danger-8)
+        );
+      }
+    }
+
+    &.blue {
+      &.filled {
+        background-color: var(--color-background-blue-strong);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-blue-8),
+          var(--color-transparent-blue-8)
+        );
+      }
+    }
+
+    &.purple {
+      &.filled {
+        background-color: var(--color-background-purple-strong);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-purple-8),
+          var(--color-transparent-purple-8)
+        );
+      }
+    }
+
+    &.pink {
+      &.filled {
+        background-color: var(--color-background-pink-strong);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-pink-8),
+          var(--color-transparent-pink-8)
+        );
+      }
+    }
+
+    &.orange {
+      &.filled {
+        background-color: var(--color-background-orange-strong);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-orange-8),
+          var(--color-transparent-orange-8)
+        );
+      }
+    }
+
+    &.yellow {
+      &.filled {
+        background-color: var(--color-background-yellow-strong);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-yellow-8),
+          var(--color-transparent-yellow-8)
+        );
+      }
+    }
+
+    &.green {
+      &.filled {
+        background-color: var(--color-background-green-strong);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-green-8),
+          var(--color-transparent-green-8)
+        );
+      }
+    }
+
+    &.teal {
+      &.filled {
+        background-color: var(--color-background-teal-strong);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-teal-8),
+          var(--color-transparent-teal-8)
+        );
+      }
+    }
+
+    &.cyan {
+      &.filled {
+        background-color: var(--color-background-cyan-strong);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-cyan-8),
+          var(--color-transparent-cyan-8)
+        );
+      }
+    }
+
+    &.white {
+      &.filled {
+        background-color: var(--color-background-neutral-weakest);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-neutral-8),
+          var(--color-transparent-neutral-8)
+        );
+      }
+    }
+  }
+  &:active
+    > input:is(:checked, [type="checkbox"]:indeterminate):not(:disabled)
+    + span
+    > .har-checkbox {
+    &.primary {
+      &.filled {
+        background-color: var(--color-background-brand-stronger);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-brand-12),
+          var(--color-transparent-brand-12)
+        );
+      }
+    }
+
+    &.gray {
+      &.filled {
+        background-color: var(--color-background-neutral-stronger);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-neutral-12),
+          var(--color-transparent-neutral-12)
+        );
+      }
+    }
+
+    &.red {
+      &.filled {
+        background-color: var(--color-background-danger-stronger);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-danger-12),
+          var(--color-transparent-danger-12)
+        );
+      }
+    }
+
+    &.blue {
+      &.filled {
+        background-color: var(--color-background-blue-stronger);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-blue-12),
+          var(--color-transparent-blue-12)
+        );
+      }
+    }
+
+    &.purple {
+      &.filled {
+        background-color: var(--color-background-purple-stronger);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-purple-12),
+          var(--color-transparent-purple-12)
+        );
+      }
+    }
+
+    &.pink {
+      &.filled {
+        background-color: var(--color-background-pink-stronger);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-pink-12),
+          var(--color-transparent-pink-12)
+        );
+      }
+    }
+
+    &.orange {
+      &.filled {
+        background-color: var(--color-background-orange-stronger);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-orange-12),
+          var(--color-transparent-orange-12)
+        );
+      }
+    }
+
+    &.yellow {
+      &.filled {
+        background-color: var(--color-background-yellow-stronger);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-yellow-12),
+          var(--color-transparent-yellow-12)
+        );
+      }
+    }
+
+    &.green {
+      &.filled {
+        background-color: var(--color-background-green-stronger);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-green-12),
+          var(--color-transparent-green-12)
+        );
+      }
+    }
+
+    &.teal {
+      &.filled {
+        background-color: var(--color-background-teal-stronger);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-teal-12),
+          var(--color-transparent-teal-12)
+        );
+      }
+    }
+
+    &.cyan {
+      &.filled {
+        background-color: var(--color-background-cyan-stronger);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-cyan-12),
+          var(--color-transparent-cyan-12)
+        );
+      }
+    }
+
+    &.white {
+      &.filled {
+        background-color: var(--color-background-neutral-weaker);
+      }
+
+      &:is(.outlined, .dashed, .surface, .surface-borderless) {
+        background-image: linear-gradient(
+          var(--color-transparent-neutral-12),
+          var(--color-transparent-neutral-12)
+        );
+      }
+    }
+  }
+}

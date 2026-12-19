@@ -7,27 +7,32 @@
   }
 }
 
+/* Figma Popover: Canvas/floating, Border subtle, Radius/8, 16px boşluk, 280px; başlık Body/md Strong, metin Text/secondary */
 .har-popover {
   position: fixed;
   display: flex;
   flex-direction: column;
   visibility: hidden;
   opacity: 0;
-  transform: translateY(var(--space-4)) scale(0.98);
+  transform: translateY(calc(var(--space-4) * -1));
   background-color: var(--color-background-floating);
-  width: var(--size-250);
+  width: var(--size-280);
   max-width: calc(100vw - var(--space-16));
   max-height: calc(100vh - var(--space-16));
   border: solid var(--stroke-1) var(--color-border-subtle);
   border-radius: var(--radius-8);
   box-shadow: var(--shadow-default);
   color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  letter-spacing: var(--letter-spacing-minus-1);
   z-index: var(--z-index-popover);
   outline: none;
   transition:
-    opacity var(--motion-duration-quick) ease,
-    transform var(--motion-duration-quick) ease,
-    visibility var(--motion-duration-quick) ease;
+    opacity var(--motion-duration-160) var(--motion-ease-emphasized),
+    transform var(--motion-duration-160) var(--motion-ease-emphasized),
+    visibility var(--motion-duration-160) var(--motion-ease-emphasized);
 
   &.is-confirm {
     width: var(--size-280);
@@ -49,16 +54,13 @@
   }
 
   &:focus-visible {
-    box-shadow:
-      0 var(--space-8) var(--space-24) calc(var(--space-8) * -1)
-        var(--black-alpha-30),
-      0 0 0 var(--stroke-2)
-        color-mix(in srgb, var(--color-blue-500) 35%, transparent);
+    outline: var(--stroke-2) solid var(--color-border-focus);
+    outline-offset: var(--stroke-1);
   }
 
   > .title {
     flex-shrink: 0;
-    padding: var(--space-16) var(--space-16) var(--space-8);
+    padding: var(--space-16) var(--space-16) 0;
   }
 
   &:has(> .content) > .title {
@@ -79,9 +81,11 @@
     flex-shrink: 1;
     min-height: 0;
     margin: 0;
-    padding: var(--space-4) var(--space-16) var(--space-12);
+    padding: var(--space-4) var(--space-16) var(--space-16);
     overflow-y: auto;
     color: var(--color-text-secondary);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
     overflow-wrap: anywhere;
   }
 
@@ -93,7 +97,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: var(--space-8);
-    padding: var(--space-12) var(--space-16) var(--space-16);
+    padding: 0 var(--space-16) var(--space-16);
   }
 
   @media (prefers-reduced-motion: reduce) {

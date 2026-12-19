@@ -1,23 +1,30 @@
 @import url("./status.css");
 @import url("./radius.css");
 
+/* Figma Card: Canvas/default, Border/subtle, Radius/12, 20px iç boşluk, gruplar arası 16px; başlık Body/md Strong, içerik Body/md Text/secondary */
 .har-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-  font-family: var(--font-family-interface);
+  border: var(--stroke-1) solid var(--color-border-subtle);
+  background-color: var(--color-background-canvas);
   color: var(--color-text-primary);
-  box-shadow:
-    0 var(--stroke-1) var(--space-2)
-      color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
-    0 var(--space-10) var(--space-28) calc(var(--space-12) * -1)
-      color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
+  font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
   transition:
-    background-color var(--motion-duration-quick) ease,
-    border-color var(--motion-duration-quick) ease,
-    box-shadow var(--motion-duration-quick) ease,
-    color var(--motion-duration-quick) ease;
+    background-color var(--motion-duration-160) ease,
+    border-color var(--motion-duration-160) ease,
+    color var(--motion-duration-160) ease;
+
+  &.dashed {
+    border-style: dashed;
+  }
+
+  &.borderless {
+    border-color: transparent;
+    background-color: transparent;
+  }
 
   > .title {
     display: flex;
@@ -25,16 +32,15 @@
     justify-content: space-between;
     align-items: center;
     gap: var(--space-12);
-    padding: var(--space-20) var(--space-20) 0;
     min-height: 0;
+    padding: var(--space-20) var(--space-20) 0;
 
     > h4 {
       margin: 0;
-      font-size: var(--font-size-16);
-      font-weight: var(--font-weight-strong);
-      letter-spacing: var(--letter-spacing-snug);
-      line-height: var(--line-height-snug);
       color: inherit;
+      font-size: var(--font-size-14);
+      font-weight: var(--font-weight-strong);
+      line-height: var(--line-height-20);
     }
 
     > .actions {
@@ -48,20 +54,19 @@
   > .content {
     flex: 1;
     padding: var(--space-20);
+    color: var(--color-text-secondary);
     font-size: var(--font-size-14);
     font-weight: var(--font-weight-default);
-    line-height: var(--line-height-normal);
-    color: var(--color-text-secondary);
+    line-height: var(--line-height-20);
   }
 
   > .title + .content {
-    padding-top: var(--space-10);
+    padding-top: var(--space-16);
   }
 
   > .content > .cover {
     display: block;
-    margin: calc(var(--space-20) * -1) calc(var(--space-20) * -1)
-      var(--space-16);
+    margin: calc(var(--space-20) * -1) calc(var(--space-20) * -1) var(--space-16);
   }
 
   > .image {
@@ -78,16 +83,14 @@
     }
   }
 
-  &.image-top {
-    > .image {
-      height: var(--size-168);
-    }
+  &.image-top > .image {
+    height: var(--size-168);
   }
 
   &.image-overlay {
     position: relative;
-    min-height: var(--size-256);
     justify-content: flex-end;
+    min-height: var(--size-256);
 
     > .image {
       position: absolute;
@@ -95,31 +98,12 @@
       height: auto;
     }
 
+    /* Görsel üstü metin okunurluğu için temadan bağımsız karartma */
     > .image::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        to top,
-        color-mix(
-            in srgb,
-            var(--color-background-neutral-stronger) 78%,
-            transparent
-          )
-          0%,
-        color-mix(
-            in srgb,
-            var(--color-background-neutral-stronger) 28%,
-            transparent
-          )
-          48%,
-        color-mix(
-            in srgb,
-            var(--color-background-neutral-stronger) 8%,
-            transparent
-          )
-          100%
-      );
+      background: linear-gradient(to top, var(--black-alpha-80) 0%, var(--black-alpha-30) 48%, var(--black-alpha-10) 100%);
     }
 
     > .title,
@@ -129,7 +113,7 @@
     }
 
     > .title > h4 {
-      color: var(--white-alpha-100);
+      color: var(--color-text-on-dark);
     }
 
     > .content {
@@ -178,14 +162,8 @@
   }
 
   &.filled {
-    box-shadow:
-      0 var(--stroke-1) var(--space-2)
-        color-mix(in srgb, var(--black-alpha-100) 8%, transparent),
-      0 var(--space-12) var(--space-32) calc(var(--space-16) * -1)
-        color-mix(in srgb, currentColor 35%, transparent);
-
     > .title > h4 {
-      color: var(--white-alpha-100);
+      color: var(--color-text-on-dark);
     }
 
     > .content {
@@ -193,58 +171,27 @@
     }
   }
 
-  &.surface-borderless,
-  &.borderless {
-    box-shadow: none;
-  }
-
-  &.primary,
-  &.success,
-  &.warning,
-  &.danger {
+  /* Durum vurgusu: sol kenarda 3px durum rengi */
+  &:is(.status-primary, .status-success, .status-warning, .status-danger) {
     > .title,
     > .content {
-      padding-left: calc(var(--space-20) + var(--space-2));
+      padding-left: calc(var(--space-20) + var(--stroke-3));
     }
   }
 
-  &.primary {
-    border-color: color-mix(in srgb, var(--color-blue-500) 42%, transparent);
-    box-shadow:
-      inset var(--stroke-3) 0 0 var(--color-blue-500),
-      0 var(--stroke-1) var(--space-2)
-        color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
-      0 var(--space-10) var(--space-28) calc(var(--space-12) * -1)
-        color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
+  &.status-primary {
+    box-shadow: inset var(--stroke-3) 0 0 var(--color-icon-brand);
   }
 
-  &.success {
-    border-color: color-mix(in srgb, var(--color-green-500) 42%, transparent);
-    box-shadow:
-      inset var(--stroke-3) 0 0 var(--color-green-500),
-      0 var(--stroke-1) var(--space-2)
-        color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
-      0 var(--space-10) var(--space-28) calc(var(--space-12) * -1)
-        color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
+  &.status-success {
+    box-shadow: inset var(--stroke-3) 0 0 var(--color-icon-success);
   }
 
-  &.warning {
-    border-color: color-mix(in srgb, var(--color-orange-500) 42%, transparent);
-    box-shadow:
-      inset var(--stroke-3) 0 0 var(--color-orange-500),
-      0 var(--stroke-1) var(--space-2)
-        color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
-      0 var(--space-10) var(--space-28) calc(var(--space-12) * -1)
-        color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
+  &.status-warning {
+    box-shadow: inset var(--stroke-3) 0 0 var(--color-icon-warning);
   }
 
-  &.danger {
-    border-color: color-mix(in srgb, var(--color-red-500) 42%, transparent);
-    box-shadow:
-      inset var(--stroke-3) 0 0 var(--color-red-500),
-      0 var(--stroke-1) var(--space-2)
-        color-mix(in srgb, var(--black-alpha-100) 5%, transparent),
-      0 var(--space-10) var(--space-28) calc(var(--space-12) * -1)
-        color-mix(in srgb, var(--black-alpha-100) 14%, transparent);
+  &.status-danger {
+    box-shadow: inset var(--stroke-3) 0 0 var(--color-icon-danger);
   }
 }

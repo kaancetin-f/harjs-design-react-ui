@@ -1,25 +1,48 @@
 @import url("./statuses.css");
 
+/* Figma Alert: 12/16 boşluk, 12 gap, Radius/8, Stroke/1, Body/md; başlık Body/md Strong, başlık-mesaj arası 2px */
 .har-alert {
+  box-sizing: border-box;
   display: flex;
   align-items: flex-start;
   gap: var(--space-12);
   width: 100%;
+  min-height: var(--space-48);
   padding: var(--space-12) var(--space-16);
-  border: solid var(--stroke-1) transparent;
+  border: var(--stroke-1) solid transparent;
   border-radius: var(--radius-8);
-  background: transparent;
-  color: var(--_alert-fg, var(--color-text-primary));
+  background-color: transparent;
+  color: var(--color-text-primary);
   font-family: var(--font-family-interface);
   font-size: var(--font-size-14);
   font-weight: var(--font-weight-default);
-  letter-spacing: var(--letter-spacing-snug);
-  line-height: var(--line-height-normal);
-  text-wrap: pretty;
+  line-height: var(--line-height-20);
+  letter-spacing: var(--letter-spacing-minus-1);
+  overflow-wrap: anywhere;
+
+  > .icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    height: var(--line-height-20);
+    line-height: 0;
+  }
 
   > .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
     flex: 1;
     min-width: 0;
+
+    > .heading {
+      font-weight: var(--font-weight-strong);
+    }
+
+    > .heading + * {
+      color: var(--color-text-secondary);
+    }
 
     > p {
       margin: 0;
@@ -27,9 +50,9 @@
 
     .har-alert-tag {
       display: inline;
-      padding: 0.05em 0.4em;
+      padding: 0 var(--space-4);
       border-radius: var(--radius-4);
-      background: color-mix(in srgb, currentColor 14%, transparent);
+      background-color: var(--color-transparent-neutral-8);
       font-weight: var(--font-weight-strong);
     }
 
@@ -47,22 +70,13 @@
 
         &::before {
           position: absolute;
-          top: 0.5em;
-          left: 0;
-          content: "";
+          top: calc(var(--line-height-20) / 2 - var(--space-2));
+          left: var(--space-4);
           width: var(--space-4);
           height: var(--space-4);
           border-radius: var(--radius-full);
-          background: currentColor;
-          box-shadow: 0 0 0 var(--stroke-3)
-            color-mix(in srgb, currentColor 16%, transparent);
-        }
-
-        &.nested::before {
-          width: var(--space-4);
-          height: var(--space-4);
-          box-shadow: none;
-          opacity: 0.7;
+          background-color: currentColor;
+          content: "";
         }
       }
 
@@ -70,120 +84,93 @@
         display: flex;
         flex-direction: column;
         gap: var(--space-8);
-        margin-left: var(--space-2);
         padding-left: var(--space-12);
-        border-left: var(--stroke-1) solid
-          color-mix(in srgb, currentColor 22%, transparent);
-
-        > ul {
-          gap: var(--space-6);
-        }
+        border-left: var(--stroke-1) solid var(--color-border-subtle);
       }
     }
   }
 
-  > .icon {
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: var(--space-28);
-    height: var(--space-28);
-    margin-top: var(--stroke-1);
-    border-radius: var(--radius-6);
-    background: color-mix(in srgb, currentColor 14%, transparent);
-    line-height: 0;
-  }
-
-  &.filled {
-    background: var(--_alert-accent);
-    border-color: var(--_alert-accent);
-    color: var(--white-alpha-100);
-
-    > .icon {
-      background: var(--white-alpha-20);
-    }
-  }
-
-  &.surface {
-    background: var(--_alert-soft);
-    border-color: var(--_alert-line);
-  }
-
-  &.surface-borderless {
-    background: var(--_alert-soft);
-    border-color: transparent;
-  }
-
-  &.outlined {
-    background: transparent;
-    border-color: var(--_alert-accent);
+  /* Neutral görünüm (Figma Appearance = Neutral): Background/Alert/neutral + Border subtle, ikon tonu korunur */
+  &:is(.outlined, .dashed) {
+    background-color: var(--color-background-alert-neutral);
+    border-color: var(--color-border-subtle);
   }
 
   &.dashed {
-    background: transparent;
     border-style: dashed;
-    border-color: var(--_alert-accent);
+  }
+
+  &.surface-borderless {
+    border-color: transparent;
   }
 
   &.borderless {
-    background: transparent;
-    border-color: transparent;
-    padding-left: 0;
-    padding-right: 0;
+    padding-inline: 0;
+  }
+
+  /* Dolu görünüm: tonun Default yüzeyi, metin ve ikon Text/on-dark */
+  &.filled {
+    color: var(--color-text-on-dark);
+
+    > .icon,
+    > .body > .heading + * {
+      color: var(--color-text-on-dark);
+    }
+
+    .har-alert-tag {
+      background-color: var(--white-alpha-20);
+    }
   }
 
   &.has-bar {
     position: relative;
-  }
+    overflow: hidden;
 
-  &.has-bar::before {
-    content: "";
-    position: absolute;
-    background: var(--_alert-accent);
-    pointer-events: none;
-  }
-
-  &.bar-size-2 {
-    --_alert-bar-size: var(--stroke-2);
-  }
-  &.bar-size-3 {
-    --_alert-bar-size: var(--stroke-3);
-  }
-  &.bar-size-4 {
-    --_alert-bar-size: var(--stroke-4);
+    &::before {
+      position: absolute;
+      content: "";
+      pointer-events: none;
+    }
   }
 
   &.has-bar-start::before {
     inset-block: 0;
     inset-inline-start: 0;
-    width: var(--_alert-bar-size, var(--stroke-3));
-    border-start-start-radius: inherit;
-    border-end-start-radius: inherit;
+    width: var(--stroke-3);
   }
 
   &.has-bar-end::before {
     inset-block: 0;
     inset-inline-end: 0;
-    width: var(--_alert-bar-size, var(--stroke-3));
-    border-start-end-radius: inherit;
-    border-end-end-radius: inherit;
+    width: var(--stroke-3);
   }
 
   &.has-bar-top::before {
     inset-inline: 0;
     inset-block-start: 0;
-    height: var(--_alert-bar-size, var(--stroke-3));
-    border-start-start-radius: inherit;
-    border-start-end-radius: inherit;
+    height: var(--stroke-3);
   }
 
   &.has-bar-bottom::before {
     inset-inline: 0;
     inset-block-end: 0;
-    height: var(--_alert-bar-size, var(--stroke-3));
-    border-end-start-radius: inherit;
-    border-end-end-radius: inherit;
+    height: var(--stroke-3);
+  }
+
+  &.bar-size-2:is(.has-bar-start, .has-bar-end)::before {
+    width: var(--stroke-2);
+  }
+
+  &.bar-size-2:is(.has-bar-top, .has-bar-bottom)::before {
+    height: var(--stroke-2);
+  }
+
+  &.bar-size-4:is(.has-bar-start, .has-bar-end)::before {
+    width: var(--stroke-4);
+  }
+
+  &.bar-size-4:is(.has-bar-top, .has-bar-bottom)::before {
+    height: var(--stroke-4);
   }
 
   &.radius-0 {

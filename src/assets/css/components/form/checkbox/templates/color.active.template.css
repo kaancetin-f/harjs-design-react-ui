@@ -1,0 +1,9 @@
+&.__COLOR__ {
+  &.filled {
+    background-color: var(__SOLID_PRESSED__);
+  }
+
+  &:is(.outlined, .dashed, .surface, .surface-borderless) {
+    background-image: linear-gradient(var(__A12__), var(__A12__));
+  }
+}

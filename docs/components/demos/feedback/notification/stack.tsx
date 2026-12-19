@@ -13,7 +13,7 @@ export function NotificationStack() {
       </Button>
       <Notification
         title="Deploy queued"
-        message="Click again to stack. After five, the pile compacts."
+        message="Click again to stack. Only the latest five stay visible."
         status="warning"
         direction="bottom-left"
         trigger={trigger}

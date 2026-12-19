@@ -1,0 +1,9 @@
+&.__COLOR__ {
+  &.filled {
+    background-color: var(__SOLID_HOVER__);
+  }
+
+  &:is(.surface, .surface-borderless) {
+    background-image: linear-gradient(var(__A8__), var(__A8__));
+  }
+}

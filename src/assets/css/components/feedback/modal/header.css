@@ -7,9 +7,7 @@
       align-items: flex-start;
       gap: var(--space-12);
       flex-shrink: 0;
-      min-height: var(--space-56);
-      padding: var(--space-16) var(--space-20);
-      border-bottom: solid var(--stroke-1) var(--color-border-subtle);
+      padding: var(--space-20) var(--space-20) 0;
 
       > .heading {
         min-width: 0;
@@ -17,12 +15,20 @@
         display: flex;
         flex-direction: column;
         gap: var(--space-4);
-        padding-top: var(--space-4);
 
         > .har-typography-title {
           overflow: hidden;
+          margin: 0;
+          font-size: var(--font-size-16);
+          font-weight: var(--font-weight-strong);
+          line-height: var(--line-height-24);
           text-overflow: ellipsis;
           text-wrap: nowrap;
+        }
+
+        > .har-typography-paragraph {
+          margin: 0;
+          color: var(--color-text-secondary);
         }
       }
 

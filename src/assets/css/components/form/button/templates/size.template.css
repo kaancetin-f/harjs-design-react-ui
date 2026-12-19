@@ -1,10 +1,21 @@
 &.__SIZE__ {
-  height: __SIZE_NUMBER__;
-  padding: 0 __PADDING__;
-  font-size: __FONT_SIZE__;
+  height: var(__HEIGHT__);
+  padding: var(__PY__) var(__PX__);
+  font-size: var(__FONT__);
+  line-height: var(__LINE__);
 
-  &.shape {
-    width: __SIZE_NUMBER__;
+  > .text {
+    gap: var(__GAP__);
+  }
+
+  svg,
+  .har-button-spinner {
+    width: var(__ICON__);
+    height: var(__ICON__);
+  }
+
+  &:is(.shape, .no-content) {
+    width: var(__HEIGHT__);
     aspect-ratio: 1;
     padding: 0;
   }

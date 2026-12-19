@@ -47,7 +47,7 @@ const PagerButton = ({
       aria-disabled={disabled || loading}
       onClick={onClick}
       icon={{
-        element: <Icon icon={icon} size={14} fill="currentColor" />,
+        element: <Icon icon={icon} size={16} fill="currentColor" />,
       }}
     />
   </li>
@@ -217,7 +217,7 @@ const Pagination: React.FC<IProps> = ({
               >
                 <Button
                   variant={current ? "filled" : "borderless"}
-                  color={current ? "blue" : "gray"}
+                  color={current ? "primary" : "gray"}
                   size="sm"
                   disabled={loading}
                   aria-label={

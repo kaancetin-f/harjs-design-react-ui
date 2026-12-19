@@ -1,3 +1,4 @@
+/* Figma Pagination Item: 28×28, Radius/4, Body/md; seçili Brand/Default + Text/on-dark, Strong; diğerleri Neutral Ghost */
 .ar-pagination {
   display: flex;
   flex-wrap: wrap;
@@ -8,9 +9,10 @@
   min-width: 0;
   color: var(--color-text-secondary);
   font-family: var(--font-family-interface);
-  font-size: var(--font-size-13);
+  font-size: var(--font-size-14);
   font-weight: var(--font-weight-default);
-  line-height: var(--line-height-none);
+  line-height: var(--line-height-20);
+  letter-spacing: var(--letter-spacing-minus-1);
 
   > .meta {
     display: flex;
@@ -29,7 +31,7 @@
     min-width: 0;
 
     > .page-size-label {
-      color: var(--color-text-tertiary);
+      color: var(--color-text-secondary);
       white-space: nowrap;
     }
 
@@ -42,7 +44,7 @@
   }
 
   > .meta > .total {
-    color: var(--color-text-tertiary);
+    color: var(--color-text-secondary);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -52,7 +54,7 @@
     flex: 0 0 auto;
     flex-wrap: nowrap;
     align-items: center;
-    gap: var(--space-4);
+    gap: var(--space-8);
     min-width: 0;
     margin: 0 0 0 auto;
     padding: 0;
@@ -65,37 +67,35 @@
       justify-content: center;
       margin: 0;
       color: var(--color-text-secondary);
-      line-height: var(--line-height-none);
       user-select: none;
     }
 
     > li > .har-button {
       transition:
-        background-color var(--motion-duration-quick) ease,
-        color var(--motion-duration-quick) ease,
-        box-shadow var(--motion-duration-quick) ease;
+        background-color var(--motion-duration-160) ease,
+        color var(--motion-duration-160) ease,
+        box-shadow var(--motion-duration-160) ease;
     }
 
-    > li > .har-button:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 var(--stroke-2)
-        color-mix(in srgb, var(--color-blue-500) 35%, transparent);
+    > li > .har-button {
+      min-width: var(--space-28);
+      height: var(--space-28);
+      border-radius: var(--radius-4);
     }
 
     > li.page-number > .har-button {
-      min-width: var(--space-32);
-      height: var(--space-32);
-      padding: 0 var(--space-8);
+      padding: 0 var(--space-6);
+      font-size: var(--font-size-14);
+      font-weight: var(--font-weight-default);
+      line-height: var(--line-height-20);
+    }
+
+    > li.page-number:not(.selection-page) > .har-button {
+      color: var(--color-text-primary);
     }
 
     > li.selection-page > .har-button {
-      color: var(--white-alpha-100);
-      font-weight: var(--font-weight-medium);
-    }
-
-    > li.selection-page > .har-button:hover {
-      background-color: var(--color-blue-500);
-      color: var(--white-alpha-100);
+      font-weight: var(--font-weight-strong);
     }
 
     > li.passive {
@@ -104,8 +104,8 @@
 
     > li.start-ellipsis,
     > li.end-ellipsis {
-      min-width: var(--space-20);
-      color: var(--color-text-disabled);
+      min-width: var(--space-28);
+      color: var(--color-text-secondary);
       pointer-events: none;
       cursor: default;
     }
@@ -123,7 +123,7 @@
     flex: 0 0 auto;
     align-items: center;
     gap: var(--space-8);
-    color: var(--color-text-tertiary);
+    color: var(--color-text-secondary);
     white-space: nowrap;
 
     > .har-input-wrapper {
@@ -139,7 +139,7 @@
 
   &.is-loading {
     pointer-events: none;
-    opacity: 0.72;
+    opacity: var(--opacity-disabled);
   }
 }
 

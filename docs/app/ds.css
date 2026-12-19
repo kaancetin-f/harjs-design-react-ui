@@ -25,8 +25,8 @@
     font: inherit;
     cursor: pointer;
     transition:
-      background-color var(--motion-duration-quick) var(--motion-ease-standard),
-      color var(--motion-duration-quick) var(--motion-ease-standard);
+      background-color var(--motion-duration-160) var(--motion-ease-standard),
+      color var(--motion-duration-160) var(--motion-ease-standard);
 
     &[aria-pressed="true"],
     &[aria-selected="true"] {

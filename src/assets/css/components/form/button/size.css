@@ -1,10 +1,21 @@
 .har-button {
   &.size-xs {
     height: var(--size-control-xs);
-    padding: 0 var(--space-8);
+    padding: var(--space-4) var(--space-8);
     font-size: var(--font-size-12);
+    line-height: var(--line-height-16);
 
-    &.shape {
+    > .text {
+      gap: var(--space-4);
+    }
+
+    svg,
+    .har-button-spinner {
+      width: var(--size-icon-xs);
+      height: var(--size-icon-xs);
+    }
+
+    &:is(.shape, .no-content) {
       width: var(--size-control-xs);
       aspect-ratio: 1;
       padding: 0;
@@ -13,10 +24,21 @@
 
   &.size-sm {
     height: var(--size-control-sm);
-    padding: 0 var(--space-12);
+    padding: var(--space-6) var(--space-12);
     font-size: var(--font-size-12);
+    line-height: var(--line-height-16);
 
-    &.shape {
+    > .text {
+      gap: var(--space-6);
+    }
+
+    svg,
+    .har-button-spinner {
+      width: var(--size-icon-sm);
+      height: var(--size-icon-sm);
+    }
+
+    &:is(.shape, .no-content) {
       width: var(--size-control-sm);
       aspect-ratio: 1;
       padding: 0;
@@ -25,10 +47,21 @@
 
   &.size-md {
     height: var(--size-control-md);
-    padding: 0 var(--space-16);
+    padding: var(--space-8) var(--space-16);
     font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
 
-    &.shape {
+    > .text {
+      gap: var(--space-8);
+    }
+
+    svg,
+    .har-button-spinner {
+      width: var(--size-icon-md);
+      height: var(--size-icon-md);
+    }
+
+    &:is(.shape, .no-content) {
       width: var(--size-control-md);
       aspect-ratio: 1;
       padding: 0;
@@ -37,10 +70,21 @@
 
   &.size-lg {
     height: var(--size-control-lg);
-    padding: 0 var(--space-20);
-    font-size: var(--font-size-14);
+    padding: var(--space-10) var(--space-20);
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-22);
 
-    &.shape {
+    > .text {
+      gap: var(--space-10);
+    }
+
+    svg,
+    .har-button-spinner {
+      width: var(--size-icon-lg);
+      height: var(--size-icon-lg);
+    }
+
+    &:is(.shape, .no-content) {
       width: var(--size-control-lg);
       aspect-ratio: 1;
       padding: 0;
@@ -49,10 +93,21 @@
 
   &.size-xl {
     height: var(--size-control-xl);
-    padding: 0 var(--space-24);
+    padding: var(--space-12) var(--space-24);
     font-size: var(--font-size-16);
+    line-height: var(--line-height-24);
 
-    &.shape {
+    > .text {
+      gap: var(--space-12);
+    }
+
+    svg,
+    .har-button-spinner {
+      width: var(--size-icon-lg);
+      height: var(--size-icon-lg);
+    }
+
+    &:is(.shape, .no-content) {
       width: var(--size-control-xl);
       aspect-ratio: 1;
       padding: 0;
@@ -61,10 +116,21 @@
 
   &.size-2xl {
     height: var(--size-control-2xl);
-    padding: 0 var(--space-28);
+    padding: var(--space-16) var(--space-28);
     font-size: var(--font-size-18);
+    line-height: var(--line-height-26);
 
-    &.shape {
+    > .text {
+      gap: var(--space-12);
+    }
+
+    svg,
+    .har-button-spinner {
+      width: var(--size-icon-xl);
+      height: var(--size-icon-xl);
+    }
+
+    &:is(.shape, .no-content) {
       width: var(--size-control-2xl);
       aspect-ratio: 1;
       padding: 0;

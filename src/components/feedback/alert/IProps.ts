@@ -19,6 +19,8 @@ interface IProps
     IBorderProps,
     IIconProps,
     HTMLAttributes<HTMLDivElement> {
+  /** Figma Alert "Title + Message": mesajın üstünde Body/md Strong başlık. */
+  heading?: string;
   message?: AlertMessage;
   emphasize?: string[];
   config?: {

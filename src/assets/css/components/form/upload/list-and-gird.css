@@ -1,264 +1,132 @@
+/* Figma Upload File Item: Canvas yüzey, Border default, Radius/8, 12px dikey 16px yatay boşluk */
 .har-upload {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  flex-wrap: nowrap;
-  gap: var(--space-12);
-  width: 100%;
-  height: 100%;
-
-  > button:not(.full-width) {
-    width: max-content;
-  }
-
-  &.disabled {
-    opacity: 0.65;
-    pointer-events: none;
-  }
-
   > ul {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
 
-    &.list {
-      &.column {
-        flex-direction: column;
-        margin: 0;
+    &.column {
+      flex-direction: column;
 
-        > li {
-          width: 100%;
-        }
-      }
-
-      &.row {
-        flex-direction: row;
-        margin: 0;
-
-        > li {
-          min-width: var(--size-256);
-          flex: 1 1 var(--size-256);
-        }
+      > li {
+        width: 100%;
       }
     }
 
-    &.grid {
-      flex-direction: row;
+    &.list.row > li {
+      flex: 1 1 var(--size-256);
+      min-width: var(--size-256);
+    }
 
-      &.row {
-        margin: 0;
-
-        > li {
-          flex: 1 1 var(--size-224);
-          min-width: var(--size-224);
-          max-width: calc(50% - var(--space-4));
-        }
-      }
-
-      &.column {
-        > li {
-          width: 100%;
-        }
-      }
+    &.grid.row > li {
+      flex: 1 1 var(--size-224);
+      min-width: var(--size-224);
+      max-width: calc(50% - var(--space-4));
     }
 
     > li {
-      position: relative;
+      box-sizing: border-box;
       display: flex;
-      flex-direction: row;
-      align-items: flex-start;
-      gap: var(--space-10);
-      padding: var(--space-8) var(--space-10);
-      border: solid var(--stroke-1) var(--color-border-subtle);
+      align-items: center;
+      gap: var(--space-12);
+      padding: var(--space-12) var(--space-16);
+      border: var(--stroke-1) solid var(--color-border-default);
       border-radius: var(--radius-8);
-      background-color: var(--color-background-neutral-weakest);
-      overflow: hidden;
+      background-color: var(--color-background-canvas);
+      color: var(--color-text-primary);
       transition:
-        background-color var(--motion-duration-quick) ease-in-out,
-        border-color var(--motion-duration-quick) ease-in-out,
-        box-shadow var(--motion-duration-quick) ease-in-out;
-
-      &:hover {
-        background-color: var(--color-background-floating);
-        border-color: var(--color-border-default);
-      }
-
-      &.is-error {
-        border-color: color-mix(
-          in srgb,
-          var(--color-red-400) 55%,
-          var(--color-border-subtle)
-        );
-      }
-
-      &.is-success {
-        border-color: color-mix(
-          in srgb,
-          var(--color-green-400) 55%,
-          var(--color-border-subtle)
-        );
-      }
-
-      &.is-uploading {
-        border-color: color-mix(
-          in srgb,
-          var(--upload-accent-300) 70%,
-          var(--color-border-subtle)
-        );
-      }
+        background-color var(--motion-duration-160) var(--motion-ease-standard),
+        border-color var(--motion-duration-160) var(--motion-ease-standard);
 
       > .file-thumb {
-        display: flex;
+        display: grid;
+        place-items: center;
         flex-shrink: 0;
-        justify-content: center;
-        align-items: center;
-        width: var(--space-36);
-        height: var(--space-36);
-        border-radius: var(--radius-6);
+        width: var(--space-40);
+        height: var(--space-40);
+        border-radius: var(--radius-8);
+        background-color: var(--color-transparent-neutral-12);
+        color: var(--color-icon-secondary);
       }
 
       > .file-body {
         display: flex;
-        flex: 1 1 auto;
         flex-direction: column;
-        gap: var(--space-4);
+        gap: var(--space-8);
+        flex: 1;
         min-width: 0;
-        padding-top: var(--stroke-1-5);
 
         > .file-name {
-          width: 100%;
-          color: var(--color-text-primary);
-          font-family: var(--font-family-interface);
-          font-size: var(--font-size-13);
+          overflow-wrap: anywhere;
+          font-size: var(--font-size-14);
           font-weight: var(--font-weight-strong);
-          line-height: var(--line-height-tight);
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
+          line-height: var(--line-height-20);
         }
 
         > .file-meta {
           display: flex;
           flex-wrap: wrap;
-          align-items: center;
           gap: var(--space-4);
-          color: var(--color-text-tertiary);
-          font-family: var(--font-family-interface);
-          font-size: var(--font-size-10);
-          font-weight: var(--font-weight-strong);
-          line-height: var(--line-height-tight);
-
-          > .file-size,
-          > .file-type {
-            background-color: transparent;
-            padding: 0;
-            border-radius: 0;
-            color: inherit;
-            font-size: inherit;
-            font-weight: inherit;
-            text-wrap: nowrap;
-          }
-
-          > .file-meta-sep {
-            color: var(--color-text-disabled);
-          }
+          color: var(--color-text-secondary);
+          font-size: var(--font-size-12);
+          line-height: var(--line-height-16);
         }
 
         > .error {
           display: flex;
-          flex-direction: row;
-          justify-content: flex-start;
+          align-items: center;
           gap: var(--space-4);
-          width: max-content;
-          max-width: 100%;
-          border-radius: var(--radius-4);
-          color: var(--color-red-600);
-          font-family: var(--font-family-interface);
-          font-size: var(--font-size-10);
-          font-weight: var(--font-weight-strong);
-          line-height: var(--line-height-tight);
-          text-align: left;
-        }
-
-        > .file-progress {
-          display: flex;
-          flex-direction: column;
-          gap: var(--space-4);
-          width: 100%;
-          margin-top: var(--space-2);
-
-          > .file-progress-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            line-height: var(--line-height-none);
-
-            > .label,
-            > .percent {
-              color: var(--color-text-secondary);
-              font-size: var(--font-size-10);
-              font-weight: var(--font-weight-strong);
-            }
-          }
-
-          .har-progress > .value > span:not(.shine) {
-            display: none;
-          }
-
-          &.uploading .har-progress {
-            --har-progress-color: var(--upload-accent-500);
-            --har-progress-track: var(--upload-accent-300);
-          }
-
-          &.success {
-            > .file-progress-meta > .label,
-            > .file-progress-meta > .percent {
-              color: var(--color-green-600);
-            }
-          }
-
-          &.error {
-            > .file-progress-meta > .label,
-            > .file-progress-meta > .percent {
-              color: var(--color-red-600);
-            }
-          }
-
-          &.uploading {
-            > .file-progress-meta > .label,
-            > .file-progress-meta > .percent {
-              color: var(--upload-accent-600);
-            }
-          }
+          color: var(--color-text-danger);
+          font-size: var(--font-size-12);
+          line-height: var(--line-height-16);
         }
       }
 
+      /* Yaşam döngüsü durumları: Uploading Brand, Success, Error Danger */
+      &.is-uploading {
+        background-color: var(--color-background-brand-weakest);
+
+        > .file-thumb {
+          background-color: var(--color-transparent-brand-12);
+          color: var(--color-icon-brand);
+        }
+      }
+
+      &.is-success {
+        background-color: var(--color-background-success-weakest);
+
+        > .file-thumb {
+          background-color: var(--color-background-success-weaker);
+          color: var(--color-icon-success);
+        }
+      }
+
+      &.is-error {
+        border-color: var(--color-border-danger);
+        background-color: var(--color-background-danger-weakest);
+
+        > .file-thumb {
+          background-color: var(--color-background-danger-weaker);
+          color: var(--color-icon-danger);
+        }
+      }
+    }
+
+    /* Izgara görünümü: ikon üstte, metin altta */
+    &.grid > li {
+      flex-wrap: wrap;
+      align-items: flex-start;
+
+      > .file-body {
+        flex-basis: calc(100% - var(--space-52) - var(--space-12));
+      }
+
       > .buttons {
-        position: relative;
-        inset: auto;
-        display: flex;
-        flex-shrink: 0;
-        align-self: center;
-        z-index: 1;
-
-        &::before {
-          display: none;
-        }
-
-        > div {
-          visibility: visible;
-          opacity: 1;
-        }
-
-        .har-button {
-          width: var(--space-32);
-          height: var(--space-32);
-
-          svg {
-            width: var(--space-16);
-            height: var(--space-16);
-          }
-        }
+        justify-content: flex-end;
+        width: 100%;
       }
     }
   }

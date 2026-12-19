@@ -1,73 +1,87 @@
+"use client";
+
 import React, { memo } from "react";
+import { useTranslation } from "@harjs/translation";
 import Button from "../button";
-import Flex from "../../layout/grid-system/flex/Flex";
 import { openFilePreview } from "./helpers";
 import { Icon } from "../../icons";
+import IUploadLocale from "../../../libs/core/application/locales/upload/IUploadLocale";
+import UploadTR from "../../../libs/core/application/locales/upload/tr";
+import UploadEN from "../../../libs/core/application/locales/upload/en";
 
 interface IProps {
   selectedFile: File;
+  locale?: Intl.LocalesArgument;
+  actions?: ("download" | "preview" | "remove")[];
   handleFileRemove: (fileToRemove: File) => void;
 }
 
-const Buttons = ({ selectedFile, handleFileRemove }: IProps) => {
+// Figma Upload File Item: aksiyonlar ortak Icon Button (Sm, Ghost) ile gösterilir; silme Danger rengindedir.
+const Buttons = ({ selectedFile, locale, actions = ["download", "preview", "remove"], handleFileRemove }: IProps) => {
+  // hooks
+  const { t } = useTranslation<IUploadLocale>(String(locale ?? "tr"), {
+    tr: { ...UploadTR },
+    en: { ...UploadEN },
+  });
+
   return (
     <div className="buttons">
-      <Flex flexDirection="row" justifyContent="center" alignItems="center" gap="var(--space-4)">
+      {actions.includes("download") && (
         <Button
           variant="borderless"
-          color="purple"
+          color="gray"
           type="button"
+          size="sm"
           shape="square"
-          icon={{
-            element: <Icon icon="Download" size={24} />,
-          }}
-          onClick={(e) => {
-            e.stopPropagation();
+          aria-label={t("Upload.Action.Download", selectedFile.name)}
+          icon={{ element: <Icon icon="Download" size={16} /> }}
+          onClick={(event) => {
+            event.stopPropagation();
 
             // Seçili dosyayı tarayıcı üzerinden indir.
             const url = window.URL.createObjectURL(selectedFile);
-            const a = document.createElement("a");
+            const anchor = document.createElement("a");
 
-            a.href = url;
-            a.download = selectedFile.name;
-            a.click();
+            anchor.href = url;
+            anchor.download = selectedFile.name;
+            anchor.click();
 
             window.URL.revokeObjectURL(url);
           }}
         />
+      )}
 
+      {actions.includes("preview") && (
         <Button
           variant="borderless"
-          color="blue"
+          color="gray"
           type="button"
+          size="sm"
           shape="square"
-          aria-label={`Preview ${selectedFile.name}`}
-          icon={{
-            element: <Icon icon="Eye-Fill" size={24} />,
-          }}
-          onClick={(e) => {
-            e.stopPropagation();
-            // Dosyayı yeni pencerede önizle.
+          aria-label={t("Upload.Action.Preview", selectedFile.name)}
+          icon={{ element: <Icon icon="Eye-Fill" size={16} /> }}
+          onClick={(event) => {
+            event.stopPropagation();
             openFilePreview(selectedFile);
           }}
         />
+      )}
 
+      {actions.includes("remove") && (
         <Button
           variant="borderless"
           color="red"
           type="button"
+          size="sm"
           shape="square"
-          icon={{
-            element: <Icon icon="Trash-Fill" size={24} />,
-          }}
-          onClick={(e) => {
-            e.stopPropagation();
-
-            // Dosyayı listeden kaldır.
+          aria-label={t("Upload.Action.Remove", selectedFile.name)}
+          icon={{ element: <Icon icon="Trash-Fill" size={16} /> }}
+          onClick={(event) => {
+            event.stopPropagation();
             handleFileRemove(selectedFile);
           }}
         />
-      </Flex>
+      )}
     </div>
   );
 };

@@ -3,21 +3,24 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import IProps from "./IProps";
 import "../../../assets/css/components/feedback/notification/styles.css";
-import {
-  Direction,
-  Status,
-} from "../../../libs/core/application/contexts/Notification";
+import { Direction, Status } from "../../../libs/core/application/contexts/Notification";
 import { createNotificationId, normalizeStatus } from "./helpers";
 import Spinner from "../spinner";
+import Button from "../../form/button";
+import { Icon } from "../../icons";
+import { Icons } from "../../../libs/infrastructure/types";
 
 const MAX_VISIBLE_NOTIFICATIONS = 5;
 const NOTIFICATION_TIMEOUT = 3000;
-const NOTIFICATION_OFFSET = "var(--space-32)";
-const NOTIFICATION_GAP = "var(--space-20)";
-const NOTIFICATION_OVERFLOW_SPACING = "var(--space-10)";
-const NOTIFICATION_EDGE = "var(--space-32)";
-const NOTIFICATION_HEIGHT = "var(--size-120)";
-const ICON_LAYER_COUNT = 5;
+const DIRECTIONS: Direction[] = ["top-left", "top-right", "bottom-left", "bottom-right"];
+
+// Figma Notification: durum ikonları Phosphor ailesinden, renkleri CSS'te semantic ikon rolleriyle verilir
+const STATUS_ICON: Record<Status, Icons> = {
+  information: "Info",
+  success: "CheckCircle",
+  warning: "Warning",
+  error: "XCircle",
+};
 
 type NotificationItemData = {
   id: string;
@@ -28,102 +31,41 @@ type NotificationItemData = {
   pending?: boolean;
 };
 
-const getCornerStyle = (direction: Direction): React.CSSProperties => {
-  switch (direction) {
-    case "top-left":
-      return { left: NOTIFICATION_EDGE, right: "auto", bottom: "auto" };
-    case "top-right":
-      return { left: "auto", right: NOTIFICATION_EDGE, bottom: "auto" };
-    case "bottom-right":
-      return { left: "auto", right: NOTIFICATION_EDGE, top: "auto" };
-    case "bottom-left":
-    default:
-      return { left: NOTIFICATION_EDGE, right: "auto", top: "auto" };
-  }
-};
-
-const getStackOffset = (index: number) =>
-  `calc(${NOTIFICATION_OFFSET} + ${index} * (${NOTIFICATION_HEIGHT} + ${NOTIFICATION_GAP}))`;
-
-const getOverflowOffset = (index: number) =>
-  `calc(${index === 0 ? NOTIFICATION_OFFSET : NOTIFICATION_OVERFLOW_SPACING} * ${index + 1})`;
-
-const getItemPositionStyle = (
-  direction: Direction,
-  index: number,
-  total: number,
-): React.CSSProperties => {
-  const isTop = direction.startsWith("top");
-  const isOverflow = total > MAX_VISIBLE_NOTIFICATIONS;
-  const offset = isOverflow ? getOverflowOffset(index) : getStackOffset(index);
-  const axisStyle = isTop
-    ? { top: offset, bottom: "auto" as const }
-    : { bottom: offset, top: "auto" as const };
-  const overflowStyle = isOverflow
-    ? {
-        backgroundColor:
-          index === total - 1
-            ? "var(--color-background-floating)"
-            : "color-mix(in srgb, var(--color-background-floating) 10%, transparent)",
-        backdropFilter: "blur(var(--space-10))",
-      }
-    : undefined;
-
-  return { ...getCornerStyle(direction), ...axisStyle, ...overflowStyle };
-};
-
-// Tek bir bildirim satırını konumlandırıp render eder.
-const NotificationItem = ({
-  item,
-  index,
-  total,
-  onClose,
-}: {
-  item: NotificationItemData;
-  index: number;
-  total: number;
-  onClose: (id: string) => void;
-}) => {
+// Tek bir bildirim satırını render eder; konum ve yığın düzeni köşe kapsayıcısına aittir.
+const NotificationItem = ({ item, onClose }: { item: NotificationItemData; onClose: (id: string) => void }) => {
   // variables
   const isAlert = item.status === "error" || item.status === "warning";
 
   return (
     <div
-      className={`har-notification-item ${item.direction}`}
-      style={getItemPositionStyle(item.direction, index, total)}
+      className={`har-notification-item ${item.pending ? "loading" : item.status}`}
       role={isAlert ? "alert" : "status"}
       aria-live={isAlert ? "assertive" : "polite"}
       aria-atomic="true"
     >
-      <div
-        className={item.pending ? "icon is-pending" : "icon"}
-        aria-hidden="true"
-      >
+      <span className="status-icon" aria-hidden="true">
         {item.pending ? (
-          <Spinner size="md" status="information" label="" />
+          <Spinner size="sm" status="information" label="" />
         ) : (
-          Array.from({ length: ICON_LAYER_COUNT }, (_, layer) => (
-            <span key={layer} className={item.status}></span>
-          ))
+          <Icon icon={STATUS_ICON[item.status]} size={24} />
         )}
-      </div>
+      </span>
 
       <div className="content">
         <span className="title">{item.title}</span>
         {item.message ? <span className="message">{item.message}</span> : null}
       </div>
 
-      <button
+      <Button
         type="button"
+        variant="borderless"
+        color="gray"
+        size="sm"
+        shape="square"
         className="close"
         aria-label="Close"
+        icon={{ element: <Icon icon="X" size={20} /> }}
         onClick={() => onClose(item.id)}
-        style={{
-          background: "transparent",
-          border: 0,
-          padding: 0,
-          cursor: "pointer",
-        }}
       />
     </div>
   );
@@ -148,9 +90,7 @@ const Notification = ({
     direction,
     duration,
   });
-  const _timeoutsRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(
-    new Map(),
-  );
+  const _timeoutsRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
 
   // states
   const [items, setItems] = useState<NotificationItemData[]>([]);
@@ -232,15 +172,9 @@ const Notification = ({
         id: command.id,
         title: command.title ?? existing?.title ?? "",
         message: "message" in command ? command.message : existing?.message,
-        status:
-          command.status !== undefined
-            ? normalizeStatus(command.status)
-            : (existing?.status ?? "information"),
+        status: command.status !== undefined ? normalizeStatus(command.status) : (existing?.status ?? "information"),
         direction: existing?.direction ?? fallbackDirection,
-        pending:
-          "pending" in command
-            ? Boolean(command.pending)
-            : (existing?.pending ?? false),
+        pending: "pending" in command ? Boolean(command.pending) : (existing?.pending ?? false),
       };
 
       if (!existing) return [...prev, nextItem];
@@ -253,17 +187,20 @@ const Notification = ({
   if (items.length === 0) return null;
 
   return (
-    <div className="har-notification">
-      {items.map((item, index) => (
-        <NotificationItem
-          key={item.id}
-          item={item}
-          index={index}
-          total={items.length}
-          onClose={removeNotification}
-        />
-      ))}
-    </div>
+    <>
+      {DIRECTIONS.map((corner) => {
+        const cornerItems = items.filter((item) => item.direction === corner).slice(-MAX_VISIBLE_NOTIFICATIONS);
+        if (cornerItems.length === 0) return null;
+
+        return (
+          <div key={corner} className={`har-notification ${corner}`}>
+            {cornerItems.map((item) => (
+              <NotificationItem key={item.id} item={item} onClose={removeNotification} />
+            ))}
+          </div>
+        );
+      })}
+    </>
   );
 };
 

@@ -46,9 +46,16 @@ function colorLines(palette) {
   return lines;
 }
 
+// Değişkenden değişken türetilmez: her token ham değerini taşır.
 const weightRoles = Object.entries(tokens.fontWeightRole).map(
-  ([role, weight]) => `--font-weight-${role}: var(--font-weight-${weight});`,
+  ([role, weight]) => `--font-weight-${role}: ${fontWeight[weight]};`,
 );
+
+// #rrggbb + yüzde → #rrggbbaa
+const hexAlpha = (hex, percent) =>
+  `${hex}${Math.round((percent / 100) * 255)
+    .toString(16)
+    .padStart(2, "0")}`;
 
 let primitives = HEADER;
 primitives +=
@@ -71,23 +78,26 @@ primitives += block(":root", [
   ...Object.entries(tokens.opacity).map(([k, v]) => `--opacity-${k}: ${v};`),
   "",
   ...Object.entries(tokens.alpha).flatMap(([base, steps]) =>
-    steps.map((s) =>
-      s === 100
-        ? `--${base}-alpha-${s}: var(--${base});`
-        : `--${base}-alpha-${s}: color-mix(in srgb, var(--${base}) ${s}%, transparent);`,
-    ),
+    steps
+      .filter((s) => s < 100)
+      .map((s) => `--${base}-alpha-${s}: ${hexAlpha(color[base], s)};`),
   ),
 ]);
 
 // #endregion
 
 // #region Semantic
+// Semantic token'lar da ham değeri taşır; kaynağı yanında yorum olarak yazılır.
+function paletteHex(name) {
+  const match = name.match(/^(.*)-(\d+)$/);
+  const hex = match && typeof color[match[1]] === "object" ? color[match[1]][match[2]] : color[name];
+  if (typeof hex !== "string") throw new Error(`Palette'te yok: ${name}`);
+  return hex;
+}
 function semanticValue(ref) {
   const [name, alpha] = ref.split("/");
-  const value = `var(--${name})`;
-  return alpha === undefined
-    ? value
-    : `color-mix(in srgb, ${value} ${alpha}%, transparent)`;
+  const hex = paletteHex(name);
+  return `${alpha === undefined ? hex : hexAlpha(hex, Number(alpha))}; /* ${ref} */`;
 }
 
 // Uyarlanır palet rampaları: --color-<renk>-<ton> light'ta aynı tonu, dark'ta aynalanmış tonu kullanır.
@@ -98,11 +108,23 @@ const adaptiveEntries = hues.flatMap((hue) =>
     return [`color-${hue}-${step}`, [`${hue}-${step}`, `${hue}-${mirrored}`]];
   }),
 );
-const semanticEntries = [...Object.entries(tokens.semantic), ...adaptiveEntries];
-const light = semanticEntries.map(([n, [l]]) => `--${n}: ${semanticValue(l)};`);
+// color prop'u için rol zinciri: --color-<rol>-<renk>-<kademe> (ör. --color-background-blue-default).
+const roleEntries = tokens.roleHues.hues.flatMap((hue) =>
+  Object.entries(tokens.roleHues.recipe).map(([role, [l, d]]) => {
+    const [group, ...rest] = role.split("-");
+    const name = ["color", group, hue, ...rest].join("-");
+    const ref = (v) => {
+      const [step, alpha] = v.split("/");
+      return `${hue}-${step}${alpha === undefined ? "" : `/${alpha}`}`;
+    };
+    return [name, [ref(l), ref(d)]];
+  }),
+);
+const semanticEntries = [...Object.entries(tokens.semantic), ...roleEntries, ...adaptiveEntries];
+const light = semanticEntries.map(([n, [l]]) => `--${n}: ${semanticValue(l)}`);
 const dark = semanticEntries
   .filter(([, [l, d]]) => l !== d)
-  .map(([n, [, d]]) => `--${n}: ${semanticValue(d)};`);
+  .map(([n, [, d]]) => `--${n}: ${semanticValue(d)}`);
 
 let semantic = HEADER;
 semantic +=
@@ -134,6 +156,17 @@ const slug = (v) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+// Figma letter spacing'i font boyutunun yüzdesidir; em olarak yazılınca her boyutta aynı oranı verir.
+const percentOf = (s) => {
+  const v = String(s.letterSpacing);
+  const n = parseFloat(v);
+  const pct = v.endsWith("em") ? n * 100 : (n / s.size) * 100;
+  return Math.round(pct * 10) / 10;
+};
+const spacingKey = (pct) =>
+  pct === 0 ? "0" : `${pct < 0 ? "minus-" : ""}${key(Math.abs(pct))}`;
+const spacings = [...new Set(styles.map(percentOf))].sort((a, b) => a - b);
+
 let typography = HEADER;
 const typeLines = [
   "/* Font size ölçeği (text style'lardan) */",
@@ -141,29 +174,19 @@ const typeLines = [
   "",
   "/* Line height ölçeği (text style'lardan) */",
   ...lineHeights.map((l) => `--line-height-${key(l)}: ${px(l)};`),
+  "",
+  "/* Letter spacing ölçeği (Figma yüzdesi, em) */",
+  ...spacings.map((p) => `--letter-spacing-${spacingKey(p)}: ${p === 0 ? "0" : `${Math.round(p * 10) / 1000}em`};`),
 ];
-for (const s of styles) {
-  const k = `--type-${slug(s.name)}`;
-  typeLines.push(
-    "",
-    `/* ${s.name} */`,
-    `${k}-family: var(--font-family-${s.family});`,
-    `${k}-size: var(--font-size-${key(s.size)});`,
-    `${k}-line-height: var(--line-height-${key(s.lineHeight)});`,
-    `${k}-weight: var(--font-weight-${s.role});`,
-    `${k}-letter-spacing: ${s.letterSpacing};`,
-  );
-}
 typography += "\n" + block(":root", typeLines);
 typography += "\n/* Text style yardımcı sınıfları */\n";
 for (const s of styles) {
-  const k = `--type-${slug(s.name)}`;
   typography += block(`.har-type-${slug(s.name)}`, [
-    `font-family: var(${k}-family);`,
-    `font-size: var(${k}-size);`,
-    `line-height: var(${k}-line-height);`,
-    `font-weight: var(${k}-weight);`,
-    `letter-spacing: var(${k}-letter-spacing);`,
+    `font-family: var(--font-family-${s.family});`,
+    `font-size: var(--font-size-${key(s.size)});`,
+    `line-height: var(--line-height-${key(s.lineHeight)});`,
+    `font-weight: var(--font-weight-${s.role});`,
+    `letter-spacing: var(--letter-spacing-${spacingKey(percentOf(s))});`,
   ]);
 }
 // #endregion

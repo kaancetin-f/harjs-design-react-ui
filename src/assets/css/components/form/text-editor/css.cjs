@@ -18,16 +18,25 @@ const resolveSharedScript = () => {
 
 const { finalizeGeneratedCss } = require(resolveSharedScript());
 
-const colors = ["blue", "purple", "pink", "red", "orange", "yellow", "green", "teal", "cyan", "gray", "white"];
+// Figma Text Editor: renk yalnızca focus çerçevesini belirler (Input ile aynı sözleşme).
+const colors = [
+  { name: "primary", focus: "--color-border-focus" },
+  { name: "gray", focus: "--color-border-focus" },
+  { name: "white", focus: "--color-border-focus" },
+  { name: "red", focus: "--color-border-danger" },
+  ...["blue", "purple", "pink", "orange", "yellow", "green", "teal", "cyan"].map((name) => ({
+    name,
+    focus: `--color-border-${name}`,
+  })),
+];
 const radiuses = ["0", "2", "4", "6", "8", "12", "16", "20", "40", "full"];
 
 const colorTemplate = fs.readFileSync("templates/color.template.css", "utf-8");
-const colorWhiteTemplate = fs.readFileSync("templates/color.white.template.css", "utf-8");
 const radiusTemplate = fs.readFileSync("templates/radius.template.css", "utf-8");
 
-const renderColor = (color) => (color === "white" ? colorWhiteTemplate : colorTemplate.replace(/__COLOR__/g, color));
-
-let colorOutput = `.har-text-editor-wrapper {${colors.map(renderColor).join("\n")}}`;
+let colorOutput = `.har-text-editor-wrapper {${colors
+  .map((color) => colorTemplate.replace(/__COLOR__/g, color.name).replace(/__FOCUS__/g, color.focus))
+  .join("\n")}}`;
 let radiusOutput = `.har-text-editor-wrapper {${radiuses.map((radius) => radiusTemplate.replace(/__RADIUS__/g, radius)).join("\n")}}`;
 
 fs.writeFileSync("color.css", colorOutput);

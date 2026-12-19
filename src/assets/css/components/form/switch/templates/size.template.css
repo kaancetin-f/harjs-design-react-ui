@@ -1,8 +1,19 @@
 &.__SIZE__ {
-  width: __SIZE_NUMBER__;
-  height: __SIZE_NUMBER__;
+  width: var(__TRACK_W__);
+  height: var(__TRACK_H__);
 
-  + .label {
-    font-size: __FONT_SIZE__;
+  > .handle {
+    width: var(__THUMB__);
+    height: var(__THUMB__);
+  }
+
+  > .icon {
+    width: var(__THUMB__);
+    height: var(__THUMB__);
+  }
+
+  ~ .label {
+    font-size: var(__FONT__);
+    line-height: var(__LINE__);
   }
 }

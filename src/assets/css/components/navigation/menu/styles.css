@@ -1,20 +1,20 @@
+/* Figma Menu Item: 40px, 8/12 iç boşluk, Radius/8, Body/md Text/primary, ikon 20 Icon/secondary;
+   hover Neutral %8, pressed %12; seçili Neutral/Weaker + Text/brand + Strong. config.theme verilirse --menu-* değerleri ezer. */
 .har-menu {
   width: 100%;
   min-width: 0;
   padding: 0;
-  color: var(--menu-color, var(--color-text-secondary));
+  color: var(--menu-color, var(--color-text-primary));
   font-family: var(--font-family-interface);
   font-size: var(--font-size-14);
   font-weight: var(--font-weight-default);
-  line-height: var(--line-height-tight);
-  --menu-hover-bg: color-mix(in srgb, var(--color-gray-500) 8%, transparent);
-  --menu-submenu-surface: transparent;
-  --menu-submenu-line: var(--color-gray-200);
+  line-height: var(--line-height-20);
+  letter-spacing: var(--letter-spacing-minus-1);
 
   > ul {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: var(--space-4);
     min-width: 0;
     margin: 0;
     padding: 0;
@@ -37,18 +37,6 @@
 
     li .item-render {
       width: auto;
-      min-height: var(--space-36);
-      padding: var(--space-6) var(--space-12);
-    }
-
-    li.selected > .item-render::before {
-      top: auto;
-      right: var(--space-12);
-      bottom: 0;
-      left: var(--space-12);
-      width: auto;
-      height: var(--space-2);
-      border-radius: var(--radius-2) var(--radius-2) 0 0;
     }
   }
 
@@ -59,43 +47,26 @@
 
     > ul.submenu {
       max-height: 0;
-      margin: var(--space-2) 0 0 calc(var(--space-8) + var(--space-10));
+      margin: var(--space-4) 0 0;
       padding: 0;
       overflow: hidden;
       border: 0;
-      border-left: var(--stroke-1) solid var(--menu-submenu-line);
       border-radius: 0;
-      background-color: var(--menu-submenu-surface);
+      background-color: transparent;
       opacity: 0;
-      transform: translateY(calc(var(--space-2) * -1));
+      /* Caner: alt öğeler 220ms standard eğriyle açılır, opaklık 180ms ease-out */
       transition:
-        max-height var(--motion-duration-quick) ease,
-        opacity var(--motion-duration-quick) ease,
-        transform var(--motion-duration-quick) ease;
+        max-height var(--motion-duration-220) var(--motion-ease-standard),
+        opacity var(--motion-duration-180) ease-out;
 
       &.opened {
         max-height: var(--size-1200);
-        padding: var(--space-2) 0 var(--space-2) var(--space-8);
+        padding: 0 0 0 var(--space-16);
         opacity: 1;
-        transform: none;
       }
 
-      .item-render {
-        min-height: var(--space-28);
-        padding: var(--space-4) var(--space-8);
-        font-size: var(--font-size-13);
-        font-weight: var(--font-weight-default);
-
-        > .icon {
-          width: var(--space-20);
-          min-width: var(--space-20);
-          height: var(--space-20);
-          min-height: var(--space-20);
-        }
-      }
-
-      li:not(.selected) > .item-render {
-        color: var(--menu-color, var(--color-text-secondary));
+      > li + li {
+        margin-top: var(--space-4);
       }
     }
 
@@ -106,24 +77,20 @@
       gap: var(--space-8);
       width: 100%;
       min-width: 0;
-      min-height: var(--space-32);
+      min-height: var(--space-40);
       margin: 0;
-      padding: var(--space-6) var(--space-8);
+      padding: var(--space-8) var(--space-12);
       border: 0;
-      border-radius: var(--radius-6);
+      border-radius: var(--radius-8);
       background: transparent;
       color: inherit;
       font: inherit;
       text-align: start;
       white-space: nowrap;
       cursor: pointer;
-      transition:
-        background-color var(--motion-duration-quick) ease,
-        color var(--motion-duration-quick) ease,
-        box-shadow var(--motion-duration-quick) ease;
 
       &:hover {
-        background-color: var(--menu-hover-bg);
+        background-color: var(--menu-hover-bg, var(--color-transparent-neutral-8));
         color: var(
           --menu-hover-color,
           var(--menu-color, var(--color-text-primary))
@@ -139,10 +106,13 @@
         border-color: currentColor;
       }
 
+      &:active {
+        background-color: var(--color-transparent-neutral-12);
+      }
+
       &:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 var(--stroke-2)
-          color-mix(in srgb, var(--color-blue-500) 35%, transparent);
+        outline: var(--stroke-2) solid var(--color-border-focus);
+        outline-offset: var(--stroke-2);
       }
 
       &.align-center {
@@ -160,11 +130,7 @@
         width: 100%;
         margin: var(--space-4) 0;
         border: none;
-        border-bottom: var(--stroke-1) solid
-          var(
-            --menu-icon-color,
-            var(--menu-submenu-line, var(--color-border-subtle))
-          );
+        border-bottom: var(--stroke-1) solid var(--menu-icon-color, var(--color-border-subtle));
       }
 
       > .icon {
@@ -179,14 +145,12 @@
         border-radius: var(--radius-4);
         color: var(
           --menu-icon-color,
-          var(--menu-color, var(--color-text-tertiary))
+          var(--color-icon-secondary)
         );
-        transition: color var(--motion-duration-quick) ease;
-
         svg {
           display: block;
-          width: var(--space-16);
-          height: var(--space-16);
+          width: var(--size-icon-md);
+          height: var(--size-icon-md);
           color: currentColor;
           fill: currentColor;
         }
@@ -198,7 +162,7 @@
           border-radius: var(--radius-full);
           background-color: var(
             --menu-icon-color,
-            var(--menu-color, var(--color-background-elevated))
+            var(--color-icon-secondary)
           );
         }
 
@@ -211,7 +175,7 @@
         flex: 1 1 auto;
         min-width: 0;
         overflow: hidden;
-        line-height: var(--line-height-tight);
+        line-height: var(--line-height-20);
         text-overflow: ellipsis;
         white-space: nowrap;
 
@@ -230,14 +194,10 @@
         width: var(--space-6);
         height: var(--space-6);
         margin-left: auto;
-        border-right: var(--stroke-1-5) solid
-          var(--menu-icon-color, var(--menu-color, var(--color-border-strong)));
-        border-bottom: var(--stroke-1-5) solid
-          var(--menu-icon-color, var(--menu-color, var(--color-border-strong)));
+        border-right: var(--stroke-1-5) solid var(--menu-icon-color, var(--color-icon-secondary));
+        border-bottom: var(--stroke-1-5) solid var(--menu-icon-color, var(--color-icon-secondary));
         transform: rotate(-45deg);
-        transition:
-          transform var(--motion-duration-quick) ease,
-          border-color var(--motion-duration-quick) ease;
+        transition: transform var(--motion-duration-180) ease-out;
 
         &.opened {
           transform: rotate(45deg);
@@ -258,7 +218,7 @@
     }
 
     &.has-submenu > .item-render.with-submenu.opened:hover {
-      background-color: var(--menu-hover-bg);
+      background-color: var(--menu-hover-bg, var(--color-transparent-neutral-8));
       color: var(
         --menu-hover-color,
         var(--menu-color, var(--color-text-primary))
@@ -292,50 +252,30 @@
     }
 
     &.selected {
-      color: var(--selected-icon-color, var(--color-blue-700));
+      color: var(--selected-icon-color, var(--color-text-brand));
 
       > .item-render {
-        background-color: var(
-          --selected-icon-bg-color,
-          color-mix(in srgb, var(--color-blue-500) 12%, transparent)
-        );
-        box-shadow: inset 0 0 0 var(--stroke-1)
-          var(--selected-icon-ring-color, transparent);
-        color: var(--selected-icon-color, var(--color-blue-700));
-        font-weight: var(--font-weight-medium);
-      }
-
-      > .item-render::before {
-        position: absolute;
-        top: var(--space-6);
-        bottom: var(--space-6);
-        left: 0;
-        width: var(--space-2);
-        border-radius: 0 var(--radius-2) var(--radius-2) 0;
-        background-color: currentColor;
-        content: "";
+        background-color: var(--selected-icon-bg-color, var(--color-background-neutral-weaker));
+        box-shadow: inset 0 0 0 var(--stroke-1) var(--selected-icon-ring-color, transparent);
+        color: var(--selected-icon-color, var(--color-text-brand));
+        font-weight: var(--font-weight-strong);
       }
 
       > .item-render:hover {
-        background-color: var(
-          --selected-icon-bg-color,
-          color-mix(in srgb, var(--color-blue-500) 16%, transparent)
-        );
-        color: var(--selected-icon-color, var(--color-blue-700));
+        background: linear-gradient(var(--color-transparent-neutral-8), var(--color-transparent-neutral-8)),
+          var(--selected-icon-bg-color, var(--color-background-neutral-weaker));
+        color: var(--selected-icon-color, var(--color-text-brand));
+      }
+
+      > .item-render:active {
+        background: linear-gradient(var(--color-transparent-neutral-12), var(--color-transparent-neutral-12)),
+          var(--selected-icon-bg-color, var(--color-background-neutral-weaker));
       }
 
       > .item-render:hover > .icon,
       > .item-render:hover > .submenu-arrow {
-        color: var(--selected-icon-color, var(--color-blue-700));
+        color: var(--selected-icon-color, var(--color-icon-brand));
         border-color: currentColor;
-      }
-
-      > .item-render:focus-visible {
-        box-shadow:
-          inset 0 0 0 var(--stroke-1)
-            var(--selected-icon-ring-color, transparent),
-          0 0 0 var(--stroke-2)
-            color-mix(in srgb, var(--color-blue-500) 35%, transparent);
       }
 
       .icon,
@@ -356,8 +296,8 @@
 
 @media (max-width: 768px) {
   .har-menu li .item-render {
-    min-height: var(--space-28);
-    padding: var(--space-4) var(--space-6);
+    min-height: var(--space-36);
+    padding: var(--space-6) var(--space-10);
   }
 }
 

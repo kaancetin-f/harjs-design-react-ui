@@ -1,21 +1,47 @@
 &.__SIZE__ {
   > .addon-before,
   > .addon-after {
-    height: __SIZE_NUMBER__;
-    font-size: __FONT_SIZE__;
+    height: var(__HEIGHT__);
+    padding: 0 var(__PX__);
+    font-size: var(__FONT__);
   }
 
   > .har-input {
-    > .input {
-      > input {
-        height: __SIZE_NUMBER__;
-        font-size: __FONT_SIZE__;
+    > .input > input {
+      height: var(__HEIGHT__);
+      padding: 0 var(__PX__);
+      font-size: var(__FONT__);
+      line-height: var(__LINE__);
+    }
+
+    > label.visible {
+      left: calc(var(__PX__) - var(--space-4));
+    }
+
+    > .icon-element > .icon {
+      width: var(__ICON__);
+      height: var(__ICON__);
+
+      &.start {
+        margin-left: var(__PX__);
       }
+
+      &.end {
+        margin-right: var(__PX__);
+      }
+    }
+
+    &:has(> .icon-element > .start) > .input > input {
+      padding-left: calc(var(__PX__) + var(__ICON__) + var(--space-8));
+    }
+
+    &:has(> .icon-element > .end) > .input > input {
+      padding-right: calc(var(__PX__) + var(__ICON__) + var(--space-8));
     }
   }
 
   &.pin-input {
-    width: __SIZE_NUMBER__;
-    height: __SIZE_NUMBER__;
+    width: var(__HEIGHT__);
+    height: var(__HEIGHT__);
   }
 }

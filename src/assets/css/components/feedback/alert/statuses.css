@@ -1,29 +1,96 @@
+/* Figma Alert: Tone = Info | Success | Warning | Danger.
+   Tinted (surface) yüzey Background/{Tone}/Weakest, çerçeve Border/{Tone}/Weakest, ikon Icon/{tone}. */
 .har-alert {
   &.information {
-    --_alert-accent: var(--color-blue-500);
-    --_alert-fg: var(--color-blue-700);
-    --_alert-soft: var(--color-blue-100);
-    --_alert-line: var(--color-blue-200);
+    > .icon {
+      color: var(--color-icon-info);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-info-weakest);
+    }
+
+    &.surface {
+      border-color: var(--color-border-info-weakest);
+    }
+
+    &.filled {
+      background-color: var(--color-background-blue-default);
+      border-color: var(--color-background-blue-default);
+    }
+
+    &.has-bar::before {
+      background-color: var(--color-icon-info);
+    }
   }
 
   &.success {
-    --_alert-accent: var(--color-green-500);
-    --_alert-fg: var(--color-green-700);
-    --_alert-soft: var(--color-green-100);
-    --_alert-line: var(--color-green-200);
+    > .icon {
+      color: var(--color-icon-success);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-success-weakest);
+    }
+
+    &.surface {
+      border-color: var(--color-border-success-weakest);
+    }
+
+    &.filled {
+      background-color: var(--color-background-green-default);
+      border-color: var(--color-background-green-default);
+    }
+
+    &.has-bar::before {
+      background-color: var(--color-icon-success);
+    }
   }
 
   &.warning {
-    --_alert-accent: var(--color-orange-500);
-    --_alert-fg: var(--color-orange-700);
-    --_alert-soft: var(--color-orange-100);
-    --_alert-line: var(--color-orange-200);
+    > .icon {
+      color: var(--color-icon-warning);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-warning-weakest);
+    }
+
+    &.surface {
+      border-color: var(--color-border-warning-weakest);
+    }
+
+    &.filled {
+      background-color: var(--color-background-orange-default);
+      border-color: var(--color-background-orange-default);
+    }
+
+    &.has-bar::before {
+      background-color: var(--color-icon-warning);
+    }
   }
 
   &.danger {
-    --_alert-accent: var(--color-red-500);
-    --_alert-fg: var(--color-red-700);
-    --_alert-soft: var(--color-red-100);
-    --_alert-line: var(--color-red-200);
+    > .icon {
+      color: var(--color-icon-danger);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-danger-weakest);
+    }
+
+    &.surface {
+      border-color: var(--color-border-danger-weakest);
+    }
+
+    &.filled {
+      background-color: var(--color-background-red-default);
+      border-color: var(--color-background-red-default);
+    }
+
+    &.has-bar::before {
+      background-color: var(--color-icon-danger);
+    }
   }
+
 }

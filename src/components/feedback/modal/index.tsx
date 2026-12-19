@@ -16,7 +16,7 @@ const FOCUSABLE =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const BASE_Z = 1050;
-const EXIT_MS = 220;
+const EXIT_MS = 260;
 
 const overlayIsClear = () => {
   const empty = (className: string) => document.getElementsByClassName(className).length === 0;
@@ -221,12 +221,11 @@ const Modal: React.FC<IProps> = ({
     <Button
       className="close"
       variant="borderless"
-      color="red"
-      size="xs"
-      shape="circle"
-      border={{ radius: "full" }}
+      color="gray"
+      size="sm"
+      shape="square"
       aria-label="Close"
-      icon={{ element: <Icon icon="X" size={16} /> }}
+      icon={{ element: <Icon icon="X" size={20} /> }}
       onClick={closePopover ? undefined : close}
     />
   );
@@ -260,12 +259,12 @@ const Modal: React.FC<IProps> = ({
           {title || description ? (
             <div className="heading">
               {title ? (
-                <Title id={titleId} size="lg">
+                <Title id={titleId} size="md">
                   {title}
                 </Title>
               ) : null}
               {description ? (
-                <Paragraph id={descriptionId} color="gray-500">
+                <Paragraph id={descriptionId} size="sm">
                   {description}
                 </Paragraph>
               ) : null}

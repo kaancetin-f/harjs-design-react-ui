@@ -9,7 +9,7 @@ const Button: React.FC<IProps> = ({
   children,
   variant = "filled",
   shape,
-  color = "gray",
+  color = "primary",
   border = { radius: "4" },
   size = "md",
   position,
@@ -28,9 +28,9 @@ const Button: React.FC<IProps> = ({
   // variables
   _buttonClassName.push(
     ...Utils.GetClassName(
-      attributes.disabled ? "surface-borderless" : variant,
+      variant,
       undefined,
-      attributes.disabled ? "gray" : color,
+      color,
       border,
       size,
       loading ? undefined : icon,
@@ -67,7 +67,7 @@ const Button: React.FC<IProps> = ({
       ref={_button}
       {...attributes}
       type={attributes.type ?? "button"}
-      className={_buttonClassName.map((c) => c).join(" ")}
+      className={_buttonClassName.join(" ")}
       disabled={attributes.disabled || loading}
       onClick={(event) => {
         // Disabled veya loading gelmesi durumunda işlem yapmasına izin verme...

@@ -67,7 +67,9 @@
   --size-296: 296px;
   --size-320: 320px;
   --size-328: 328px;
+  --size-336: 336px;
   --size-352: 352px;
+  --size-360: 360px;
   --size-384: 384px;
   --size-420: 420px;
   --size-448: 448px;
@@ -104,39 +106,55 @@
   --z-index-tour: 2100;
   /* #endregion */
 
-  /* #region Hareket (website motion kararları) */
-  --motion-duration-fast: 120ms;
-  --motion-duration-quick: 160ms;
-  --motion-duration-base: 220ms;
-  --motion-duration-slow: 280ms;
-  --motion-duration-slower: 420ms;
+  /* #region Hareket: Caner'in teslim sitesindeki süreler; 650 ms ve üstü döngü animasyonlarıdır, reduced-motion'da bileşen kendi animasyonunu kapatır */
+  --motion-duration-40: 40ms;
+  --motion-duration-100: 100ms;
+  --motion-duration-120: 120ms;
+  --motion-duration-140: 140ms;
+  --motion-duration-150: 150ms;
+  --motion-duration-160: 160ms;
+  --motion-duration-180: 180ms;
+  --motion-duration-200: 200ms;
+  --motion-duration-220: 220ms;
+  --motion-duration-240: 240ms;
+  --motion-duration-260: 260ms;
+  --motion-duration-280: 280ms;
+  --motion-duration-360: 360ms;
+  --motion-duration-420: 420ms;
+  --motion-duration-650: 650ms;
+  --motion-duration-750: 750ms;
+  --motion-duration-900: 900ms;
+  --motion-duration-1000: 1000ms;
+  --motion-duration-1200: 1200ms;
+  --motion-duration-1400: 1400ms;
+  --motion-duration-1600: 1600ms;
+  --motion-duration-2400: 2400ms;
+  --motion-duration-2600: 2600ms;
+  --motion-duration-2800: 2800ms;
   --motion-ease-standard: cubic-bezier(0, 0, 0.2, 1);
   --motion-ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-ease-move: cubic-bezier(0.2, 0, 0, 1);
   --motion-ease-linear: linear;
   /* #endregion */
 
-  /* #region Odak halkası */
-  --focus-ring-width: var(--stroke-2);
-  --focus-ring-offset: var(--stroke-2);
-  --focus-ring-color: var(--color-border-focus);
-  /* #endregion */
 
-  /* #region Legacy takma adlar (yeni kodda kullanmayın) */
-  --input-height: var(--size-control-md);
-  --system: var(--font-family-interface);
-  --jetBrainsMonoBold: "JetBrainsMono-Bold";
-  --jetBrainsMonoRegular: var(--font-family-code);
-  --box-shadow: var(--shadow-default);
-  /* #endregion */
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --motion-duration-fast: 0ms;
-    --motion-duration-quick: 0ms;
-    --motion-duration-base: 0ms;
-    --motion-duration-slow: 0ms;
-    --motion-duration-slower: 0ms;
+    --motion-duration-40: 0ms;
+    --motion-duration-100: 0ms;
+    --motion-duration-120: 0ms;
+    --motion-duration-140: 0ms;
+    --motion-duration-150: 0ms;
+    --motion-duration-160: 0ms;
+    --motion-duration-180: 0ms;
+    --motion-duration-200: 0ms;
+    --motion-duration-220: 0ms;
+    --motion-duration-240: 0ms;
+    --motion-duration-260: 0ms;
+    --motion-duration-280: 0ms;
+    --motion-duration-360: 0ms;
+    --motion-duration-420: 0ms;
   }
 }

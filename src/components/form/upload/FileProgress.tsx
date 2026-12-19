@@ -20,7 +20,7 @@ const STATUS_KEY: Partial<Record<UploadFileStatus, keyof IUploadLocale>> = {
 };
 
 const PROGRESS_COLOR: Partial<Record<UploadFileStatus, Color>> = {
-  uploading: "blue",
+  uploading: "primary",
   success: "green",
   error: "red",
 };
@@ -49,7 +49,7 @@ const FileProgress = ({ progress, locale }: IProps) => {
       <div className="file-progress-meta">
         <span className="label">{label}</span>
       </div>
-      <Progress value={percent} color={progressColor} size="xs" />
+      <Progress value={percent} color={progressColor} size="sm" />
     </div>
   );
 };

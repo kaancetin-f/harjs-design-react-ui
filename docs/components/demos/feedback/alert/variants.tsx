@@ -20,7 +20,7 @@ function Label({ children }: { children: string }) {
         display: 'block',
         marginBottom: 'var(--space-8)',
         color: 'var(--color-gray-500)',
-        fontFamily: 'var(--system)',
+        fontFamily: 'var(--font-family-interface)',
         fontSize: '0.6875rem',
         fontWeight: 600,
         letterSpacing: '0.08em',

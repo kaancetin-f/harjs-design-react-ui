@@ -1,4 +1,4 @@
-/* Core Css */
+/* Figma Button (Caner Şanlı): ölçüler size.css, renkler color.css (templates + css.cjs) içinde. */
 @import url("./color.css");
 @import url("./icon.css");
 @import url("./loading.css");
@@ -9,35 +9,39 @@
 
 .har-button {
   position: relative;
+  box-sizing: border-box;
   min-width: fit-content;
-  padding: 0 var(--space-12);
-  font-family: var(--type-body-md-strong-family);
-  font-size: var(--font-size-14);
-  font-weight: var(--type-body-md-strong-weight);
-  letter-spacing: var(--type-body-md-strong-letter-spacing);
+  border: var(--stroke-1) solid transparent;
+  font-family: var(--font-family-interface);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--letter-spacing-minus-1);
   cursor: pointer;
-  transition:
-    background-color var(--motion-duration-quick),
-    border var(--motion-duration-quick),
-    color var(--motion-duration-quick) ease-in-out;
+  transform-origin: center;
+  /* Caner: renk değişimi anlık, basılıyken 160ms içinde 0.97'ye küçülür */
+  transition: transform var(--motion-duration-160) var(--motion-ease-emphasized);
   outline: none;
+
+  &:active:not(:disabled, .disabled, .loading) {
+    transform: scale(0.97);
+  }
+
+  &.dashed {
+    border-style: dashed;
+  }
+
+  &:focus-visible {
+    outline: var(--stroke-2) solid var(--color-border-focus);
+    outline-offset: var(--stroke-2);
+  }
+
+  /* Figma: disabled, varsayılan görünümün root seviyesinde Opacity/disabled ile soluklaşmış halidir. */
+  &.disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+  }
 
   &.full-width {
     min-width: 100%;
-  }
-
-  &.disabled {
-    color: var(--color-text-tertiary) !important;
-    cursor: no-drop;
-
-    &:hover {
-      background-color: var(--color-background-subtle) !important;
-    }
-
-    &:active {
-      background-color: var(--color-background-subtle) !important;
-      border: solid var(--stroke-1) var(--color-border-subtle) !important;
-    }
   }
 
   > .text {
@@ -58,5 +62,15 @@
 
   &.align-right > .text {
     justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .har-button {
+    transition: none;
+
+    &:active:not(:disabled, .disabled, .loading) {
+      transform: none;
+    }
   }
 }

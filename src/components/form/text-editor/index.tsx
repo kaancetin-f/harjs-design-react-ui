@@ -28,14 +28,30 @@ import {
   wrapIndex,
 } from "./helpers";
 
+const TOOLBAR_COMMANDS = [
+  "bold",
+  "italic",
+  "underline",
+  "insertUnorderedList",
+  "insertOrderedList",
+  "justifyLeft",
+  "justifyCenter",
+  "justifyRight",
+];
+
 const applyIframeTheme = (doc: Document, aliasColor?: string) => {
   if (typeof document === "undefined") return;
 
   const rootStyles = getComputedStyle(document.documentElement);
-  const color = rootStyles.getPropertyValue("--color-text-primary").trim() || "#1f2937";
-  const fontFamily = rootStyles.getPropertyValue("--system").trim() || "sans-serif";
+  const token = (name: string, fallback: string) => rootStyles.getPropertyValue(name).trim() || fallback;
+  const color = token("--color-text-primary", "CanvasText");
+  const fontFamily = token("--font-family-interface", "sans-serif");
+  const fontSize = token("--font-size-14", "14px");
+  const lineHeight = token("--line-height-20", "20px");
+  const paddingY = token("--space-12", "12px");
+  const paddingX = token("--space-16", "16px");
   const colorScheme = rootStyles.colorScheme?.trim() || "light";
-  const token = resolveAliasTokenColors(aliasColor, (name) => rootStyles.getPropertyValue(name).trim());
+  const aliasToken = resolveAliasTokenColors(aliasColor, (name) => rootStyles.getPropertyValue(name).trim());
   const head = doc.head ?? doc.documentElement.appendChild(doc.createElement("head"));
   let tag = doc.getElementById("har-text-editor-theme") as HTMLStyleElement | null;
 
@@ -45,7 +61,7 @@ const applyIframeTheme = (doc: Document, aliasColor?: string) => {
     head.appendChild(tag);
   }
 
-  tag.textContent = `html{color-scheme:${colorScheme}}html,body{background-color:transparent;color:${color};caret-color:${color};font-family:${fontFamily}}span[data-tag]{display:inline;padding:0 .4em;border-radius:4px;background-color:color-mix(in srgb,${token.accent} 14%,transparent);color:${token.text};font-weight:600;white-space:nowrap}`;
+  tag.textContent = `html{color-scheme:${colorScheme}}html,body{background-color:transparent;color:${color};caret-color:${color};font-family:${fontFamily}}body{margin:0;padding:${paddingY} ${paddingX};font-size:${fontSize};line-height:${lineHeight};letter-spacing:-0.01em;overflow-wrap:anywhere}p{margin:0 0 4px}ul,ol{margin:0;padding-left:20px}span[data-tag]{display:inline;padding:0 .4em;border-radius:4px;background-color:color-mix(in srgb,${aliasToken.accent} 14%,transparent);color:${aliasToken.text};font-weight:600;white-space:nowrap}`;
 };
 
 const TextEditor = <T extends object>({
@@ -88,8 +104,7 @@ const TextEditor = <T extends object>({
   // states
   const [iframe, setIframe] = useState<HTMLIFrameElement | null>(null);
   const [iframeDocument, setIframeDocument] = useState<Document | undefined>(undefined);
-  const [labelMaxWidth, setLabelMaxWidth] = useState<number | undefined>(undefined);
-  const [labelClipWidth, setLabelClipWidth] = useState<number>(0);
+  const [activeCommands, setActiveCommands] = useState<string[]>([]);
   // states -> Data
   const [tagged, setTagged] = useState<T[]>([]);
   // states -> Alias Panel
@@ -147,7 +162,23 @@ const TextEditor = <T extends object>({
     if (disabled || !_harIframe.current) return;
 
     const iframeDoc = _harIframe.current.contentDocument || _harIframe.current.contentWindow?.document;
-    if (iframeDoc) iframeDoc.execCommand(command, true, undefined);
+    if (!iframeDoc) return;
+
+    iframeDoc.execCommand(command, true, undefined);
+    syncActiveCommands(iframeDoc);
+  };
+
+  // Figma Text Editor: seçili araç, imlecin bulunduğu metnin biçiminden türetilir
+  const syncActiveCommands = (doc: Document) => {
+    const next = TOOLBAR_COMMANDS.filter((command) => {
+      try {
+        return doc.queryCommandState(command);
+      } catch {
+        return false;
+      }
+    });
+
+    setActiveCommands((prev) => (prev.join() === next.join() ? prev : next));
   };
 
   const handleFocus = () => _harIframe.current?.classList.add("focused");
@@ -452,6 +483,9 @@ const TextEditor = <T extends object>({
       }, 500);
     });
 
+    // İmleç ya da seçim değiştiğinde araç çubuğundaki seçili biçimleri güncelle
+    const handleSelectionFormat = () => syncActiveCommands(_iframeDocument);
+
     // Observer'ı body üzerinde başlat
     observer.observe(_iframeDocument.body, { childList: true, subtree: true, characterData: true });
 
@@ -459,6 +493,7 @@ const TextEditor = <T extends object>({
     _iframeDocument.body.addEventListener("blur", handleBlur);
     _iframeDocument.body.addEventListener("input", scheduleAliasSync);
     _iframeDocument.addEventListener("selectionchange", scheduleAliasSync);
+    _iframeDocument.addEventListener("selectionchange", handleSelectionFormat);
     _iframeDocument.body.addEventListener("keydown", handleEditorKeydown);
 
     return () => {
@@ -468,6 +503,7 @@ const TextEditor = <T extends object>({
       _iframeDocument.body.removeEventListener("blur", handleBlur);
       _iframeDocument.body.removeEventListener("input", scheduleAliasSync);
       _iframeDocument.removeEventListener("selectionchange", scheduleAliasSync);
+      _iframeDocument.removeEventListener("selectionchange", handleSelectionFormat);
       _iframeDocument.body.removeEventListener("keydown", handleEditorKeydown);
 
       if (_aliasFrame.current) {
@@ -600,97 +636,45 @@ const TextEditor = <T extends object>({
     };
   }, [atRect, filteredItems.length]);
 
-  useLayoutEffect(() => {
-    const label = _label.current;
-    const iframe = _harIframe.current;
-
-    if (!label || !iframe) return;
-
-    const measure = () => {
-      if (!value || !placeholder) {
-        setLabelMaxWidth(undefined);
-        setLabelClipWidth(0);
-        return;
-      }
-
-      const previousMaxWidth = label.style.maxWidth;
-      label.style.maxWidth = "none";
-      const naturalWidth = label.getBoundingClientRect().width;
-      label.style.maxWidth = previousMaxWidth;
-
-      const leftOffset = label.offsetLeft;
-      const availableWidth = Math.max(0, iframe.offsetWidth - leftOffset - 8);
-
-      setLabelMaxWidth(availableWidth);
-      setLabelClipWidth(Math.min(naturalWidth, availableWidth));
-    };
-
-    measure();
-
-    const resizeObserver = new ResizeObserver(measure);
-    resizeObserver.observe(iframe);
-
-    return () => resizeObserver.disconnect();
-  }, [value, placeholder]);
-
   return (
     <div
       ref={_container}
       className={_wrapperClassName.map((c) => c).join(" ")}
-      {...(validation?.text ? { style: { marginBottom: "var(--space-20)" } } : {})}
     >
       <div className="har-text-editor">
         {placeholder && (
-          <label
-            ref={_label}
-            className={value ? "visible" : "hidden"}
-            {...(value && labelMaxWidth !== undefined ? { style: { maxWidth: labelMaxWidth } } : {})}
-          >
+          <label ref={_label}>
             {validation && "* "}
             {placeholder}
           </label>
         )}
 
-        <iframe
-          ref={_harIframe}
-          name={name}
-          height={height}
-          {...(value && labelClipWidth > 0 && placeholder
-            ? {
-                style: {
-                  clipPath: `polygon(
-                              -15px 0,
-                              10px -5px,
-                              10px 5px,
-                              calc(${labelClipWidth}px + 7px) 5px,
-                              calc(${labelClipWidth}px + 7px) -5px,
-                              100% -70px,
-                              calc(100% + 5px) calc(100% + 5px),
-                              -5px calc(100% + 5px)
-                            )`,
-                },
-              }
-            : {})}
-        />
+        <div className="field">
+          <div className="toolbar" hidden={!toolbar}>
+            {toolbar &&
+              toolbarButtons.map(({ command, icon, tooltip }, index) => (
+                <Tooltip key={`${command}-${index}`} text={tooltip}>
+                  <Button
+                    type="button"
+                    variant="borderless"
+                    color="gray"
+                    size="sm"
+                    shape="square"
+                    aria-label={tooltip}
+                    aria-pressed={activeCommands.includes(command)}
+                    className={activeCommands.includes(command) ? "is-active" : undefined}
+                    icon={{ element: <Icon icon={icon} fill="currentColor" /> }}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => execCommand(command)}
+                  />
+                </Tooltip>
+              ))}
+          </div>
 
-        <div className="toolbar" hidden={!toolbar}>
-          {toolbar &&
-            toolbarButtons.map(({ command, icon, tooltip }, index) => (
-              <Tooltip key={`${command}-${index}`} text={tooltip}>
-                <Button
-                  type="button"
-                  variant="borderless"
-                  color="gray"
-                  border={{ radius: "0" }}
-                  shape="square"
-                  icon={{ element: <Icon icon={icon} fill="currentColor" /> }}
-                  onClick={() => execCommand(command)}
-                />
-              </Tooltip>
-            ))}
+          <iframe ref={_harIframe} name={name} height={height} />
+
+          <div className="resize" onMouseDown={handleMouseDown}></div>
         </div>
-
-        <div className="resize" onMouseDown={handleMouseDown}></div>
 
         {validation?.text && <span className="har-validation-text">{validation.text}</span>}
       </div>
@@ -709,9 +693,7 @@ const TextEditor = <T extends object>({
               .join(" ")}
             role="listbox"
             aria-label="Mentions"
-            aria-activedescendant={
-              filteredItems[navigationIndex] ? `har-alias-option-${navigationIndex}` : undefined
-            }
+            aria-activedescendant={filteredItems[navigationIndex] ? `har-alias-option-${navigationIndex}` : undefined}
             style={{
               top: aliasPos?.top ?? 0,
               left: aliasPos?.left ?? 0,
@@ -741,7 +723,10 @@ const TextEditor = <T extends object>({
                 }}
               >
                 <div className="har-alias-panel__spacer" style={{ height: aliasWindow.height }}>
-                  <div className="har-alias-panel__window" style={{ transform: `translateY(${aliasWindow.offsetTop}px)` }}>
+                  <div
+                    className="har-alias-panel__window"
+                    style={{ transform: `translateY(${aliasWindow.offsetTop}px)` }}
+                  >
                     {visibleItems.map((item, offset) => {
                       const index = aliasWindow.start + offset;
                       const displayText = getDisplayText(item, dynamicList.render.display);

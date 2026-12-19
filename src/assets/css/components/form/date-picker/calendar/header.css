@@ -1,43 +1,61 @@
+/* Figma _Calendar Header: 40px, ay-yıl Body/md Strong, önceki/sonraki Icon Button Sm Ghost Neutral Circular */
 .har-date-calendar {
   > .header {
     display: flex;
     align-items: center;
-    min-height: var(--space-60);
-    padding: 0 var(--space-16);
-    border-bottom: solid var(--stroke-1) var(--color-border-subtle);
+    height: var(--space-40);
+    margin-bottom: var(--space-16);
 
     > .select-field {
-      position: relative;
       display: flex;
-      flex-direction: row;
       justify-content: space-between;
       align-items: center;
-      gap: 0 var(--space-12);
+      gap: var(--space-8);
       width: 100%;
 
       > .prev,
       > .next {
         display: flex;
         align-items: center;
+        gap: var(--space-2);
 
-        > svg {
+        > button {
+          display: grid;
+          place-items: center;
+          width: var(--size-control-sm);
+          height: var(--size-control-sm);
+          padding: 0;
+          border: none;
+          border-radius: var(--radius-full);
+          background: transparent;
+          color: var(--color-icon-primary);
           cursor: pointer;
+          outline: var(--stroke-2) solid transparent;
+          transition: background-color var(--motion-duration-160) var(--motion-ease-standard);
+
+          &:hover {
+            background-color: var(--color-transparent-neutral-8);
+          }
+
+          &:active {
+            background-color: var(--color-transparent-neutral-12);
+          }
+
+          &:focus-visible {
+            outline-color: var(--color-border-focus);
+          }
         }
       }
 
       > .selects {
         display: flex;
-        flex-direction: row;
-        justify-content: stretch;
         align-items: center;
-        gap: 0 var(--space-8);
-        height: var(--input-height);
-
-        > div {
-          > span {
-            user-select: none;
-          }
-        }
+        gap: var(--space-4);
+        color: var(--color-text-primary);
+        font-size: var(--font-size-14);
+        font-weight: var(--font-weight-strong);
+        line-height: var(--line-height-20);
+        user-select: none;
       }
     }
   }

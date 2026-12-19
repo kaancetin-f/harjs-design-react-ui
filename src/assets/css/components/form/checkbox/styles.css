@@ -1,78 +1,204 @@
-@import url("./checked.css");
-@import url("./color.checked.css");
-@import url("./color.radio-checked.css");
-@import url("./color.radio-unchecked.css");
-@import url("./color.unchecked.css");
+/* Figma Checkbox / Radio (Caner Şanlı). Seçili renkler color.css, ölçüler size.css içinde. */
+@import url("./color.css");
 @import url("./radius.css");
 @import url("./size.css");
 
 .har-checkbox-wrapper {
   display: flex;
   flex-direction: column;
-  gap: var(--space-16);
+  gap: var(--space-4);
   align-items: flex-start;
   width: max-content;
 
   > label {
+    position: relative;
     color: var(--color-text-primary);
     font-family: var(--font-family-interface);
-    font-size: var(--font-size-16);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+    letter-spacing: var(--letter-spacing-minus-1);
     cursor: pointer;
 
-    > :is(input[type="checkbox"]),
-    > :is(input[type="radio"]) {
-      display: none;
-
-      + span {
-        > .har-checkbox {
-          &.disabled {
-            border: solid var(--stroke-1) var(--color-border-default) !important;
-            cursor: no-drop;
-
-            + span.label {
-              color: var(--color-text-tertiary);
-              cursor: no-drop;
-            }
-
-            &:hover {
-              background-color: transparent !important;
-            }
-          }
-        }
-      }
-
-      &:checked {
-        + span {
-          > .har-checkbox {
-            z-index: 2;
-          }
-        }
-      }
+    /* Native input erişilebilir kalır; görünümü .har-checkbox çizer. */
+    > input:is([type="checkbox"], [type="radio"]) {
+      position: absolute;
+      width: var(--stroke-1);
+      height: var(--stroke-1);
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+      opacity: 0;
     }
 
     > span {
       display: flex;
       align-items: center;
-      gap: 0 var(--space-8);
+      gap: var(--space-8);
       user-select: none;
+    }
 
-      > .har-checkbox {
-        position: relative;
-        display: inline-block;
+    /* Figma Unselected: Transparent/Neutral 0%, Border - Stroke/default */
+    .har-checkbox {
+      position: relative;
+      display: inline-flex;
+      flex-shrink: 0;
+      justify-content: center;
+      align-items: center;
+      box-sizing: border-box;
+      border: var(--stroke-1) solid var(--color-border-default);
+      background-color: var(--color-transparent-neutral-0);
+      color: var(--color-icon-on-dark);
+      /* Caner: basılıyken kontrol 160ms içinde 0.9'a iner */
+      transition: transform var(--motion-duration-160) var(--motion-ease-emphasized);
+
+      &.dashed {
+        border-style: dashed;
       }
 
-      > .trace {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        display: inline-block;
+      &::before {
         content: "";
-        width: var(--space-16);
-        height: var(--space-16);
-        border-radius: var(--radius-full);
-        z-index: 1;
+        display: block;
+        background-color: currentColor;
+        opacity: 0;
       }
     }
+
+    &:hover > input:not(:checked, [type="checkbox"]:indeterminate, :disabled) + span > .har-checkbox {
+      border-color: var(--color-border-strong);
+      background-color: var(--color-transparent-neutral-8);
+    }
+
+    &:active > input:not(:checked, [type="checkbox"]:indeterminate, :disabled) + span > .har-checkbox {
+      border-color: var(--color-border-strong);
+      background-color: var(--color-transparent-neutral-12);
+    }
+
+    &:active > input:not(:disabled) + span > .har-checkbox {
+      transform: scale(0.9);
+    }
+
+    /* Phosphor Bold Check / Minus */
+    > input[type="checkbox"] + span > .har-checkbox::before {
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183 215.51 63.51a12 12 0 0 1 17 17Z'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+    }
+
+    > input[type="checkbox"]:indeterminate + span > .har-checkbox::before {
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M228 128a12 12 0 0 1-12 12H40a12 12 0 0 1 0-24h176a12 12 0 0 1 12 12Z'/%3E%3C/svg%3E");
+    }
+
+    > input:is(:checked, [type="checkbox"]:indeterminate) + span > .har-checkbox::before {
+      opacity: 1;
+    }
+
+    /* Caner: işaret soldan sağa çizilir (260ms, 40ms gecikme); indeterminate ve disabled statiktir */
+    > input[type="checkbox"]:checked:not(:indeterminate, :disabled) + span > .har-checkbox::before {
+      animation: har-checkbox-check-draw var(--motion-duration-260) var(--motion-ease-emphasized)
+        var(--motion-duration-40) both;
+    }
+
+    /* Radio: Figma 8px merkez nokta, Background/Control/indicator */
+    > input[type="radio"] + span > .har-checkbox {
+      border-radius: var(--radius-full);
+      transition:
+        transform var(--motion-duration-160) var(--motion-ease-emphasized),
+        background-color var(--motion-duration-160) ease-out,
+        border-color var(--motion-duration-160) ease-out;
+
+      /* Caner: nokta 180ms scale + 120ms opacity ile belirir */
+      &::before {
+        width: var(--space-8);
+        height: var(--space-8);
+        border-radius: var(--radius-full);
+        transform: scale(0);
+        transition:
+          transform var(--motion-duration-180) var(--motion-ease-emphasized),
+          opacity var(--motion-duration-120) ease-out;
+      }
+
+      &.filled::before {
+        background-color: var(--color-background-control-indicator);
+      }
+    }
+
+    > input[type="radio"]:checked + span > .har-checkbox::before {
+      transform: scale(1);
+    }
+
+    /* Figma Focused: Stroke/2 odak halkası; seçiliyse çerçeve focus-contrast olur. */
+    > input:focus-visible + span > .har-checkbox {
+      outline: var(--stroke-2) solid var(--color-border-focus);
+      outline-offset: var(--stroke-1);
+    }
+
+    > input:is(:checked, [type="checkbox"]:indeterminate):focus-visible + span > .har-checkbox.filled {
+      border-color: var(--color-border-focus-contrast);
+    }
+
+    /* Figma Disabled: Border - Stroke/disabled, seçili kontrolde Opacity/disabled, etiket Text/disabled */
+    > input:disabled + span {
+      cursor: not-allowed;
+
+      > .har-checkbox {
+        border-color: var(--color-border-disabled);
+      }
+
+      > .label {
+        color: var(--color-text-disabled);
+      }
+    }
+
+    > input:is(:checked, [type="checkbox"]:indeterminate):disabled + span > .har-checkbox {
+      opacity: var(--opacity-disabled);
+    }
+
+    &:has(> input:disabled) {
+      cursor: not-allowed;
+    }
+  }
+
+  /* Figma Validation = Error: seçili olmayan kontrolün çerçevesi Border - Stroke/danger */
+  &:has(> .har-validation-text) > label > input:not(:checked, [type="checkbox"]:indeterminate) + span > .har-checkbox {
+    border-color: var(--color-border-danger);
+  }
+
+  > .har-validation-text {
+    color: var(--color-text-danger);
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-16);
+  }
+
+  .trace {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: inline-block;
+    width: var(--space-16);
+    height: var(--space-16);
+    border-radius: var(--radius-full);
+    transform: translate(-50%, -50%);
+    z-index: 1;
+  }
+}
+
+@keyframes har-checkbox-check-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .har-checkbox-wrapper > label .har-checkbox,
+  .har-checkbox-wrapper > label .har-checkbox::before {
+    animation: none;
+    transition: none;
+    transform: none;
   }
 }

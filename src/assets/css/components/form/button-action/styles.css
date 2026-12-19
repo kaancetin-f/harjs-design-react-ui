@@ -18,8 +18,8 @@
     var(--black-alpha-10);
   z-index: var(--z-index-floating);
   transition:
-    visibility var(--motion-duration-base),
-    opacity var(--motion-duration-base);
+    visibility var(--motion-duration-220),
+    opacity var(--motion-duration-220);
 
   > .har-button {
     display: flex;

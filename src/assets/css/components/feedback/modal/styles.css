@@ -5,6 +5,7 @@
 @import url("./size.css");
 @import url("./media-queries/small.css");
 
+/* Figma Dialog: Canvas/floating, Border subtle, Radius/8, Shadow/default; başlık Subtitle/md, açıklama Body/md Text/secondary */
 .har-modal-wrapper {
   position: fixed;
   inset: 0;
@@ -19,9 +20,9 @@
   > .har-modal-bg {
     position: fixed;
     inset: 0;
-    background-color: var(--black-alpha-50);
+    background-color: var(--color-overlay);
     opacity: 0;
-    transition: opacity var(--motion-duration-base) ease;
+    transition: opacity var(--motion-duration-200) ease;
   }
 
   &.opened {
@@ -38,14 +39,19 @@
     max-width: 100%;
     max-height: 100%;
     overflow: hidden;
+    border: var(--stroke-1) solid var(--color-border-subtle);
     background-color: var(--color-background-floating);
-    border-radius: var(--radius-4);
+    border-radius: var(--radius-8);
     box-shadow: var(--shadow-default);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-interface);
+    letter-spacing: var(--letter-spacing-minus-1);
     transform: translate3d(0, var(--space-8), 0) scale(0.98);
     opacity: 0;
+    /* Caner'in overlay ailesi (Drawer): zemin 200ms ease, yüzey 260ms emphasized */
     transition:
-      transform var(--motion-duration-base) ease,
-      opacity var(--motion-duration-base) ease;
+      transform var(--motion-duration-260) var(--motion-ease-emphasized),
+      opacity var(--motion-duration-200) ease;
 
     &.size-full {
       width: 100%;
@@ -63,9 +69,6 @@
     > .har-modal {
       transform: translate3d(0, 0, 0) scale(1);
       opacity: 1;
-      transition:
-        transform var(--motion-duration-slow) cubic-bezier(0.32, 0.72, 0, 1),
-        opacity var(--motion-duration-base) ease;
     }
   }
 

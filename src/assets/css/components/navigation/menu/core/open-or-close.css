@@ -2,7 +2,7 @@
   > ul li ul {
     display: grid;
     grid-template-rows: 0fr;
-    transition: var(--motion-duration-base) ease-in-out;
+    transition: grid-template-rows var(--motion-duration-220) var(--motion-ease-standard);
 
     > div {
       overflow: hidden;

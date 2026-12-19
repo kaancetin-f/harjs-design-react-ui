@@ -18,34 +18,50 @@ const resolveSharedScript = () => {
 
 const { finalizeGeneratedCss } = require(resolveSharedScript());
 
-const colors = ["blue", "purple", "pink", "red", "orange", "yellow", "green", "teal", "cyan", "gray", "white"];
+// Figma Date field: renk yalnızca focus çerçevesini belirler (Input ile aynı sözleşme).
+const colors = [
+  { name: "primary", focus: "--color-border-focus" },
+  { name: "gray", focus: "--color-border-focus" },
+  { name: "white", focus: "--color-border-focus" },
+  { name: "red", focus: "--color-border-danger" },
+  ...["blue", "purple", "pink", "orange", "yellow", "green", "teal", "cyan"].map((name) => ({
+    name,
+    focus: `--color-border-${name}`,
+  })),
+];
 const radiuses = ["0", "2", "4", "6", "8", "12", "16", "20", "40", "full"];
+// Input ölçeğiyle aynı yükseklik ve yatay boşluk
 const sizes = [
-  { name: "xs", height: "var(--size-control-xs)", fontSize: "var(--font-size-12)" },
-  { name: "sm", height: "var(--size-control-sm)", fontSize: "var(--font-size-12)" },
-  { name: "md", height: "var(--size-control-md)", fontSize: "var(--font-size-14)" },
-  { name: "lg", height: "var(--size-control-lg)", fontSize: "var(--font-size-14)" },
-  { name: "xl", height: "var(--size-control-xl)", fontSize: "var(--font-size-16)" },
-  { name: "2xl", height: "var(--size-control-2xl)", fontSize: "var(--font-size-18)" },
+  { name: "xs", height: "--space-32", px: "--space-8", font: "--font-size-12", line: "--line-height-16" },
+  { name: "sm", height: "--space-40", px: "--space-12", font: "--font-size-14", line: "--line-height-20" },
+  { name: "md", height: "--space-52", px: "--space-16", font: "--font-size-14", line: "--line-height-20" },
+  { name: "lg", height: "--space-60", px: "--space-16", font: "--font-size-16", line: "--line-height-24" },
+  { name: "xl", height: "--space-68", px: "--space-20", font: "--font-size-16", line: "--line-height-24" },
+  { name: "2xl", height: "--space-72", px: "--space-20", font: "--font-size-18", line: "--line-height-26" },
 ];
 
 const colorTemplate = fs.readFileSync("templates/color.template.css", "utf-8");
-const colorWhiteTemplate = fs.readFileSync("templates/color.white.template.css", "utf-8");
 const radiusTemplate = fs.readFileSync("templates/radius.template.css", "utf-8");
 const sizeTemplate = fs.readFileSync("templates/size.template.css", "utf-8");
 
-const renderColor = (color) => (color === "white" ? colorWhiteTemplate : colorTemplate.replace(/__COLOR__/g, color));
+const wrap = (body) => `.har-date-picker { > .container { > .inputs-field {${body}}}}`;
 
-let colorOutput = `.har-date-picker { > .container { > .inputs-field {${colors.map(renderColor).join("\n")}}}}`;
-let radiusOutput = `.har-date-picker { > .container { > .inputs-field {${radiuses.map((radius) => radiusTemplate.replace(/__RADIUS__/g, radius)).join("\n")}}}}`;
-let sizeOutput = `.har-date-picker { > .container { > .inputs-field {${sizes
-  .map((size) =>
-    sizeTemplate
-      .replace(/__SIZE__/g, `size-${size.name}`)
-      .replace(/__SIZE_NUMBER__/g, size.height)
-      .replace(/__FONT_SIZE__/g, size.fontSize),
-  )
-  .join("\n")}}}}`;
+let colorOutput = wrap(
+  colors.map((color) => colorTemplate.replace(/__COLOR__/g, color.name).replace(/__FOCUS__/g, color.focus)).join("\n"),
+);
+let radiusOutput = wrap(radiuses.map((radius) => radiusTemplate.replace(/__RADIUS__/g, radius)).join("\n"));
+let sizeOutput = wrap(
+  sizes
+    .map((size) =>
+      sizeTemplate
+        .replace(/__SIZE__/g, `size-${size.name}`)
+        .replace(/__HEIGHT__/g, size.height)
+        .replace(/__PX__/g, size.px)
+        .replace(/__FONT__/g, size.font)
+        .replace(/__LINE__/g, size.line),
+    )
+    .join("\n"),
+);
 
 fs.writeFileSync("color.css", colorOutput);
 fs.writeFileSync("radius.css", radiusOutput);

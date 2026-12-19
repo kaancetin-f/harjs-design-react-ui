@@ -1,7 +1,7 @@
 .har-modal-wrapper {
   > .har-modal {
     &.size-xs {
-      width: var(--space-320);
+      width: var(--size-320);
     }
 
     &.size-sm {

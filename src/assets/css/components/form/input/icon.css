@@ -12,8 +12,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: var(--space-16);
-        height: var(--space-16);
+        color: var(--color-icon-secondary);
         line-height: 0;
         pointer-events: auto;
         flex: none;
@@ -24,13 +23,11 @@
         }
 
         &.start {
-          margin-left: var(--space-8);
           margin-right: auto;
         }
 
         &.end {
           margin-left: auto;
-          margin-right: var(--space-8);
         }
 
         &.cursor-pointer {
@@ -39,22 +36,6 @@
 
         &.cursor-text {
           cursor: text;
-        }
-      }
-    }
-
-    &:has(> .icon-element > .start) {
-      > .input {
-        > input {
-          padding-left: var(--space-28) !important;
-        }
-      }
-    }
-
-    &:has(> .icon-element > .end) {
-      > .input {
-        > input {
-          padding-right: var(--space-28) !important;
         }
       }
     }

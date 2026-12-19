@@ -6,7 +6,7 @@
     min-height: 0;
     flex: 1 1 auto;
     overflow: hidden;
-    background-color: var(--color-background-floating);
+    background-color: var(--color-background-canvas);
     border: var(--stroke-1) solid var(--color-border-subtle);
     border-radius: var(--radius-8);
 
@@ -59,7 +59,7 @@
           }
 
           &:hover {
-            background-color: var(--color-background-neutral-weakest);
+            background-color: var(--color-background-neutral-weaker);
           }
 
           > .date {
@@ -89,7 +89,7 @@
               border: 0;
               border-left: var(--stroke-3) solid;
               border-radius: var(--radius-4);
-              color: var(--white-alpha-100);
+              color: var(--color-text-on-dark);
               font-family: inherit;
               font-size: var(--font-size-12);
               font-weight: var(--font-weight-medium);
@@ -110,7 +110,7 @@
           }
 
           &.is-outside {
-            background-color: var(--color-background-neutral-weakest);
+            background-color: var(--color-background-neutral-weaker);
 
             > .date {
               color: var(--color-text-disabled);
@@ -118,8 +118,8 @@
           }
 
           &.is-today > .date {
-            background-color: var(--color-blue-500);
-            color: var(--white-alpha-100);
+            background-color: var(--color-background-brand-default);
+            color: var(--color-text-on-dark);
           }
         }
       }

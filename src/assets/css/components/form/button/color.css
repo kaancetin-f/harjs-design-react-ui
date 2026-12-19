@@ -1,1172 +1,744 @@
 .har-button {
-  &.blue {
+  &.primary {
     &.filled {
-      background-color: var(--color-blue-500);
-      color: var(--white-alpha-100);
-
-      border: solid var(--stroke-1) var(--color-blue-500);
-
-      &:hover {
-        background-color: var(--color-blue-400);
-        border: solid var(--stroke-1) var(--color-blue-400);
-      }
-
-      &:active {
-        background-color: var(--color-blue-600);
-        border: solid var(--stroke-1) var(--color-blue-600);
-      }
+      background-color: var(--color-background-brand-default);
+      border-color: transparent;
+      color: var(--color-text-on-dark);
     }
 
-    &.surface {
-      background-color: var(--color-blue-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-blue-100);
-      border: solid var(--stroke-1) var(--color-blue-200);
-      color: var(--color-blue-700);
-
-      &:hover {
-        background-color: var(--color-blue-200);
-      }
-
-      &:active {
-        background-color: var(--color-blue-300);
-        border: solid var(--stroke-1) var(--color-blue-300);
-      }
-    }
-
-    &.surface-borderless {
-      background-color: var(--color-blue-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-blue-100);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-blue-700);
-
-      &:hover {
-        background-color: var(--color-blue-200);
-      }
-
-      &:active {
-        background-color: var(--color-blue-300);
-        border: solid var(--stroke-1) var(--color-blue-300);
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-blue-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) var(--color-blue-500);
-      color: var(--color-blue-700);
-
-      &:hover {
-        background-color: var(--color-blue-100);
-      }
-
-      &:active {
-        background-color: var(--color-blue-200);
-      }
-    }
-
-    &.dashed {
-      background-color: var(--color-blue-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: dashed var(--stroke-1) var(--color-blue-500);
-      color: var(--color-blue-700);
-
-      &:hover {
-        border: dashed var(--stroke-1) var(--color-blue-300);
-        color: var(--color-blue-300);
-      }
-
-      &:active {
-        border: dashed var(--stroke-1) var(--color-blue-500);
-        color: var(--color-blue-700);
-      }
+    &:is(.outlined, .dashed) {
+      background-color: var(--color-transparent-brand-0);
+      border-color: var(--color-border-brand);
+      color: var(--color-text-brand);
     }
 
     &.borderless {
-      background-color: var(--color-blue-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-blue-700);
-
-      &:hover {
-        color: var(--color-blue-300);
-      }
-
-      &:active {
-        color: var(--color-blue-700);
-      }
-    }
-  }
-
-  &.purple {
-    &.filled {
-      background-color: var(--color-purple-500);
-      color: var(--white-alpha-100);
-
-      border: solid var(--stroke-1) var(--color-purple-500);
-
-      &:hover {
-        background-color: var(--color-purple-400);
-        border: solid var(--stroke-1) var(--color-purple-400);
-      }
-
-      &:active {
-        background-color: var(--color-purple-600);
-        border: solid var(--stroke-1) var(--color-purple-600);
-      }
+      background-color: var(--color-transparent-brand-0);
+      border-color: transparent;
+      color: var(--color-text-brand);
     }
 
-    &.surface {
-      background-color: var(--color-purple-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-purple-100);
-      border: solid var(--stroke-1) var(--color-purple-200);
-      color: var(--color-purple-700);
-
-      &:hover {
-        background-color: var(--color-purple-200);
-      }
-
-      &:active {
-        background-color: var(--color-purple-300);
-        border: solid var(--stroke-1) var(--color-purple-300);
-      }
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-brand-weakest);
+      border-color: var(--color-border-subtle);
+      color: var(--color-text-brand);
     }
 
     &.surface-borderless {
-      background-color: var(--color-purple-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-purple-100);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-purple-700);
-
-      &:hover {
-        background-color: var(--color-purple-200);
-      }
-
-      &:active {
-        background-color: var(--color-purple-300);
-        border: solid var(--stroke-1) var(--color-purple-300);
-      }
+      border-color: transparent;
     }
 
-    &.outlined {
-      background-color: var(--color-purple-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) var(--color-purple-500);
-      color: var(--color-purple-700);
-
-      &:hover {
-        background-color: var(--color-purple-100);
-      }
-
-      &:active {
-        background-color: var(--color-purple-200);
-      }
-    }
-
-    &.dashed {
-      background-color: var(--color-purple-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: dashed var(--stroke-1) var(--color-purple-500);
-      color: var(--color-purple-700);
-
-      &:hover {
-        border: dashed var(--stroke-1) var(--color-purple-300);
-        color: var(--color-purple-300);
-      }
-
-      &:active {
-        border: dashed var(--stroke-1) var(--color-purple-500);
-        color: var(--color-purple-700);
-      }
-    }
-
-    &.borderless {
-      background-color: var(--color-purple-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-purple-700);
-
-      &:hover {
-        color: var(--color-purple-300);
-      }
-
-      &:active {
-        color: var(--color-purple-700);
-      }
-    }
-  }
-
-  &.pink {
-    &.filled {
-      background-color: var(--color-pink-500);
-      color: var(--white-alpha-100);
-
-      border: solid var(--stroke-1) var(--color-pink-500);
-
-      &:hover {
-        background-color: var(--color-pink-400);
-        border: solid var(--stroke-1) var(--color-pink-400);
-      }
-
-      &:active {
-        background-color: var(--color-pink-600);
-        border: solid var(--stroke-1) var(--color-pink-600);
-      }
-    }
-
-    &.surface {
-      background-color: var(--color-pink-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-pink-100);
-      border: solid var(--stroke-1) var(--color-pink-200);
-      color: var(--color-pink-700);
-
-      &:hover {
-        background-color: var(--color-pink-200);
-      }
-
-      &:active {
-        background-color: var(--color-pink-300);
-        border: solid var(--stroke-1) var(--color-pink-300);
-      }
-    }
-
-    &.surface-borderless {
-      background-color: var(--color-pink-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-pink-100);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-pink-700);
-
-      &:hover {
-        background-color: var(--color-pink-200);
-      }
-
-      &:active {
-        background-color: var(--color-pink-300);
-        border: solid var(--stroke-1) var(--color-pink-300);
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-pink-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) var(--color-pink-500);
-      color: var(--color-pink-700);
-
-      &:hover {
-        background-color: var(--color-pink-100);
-      }
-
-      &:active {
-        background-color: var(--color-pink-200);
-      }
-    }
-
-    &.dashed {
-      background-color: var(--color-pink-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: dashed var(--stroke-1) var(--color-pink-500);
-      color: var(--color-pink-700);
-
-      &:hover {
-        border: dashed var(--stroke-1) var(--color-pink-300);
-        color: var(--color-pink-300);
-      }
-
-      &:active {
-        border: dashed var(--stroke-1) var(--color-pink-500);
-        color: var(--color-pink-700);
-      }
-    }
-
-    &.borderless {
-      background-color: var(--color-pink-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-pink-700);
-
-      &:hover {
-        color: var(--color-pink-300);
-      }
-
-      &:active {
-        color: var(--color-pink-700);
-      }
-    }
-  }
-
-  &.red {
-    &.filled {
-      background-color: var(--color-red-500);
-      color: var(--white-alpha-100);
-
-      border: solid var(--stroke-1) var(--color-red-500);
-
-      &:hover {
-        background-color: var(--color-red-400);
-        border: solid var(--stroke-1) var(--color-red-400);
-      }
-
-      &:active {
-        background-color: var(--color-red-600);
-        border: solid var(--stroke-1) var(--color-red-600);
-      }
-    }
-
-    &.surface {
-      background-color: var(--color-red-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-red-100);
-      border: solid var(--stroke-1) var(--color-red-200);
-      color: var(--color-red-700);
-
-      &:hover {
-        background-color: var(--color-red-200);
-      }
-
-      &:active {
-        background-color: var(--color-red-300);
-        border: solid var(--stroke-1) var(--color-red-300);
-      }
-    }
-
-    &.surface-borderless {
-      background-color: var(--color-red-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-red-100);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-red-700);
-
-      &:hover {
-        background-color: var(--color-red-200);
-      }
-
-      &:active {
-        background-color: var(--color-red-300);
-        border: solid var(--stroke-1) var(--color-red-300);
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-red-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) var(--color-red-500);
-      color: var(--color-red-700);
-
-      &:hover {
-        background-color: var(--color-red-100);
-      }
-
-      &:active {
-        background-color: var(--color-red-200);
-      }
-    }
-
-    &.dashed {
-      background-color: var(--color-red-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: dashed var(--stroke-1) var(--color-red-500);
-      color: var(--color-red-700);
-
-      &:hover {
-        border: dashed var(--stroke-1) var(--color-red-300);
-        color: var(--color-red-300);
-      }
-
-      &:active {
-        border: dashed var(--stroke-1) var(--color-red-500);
-        color: var(--color-red-700);
-      }
-    }
-
-    &.borderless {
-      background-color: var(--color-red-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-red-700);
-
-      &:hover {
-        color: var(--color-red-300);
-      }
-
-      &:active {
-        color: var(--color-red-700);
-      }
-    }
-  }
-
-  &.orange {
-    &.filled {
-      background-color: var(--color-orange-500);
-      color: var(--white-alpha-100);
-
-      border: solid var(--stroke-1) var(--color-orange-500);
-
-      &:hover {
-        background-color: var(--color-orange-400);
-        border: solid var(--stroke-1) var(--color-orange-400);
-      }
-
-      &:active {
-        background-color: var(--color-orange-600);
-        border: solid var(--stroke-1) var(--color-orange-600);
-      }
-    }
-
-    &.surface {
-      background-color: var(--color-orange-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-orange-100);
-      border: solid var(--stroke-1) var(--color-orange-200);
-      color: var(--color-orange-700);
-
-      &:hover {
-        background-color: var(--color-orange-200);
-      }
-
-      &:active {
-        background-color: var(--color-orange-300);
-        border: solid var(--stroke-1) var(--color-orange-300);
-      }
-    }
-
-    &.surface-borderless {
-      background-color: var(--color-orange-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-orange-100);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-orange-700);
-
-      &:hover {
-        background-color: var(--color-orange-200);
-      }
-
-      &:active {
-        background-color: var(--color-orange-300);
-        border: solid var(--stroke-1) var(--color-orange-300);
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-orange-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) var(--color-orange-500);
-      color: var(--color-orange-700);
-
-      &:hover {
-        background-color: var(--color-orange-100);
-      }
-
-      &:active {
-        background-color: var(--color-orange-200);
-      }
-    }
-
-    &.dashed {
-      background-color: var(--color-orange-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: dashed var(--stroke-1) var(--color-orange-500);
-      color: var(--color-orange-700);
-
-      &:hover {
-        border: dashed var(--stroke-1) var(--color-orange-300);
-        color: var(--color-orange-300);
-      }
-
-      &:active {
-        border: dashed var(--stroke-1) var(--color-orange-500);
-        color: var(--color-orange-700);
-      }
-    }
-
-    &.borderless {
-      background-color: var(--color-orange-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-orange-700);
-
-      &:hover {
-        color: var(--color-orange-300);
-      }
-
-      &:active {
-        color: var(--color-orange-700);
-      }
-    }
-  }
-
-  &.yellow {
-    &.filled {
-      background-color: var(--color-yellow-500);
-      color: var(--white-alpha-100);
-
-      border: solid var(--stroke-1) var(--color-yellow-500);
-
-      &:hover {
-        background-color: var(--color-yellow-400);
-        border: solid var(--stroke-1) var(--color-yellow-400);
-      }
-
-      &:active {
-        background-color: var(--color-yellow-600);
-        border: solid var(--stroke-1) var(--color-yellow-600);
-      }
-    }
-
-    &.surface {
-      background-color: var(--color-yellow-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-yellow-100);
-      border: solid var(--stroke-1) var(--color-yellow-200);
-      color: var(--color-yellow-700);
-
-      &:hover {
-        background-color: var(--color-yellow-200);
-      }
-
-      &:active {
-        background-color: var(--color-yellow-300);
-        border: solid var(--stroke-1) var(--color-yellow-300);
-      }
-    }
-
-    &.surface-borderless {
-      background-color: var(--color-yellow-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-yellow-100);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-yellow-700);
-
-      &:hover {
-        background-color: var(--color-yellow-200);
-      }
-
-      &:active {
-        background-color: var(--color-yellow-300);
-        border: solid var(--stroke-1) var(--color-yellow-300);
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-yellow-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) var(--color-yellow-500);
-      color: var(--color-yellow-700);
-
-      &:hover {
-        background-color: var(--color-yellow-100);
-      }
-
-      &:active {
-        background-color: var(--color-yellow-200);
-      }
-    }
-
-    &.dashed {
-      background-color: var(--color-yellow-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: dashed var(--stroke-1) var(--color-yellow-500);
-      color: var(--color-yellow-700);
-
-      &:hover {
-        border: dashed var(--stroke-1) var(--color-yellow-300);
-        color: var(--color-yellow-300);
-      }
-
-      &:active {
-        border: dashed var(--stroke-1) var(--color-yellow-500);
-        color: var(--color-yellow-700);
-      }
-    }
-
-    &.borderless {
-      background-color: var(--color-yellow-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-yellow-700);
-
-      &:hover {
-        color: var(--color-yellow-300);
-      }
-
-      &:active {
-        color: var(--color-yellow-700);
-      }
-    }
-  }
-
-  &.green {
-    &.filled {
-      background-color: var(--color-green-500);
-      color: var(--white-alpha-100);
-
-      border: solid var(--stroke-1) var(--color-green-500);
-
-      &:hover {
-        background-color: var(--color-green-400);
-        border: solid var(--stroke-1) var(--color-green-400);
-      }
-
-      &:active {
-        background-color: var(--color-green-600);
-        border: solid var(--stroke-1) var(--color-green-600);
-      }
-    }
-
-    &.surface {
-      background-color: var(--color-green-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-green-100);
-      border: solid var(--stroke-1) var(--color-green-200);
-      color: var(--color-green-700);
-
-      &:hover {
-        background-color: var(--color-green-200);
-      }
-
-      &:active {
-        background-color: var(--color-green-300);
-        border: solid var(--stroke-1) var(--color-green-300);
-      }
-    }
-
-    &.surface-borderless {
-      background-color: var(--color-green-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-green-100);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-green-700);
-
-      &:hover {
-        background-color: var(--color-green-200);
-      }
-
-      &:active {
-        background-color: var(--color-green-300);
-        border: solid var(--stroke-1) var(--color-green-300);
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-green-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) var(--color-green-500);
-      color: var(--color-green-700);
-
-      &:hover {
-        background-color: var(--color-green-100);
-      }
-
-      &:active {
-        background-color: var(--color-green-200);
-      }
-    }
-
-    &.dashed {
-      background-color: var(--color-green-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: dashed var(--stroke-1) var(--color-green-500);
-      color: var(--color-green-700);
-
-      &:hover {
-        border: dashed var(--stroke-1) var(--color-green-300);
-        color: var(--color-green-300);
-      }
-
-      &:active {
-        border: dashed var(--stroke-1) var(--color-green-500);
-        color: var(--color-green-700);
-      }
-    }
-
-    &.borderless {
-      background-color: var(--color-green-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-green-700);
-
-      &:hover {
-        color: var(--color-green-300);
-      }
-
-      &:active {
-        color: var(--color-green-700);
-      }
-    }
-  }
-
-  &.teal {
-    &.filled {
-      background-color: var(--color-teal-500);
-      color: var(--white-alpha-100);
-
-      border: solid var(--stroke-1) var(--color-teal-500);
-
-      &:hover {
-        background-color: var(--color-teal-400);
-        border: solid var(--stroke-1) var(--color-teal-400);
-      }
-
-      &:active {
-        background-color: var(--color-teal-600);
-        border: solid var(--stroke-1) var(--color-teal-600);
-      }
-    }
-
-    &.surface {
-      background-color: var(--color-teal-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-teal-100);
-      border: solid var(--stroke-1) var(--color-teal-200);
-      color: var(--color-teal-700);
-
-      &:hover {
-        background-color: var(--color-teal-200);
-      }
-
-      &:active {
-        background-color: var(--color-teal-300);
-        border: solid var(--stroke-1) var(--color-teal-300);
-      }
-    }
-
-    &.surface-borderless {
-      background-color: var(--color-teal-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-teal-100);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-teal-700);
-
-      &:hover {
-        background-color: var(--color-teal-200);
-      }
-
-      &:active {
-        background-color: var(--color-teal-300);
-        border: solid var(--stroke-1) var(--color-teal-300);
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-teal-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) var(--color-teal-500);
-      color: var(--color-teal-700);
-
-      &:hover {
-        background-color: var(--color-teal-100);
-      }
-
-      &:active {
-        background-color: var(--color-teal-200);
-      }
-    }
-
-    &.dashed {
-      background-color: var(--color-teal-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: dashed var(--stroke-1) var(--color-teal-500);
-      color: var(--color-teal-700);
-
-      &:hover {
-        border: dashed var(--stroke-1) var(--color-teal-300);
-        color: var(--color-teal-300);
-      }
-
-      &:active {
-        border: dashed var(--stroke-1) var(--color-teal-500);
-        color: var(--color-teal-700);
-      }
-    }
-
-    &.borderless {
-      background-color: var(--color-teal-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-teal-700);
-
-      &:hover {
-        color: var(--color-teal-300);
-      }
-
-      &:active {
-        color: var(--color-teal-700);
-      }
-    }
-  }
-
-  &.cyan {
-    &.filled {
-      background-color: var(--color-cyan-500);
-      color: var(--white-alpha-100);
-
-      border: solid var(--stroke-1) var(--color-cyan-500);
-
-      &:hover {
-        background-color: var(--color-cyan-400);
-        border: solid var(--stroke-1) var(--color-cyan-400);
-      }
-
-      &:active {
-        background-color: var(--color-cyan-600);
-        border: solid var(--stroke-1) var(--color-cyan-600);
-      }
-    }
-
-    &.surface {
-      background-color: var(--color-cyan-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-cyan-100);
-      border: solid var(--stroke-1) var(--color-cyan-200);
-      color: var(--color-cyan-700);
-
-      &:hover {
-        background-color: var(--color-cyan-200);
-      }
-
-      &:active {
-        background-color: var(--color-cyan-300);
-        border: solid var(--stroke-1) var(--color-cyan-300);
-      }
-    }
-
-    &.surface-borderless {
-      background-color: var(--color-cyan-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-cyan-100);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-cyan-700);
-
-      &:hover {
-        background-color: var(--color-cyan-200);
-      }
-
-      &:active {
-        background-color: var(--color-cyan-300);
-        border: solid var(--stroke-1) var(--color-cyan-300);
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-cyan-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) var(--color-cyan-500);
-      color: var(--color-cyan-700);
-
-      &:hover {
-        background-color: var(--color-cyan-100);
+    &:not(.disabled, .loading) {
+      &.filled:hover {
+        background-color: var(--color-background-brand-strong);
       }
 
-      &:active {
-        background-color: var(--color-cyan-200);
+      &.filled:active {
+        background-color: var(--color-background-brand-stronger);
       }
-    }
-
-    &.dashed {
-      background-color: var(--color-cyan-500);
-      color: var(--white-alpha-100);
 
-      background-color: transparent;
-      border: dashed var(--stroke-1) var(--color-cyan-500);
-      color: var(--color-cyan-700);
-
-      &:hover {
-        border: dashed var(--stroke-1) var(--color-cyan-300);
-        color: var(--color-cyan-300);
+      &:is(.outlined, .dashed, .borderless):hover {
+        background-color: var(--color-transparent-brand-8);
       }
 
-      &:active {
-        border: dashed var(--stroke-1) var(--color-cyan-500);
-        color: var(--color-cyan-700);
+      &:is(.outlined, .dashed, .borderless):active {
+        background-color: var(--color-transparent-brand-12);
       }
-    }
-
-    &.borderless {
-      background-color: var(--color-cyan-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-cyan-700);
 
-      &:hover {
-        color: var(--color-cyan-300);
+      &:is(.surface, .surface-borderless):hover {
+        background-image: linear-gradient(
+          var(--color-transparent-brand-8),
+          var(--color-transparent-brand-8)
+        );
       }
 
-      &:active {
-        color: var(--color-cyan-700);
+      &:is(.surface, .surface-borderless):active {
+        background-image: linear-gradient(
+          var(--color-transparent-brand-12),
+          var(--color-transparent-brand-12)
+        );
       }
     }
   }
 
   &.gray {
     &.filled {
-      background-color: var(--color-gray-500);
-      color: var(--white-alpha-100);
-
-      border: solid var(--stroke-1) var(--color-gray-500);
-
-      &:hover {
-        background-color: var(--color-gray-400);
-        border: solid var(--stroke-1) var(--color-gray-400);
-      }
-
-      &:active {
-        background-color: var(--color-gray-600);
-        border: solid var(--stroke-1) var(--color-gray-600);
-      }
+      background-color: var(--color-background-neutral-default);
+      border-color: transparent;
+      color: var(--color-text-on-dark);
     }
 
-    &.surface {
-      background-color: var(--color-gray-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-gray-100);
-      border: solid var(--stroke-1) var(--color-gray-200);
-      color: var(--color-gray-700);
-
-      &:hover {
-        background-color: var(--color-gray-200);
-      }
-
-      &:active {
-        background-color: var(--color-gray-300);
-        border: solid var(--stroke-1) var(--color-gray-300);
-      }
-    }
-
-    &.surface-borderless {
-      background-color: var(--color-gray-500);
-      color: var(--white-alpha-100);
-
-      background-color: var(--color-gray-100);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-gray-700);
-
-      &:hover {
-        background-color: var(--color-gray-200);
-      }
-
-      &:active {
-        background-color: var(--color-gray-300);
-        border: solid var(--stroke-1) var(--color-gray-300);
-      }
-    }
-
-    &.outlined {
-      background-color: var(--color-gray-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: solid var(--stroke-1) var(--color-gray-500);
-      color: var(--color-gray-700);
-
-      &:hover {
-        background-color: var(--color-gray-100);
-      }
-
-      &:active {
-        background-color: var(--color-gray-200);
-      }
-    }
-
-    &.dashed {
-      background-color: var(--color-gray-500);
-      color: var(--white-alpha-100);
-
-      background-color: transparent;
-      border: dashed var(--stroke-1) var(--color-gray-500);
-      color: var(--color-gray-700);
-
-      &:hover {
-        border: dashed var(--stroke-1) var(--color-gray-300);
-        color: var(--color-gray-300);
-      }
-
-      &:active {
-        border: dashed var(--stroke-1) var(--color-gray-500);
-        color: var(--color-gray-700);
-      }
+    &:is(.outlined, .dashed) {
+      background-color: var(--color-transparent-neutral-0);
+      border-color: var(--color-border-subtle);
+      color: var(--color-text-primary);
     }
 
     &.borderless {
-      background-color: var(--color-gray-500);
-      color: var(--white-alpha-100);
+      background-color: var(--color-transparent-neutral-0);
+      border-color: transparent;
+      color: var(--color-text-primary);
+    }
 
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-gray-700);
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weaker);
+      border-color: var(--color-border-subtle);
+      color: var(--color-text-secondary);
+    }
 
-      &:hover {
-        color: var(--color-gray-300);
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:not(.disabled, .loading) {
+      &.filled:hover {
+        background-color: var(--color-background-neutral-strong);
       }
 
-      &:active {
-        color: var(--color-gray-700);
+      &.filled:active {
+        background-color: var(--color-background-neutral-stronger);
+      }
+
+      &:is(.outlined, .dashed, .borderless):hover {
+        background-color: var(--color-transparent-neutral-8);
+      }
+
+      &:is(.outlined, .dashed, .borderless):active {
+        background-color: var(--color-transparent-neutral-12);
+      }
+
+      &:is(.surface, .surface-borderless):hover {
+        background-image: linear-gradient(
+          var(--color-transparent-neutral-8),
+          var(--color-transparent-neutral-8)
+        );
+      }
+
+      &:is(.surface, .surface-borderless):active {
+        background-image: linear-gradient(
+          var(--color-transparent-neutral-12),
+          var(--color-transparent-neutral-12)
+        );
+      }
+    }
+  }
+
+  &.red {
+    &.filled {
+      background-color: var(--color-background-danger-default);
+      border-color: transparent;
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.outlined, .dashed) {
+      background-color: var(--color-transparent-danger-0);
+      border-color: var(--color-border-danger);
+      color: var(--color-text-danger);
+    }
+
+    &.borderless {
+      background-color: var(--color-transparent-danger-0);
+      border-color: transparent;
+      color: var(--color-text-danger);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-danger-weakest);
+      border-color: var(--color-border-subtle);
+      color: var(--color-text-danger);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:not(.disabled, .loading) {
+      &.filled:hover {
+        background-color: var(--color-background-danger-strong);
+      }
+
+      &.filled:active {
+        background-color: var(--color-background-danger-stronger);
+      }
+
+      &:is(.outlined, .dashed, .borderless):hover {
+        background-color: var(--color-transparent-danger-8);
+      }
+
+      &:is(.outlined, .dashed, .borderless):active {
+        background-color: var(--color-transparent-danger-12);
+      }
+
+      &:is(.surface, .surface-borderless):hover {
+        background-image: linear-gradient(
+          var(--color-transparent-danger-8),
+          var(--color-transparent-danger-8)
+        );
+      }
+
+      &:is(.surface, .surface-borderless):active {
+        background-image: linear-gradient(
+          var(--color-transparent-danger-12),
+          var(--color-transparent-danger-12)
+        );
+      }
+    }
+  }
+
+  &.blue {
+    &.filled {
+      background-color: var(--color-background-blue-default);
+      border-color: transparent;
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.outlined, .dashed) {
+      background-color: var(--color-transparent-blue-0);
+      border-color: var(--color-border-blue);
+      color: var(--color-text-blue);
+    }
+
+    &.borderless {
+      background-color: var(--color-transparent-blue-0);
+      border-color: transparent;
+      color: var(--color-text-blue);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-blue-weakest);
+      border-color: var(--color-border-subtle);
+      color: var(--color-text-blue);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:not(.disabled, .loading) {
+      &.filled:hover {
+        background-color: var(--color-background-blue-strong);
+      }
+
+      &.filled:active {
+        background-color: var(--color-background-blue-stronger);
+      }
+
+      &:is(.outlined, .dashed, .borderless):hover {
+        background-color: var(--color-transparent-blue-8);
+      }
+
+      &:is(.outlined, .dashed, .borderless):active {
+        background-color: var(--color-transparent-blue-12);
+      }
+
+      &:is(.surface, .surface-borderless):hover {
+        background-image: linear-gradient(
+          var(--color-transparent-blue-8),
+          var(--color-transparent-blue-8)
+        );
+      }
+
+      &:is(.surface, .surface-borderless):active {
+        background-image: linear-gradient(
+          var(--color-transparent-blue-12),
+          var(--color-transparent-blue-12)
+        );
+      }
+    }
+  }
+
+  &.purple {
+    &.filled {
+      background-color: var(--color-background-purple-default);
+      border-color: transparent;
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.outlined, .dashed) {
+      background-color: var(--color-transparent-purple-0);
+      border-color: var(--color-border-purple);
+      color: var(--color-text-purple);
+    }
+
+    &.borderless {
+      background-color: var(--color-transparent-purple-0);
+      border-color: transparent;
+      color: var(--color-text-purple);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-purple-weakest);
+      border-color: var(--color-border-subtle);
+      color: var(--color-text-purple);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:not(.disabled, .loading) {
+      &.filled:hover {
+        background-color: var(--color-background-purple-strong);
+      }
+
+      &.filled:active {
+        background-color: var(--color-background-purple-stronger);
+      }
+
+      &:is(.outlined, .dashed, .borderless):hover {
+        background-color: var(--color-transparent-purple-8);
+      }
+
+      &:is(.outlined, .dashed, .borderless):active {
+        background-color: var(--color-transparent-purple-12);
+      }
+
+      &:is(.surface, .surface-borderless):hover {
+        background-image: linear-gradient(
+          var(--color-transparent-purple-8),
+          var(--color-transparent-purple-8)
+        );
+      }
+
+      &:is(.surface, .surface-borderless):active {
+        background-image: linear-gradient(
+          var(--color-transparent-purple-12),
+          var(--color-transparent-purple-12)
+        );
+      }
+    }
+  }
+
+  &.pink {
+    &.filled {
+      background-color: var(--color-background-pink-default);
+      border-color: transparent;
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.outlined, .dashed) {
+      background-color: var(--color-transparent-pink-0);
+      border-color: var(--color-border-pink);
+      color: var(--color-text-pink);
+    }
+
+    &.borderless {
+      background-color: var(--color-transparent-pink-0);
+      border-color: transparent;
+      color: var(--color-text-pink);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-pink-weakest);
+      border-color: var(--color-border-subtle);
+      color: var(--color-text-pink);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:not(.disabled, .loading) {
+      &.filled:hover {
+        background-color: var(--color-background-pink-strong);
+      }
+
+      &.filled:active {
+        background-color: var(--color-background-pink-stronger);
+      }
+
+      &:is(.outlined, .dashed, .borderless):hover {
+        background-color: var(--color-transparent-pink-8);
+      }
+
+      &:is(.outlined, .dashed, .borderless):active {
+        background-color: var(--color-transparent-pink-12);
+      }
+
+      &:is(.surface, .surface-borderless):hover {
+        background-image: linear-gradient(
+          var(--color-transparent-pink-8),
+          var(--color-transparent-pink-8)
+        );
+      }
+
+      &:is(.surface, .surface-borderless):active {
+        background-image: linear-gradient(
+          var(--color-transparent-pink-12),
+          var(--color-transparent-pink-12)
+        );
+      }
+    }
+  }
+
+  &.orange {
+    &.filled {
+      background-color: var(--color-background-orange-default);
+      border-color: transparent;
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.outlined, .dashed) {
+      background-color: var(--color-transparent-orange-0);
+      border-color: var(--color-border-orange);
+      color: var(--color-text-orange);
+    }
+
+    &.borderless {
+      background-color: var(--color-transparent-orange-0);
+      border-color: transparent;
+      color: var(--color-text-orange);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-orange-weakest);
+      border-color: var(--color-border-subtle);
+      color: var(--color-text-orange);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:not(.disabled, .loading) {
+      &.filled:hover {
+        background-color: var(--color-background-orange-strong);
+      }
+
+      &.filled:active {
+        background-color: var(--color-background-orange-stronger);
+      }
+
+      &:is(.outlined, .dashed, .borderless):hover {
+        background-color: var(--color-transparent-orange-8);
+      }
+
+      &:is(.outlined, .dashed, .borderless):active {
+        background-color: var(--color-transparent-orange-12);
+      }
+
+      &:is(.surface, .surface-borderless):hover {
+        background-image: linear-gradient(
+          var(--color-transparent-orange-8),
+          var(--color-transparent-orange-8)
+        );
+      }
+
+      &:is(.surface, .surface-borderless):active {
+        background-image: linear-gradient(
+          var(--color-transparent-orange-12),
+          var(--color-transparent-orange-12)
+        );
+      }
+    }
+  }
+
+  &.yellow {
+    &.filled {
+      background-color: var(--color-background-yellow-default);
+      border-color: transparent;
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.outlined, .dashed) {
+      background-color: var(--color-transparent-yellow-0);
+      border-color: var(--color-border-yellow);
+      color: var(--color-text-yellow);
+    }
+
+    &.borderless {
+      background-color: var(--color-transparent-yellow-0);
+      border-color: transparent;
+      color: var(--color-text-yellow);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-yellow-weakest);
+      border-color: var(--color-border-subtle);
+      color: var(--color-text-yellow);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:not(.disabled, .loading) {
+      &.filled:hover {
+        background-color: var(--color-background-yellow-strong);
+      }
+
+      &.filled:active {
+        background-color: var(--color-background-yellow-stronger);
+      }
+
+      &:is(.outlined, .dashed, .borderless):hover {
+        background-color: var(--color-transparent-yellow-8);
+      }
+
+      &:is(.outlined, .dashed, .borderless):active {
+        background-color: var(--color-transparent-yellow-12);
+      }
+
+      &:is(.surface, .surface-borderless):hover {
+        background-image: linear-gradient(
+          var(--color-transparent-yellow-8),
+          var(--color-transparent-yellow-8)
+        );
+      }
+
+      &:is(.surface, .surface-borderless):active {
+        background-image: linear-gradient(
+          var(--color-transparent-yellow-12),
+          var(--color-transparent-yellow-12)
+        );
+      }
+    }
+  }
+
+  &.green {
+    &.filled {
+      background-color: var(--color-background-green-default);
+      border-color: transparent;
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.outlined, .dashed) {
+      background-color: var(--color-transparent-green-0);
+      border-color: var(--color-border-green);
+      color: var(--color-text-green);
+    }
+
+    &.borderless {
+      background-color: var(--color-transparent-green-0);
+      border-color: transparent;
+      color: var(--color-text-green);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-green-weakest);
+      border-color: var(--color-border-subtle);
+      color: var(--color-text-green);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:not(.disabled, .loading) {
+      &.filled:hover {
+        background-color: var(--color-background-green-strong);
+      }
+
+      &.filled:active {
+        background-color: var(--color-background-green-stronger);
+      }
+
+      &:is(.outlined, .dashed, .borderless):hover {
+        background-color: var(--color-transparent-green-8);
+      }
+
+      &:is(.outlined, .dashed, .borderless):active {
+        background-color: var(--color-transparent-green-12);
+      }
+
+      &:is(.surface, .surface-borderless):hover {
+        background-image: linear-gradient(
+          var(--color-transparent-green-8),
+          var(--color-transparent-green-8)
+        );
+      }
+
+      &:is(.surface, .surface-borderless):active {
+        background-image: linear-gradient(
+          var(--color-transparent-green-12),
+          var(--color-transparent-green-12)
+        );
+      }
+    }
+  }
+
+  &.teal {
+    &.filled {
+      background-color: var(--color-background-teal-default);
+      border-color: transparent;
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.outlined, .dashed) {
+      background-color: var(--color-transparent-teal-0);
+      border-color: var(--color-border-teal);
+      color: var(--color-text-teal);
+    }
+
+    &.borderless {
+      background-color: var(--color-transparent-teal-0);
+      border-color: transparent;
+      color: var(--color-text-teal);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-teal-weakest);
+      border-color: var(--color-border-subtle);
+      color: var(--color-text-teal);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:not(.disabled, .loading) {
+      &.filled:hover {
+        background-color: var(--color-background-teal-strong);
+      }
+
+      &.filled:active {
+        background-color: var(--color-background-teal-stronger);
+      }
+
+      &:is(.outlined, .dashed, .borderless):hover {
+        background-color: var(--color-transparent-teal-8);
+      }
+
+      &:is(.outlined, .dashed, .borderless):active {
+        background-color: var(--color-transparent-teal-12);
+      }
+
+      &:is(.surface, .surface-borderless):hover {
+        background-image: linear-gradient(
+          var(--color-transparent-teal-8),
+          var(--color-transparent-teal-8)
+        );
+      }
+
+      &:is(.surface, .surface-borderless):active {
+        background-image: linear-gradient(
+          var(--color-transparent-teal-12),
+          var(--color-transparent-teal-12)
+        );
+      }
+    }
+  }
+
+  &.cyan {
+    &.filled {
+      background-color: var(--color-background-cyan-default);
+      border-color: transparent;
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.outlined, .dashed) {
+      background-color: var(--color-transparent-cyan-0);
+      border-color: var(--color-border-cyan);
+      color: var(--color-text-cyan);
+    }
+
+    &.borderless {
+      background-color: var(--color-transparent-cyan-0);
+      border-color: transparent;
+      color: var(--color-text-cyan);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-cyan-weakest);
+      border-color: var(--color-border-subtle);
+      color: var(--color-text-cyan);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:not(.disabled, .loading) {
+      &.filled:hover {
+        background-color: var(--color-background-cyan-strong);
+      }
+
+      &.filled:active {
+        background-color: var(--color-background-cyan-stronger);
+      }
+
+      &:is(.outlined, .dashed, .borderless):hover {
+        background-color: var(--color-transparent-cyan-8);
+      }
+
+      &:is(.outlined, .dashed, .borderless):active {
+        background-color: var(--color-transparent-cyan-12);
+      }
+
+      &:is(.surface, .surface-borderless):hover {
+        background-image: linear-gradient(
+          var(--color-transparent-cyan-8),
+          var(--color-transparent-cyan-8)
+        );
+      }
+
+      &:is(.surface, .surface-borderless):active {
+        background-image: linear-gradient(
+          var(--color-transparent-cyan-12),
+          var(--color-transparent-cyan-12)
+        );
       }
     }
   }
 
   &.white {
     &.filled {
-      background-color: var(--color-background-floating);
-      color: var(--color-text-secondary);
-      border: solid var(--stroke-1) var(--color-border-default);
-
-      &:hover {
-        background-color: var(--color-background-subtle);
-        border: solid var(--stroke-1) var(--color-border-default);
-      }
-
-      &:active {
-        background-color: var(--color-background-surface);
-        border: solid var(--stroke-1) var(--color-border-strong);
-      }
+      background-color: var(--color-background-canvas);
+      border-color: transparent;
+      color: var(--color-text-on-dark);
     }
 
-    &.surface {
-      background-color: var(--color-background-floating);
-      border: solid var(--stroke-1) var(--color-border-default);
-      color: var(--color-text-secondary);
-
-      &:hover {
-        background-color: var(--color-background-subtle);
-      }
-
-      &:active {
-        background-color: var(--color-background-surface);
-        border: solid var(--stroke-1) var(--color-border-strong);
-      }
-    }
-
-    &.surface-borderless {
-      background-color: var(--color-background-floating);
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-secondary);
-
-      &:hover {
-        background-color: var(--color-background-subtle);
-      }
-
-      &:active {
-        background-color: var(--color-background-surface);
-        border: solid var(--stroke-1) var(--color-border-default);
-      }
-    }
-
-    &.outlined {
-      background-color: transparent;
-      border: solid var(--stroke-1) var(--color-border-default);
-      color: var(--color-text-secondary);
-
-      &:hover {
-        background-color: var(--color-background-subtle);
-      }
-
-      &:active {
-        background-color: var(--color-background-surface);
-      }
-    }
-
-    &.dashed {
-      background-color: transparent;
-      border: dashed var(--stroke-1) var(--color-border-default);
-      color: var(--color-text-secondary);
-
-      &:hover {
-        border: dashed var(--stroke-1) var(--color-border-strong);
-        color: var(--color-text-secondary);
-      }
-
-      &:active {
-        border: dashed var(--stroke-1) var(--color-border-default);
-        color: var(--color-text-secondary);
-      }
+    &:is(.outlined, .dashed) {
+      background-color: var(--color-transparent-neutral-0);
+      border-color: var(--color-border-default);
+      color: var(--color-text-primary);
     }
 
     &.borderless {
-      background-color: transparent;
-      border: solid var(--stroke-1) transparent;
-      color: var(--color-text-secondary);
+      background-color: var(--color-transparent-neutral-0);
+      border-color: transparent;
+      color: var(--color-text-primary);
+    }
 
-      &:hover {
-        color: var(--color-text-tertiary);
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-canvas);
+      border-color: var(--color-border-subtle);
+      color: var(--color-text-primary);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:not(.disabled, .loading) {
+      &.filled:hover {
+        background-color: var(--color-background-neutral-weakest);
       }
 
-      &:active {
-        color: var(--color-text-secondary);
+      &.filled:active {
+        background-color: var(--color-background-neutral-weaker);
+      }
+
+      &:is(.outlined, .dashed, .borderless):hover {
+        background-color: var(--color-transparent-neutral-8);
+      }
+
+      &:is(.outlined, .dashed, .borderless):active {
+        background-color: var(--color-transparent-neutral-12);
+      }
+
+      &:is(.surface, .surface-borderless):hover {
+        background-image: linear-gradient(
+          var(--color-transparent-neutral-8),
+          var(--color-transparent-neutral-8)
+        );
+      }
+
+      &:is(.surface, .surface-borderless):active {
+        background-image: linear-gradient(
+          var(--color-transparent-neutral-12),
+          var(--color-transparent-neutral-12)
+        );
       }
     }
   }

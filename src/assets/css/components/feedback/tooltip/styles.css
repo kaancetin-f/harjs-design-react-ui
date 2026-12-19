@@ -2,6 +2,7 @@
   width: max-content;
 }
 
+/* Figma Tooltip: Canvas/inverse yüzey, Text/inverse, Caption/lg 12/16, 4/8 boşluk, Radius/4, Shadow/default; ok aynı yüzey renginde */
 .ar-tooltip {
   position: fixed;
   display: flex;
@@ -10,30 +11,22 @@
   max-width: min(var(--size-288), calc(100vw - var(--space-20)));
   padding: var(--space-4) var(--space-8);
   border-radius: var(--radius-4);
-  background-color: var(--black-alpha-100);
-  box-shadow: var(--box-shadow);
-  color: var(--white-alpha-100);
+  background-color: var(--color-background-inverse);
+  box-shadow: var(--shadow-default);
+  color: var(--color-text-inverse);
   font-family: var(--font-family-interface);
   font-size: var(--font-size-12);
-  line-height: var(--line-height-snug);
+  line-height: var(--line-height-16);
+  letter-spacing: var(--letter-spacing-minus-1);
   pointer-events: none;
   visibility: hidden;
   opacity: 0;
   z-index: var(--z-index-popup);
-  transform: translateY(var(--space-4));
-  transition:
-    opacity var(--motion-duration-quick) ease,
-    transform var(--motion-duration-quick) ease,
-    visibility var(--motion-duration-quick) ease;
 
+  /* Caner: tooltip geçişsiz, konumu ölçülür ölçülmez görünür */
   &.is-ready {
     visibility: visible;
     opacity: 1;
-    transform: none;
-  }
-
-  &.bottom:not(.is-ready) {
-    transform: translateY(calc(var(--space-4) * -1));
   }
 
   &.left:not(.is-ready) {
@@ -54,15 +47,13 @@
     display: flex;
     flex-direction: row;
     gap: var(--space-8);
-    color: var(--white-alpha-100);
-    font-size: var(--font-size-12);
-    font-family: var(--font-family-interface);
+    color: var(--color-text-inverse);
     overflow-wrap: anywhere;
     white-space: normal;
 
     > .bullet {
       flex-shrink: 0;
-      color: var(--color-text-disabled);
+      color: var(--color-text-tertiary);
     }
   }
 
@@ -76,32 +67,27 @@
     top: 100%;
     left: 50%;
     transform: translateX(-50%);
-    border-top-color: var(--black-alpha-100);
+    border-top-color: var(--color-background-inverse);
   }
 
   &.right::before {
     top: 50%;
     right: 100%;
     transform: translateY(-50%);
-    border-right-color: var(--black-alpha-100);
+    border-right-color: var(--color-background-inverse);
   }
 
   &.bottom::before {
     bottom: 100%;
     left: 50%;
     transform: translateX(-50%);
-    border-bottom-color: var(--black-alpha-100);
+    border-bottom-color: var(--color-background-inverse);
   }
 
   &.left::before {
     top: 50%;
     left: 100%;
     transform: translateY(-50%);
-    border-left-color: var(--black-alpha-100);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-    transform: none;
+    border-left-color: var(--color-background-inverse);
   }
 }

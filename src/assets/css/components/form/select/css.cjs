@@ -18,93 +18,53 @@ const resolveSharedScript = () => {
 
 const { finalizeGeneratedCss } = require(resolveSharedScript());
 
-const colors = ["blue", "purple", "pink", "red", "orange", "yellow", "green", "teal", "cyan", "gray", "white"];
+// Figma Select: alan Floating/Standard Input ile aynı rolleri kullanır; color prop'u yalnızca odak çerçevesini belirler.
+const colors = {
+  primary: "--color-border-focus",
+  gray: "--color-border-focus",
+  white: "--color-border-focus",
+  red: "--color-border-danger",
+  ...Object.fromEntries(
+    ["blue", "purple", "pink", "orange", "yellow", "green", "teal", "cyan"].map((hue) => [hue, `--color-border-${hue}`]),
+  ),
+};
 const radiuses = ["0", "2", "4", "6", "8", "12", "16", "20", "40", "full"];
+// Figma Select: Sm 40px (padding 12), Md 52px (padding 16).
 const sizes = [
-  {
-    name: "xs",
-    height: "var(--size-control-xs)",
-    fontSize: "var(--font-size-12)",
-    chipHeight: "var(--space-16)",
-    chipPadding: "var(--space-6)",
-    chipFontSize: "var(--font-size-10)",
-    chipDeleteSize: "var(--size-icon-xs)",
-    chipSvgSize: "var(--space-8)",
-  },
-  {
-    name: "sm",
-    height: "var(--size-control-sm)",
-    fontSize: "var(--font-size-12)",
-    chipHeight: "var(--space-20)",
-    chipPadding: "var(--space-6)",
-    chipFontSize: "var(--font-size-12)",
-    chipDeleteSize: "var(--size-icon-xs)",
-    chipSvgSize: "var(--space-8)",
-  },
-  {
-    name: "md",
-    height: "var(--size-control-md)",
-    fontSize: "var(--font-size-14)",
-    chipHeight: "var(--space-24)",
-    chipPadding: "var(--space-8)",
-    chipFontSize: "var(--font-size-12)",
-    chipDeleteSize: "var(--size-icon-sm)",
-    chipSvgSize: "var(--space-10)",
-  },
-  {
-    name: "lg",
-    height: "var(--size-control-lg)",
-    fontSize: "var(--font-size-14)",
-    chipHeight: "var(--space-28)",
-    chipPadding: "var(--space-8)",
-    chipFontSize: "var(--font-size-13)",
-    chipDeleteSize: "var(--size-icon-sm)",
-    chipSvgSize: "var(--space-10)",
-  },
-  {
-    name: "xl",
-    height: "var(--size-control-xl)",
-    fontSize: "var(--font-size-16)",
-    chipHeight: "var(--space-32)",
-    chipPadding: "var(--space-8)",
-    chipFontSize: "var(--font-size-14)",
-    chipDeleteSize: "var(--size-icon-md)",
-    chipSvgSize: "var(--space-12)",
-  },
-  {
-    name: "2xl",
-    height: "var(--size-control-2xl)",
-    fontSize: "var(--font-size-18)",
-    chipHeight: "var(--space-36)",
-    chipPadding: "var(--space-10)",
-    chipFontSize: "var(--font-size-16)",
-    chipDeleteSize: "var(--size-icon-md)",
-    chipSvgSize: "var(--space-12)",
-  },
+  { name: "xs", height: "--space-32", px: "--space-8", font: "--font-size-12", line: "--line-height-16", chipHeight: "--space-20", chipPadding: "--space-6", chipFont: "--font-size-12", chipDelete: "--size-icon-xs", chipSvg: "--space-8" },
+  { name: "sm", height: "--space-40", px: "--space-12", font: "--font-size-14", line: "--line-height-20", chipHeight: "--space-24", chipPadding: "--space-8", chipFont: "--font-size-12", chipDelete: "--size-icon-sm", chipSvg: "--space-10" },
+  { name: "md", height: "--space-52", px: "--space-16", font: "--font-size-14", line: "--line-height-20", chipHeight: "--space-28", chipPadding: "--space-8", chipFont: "--font-size-14", chipDelete: "--size-icon-sm", chipSvg: "--space-10" },
+  { name: "lg", height: "--space-60", px: "--space-16", font: "--font-size-16", line: "--line-height-24", chipHeight: "--space-32", chipPadding: "--space-8", chipFont: "--font-size-14", chipDelete: "--size-icon-md", chipSvg: "--space-12" },
+  { name: "xl", height: "--space-68", px: "--space-20", font: "--font-size-16", line: "--line-height-24", chipHeight: "--space-36", chipPadding: "--space-10", chipFont: "--font-size-16", chipDelete: "--size-icon-md", chipSvg: "--space-12" },
+  { name: "2xl", height: "--space-72", px: "--space-20", font: "--font-size-18", line: "--line-height-26", chipHeight: "--space-40", chipPadding: "--space-10", chipFont: "--font-size-16", chipDelete: "--size-icon-md", chipSvg: "--space-12" },
 ];
 
-const colorTemplate = fs.readFileSync("templates/color.template.css", "utf-8");
-const colorWhiteTemplate = fs.readFileSync("templates/color.white.template.css", "utf-8");
-const radiusTemplate = fs.readFileSync("templates/radius.template.css", "utf-8");
-const sizeTemplate = fs.readFileSync("templates/size.template.css", "utf-8");
-
-const renderColor = (color) => (color === "white" ? colorWhiteTemplate : colorTemplate.replace(/__COLOR__/g, color));
-
-let colorOutput = `.har-select { > .wrapper { > .selections {${colors.map(renderColor).join("\n")}}}}`;
-let radiusOutput = `.har-select { > .wrapper { > .selections {${radiuses.map((radius) => radiusTemplate.replace(/__RADIUS__/g, radius)).join("\n")}}}}`;
-let sizeOutput = `.har-select { > .wrapper { > .selections {${sizes
-  .map((size) =>
-    sizeTemplate
-      .replace(/__SIZE__/g, `size-${size.name}`)
-      .replace(/__SIZE_NUMBER__/g, size.height)
-      .replace(/__FONT_SIZE__/g, size.fontSize)
-      .replace(/__CHIP_HEIGHT__/g, size.chipHeight)
-      .replace(/__CHIP_PADDING__/g, size.chipPadding)
-      .replace(/__CHIP_FONT_SIZE__/g, size.chipFontSize)
-      .replace(/__CHIP_DELETE_SIZE__/g, size.chipDeleteSize)
-      .replace(/__CHIP_SVG_SIZE__/g, size.chipSvgSize),
-  )
-  .join("\n")}}}}`;
+const read = (file) => fs.readFileSync(`templates/${file}`, "utf-8");
+const wrap = (body) => `.har-select { > .wrapper { > .selections {${body}}}}`;
+let colorOutput = wrap(
+  Object.entries(colors)
+    .map(([name, focus]) => read("color.template.css").replace(/__COLOR__/g, name).replace(/__FOCUS__/g, focus))
+    .join("\n"),
+);
+let radiusOutput = wrap(radiuses.map((radius) => read("radius.template.css").replace(/__RADIUS__/g, radius)).join("\n"));
+let sizeOutput = wrap(
+  sizes
+    .map((size) =>
+      Object.entries({
+        __SIZE__: `size-${size.name}`,
+        __HEIGHT__: size.height,
+        __PX__: size.px,
+        __FONT__: size.font,
+        __LINE__: size.line,
+        __CHIP_HEIGHT__: size.chipHeight,
+        __CHIP_PADDING__: size.chipPadding,
+        __CHIP_FONT__: size.chipFont,
+        __CHIP_DELETE__: size.chipDelete,
+        __CHIP_SVG__: size.chipSvg,
+      }).reduce((t, [k, v]) => t.replaceAll(k, v), read("size.template.css")),
+    )
+    .join("\n"),
+);
 
 fs.writeFileSync("color.css", colorOutput);
 fs.writeFileSync("radius.css", radiusOutput);

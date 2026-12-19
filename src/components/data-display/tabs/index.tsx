@@ -36,6 +36,8 @@ const Tabs: React.FC<IProps> = ({
   const _tabs = useRef<HTMLDivElement>(null);
   const _container = useRef<HTMLDivElement>(null);
   const _items = useRef<(HTMLDivElement | null)[]>([]);
+  const _indicator = useRef<HTMLSpanElement>(null);
+  const _indicatorPlaced = useRef(false);
   const _isDragging = useRef(false);
   const _hasDragged = useRef(false);
   const _dragStart = useRef(0);
@@ -52,6 +54,7 @@ const Tabs: React.FC<IProps> = ({
   // variables
   const isControlled = activeTab !== undefined;
   const isHorizontal = orientation === "horizontal";
+  const hasIndicator = variant === "underline" || variant === "segmented";
   const currentTab = clampIndex(isControlled ? (activeTab as number) : uncontrolledTab, tabs.length);
   const active = tabs[currentTab];
   const panelId = `${uid}-panel`;
@@ -122,6 +125,27 @@ const Tabs: React.FC<IProps> = ({
     },
     [isHorizontal],
   );
+
+  // Caner: seçili göstergesi (underline çizgisi, segmented zemini) yeni sekmeye kayar.
+  const placeIndicator = useCallback(() => {
+    const indicator = _indicator.current;
+    if (!indicator) return;
+    const target = _items.current[currentTab];
+    if (!target) {
+      indicator.style.opacity = "0";
+      return;
+    }
+
+    indicator.style.opacity = "1";
+    if (variant === "segmented" || isHorizontal) {
+      indicator.style.left = `${target.offsetLeft}px`;
+      indicator.style.width = `${target.offsetWidth}px`;
+    }
+    if (variant === "segmented" || !isHorizontal) {
+      indicator.style.top = `${target.offsetTop}px`;
+      indicator.style.height = `${target.offsetHeight}px`;
+    }
+  }, [currentTab, isHorizontal, variant]);
 
   // Oklar seçimi değiştirmez; görünür alanı kaydırır.
   const scrollByPage = (direction: -1 | 1) => {
@@ -232,7 +256,10 @@ const Tabs: React.FC<IProps> = ({
     const root = _tabs.current;
     if (!container) return;
 
-    const observer = new ResizeObserver(() => measureOverflow());
+    const observer = new ResizeObserver(() => {
+      measureOverflow();
+      placeIndicator();
+    });
     observer.observe(container);
     if (root) observer.observe(root);
 
@@ -245,11 +272,24 @@ const Tabs: React.FC<IProps> = ({
         document.removeEventListener("pointerup", _listeners.current.up);
       }
     };
-  }, [measureOverflow]);
+  }, [measureOverflow, placeIndicator]);
+
+  // İlk yerleşim geçişsiz yapılır; sonraki sekme değişimleri kayarak gelir.
+  useEffect(() => {
+    if (!hasIndicator) return;
+    placeIndicator();
+    if (_indicatorPlaced.current) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      _indicator.current?.classList.remove("is-instant");
+      _indicatorPlaced.current = true;
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [hasIndicator, placeIndicator, tabs.length]);
 
   return (
     <div className={["har-tabs", `is-${orientation}`, variant].join(" ")}>
-      <div ref={_tabs} className={_tabsClassName.map((c) => c).join(" ")}>
+      <div ref={_tabs} className={_tabsClassName.join(" ")}>
         {overflow.active ? (
           <Button
             className="nav start"
@@ -261,7 +301,7 @@ const Tabs: React.FC<IProps> = ({
             aria-label={isHorizontal ? "Scroll tabs left" : "Scroll tabs up"}
             disabled={!overflow.start}
             icon={{
-              element: <Icon icon={isHorizontal ? "ArrowLeft" : "ArrowUp"} size={14} />,
+              element: <Icon icon={isHorizontal ? "CaretLeft" : "ArrowUp"} size={16} />,
             }}
             onClick={() => scrollByPage(-1)}
           />
@@ -278,7 +318,7 @@ const Tabs: React.FC<IProps> = ({
             aria-label={isHorizontal ? "Scroll tabs right" : "Scroll tabs down"}
             disabled={!overflow.end}
             icon={{
-              element: <Icon icon={isHorizontal ? "ArrowRight" : "ArrowDown"} size={14} />,
+              element: <Icon icon={isHorizontal ? "CaretRight" : "ArrowDown"} size={16} />,
             }}
             onClick={() => scrollByPage(1)}
           />
@@ -293,6 +333,7 @@ const Tabs: React.FC<IProps> = ({
           onPointerDown={handlePointerDown}
           onKeyDown={handleTabListKeyDown}
         >
+          {hasIndicator ? <span ref={_indicator} className="indicator is-instant" aria-hidden="true" /> : null}
           {tabs.map((tab, index) => {
             const selected = currentTab === index;
             const tabId = `${uid}-tab-${index}`;
@@ -334,7 +375,7 @@ const Tabs: React.FC<IProps> = ({
                   <Button
                     className="close"
                     variant="borderless"
-                    color="red"
+                    color="gray"
                     size="xs"
                     shape="circle"
                     border={{ radius: "full" }}

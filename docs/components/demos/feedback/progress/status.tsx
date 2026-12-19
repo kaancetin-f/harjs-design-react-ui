@@ -25,7 +25,7 @@ export function ProgressStatus() {
           <Paragraph>
             {band.label} · {band.value}%
           </Paragraph>
-          <Progress value={band.value} />
+          <Progress value={band.value} config={{ autoColor: true }} />
         </Flex>
       ))}
     </Flex>

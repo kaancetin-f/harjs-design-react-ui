@@ -36,7 +36,7 @@ export type PlaygroundDefinition = {
 type Variant = "filled" | "surface" | "surface-borderless" | "outlined" | "dashed" | "borderless";
 type Size = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 type Radius = "0" | "2" | "4" | "6" | "8" | "12" | "16" | "20" | "40" | "full";
-type Color = "blue" | "purple" | "pink" | "red" | "orange" | "yellow" | "green" | "teal" | "cyan" | "gray" | "white";
+type Color = "primary" | "blue" | "purple" | "pink" | "red" | "orange" | "yellow" | "green" | "teal" | "cyan" | "gray" | "white";
 type Status = "primary" | "secondary" | "success" | "danger" | "warning" | "information";
 
 const SIZES: Size[] = ["xs", "sm", "md", "lg", "xl", "2xl"];
@@ -73,7 +73,8 @@ const matrix = (rows: string[], cols: string[], cell: (row: string, col: string)
 );
 
 // #region Form
-const BUTTON_COLORS: Color[] = ["blue", "gray", "red"];
+// Figma Color ekseni: Brand (primary), Neutral (gray), Danger (red).
+const BUTTON_COLORS: Color[] = ["primary", "gray", "red"];
 
 const button: PlaygroundDefinition = {
   title: "Button",
@@ -88,7 +89,7 @@ const button: PlaygroundDefinition = {
   ],
   defaults: { size: "md", state: "default", radius: "4", text: "Continue", leading: false, trailing: true },
   render: (v) =>
-    matrix(["filled", "surface", "outlined", "dashed", "borderless"], BUTTON_COLORS, (variant, color) => (
+    matrix(["filled", "outlined", "surface", "borderless", "dashed"], BUTTON_COLORS, (variant, color) => (
       <Button
         variant={variant as Variant}
         color={color as Color}
@@ -108,7 +109,7 @@ const button: PlaygroundDefinition = {
       </Button>
     )),
   code: (v) =>
-    `<Button variant="filled" color="blue"${attr("size", s(v, "size"), "md")}${radiusAttr(s(v, "radius"))}${flag(
+    `<Button variant="filled" color="primary"${attr("size", s(v, "size"), "md")}${radiusAttr(s(v, "radius"))}${flag(
       "disabled",
       v.state === "disabled",
     )}${flag("loading", v.state === "loading")}${
@@ -209,8 +210,8 @@ const select: PlaygroundDefinition = {
 };
 
 function ToggleRow({ v, kind }: { v: Values; kind: "checkbox" | "radio" | "switch" }) {
-  const [checked, setChecked] = useState<Record<string, boolean>>({ blue: true });
-  const colors: Color[] = ["blue", "green", "red", "gray"];
+  const [checked, setChecked] = useState<Record<string, boolean>>({ primary: true });
+  const colors: Color[] = ["primary", "gray", "red", "green"];
   return (
     <div className="ds-row">
       {colors.map((color) => {
@@ -232,14 +233,14 @@ function ToggleRow({ v, kind }: { v: Values; kind: "checkbox" | "radio" | "switc
 }
 
 const toggleFields = (withSize: boolean): Field[] => [
-  ...(withSize ? [{ name: "size", label: "Size", type: "select", options: ["sm", "md", "lg"] } as Field] : []),
+  ...(withSize ? [{ name: "size", label: "Size", type: "select", options: ["xs", "sm", "md"] } as Field] : []),
   { name: "variant", label: "Variant", type: "select", options: ["filled", "surface", "surface-borderless"] },
   { name: "label", label: "Label", type: "text" },
   { name: "disabled", label: "Disabled", type: "checkbox" },
 ];
 
 const toggleCode = (tag: string, v: Values, withSize: boolean) =>
-  `<${tag} color="blue" label="${s(v, "label")}"${withSize ? attr("size", s(v, "size"), "md") : ""}${attr(
+  `<${tag} color="primary" label="${s(v, "label")}"${withSize ? attr("size", s(v, "size"), "sm") : ""}${attr(
     "variant",
     s(v, "variant"),
     "filled",
@@ -249,7 +250,7 @@ const checkbox: PlaygroundDefinition = {
   title: "Checkbox",
   note: "Click a checkbox to toggle it.",
   fields: toggleFields(true),
-  defaults: { size: "md", variant: "filled", label: "Accept terms", disabled: false },
+  defaults: { size: "sm", variant: "filled", label: "Accept terms", disabled: false },
   render: (v) => <ToggleRow v={v} kind="checkbox" />,
   code: (v) => toggleCode("Checkbox", v, true),
 };
@@ -257,7 +258,7 @@ const checkbox: PlaygroundDefinition = {
 const radio: PlaygroundDefinition = {
   title: "Radio",
   fields: toggleFields(true),
-  defaults: { size: "md", variant: "filled", label: "Notify me", disabled: false },
+  defaults: { size: "sm", variant: "filled", label: "Notify me", disabled: false },
   render: (v) => <ToggleRow v={v} kind="radio" />,
   code: (v) => toggleCode("Radio", v, true),
 };

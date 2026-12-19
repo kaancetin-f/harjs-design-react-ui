@@ -3,8 +3,14 @@
     width: var(--size-icon-sm);
     height: var(--size-icon-sm);
 
+    &::before {
+      width: var(--size-icon-xs);
+      height: var(--size-icon-xs);
+    }
+
     + .label {
       font-size: var(--font-size-12);
+      line-height: var(--line-height-16);
     }
   }
 
@@ -12,8 +18,14 @@
     width: var(--size-icon-md);
     height: var(--size-icon-md);
 
+    &::before {
+      width: var(--space-12);
+      height: var(--space-12);
+    }
+
     + .label {
-      font-size: var(--font-size-16);
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-20);
     }
   }
 
@@ -21,8 +33,14 @@
     width: var(--size-icon-lg);
     height: var(--size-icon-lg);
 
+    &::before {
+      width: var(--size-icon-sm);
+      height: var(--size-icon-sm);
+    }
+
     + .label {
-      font-size: var(--font-size-20);
+      font-size: var(--font-size-16);
+      line-height: var(--line-height-24);
     }
   }
 }

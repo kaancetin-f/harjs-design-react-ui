@@ -60,10 +60,10 @@
         var(--har-layout-border, var(--color-border-subtle))
       );
     transition:
-      min-width var(--motion-duration-base) ease-in-out,
-      max-width var(--motion-duration-base) ease-in-out,
-      transform var(--motion-duration-base) ease,
-      box-shadow var(--motion-duration-base) ease;
+      min-width var(--motion-duration-220) ease-in-out,
+      max-width var(--motion-duration-220) ease-in-out,
+      transform var(--motion-duration-220) ease,
+      box-shadow var(--motion-duration-220) ease;
     z-index: var(--z-index-sticky);
 
     &.right {
@@ -164,8 +164,8 @@
         transform: scale(0.92);
         pointer-events: none;
         transition:
-          opacity var(--motion-duration-quick) ease,
-          transform var(--motion-duration-quick) ease;
+          opacity var(--motion-duration-160) ease,
+          transform var(--motion-duration-160) ease;
       }
 
       > .logo-stack > .logo-face.is-active {

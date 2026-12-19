@@ -33,7 +33,7 @@ const CONFIG: Record<PopupConfirmKind, PopupConfirmConfig> = {
   },
   information: {
     kind: "information",
-    color: "cyan",
+    color: "blue",
     icon: "Information-Circle-Fill",
     destructive: false,
   },

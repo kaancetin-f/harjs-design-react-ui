@@ -264,7 +264,7 @@ const Steps = function <TData extends object = Record<string, never>>({
             {activeStep < stepCount - 1 && (
               <Button
                 type="button"
-                color="blue"
+                color="primary"
                 loading={isNavigating}
                 disabled={isNavigating}
                 onClick={() => requestStep(activeStep + 1)}
