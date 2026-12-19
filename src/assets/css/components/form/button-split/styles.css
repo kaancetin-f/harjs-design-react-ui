@@ -1,8 +1,10 @@
+/* Caner Button Split: ana buton + Caret Down ikon butonu, Button Group gibi bitişik */
 .har-button-split {
   display: inline-flex;
   position: relative;
   vertical-align: middle;
   align-items: stretch;
+  border-radius: var(--radius-4);
 
   &.full-width {
     display: flex;
@@ -13,43 +15,29 @@
     }
   }
 
-  > .split-main,
-  > .split-trigger {
+  > .har-button.har-button {
+    position: relative;
     margin: 0;
+
+    &:is(:hover, :focus-visible) {
+      z-index: 1;
+    }
   }
 
-  > .split-main {
-    border-top-right-radius: 0 !important;
-    border-bottom-right-radius: 0 !important;
-    border-right-color: transparent !important;
+  > .har-button.split-main {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
   }
 
-  > .split-trigger {
+  > .har-button.split-trigger {
     flex-shrink: 0;
-    z-index: 1;
-    border-top-left-radius: 0 !important;
-    border-bottom-left-radius: 0 !important;
-    border-left-color: transparent !important;
+    margin-left: calc(var(--stroke-1) * -1);
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
 
-    .chevron {
-      display: block;
-      transition: transform var(--motion-duration-160) ease;
-    }
-
-    &.open .chevron {
-      transform: rotate(180deg);
-    }
-
-    &::before {
-      content: "";
-      position: absolute;
-      top: 22%;
-      bottom: 22%;
-      left: 0;
-      width: var(--stroke-1);
-      background-color: currentColor;
-      opacity: 0.35;
-      pointer-events: none;
-    }
+  /* Dolu zeminde iki parça arasında ince ayraç kalır */
+  > .har-button.split-trigger.filled {
+    border-left-color: var(--white-alpha-30);
   }
 }

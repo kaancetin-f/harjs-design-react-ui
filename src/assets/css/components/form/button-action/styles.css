@@ -1,28 +1,57 @@
 .har-button-action {
   position: relative;
+  display: inline-flex;
 }
 
+/* Caner Action menu: Canvas/floating, Border subtle, Radius/12, 4px iç boşluk, Shadow/default, 280px; geçişsiz açılır */
 .har-action-buttons {
   position: fixed;
-  opacity: 0;
-  visibility: hidden;
   top: 0;
   left: 0;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  background-color: var(--color-background-floating);
+  width: min(var(--size-280), calc(100vw - var(--space-56)));
   padding: var(--space-4);
-  border: solid var(--stroke-1) var(--color-border-subtle);
-  border-radius: var(--radius-4);
-  box-shadow: 0 0 var(--space-16) calc(var(--stroke-2) * -1)
-    var(--black-alpha-10);
+  border: var(--stroke-1) solid var(--color-border-subtle);
+  border-radius: var(--radius-12);
+  background-color: var(--color-background-floating);
+  box-shadow: var(--shadow-default);
+  visibility: hidden;
+  opacity: 0;
   z-index: var(--z-index-floating);
-  transition:
-    visibility var(--motion-duration-220),
-    opacity var(--motion-duration-220);
 
-  > .har-button {
+  /* Menü öğesi: 40px, 8/12 iç boşluk, 12px ikon aralığı, Radius/4, Body/md; hover %8, pressed %12 (Ghost Neutral) */
+  > .har-button.borderless {
     display: flex;
-    justify-content: flex-start;
+    width: 100%;
+    height: auto;
+    min-height: var(--space-40);
+    padding: var(--space-8) var(--space-12);
+    border: 0;
+    border-radius: var(--radius-4);
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-default);
+    line-height: var(--line-height-20);
+    text-align: left;
+
+    > .text {
+      justify-content: flex-start;
+      gap: var(--space-12);
+
+      > svg {
+        width: var(--size-icon-md);
+        height: var(--size-icon-md);
+      }
+    }
+
+    &:active {
+      transform: none;
+    }
+
+    &:focus-visible {
+      outline: none;
+      background-color: var(--color-transparent-neutral-8);
+    }
   }
 }

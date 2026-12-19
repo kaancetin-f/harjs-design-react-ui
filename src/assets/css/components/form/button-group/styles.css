@@ -1,5 +1,29 @@
+/* Caner Button Group: bitişik butonlar ortak kenarlığı paylaşır, yalnız dış köşeler Radius/4 */
 .har-button-group {
-  display: flex;
-  flex-direction: row;
-  gap: var(--space-8);
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  border-radius: var(--radius-4);
+
+  > .har-button.har-button {
+    position: relative;
+    margin-left: calc(var(--stroke-1) * -1);
+    border-radius: 0;
+    white-space: nowrap;
+
+    &:first-child {
+      margin-left: 0;
+      border-top-left-radius: var(--radius-4);
+      border-bottom-left-radius: var(--radius-4);
+    }
+
+    &:last-child {
+      border-top-right-radius: var(--radius-4);
+      border-bottom-right-radius: var(--radius-4);
+    }
+
+    &:is(:hover, :focus-visible) {
+      z-index: 1;
+    }
+  }
 }

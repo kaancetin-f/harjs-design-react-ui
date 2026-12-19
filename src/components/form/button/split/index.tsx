@@ -1,18 +1,22 @@
 "use client";
 
-import React, { useLayoutEffect, useRef, useState } from "react";
+import React, { useId, useLayoutEffect, useRef, useState } from "react";
+import ReactDOM from "react-dom";
+import IProps from "./IProps";
 import "../../../../assets/css/components/form/button-action/styles.css";
 import "../../../../assets/css/components/form/button-split/styles.css";
-import IProps from "./IProps";
 import IButtonProps from "../IProps";
-import ReactDOM from "react-dom";
 import Button from "../Button";
 import { Icon } from "../../../icons";
+import { menuPosition, nextMenuIndex } from "../action/helpers";
+
+// Caner: menü tetikleyicinin 6px altında (ya da üstünde) açılır.
+const MENU_GAP = 6;
 
 const ButtonSplit: React.FC<IProps> = ({
   children,
-  variant,
-  color,
+  variant = "outlined",
+  color = "gray",
   size,
   border,
   icon,
@@ -47,99 +51,95 @@ const ButtonSplit: React.FC<IProps> = ({
   // states
   const [open, setOpen] = useState<boolean>(false);
 
+  // hooks
+  const menuId = useId();
+
   // methods
-  const handleClickOutSide = (event: MouseEvent) => {
-    const target = event.target as HTMLElement;
+  const getItems = () =>
+    Array.from(_list.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)') ?? []);
 
-    if (
-      _wrapper.current &&
-      !_wrapper.current.contains(target) &&
-      _list.current &&
-      !_list.current.contains(target)
-    )
-      setOpen(false);
-  };
+  const focusTrigger = () => _wrapper.current?.querySelector<HTMLButtonElement>(".split-trigger")?.focus();
 
-  const handleKeys = (event: KeyboardEvent) => {
-    const key = event.key;
+  const handleMenuKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const items = getItems();
+    const next = nextMenuIndex(items.indexOf(document.activeElement as HTMLButtonElement), items.length, event.key);
+    if (next === null) return;
 
-    if (key === "Escape") setOpen(false);
+    event.preventDefault();
+    items[next]?.focus();
   };
 
   const handlePosition = () => {
-    if (_wrapper.current && _list.current) {
-      const elementRect = _wrapper.current.getBoundingClientRect();
-      const popoverRect = _list.current.getBoundingClientRect();
+    if (!_wrapper.current || !_list.current) return;
 
-      if (elementRect) {
-        const screenCenterX = window.innerWidth / 2;
-        const screenCenterY = window.innerHeight / 2;
-        const gap = 6;
+    const position = menuPosition(
+      _wrapper.current.getBoundingClientRect(),
+      _list.current.getBoundingClientRect(),
+      { width: window.innerWidth, height: window.innerHeight },
+      MENU_GAP,
+    );
 
-        // 1. YÜKSEKLİK (TOP) HESAPLAMA
-        if (elementRect.top > screenCenterY) {
-          _list.current.style.top = `${elementRect.top - popoverRect.height - gap}px`;
-        } else {
-          _list.current.style.top = `${elementRect.bottom + gap}px`;
-        }
-
-        // 2. YATAY HİZALAMA (LEFT) HESAPLAMA
-        if (elementRect.left > screenCenterX) {
-          _list.current.style.left = `${elementRect.right - popoverRect.width}px`;
-        } else {
-          _list.current.style.left = `${elementRect.left}px`;
-        }
-
-        _list.current.style.visibility = "visible";
-        _list.current.style.opacity = "1";
-      }
-    }
+    _list.current.style.top = `${position.top}px`;
+    _list.current.style.left = `${position.left}px`;
+    _list.current.style.visibility = "visible";
+    _list.current.style.opacity = "1";
   };
-
-  const handleResizeEvent = () => setOpen(false);
 
   const renderChildren = () => {
     return React.Children.map(_menuItems, (child) => {
-      if (React.isValidElement<IButtonProps>(child)) {
-        return React.cloneElement(child, {
-          color,
-          size,
-          upperCase,
-          ...child.props,
-          variant: "borderless",
-          onClick: (event) => {
-            setOpen(false);
+      if (!React.isValidElement<IButtonProps>(child)) return child;
 
-            (() => child.props.onClick && child.props.onClick(event))();
-          },
-        });
-      }
-
-      return child;
+      return React.cloneElement(child, {
+        color: "gray",
+        size,
+        upperCase,
+        ...child.props,
+        role: "menuitem",
+        variant: "borderless",
+        onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
+          setOpen(false);
+          focusTrigger();
+          child.props.onClick?.(event);
+        },
+      });
     });
   };
 
   // useEffects
+  // Menü açıldığında konumla, ilk öğeye odaklan; dışarı tıklama, Escape ve yeniden boyutlandırmada kapat.
   useLayoutEffect(() => {
     if (!open) return;
 
     handlePosition();
+    getItems()[0]?.focus();
+
+    const handleClickOutSide = (event: MouseEvent) => {
+      const target = event.target as Node;
+      if (_wrapper.current?.contains(target) || _list.current?.contains(target)) return;
+      setOpen(false);
+    };
+
+    const handleKeys = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      focusTrigger();
+    };
+
+    const handleResizeEvent = () => setOpen(false);
 
     window.addEventListener("resize", handleResizeEvent);
-
     document.addEventListener("click", handleClickOutSide);
     document.addEventListener("keydown", handleKeys);
 
     return () => {
       window.removeEventListener("resize", handleResizeEvent);
-
       document.removeEventListener("click", handleClickOutSide);
       document.removeEventListener("keydown", handleKeys);
     };
   }, [open]);
 
   return (
-    <div ref={_wrapper} className={_splitClassName.map((c) => c).join(" ")}>
+    <div ref={_wrapper} className={_splitClassName.join(" ")}>
       <Button
         {...attributes}
         className="split-main"
@@ -154,33 +154,31 @@ const ButtonSplit: React.FC<IProps> = ({
         disabled={disabled}
         align={align}
         onClick={(event) => {
-          (() => setOpen(false))();
-
-          (() => onClick && onClick(event))();
+          setOpen(false);
+          onClick?.(event);
         }}
       >
         {_label}
       </Button>
 
       <Button
-        className={`split-trigger${open ? " open" : ""}`}
+        className="split-trigger"
         variant={variant}
         color={color}
         size={size}
         border={border}
         disabled={disabled || loading}
         shape="square"
-        icon={{
-          element: (
-            <Icon className="chevron" icon="ChevronDown" size={12} />
-          ),
-        }}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={open ? menuId : undefined}
+        icon={{ element: <Icon icon="ChevronDown" size={20} /> }}
         onClick={() => setOpen((prev) => !prev)}
       />
 
       {open &&
         ReactDOM.createPortal(
-          <div ref={_list} className="har-action-buttons">
+          <div ref={_list} id={menuId} className="har-action-buttons" role="menu" onKeyDown={handleMenuKeyDown}>
             {renderChildren()}
           </div>,
           document.body,

@@ -331,6 +331,23 @@
         }
       }
 
+      /* Caner: sürüklenen kartın yerinde içeriği gizli, Neutral/Weaker zeminli kesikli yer tutucu kalır */
+      &.drag-item,
+      &.drag-item:hover {
+        opacity: 1;
+
+        > .content,
+        > .content:has(.har-card) {
+          border: var(--stroke-1) dashed var(--color-border-subtle);
+          background: var(--color-background-neutral-weaker);
+          box-shadow: none;
+
+          > * {
+            visibility: hidden;
+          }
+        }
+      }
+
       &:hover > .content {
         border-color: var(--color-border-default);
 

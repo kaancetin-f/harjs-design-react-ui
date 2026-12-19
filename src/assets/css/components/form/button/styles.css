@@ -25,6 +25,15 @@
     transform: scale(0.97);
   }
 
+  /* Caner: Neutral Outlined ikonu Icon/secondary; Neutral Ghost ikonu hover ve pressed'de Icon/primary olur */
+  &.gray:is(.outlined, .dashed, .borderless) > .text > svg {
+    color: var(--color-icon-secondary);
+  }
+
+  &.gray.borderless:not(:disabled, .disabled, .loading):is(:hover, :active) > .text > svg {
+    color: var(--color-icon-primary);
+  }
+
   &.dashed {
     border-style: dashed;
   }

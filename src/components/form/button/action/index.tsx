@@ -1,96 +1,114 @@
 "use client";
 
-import React, { useLayoutEffect, useRef, useState } from "react";
-import "../../../../assets/css/components/form/button-action/styles.css";
-import IProps from "./IProps";
-import IButtonProps from "../IProps";
+import React, { useId, useLayoutEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom";
+import IProps from "./IProps";
+import "../../../../assets/css/components/form/button-action/styles.css";
+import IButtonProps from "../IProps";
 import Button from "../Button";
+import { Icon } from "../../../icons";
+import { menuPosition, nextMenuIndex } from "./helpers";
 
-const ButtonAction: React.FC<IProps> = ({ children, title, variant, _color, _icon, ...actionProps }) => {
+// Caner: menü tetikleyicinin 6px altında (ya da üstünde) açılır.
+const MENU_GAP = 6;
+
+const ButtonAction: React.FC<IProps> = ({
+  children,
+  title,
+  variant = "outlined",
+  _color = "gray",
+  _icon,
+  ...actionProps
+}) => {
   // refs
   const _wrapper = useRef<HTMLDivElement>(null);
-  const _button = useRef<HTMLDivElement>(null);
+  const _trigger = useRef<HTMLDivElement>(null);
   const _list = useRef<HTMLDivElement>(null);
 
   // states
   const [open, setOpen] = useState<boolean>(false);
 
+  // hooks
+  const menuId = useId();
+
   // methods
-  const handleClickOutSide = (event: MouseEvent) => {
-    const target = event.target as HTMLElement;
+  const getItems = () =>
+    Array.from(_list.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)') ?? []);
 
-    if (_wrapper.current && !_wrapper.current.contains(target)) setOpen(false);
-  };
+  const focusTrigger = () => _trigger.current?.querySelector<HTMLButtonElement>("button")?.focus();
 
-  const handleKeys = (event: KeyboardEvent) => {
-    const key = event.key;
+  const handleMenuKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const items = getItems();
+    const next = nextMenuIndex(items.indexOf(document.activeElement as HTMLButtonElement), items.length, event.key);
+    if (next === null) return;
 
-    if (key === "Escape") setOpen(false);
+    event.preventDefault();
+    items[next]?.focus();
   };
 
   const handlePosition = () => {
-    if (_wrapper.current && _button.current && _list.current) {
-      const elementRect = _button.current.getBoundingClientRect();
-      const popoverRect = _list.current.getBoundingClientRect();
+    if (!_trigger.current || !_list.current) return;
 
-      if (elementRect) {
-        const screenCenterX = window.innerWidth / 2;
-        const screenCenterY = window.innerHeight / 2;
-        const gap = 6;
+    const position = menuPosition(
+      _trigger.current.getBoundingClientRect(),
+      _list.current.getBoundingClientRect(),
+      { width: window.innerWidth, height: window.innerHeight },
+      MENU_GAP,
+    );
 
-        // 1. YÜKSEKLİK (TOP) HESAPLAMA
-        if (elementRect.top > screenCenterY) {
-          _list.current.style.top = `${elementRect.top - popoverRect.height - gap}px`;
-        } else {
-          _list.current.style.top = `${elementRect.bottom + gap}px`;
-        }
-
-        // 2. YATAY HİZALAMA (LEFT) HESAPLAMA (Görsellerdeki sorunu çözen kısım)
-        if (elementRect.left > screenCenterX) {
-          _list.current.style.left = `${elementRect.right - popoverRect.width}px`;
-        } else {
-          _list.current.style.left = `${elementRect.left}px`;
-        }
-
-        _list.current.style.visibility = "visible";
-        _list.current.style.opacity = "1";
-      }
-    }
+    _list.current.style.top = `${position.top}px`;
+    _list.current.style.left = `${position.left}px`;
+    _list.current.style.visibility = "visible";
+    _list.current.style.opacity = "1";
   };
-
-  const handleResizeEvent = () => setOpen(false);
 
   const renderChildren = () => {
     return React.Children.map(children, (child) => {
-      if (React.isValidElement<IButtonProps>(child)) {
-        return React.cloneElement(child, {
-          ...actionProps,
-          ...child.props,
-          variant: "borderless",
-        });
-      }
+      if (!React.isValidElement<IButtonProps>(child)) return child;
 
-      return child;
+      return React.cloneElement(child, {
+        color: "gray",
+        ...actionProps,
+        ...child.props,
+        role: "menuitem",
+        variant: "borderless",
+        onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
+          setOpen(false);
+          focusTrigger();
+          child.props.onClick?.(event);
+        },
+      });
     });
   };
 
   // useEffects
+  // Menü açıldığında konumla, ilk öğeye odaklan; dışarı tıklama, Escape ve yeniden boyutlandırmada kapat.
   useLayoutEffect(() => {
     if (!open) return;
 
     handlePosition();
+    getItems()[0]?.focus();
 
-    // window.addEventListener("blur", () => setOpen(false));
+    const handleClickOutSide = (event: MouseEvent) => {
+      const target = event.target as Node;
+      if (_wrapper.current?.contains(target) || _list.current?.contains(target)) return;
+      setOpen(false);
+    };
+
+    const handleKeys = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      focusTrigger();
+    };
+
+    const handleResizeEvent = () => setOpen(false);
+
     window.addEventListener("resize", handleResizeEvent);
-
     document.addEventListener("click", handleClickOutSide);
     document.addEventListener("keydown", handleKeys);
 
     return () => {
-      window.removeEventListener("blur", () => setOpen(false));
       window.removeEventListener("resize", handleResizeEvent);
-
       document.removeEventListener("click", handleClickOutSide);
       document.removeEventListener("keydown", handleKeys);
     };
@@ -98,11 +116,14 @@ const ButtonAction: React.FC<IProps> = ({ children, title, variant, _color, _ico
 
   return (
     <div ref={_wrapper} className="har-button-action">
-      <div ref={_button}>
+      <div ref={_trigger}>
         <Button
           variant={variant}
           color={_color}
-          icon={_icon ? { ..._icon } : { element: <span className="dotted"></span> }}
+          icon={_icon ? { ..._icon } : { element: <Icon icon="DotsThree" size={20} /> }}
+          aria-haspopup="menu"
+          aria-expanded={open}
+          aria-controls={open ? menuId : undefined}
           {...(!title && { shape: "square" })}
           onClick={() => setOpen((prev) => !prev)}
         >
@@ -112,7 +133,7 @@ const ButtonAction: React.FC<IProps> = ({ children, title, variant, _color, _ico
 
       {open &&
         ReactDOM.createPortal(
-          <div ref={_list} className="har-action-buttons">
+          <div ref={_list} id={menuId} className="har-action-buttons" role="menu" onKeyDown={handleMenuKeyDown}>
             {renderChildren()}
           </div>,
           document.body,

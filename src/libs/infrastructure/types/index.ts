@@ -387,6 +387,7 @@ export type Icons =
   | "TextAlingCenter"
   | "TextAlingLeft"
   | "TextAlingRight"
+  | "DotsThree"
   | "ThreeDotsVertical"
   | "TickCircle"
   | "Trash-Fill"
