@@ -1,0 +1,49 @@
+/* Caner Skeleton: Background/Neutral/Weaker; parlama soldan sağa 1.6s linear */
+.har-skeleton {
+  display: block;
+  flex: none;
+  background-color: var(--color-background-neutral-weaker);
+  background-image: linear-gradient(
+    90deg,
+    transparent 20%,
+    color-mix(in srgb, var(--color-background-neutral-weak) 32%, transparent) 50%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  animation: har-skeleton-shine var(--motion-duration-1600) linear infinite;
+
+  &.line {
+    width: var(--space-120);
+    height: var(--space-10);
+    border-radius: var(--radius-4);
+  }
+
+  &.circle {
+    width: var(--space-32);
+    height: var(--space-32);
+    border-radius: var(--radius-full);
+  }
+
+  &.block {
+    width: var(--size-96);
+    height: var(--space-48);
+    border-radius: var(--radius-12);
+  }
+}
+
+@keyframes har-skeleton-shine {
+  from {
+    background-position: 150% 0;
+  }
+
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .har-skeleton {
+    animation: none;
+    background-image: none;
+  }
+}

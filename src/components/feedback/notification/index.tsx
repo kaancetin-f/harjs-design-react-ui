@@ -18,7 +18,7 @@ const DIRECTIONS: Direction[] = ["top-left", "top-right", "bottom-left", "bottom
 const STATUS_ICON: Record<Status, Icons> = {
   information: "Info",
   success: "CheckCircle",
-  warning: "Warning",
+  warning: "ExclamationCircle",
   error: "XCircle",
 };
 

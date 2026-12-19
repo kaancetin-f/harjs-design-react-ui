@@ -20,7 +20,7 @@ const HEADER =
 // Marka fontu yüklenmemişse sistem fontuna düşülür.
 const FALLBACK = {
   sans: 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-  mono: '"JetBrainsMono-Regular", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+  mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
 };
 
 const family = (name, key) =>
@@ -76,12 +76,6 @@ primitives += block(":root", [
   ...weightRoles,
   "",
   ...Object.entries(tokens.opacity).map(([k, v]) => `--opacity-${k}: ${v};`),
-  "",
-  ...Object.entries(tokens.alpha).flatMap(([base, steps]) =>
-    steps
-      .filter((s) => s < 100)
-      .map((s) => `--${base}-alpha-${s}: ${hexAlpha(color[base], s)};`),
-  ),
 ]);
 
 // #endregion

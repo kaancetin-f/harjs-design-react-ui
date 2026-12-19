@@ -53,7 +53,7 @@
     color: var(--color-red-300);
 
     > .label {
-      color: var(--color-text-red);
+      color: var(--color-text-danger);
     }
   }
 

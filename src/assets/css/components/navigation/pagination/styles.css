@@ -36,10 +36,10 @@
     }
 
     > .har-select-wrapper {
-      flex: 0 0 var(--size-88);
-      width: var(--size-88);
-      min-width: var(--size-88);
-      max-width: var(--size-88);
+      flex: 0 0 var(--size-96);
+      width: var(--size-96);
+      min-width: var(--size-96);
+      max-width: var(--size-96);
     }
   }
 

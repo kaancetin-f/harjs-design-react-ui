@@ -130,7 +130,7 @@ Pass `spinner` to replace the default ring. The node inherits the button color v
 
 ## Button.Group
 
-`Button.Group` wraps related `Button` children and clones shared props onto each child. Child props win when both are set. Only `Button` children are allowed.
+`Button.Group` joins related `Button` children into one connected control: neighbours share a border and only the outer corners are rounded. Shared props are cloned onto each child and child props win. Defaults to outlined gray buttons. Only `Button` children are allowed.
 
 <Example>
   <ButtonGroupBasic />
@@ -144,7 +144,7 @@ Pass `spinner` to replace the default ring. The node inherits the button color v
 
 ## Button.Action
 
-`Button.Action` renders a trigger and a dropdown of child `Button`s. `_color` and `_icon` style the trigger; `color`, `size`, `upperCase`, and `icon` are forwarded to each item. Omit `title` for an icon-only trigger.
+`Button.Action` renders a trigger and a menu of child `Button`s. The menu supports arrow keys, Home/End and Escape, and closes after an item is chosen. `_color` and `_icon` style the trigger; `color`, `size`, `upperCase`, and `icon` are forwarded to each item. Omit `title` for an icon-only trigger.
 
 <Example>
   <ButtonActionBasic />
@@ -168,7 +168,7 @@ Use `Button.Action` when the whole control should open a menu. Use `Button.Split
 | --- | --- | --- |
 | `children` | `ReactNode` | — |
 | `variant` | `"filled" \| "surface" \| "surface-borderless" \| "outlined" \| "dashed" \| "borderless"` | `"filled"` |
-| `color` | `"blue" \| "purple" \| "pink" \| "red" \| "orange" \| "yellow" \| "green" \| "teal" \| "cyan" \| "gray" \| "white"` | `"gray"` |
+| `color` | `"primary" \| "blue" \| "purple" \| "pink" \| "red" \| "orange" \| "yellow" \| "green" \| "teal" \| "cyan" \| "gray" \| "white"` | `"primary"` |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"md"` |
 | `border.radius` | `"0" \| "2" \| "4" \| "6" \| "8" \| "12" \| "16" \| "20" \| "40" \| "full"` | `"4"` |
 | `shape` | `"circle" \| "square"` | — |
@@ -191,8 +191,8 @@ Accepts the same props as `Button` except `children`, and merges them into each 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `children` | `Button \| Button[]` | — |
-| `variant` | Button `variant` | — |
-| `color` | Button `color` | — |
+| `variant` | Button `variant` | `"outlined"` |
+| `color` | Button `color` | `"gray"` |
 | `size` | Button `size` | — |
 | `border` | Button `border` | — |
 | `disabled` | `boolean` | — |
@@ -204,10 +204,10 @@ Accepts the same props as `Button` except `children`, and merges them into each 
 | --- | --- | --- |
 | `children` | `Button \| Button[]` | — |
 | `title` | `string` | — |
-| `variant` | Button `variant` | `"filled"` |
-| `_color` | Button `color` | — |
-| `_icon` | Button `icon` | dotted icon |
-| `color` | Button `color` | — |
+| `variant` | Button `variant` | `"outlined"` |
+| `_color` | Button `color` | `"gray"` |
+| `_icon` | Button `icon` | `DotsThree` icon |
+| `color` | Button `color` (menu items) | `"gray"` |
 | `size` | Button `size` | — |
 | `upperCase` | `boolean` | — |
 | `icon` | Button `icon` | — |
@@ -220,7 +220,7 @@ Accepts the same props as `Button` (except `shape` and `position`). Text childre
 | --- | --- | --- |
 | `children` | `ReactNode \| Button \| Button[]` | — |
 | `onClick` | `MouseEventHandler` | — |
-| `variant` | Button `variant` | `"filled"` |
+| `variant` | Button `variant` | `"outlined"` |
 | `color` | Button `color` | `"gray"` |
 | `size` | Button `size` | `"md"` |
 | `loading` | `boolean` | — |

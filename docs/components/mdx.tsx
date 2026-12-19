@@ -164,6 +164,24 @@ import { TypographyKbd } from '@/components/demos/data-display/typography/kbd';
 import { TypographyKbdColors } from '@/components/demos/data-display/typography/kbd-colors';
 import { TypographyKbdSizes } from '@/components/demos/data-display/typography/kbd-sizes';
 import { TypographyCode } from '@/components/demos/data-display/typography/code';
+import { AvatarBasic } from '@/components/demos/data-display/avatar/basic';
+import { AvatarSizes } from '@/components/demos/data-display/avatar/sizes';
+import { AvatarStatus } from '@/components/demos/data-display/avatar/status';
+import { AvatarGroupDemo } from '@/components/demos/data-display/avatar/group';
+import { AccordionBasic } from '@/components/demos/data-display/accordion/basic';
+import { AccordionIndicators } from '@/components/demos/data-display/accordion/indicators';
+import { AccordionMultiple } from '@/components/demos/data-display/accordion/multiple';
+import { EmptyStateBasic } from '@/components/demos/data-display/empty-state/basic';
+import { EmptyStateSearch } from '@/components/demos/data-display/empty-state/search';
+import { SkeletonBasic } from '@/components/demos/feedback/skeleton/basic';
+import { SkeletonComposition } from '@/components/demos/feedback/skeleton/composition';
+import { SearchFieldBasic } from '@/components/demos/form/search-field/basic';
+import { SearchFieldSizes } from '@/components/demos/form/search-field/sizes';
+import { SearchFieldShortcut } from '@/components/demos/form/search-field/shortcut';
+import { SearchFieldDisabled } from '@/components/demos/form/search-field/disabled';
+import { SegmentedControlBasic } from '@/components/demos/form/segmented-control/basic';
+import { SegmentedControlIcons } from '@/components/demos/form/segmented-control/icons';
+import { SegmentedControlSizes } from '@/components/demos/form/segmented-control/sizes';
 import { TabsBasic } from '@/components/demos/data-display/tabs/basic';
 import { TabsClosable } from '@/components/demos/data-display/tabs/closable';
 import { TabsIcons } from '@/components/demos/data-display/tabs/icons';
@@ -529,6 +547,24 @@ export const mdxComponents = {
   TypographyKbdColors,
   TypographyKbdSizes,
   TypographyCode,
+  AvatarBasic,
+  AvatarSizes,
+  AvatarStatus,
+  AvatarGroupDemo,
+  AccordionBasic,
+  AccordionIndicators,
+  AccordionMultiple,
+  EmptyStateBasic,
+  EmptyStateSearch,
+  SkeletonBasic,
+  SkeletonComposition,
+  SearchFieldBasic,
+  SearchFieldSizes,
+  SearchFieldShortcut,
+  SearchFieldDisabled,
+  SegmentedControlBasic,
+  SegmentedControlIcons,
+  SegmentedControlSizes,
   TabsBasic,
   TabsClosable,
   TabsIcons,

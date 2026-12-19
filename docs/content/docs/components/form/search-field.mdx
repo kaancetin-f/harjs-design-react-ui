@@ -1,0 +1,59 @@
+---
+title: Search Field
+description: Text field for filtering or finding content, with a clear action and an optional shortcut.
+---
+
+Search Field is a search input with a leading magnifying glass. When a query is present a clear button replaces the shortcut and returns focus to the input. Default `size` is `"md"` (52px). It works controlled (`value` + `onChange`) or uncontrolled (`defaultValue`).
+
+## Import
+
+```tsx
+import { SearchField } from "@harjs/react-ui";
+```
+
+## Usage
+
+<Example>
+  <SearchFieldBasic />
+</Example>
+
+## Examples
+
+### Sizes
+
+Sm, Md and Lg are 44, 52 and 60px high.
+
+<Example>
+  <SearchFieldSizes />
+</Example>
+
+### Shortcut
+
+`shortcut` shows keycaps while the field is empty. Show a shortcut only when it really works.
+
+<Example>
+  <SearchFieldShortcut />
+</Example>
+
+### Disabled
+
+<Example>
+  <SearchFieldDisabled />
+</Example>
+
+## Accessibility
+
+The input gets a localized `aria-label` unless you pass `aria-label` or `aria-labelledby`. The clear button has its own label. `shortcut` is exposed as `aria-keyshortcuts`.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` |
+| `value` | `string` | |
+| `defaultValue` | `string` | `""` |
+| `onChange` | `(value: string, event?) => void` | |
+| `onClear` | `() => void` | |
+| `shortcut` | `string[]` | |
+| `disabled` | `boolean` | `false` |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |

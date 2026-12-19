@@ -146,7 +146,9 @@ const Pagination: React.FC<IProps> = ({
         <label className="page-size">
           <span className="page-size-label">{t("Pagination.PerPage")}</span>
           <Select
-            variant="borderless"
+            variant="outlined"
+            color="gray"
+            size="sm"
             value={selectedPerPage}
             options={[
               ...PER_PAGE_OPTIONS,

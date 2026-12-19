@@ -53,22 +53,13 @@
   src: url("../../../assets/fonts/JetBrainsMono-Bold.ttf");
 }
 
-@font-face {
-  font-family: "JetBrainsMono-Bold";
-  src: url("../../../assets/fonts/JetBrainsMono-Bold.ttf");
-}
-
-@font-face {
-  font-family: "JetBrainsMono-Regular";
-  src: url("../../../assets/fonts/JetBrainsMono-Regular.ttf");
-}
 /* #endregion */
 
 .har-validation-text {
   color: var(--color-text-danger);
-  font-family: var(--type-caption-lg-family);
-  font-size: var(--type-caption-lg-size);
-  line-height: var(--type-caption-lg-line-height);
-  font-weight: var(--type-caption-lg-weight);
-  letter-spacing: var(--type-caption-lg-letter-spacing);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-default);
+  letter-spacing: var(--letter-spacing-minus-1);
 }

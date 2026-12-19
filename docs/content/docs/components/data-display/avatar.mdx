@@ -1,0 +1,71 @@
+---
+title: Avatar
+description: Shows a person as a photo, initials or a user icon, with an optional status dot.
+---
+
+Avatar represents a person. It shows `src` when the photo loads, falls back to initials from `name`, and then to a user icon. Default `size` is `"md"` (32px) and default `color` is `"gray"`. Photos always use the neutral surface. `Avatar.Group` overlaps avatars and counts the rest in a `+N` avatar.
+
+## Import
+
+```tsx
+import { Avatar } from "@harjs/react-ui";
+```
+
+## Usage
+
+Initials and the icon come in Neutral (`gray`) and Brand (`primary`).
+
+<Example>
+  <AvatarBasic />
+</Example>
+
+## Examples
+
+### Sizes
+
+Sm, Md and Lg measure 24, 32 and 40px.
+
+<Example>
+  <AvatarSizes />
+</Example>
+
+### Status
+
+An optional dot shows online, away or busy. The status is part of the accessible name.
+
+<Example>
+  <AvatarStatus />
+</Example>
+
+### Group
+
+`max` limits the visible avatars. The rest are counted in the overflow avatar.
+
+<Example>
+  <AvatarGroupDemo />
+</Example>
+
+## Accessibility
+
+The avatar has `role="img"` and an accessible name built from `name` and `status`. When the name is already written next to the avatar, pass `aria-hidden` to keep it decorative.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `src` | `string` | |
+| `name` | `string` | |
+| `initials` | `string` | from `name` |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` |
+| `color` | `"gray" \| "primary"` | `"gray"` |
+| `status` | `"online" \| "away" \| "busy"` | |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+
+### Avatar.Group
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `Avatar` elements | |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` |
+| `max` | `number` | all |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |

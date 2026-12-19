@@ -19,7 +19,7 @@
   color: var(--har-code-ink);
   font-family: var(--font-family-code);
   font-size: var(--font-size-13);
-  line-height: var(--line-height-normal);
+  line-height: var(--line-height-20);
   tab-size: 2;
 
   > code {

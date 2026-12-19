@@ -11,33 +11,38 @@
   color: var(--color-text-primary);
   font-family: var(--font-family-code);
   font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-wide);
-  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-2);
   white-space: nowrap;
   vertical-align: 0.05em;
 
   &.size-xs {
     font-size: var(--font-size-10);
+    line-height: var(--line-height-12);
   }
 
   &.size-sm {
     font-size: var(--font-size-12);
+    line-height: var(--line-height-14-4);
   }
 
   &.size-md {
     font-size: var(--font-size-13);
+    line-height: var(--line-height-15-6);
   }
 
   &.size-lg {
     font-size: var(--font-size-14);
+    line-height: var(--line-height-16-8);
   }
 
   &.size-xl {
     font-size: var(--font-size-16);
+    line-height: var(--line-height-19-2);
   }
 
   &.size-2xl {
     font-size: var(--font-size-18);
+    line-height: var(--line-height-21-6);
   }
 
   &.blue {

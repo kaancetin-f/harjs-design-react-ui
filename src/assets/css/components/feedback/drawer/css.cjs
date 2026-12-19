@@ -20,7 +20,7 @@ const { finalizeGeneratedCss } = require(resolveSharedScript());
 
 const radiuses = ["0", "2", "4", "6", "8", "12", "16", "20", "40"];
 const sizes = [
-  { name: "xs", width: "var(--size-320)" },
+  { name: "xs", width: "var(--space-320)" },
   { name: "sm", width: "var(--size-384)" },
   { name: "md", width: "var(--size-512)" },
   { name: "lg", width: "var(--size-640)" },

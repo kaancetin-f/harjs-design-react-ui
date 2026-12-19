@@ -13,6 +13,8 @@ import Input from "./components/form/input";
 import Radio from "./components/form/radio";
 import RadioCard from "./components/form/radio/card";
 import RadioGroup from "./components/form/radio/group";
+import SearchField from "./components/form/search-field";
+import SegmentedControl from "./components/form/segmented-control";
 import Select from "./components/form/select";
 import Switch from "./components/form/switch";
 import TextEditor from "./components/form/text-editor";
@@ -22,6 +24,8 @@ import Upload from "./components/form/upload";
 import Gantt from "./components/charts/gantt";
 
 // Data Display
+import Accordion from "./components/data-display/accordion";
+import Avatar from "./components/data-display/avatar";
 import Badge from "./components/data-display/badge";
 import Calendar from "./components/data-display/calendar";
 import Card from "./components/data-display/card";
@@ -29,6 +33,7 @@ import Chip from "./components/data-display/chip";
 import Diagram from "./components/data-display/diagram/index";
 import Divider from "./components/data-display/divider";
 import DnD from "./components/data-display/dnd";
+import EmptyState from "./components/data-display/empty-state";
 import KanbanBoard from "./components/data-display/kanban-board";
 import Paper from "./components/data-display/paper";
 import Table from "./components/data-display/table";
@@ -43,6 +48,7 @@ import Modal from "./components/feedback/modal";
 import Notification from "./components/feedback/notification";
 import Popover from "./components/feedback/popover";
 import Progress from "./components/feedback/progress";
+import Skeleton from "./components/feedback/skeleton";
 import Spinner from "./components/feedback/spinner";
 import Loading from "./components/feedback/loading";
 import PopupConfirm from "./components/feedback/popup-confirm";
@@ -83,6 +89,8 @@ export {
   Radio,
   RadioCard,
   RadioGroup,
+  SearchField,
+  SegmentedControl,
   Select,
   Switch,
   TextEditor,
@@ -92,6 +100,8 @@ export {
   Gantt,
 
   // Data Display
+  Accordion,
+  Avatar,
   Badge,
   Calendar,
   Card,
@@ -99,6 +109,7 @@ export {
   Diagram,
   Divider,
   DnD,
+  EmptyState,
   KanbanBoard,
   Paper,
   Table,
@@ -113,6 +124,7 @@ export {
   Notification,
   Popover,
   Progress,
+  Skeleton,
   Spinner,
   Loading,
   PopupConfirm,

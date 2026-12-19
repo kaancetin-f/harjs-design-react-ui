@@ -213,14 +213,12 @@ const Steps = function <TData extends object = Record<string, never>>({
                     ) : step.icon ? (
                       <Icon className="glyph" icon={step.icon} size={16} fill="currentColor" />
                     ) : (
-                      <span className="index">{index + 1}</span>
+                      <span className="dot" />
                     )}
                   </span>
                   <span className="item-informations">
-                    <span className="step">
-                      {stepLabel} {index + 1}
-                    </span>
                     <span className="title">{step.title}</span>
+                    {step.description ? <span className="description">{step.description}</span> : null}
                   </span>
                 </button>
                 {index < stepCount - 1 && <span className={`connector ${status}`} aria-hidden />}
