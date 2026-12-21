@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import IProps from "./IProps";
 import "../../../assets/css/components/feedback/notification/styles.css";
 import { Direction, Status } from "../../../libs/core/application/contexts/Notification";
-import { createNotificationId, getStackLayer, isStacked, normalizeStatus } from "./helpers";
+import { createNotificationId, getStackLayer, isStacked, normalizeStatus, StackLayer } from "./helpers";
 import Spinner from "../spinner";
 import Button from "../../form/button";
 import { Icon } from "../../icons";
@@ -34,25 +34,31 @@ type NotificationItemData = {
 const NotificationItem = ({
   item,
   layer,
+  edge = "top",
   onClose,
 }: {
   item: NotificationItemData;
-  layer?: { depth: number; hidden: boolean };
+  layer?: StackLayer;
+  edge?: "top" | "bottom";
   onClose: (id: string) => void;
 }) => {
   // refs
   const _itemClassName: string[] = ["har-notification-item", item.pending ? "loading" : item.status];
-  if (layer) _itemClassName.push(`depth-${layer.depth}`);
-  if (layer?.hidden) _itemClassName.push("is-hidden");
+  if (layer) _itemClassName.push(layer.front ? "is-front" : "is-behind");
 
   // variables
   const isAlert = item.status === "error" || item.status === "warning";
   // Yığında arkada kalan katmanlar yalnız görseldir; odak ve ekran okuyucu en öndekine gider.
-  const isBehind = Boolean(layer && layer.depth > 0);
+  const isBehind = Boolean(layer && !layer.front);
+  // Her katman kenardan --space-10 kadar ileri kayar (üst köşede aşağı, alt köşede yukarı).
+  const stackStyle: React.CSSProperties | undefined = layer
+    ? { translate: `0 calc(var(--space-10) * ${edge === "top" ? layer.step : -layer.step})`, zIndex: layer.step + 1 }
+    : undefined;
 
   return (
     <div
       className={_itemClassName.join(" ")}
+      style={stackStyle}
       aria-hidden={isBehind || undefined}
       inert={isBehind || undefined}
       role={isAlert ? "alert" : "status"}
@@ -218,6 +224,7 @@ const Notification = ({
                 key={item.id}
                 item={item}
                 layer={stacked ? getStackLayer(index, cornerItems.length) : undefined}
+                edge={corner.startsWith("top") ? "top" : "bottom"}
                 onClose={removeNotification}
               />
             ))}

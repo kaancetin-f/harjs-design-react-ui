@@ -64,18 +64,15 @@ export const createNotificationId = (): string => {
 
 // Bir köşedeki bildirim sayısı sınırı aşınca öğeler üst üste yığılır; sayı düşünce liste yeniden açılır.
 export const STACK_THRESHOLD = 5;
-// Yığında arkada görünen en fazla katman; daha eskileri en arka katmanın altında gizlenir.
-export const STACK_VISIBLE_DEPTH = 3;
-
 export type StackLayer = {
-  depth: number; // 0 = en yeni (önde)
-  hidden: boolean;
+  step: number; // kenardan uzaklık adımı; eskiden yeniye 0, 1, 2 ...
+  front: boolean; // en yeni bildirim en üstte ve opaktır
 };
 
 export const isStacked = (count: number, threshold = STACK_THRESHOLD) => count > threshold;
 
-// index: eskiden yeniye sıralı listedeki konum.
-export const getStackLayer = (index: number, total: number, visibleDepth = STACK_VISIBLE_DEPTH): StackLayer => {
-  const depth = Math.max(0, total - 1 - index);
-  return { depth: Math.min(depth, visibleDepth), hidden: depth > visibleDepth };
-};
+// Eski davranış: her bildirim bir öncekinin 10px ilerisinde merdiven gibi durur, en yenisi en üsttedir.
+export const getStackLayer = (index: number, total: number): StackLayer => ({
+  step: Math.max(0, index),
+  front: index === total - 1,
+});

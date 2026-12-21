@@ -8,11 +8,10 @@ test("isStacked: sınır aşılınca yığılır, altında liste açılır", () 
   assert.equal(isStacked(3, 2), true);
 });
 
-test("getStackLayer: en yeni önde, eskiler derinleşir ve sınırdan sonra gizlenir", () => {
-  assert.deepEqual(getStackLayer(7, 8), { depth: 0, hidden: false });
-  assert.deepEqual(getStackLayer(5, 8), { depth: 2, hidden: false });
-  assert.deepEqual(getStackLayer(4, 8), { depth: 3, hidden: false });
-  assert.deepEqual(getStackLayer(0, 8), { depth: 3, hidden: true });
+test("getStackLayer: bildirimler sırayla bir adım kayar, en yenisi öndedir", () => {
+  assert.deepEqual(getStackLayer(0, 8), { step: 0, front: false });
+  assert.deepEqual(getStackLayer(3, 8), { step: 3, front: false });
+  assert.deepEqual(getStackLayer(7, 8), { step: 7, front: true });
 });
 
 test("normalizeStatus: HTTP kodlarını duruma çevirir", () => {
