@@ -737,7 +737,12 @@ const Table = forwardRef(
         const param = params?.[key];
         // Huni yalnız filtre menüsünden gelen bir koşul varken vurgulanır; düz metin araması sayılmaz.
         if (!param || CountActiveSearches({ [key]: param }) === 0) return false;
-        return Array.isArray(param) || typeof param.value === "object" || param.operator !== FilterOperator.Contains;
+        return (
+          Array.isArray(param) ||
+          typeof param.value === "object" ||
+          param.operator !== FilterOperator.Contains ||
+          Boolean(c.filters && c.filters.length > 0)
+        );
       },
       // getColumnKey saf bir yardımcı, bağımlılık gerektirmez.
       // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -764,6 +769,7 @@ const Table = forwardRef(
     const handleGlobalSearch = (value: string) => {
       setGlobalText(value);
       setCurrentPage(1);
+      if (config.isServerSide && pagination) pagination.onChange?.(1, selectedPerPage);
       if (typeof config.globalSearch === "object") config.globalSearch.onChange?.(value);
     };
 
@@ -777,6 +783,7 @@ const Table = forwardRef(
       _searchTextInputs.current.forEach((input) => {
         if (input) input.value = "";
       });
+      setGlobalText("");
       setCurrentPage(1);
       pagination?.onChange?.(1, selectedPerPage);
     }, [pagination, selectedPerPage]);
@@ -802,7 +809,6 @@ const Table = forwardRef(
           actions ||
           config.globalSearch ||
           config.isSearchable ||
-          config.columnManagement?.enabled !== false ||
           React.Children.count(children) > 0) && (
           <Header
             states={{ createTrigger: { get: createTrigger, set: setCreateTrigger } }}
@@ -962,7 +968,12 @@ const Table = forwardRef(
               </tr>
 
               {config?.isSearchable && (
-                <tr key="isSearchable" className={["search-row", columnSearchOpen ? "is-open" : undefined].filter(Boolean).join(" ")} aria-hidden={!columnSearchOpen}>
+                <tr
+                  key="isSearchable"
+                  className={["search-row", columnSearchOpen ? "is-open" : undefined].filter(Boolean).join(" ")}
+                  // Kapalı arama satırındaki alanlar klavyeyle ve ekran okuyucuyla erişilemez olur.
+                  inert={!columnSearchOpen}
+                >
                   {hasDndColumn && <th className="dnd-col sticky sticky-left" data-sticky-position="left"></th>}
 
                   {selections && <th className="selection-col sticky sticky-left" data-sticky-position="left"></th>}
@@ -1091,6 +1102,8 @@ const Table = forwardRef(
                                       className="search-clear"
                                       tabIndex={columnSearchOpen ? undefined : -1}
                                       aria-label={t("Table.Search.Clear")}
+                                      // Odak inputta kalsın: blur olursa alan daralır ve tıklama düğmeyi kaçırır.
+                                      onMouseDown={(event) => event.preventDefault()}
                                       onClick={() => {
                                         const input = _searchTextInputs.current[cIndex];
                                         if (input) input.value = "";
