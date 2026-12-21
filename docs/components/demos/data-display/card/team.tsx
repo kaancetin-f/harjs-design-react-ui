@@ -10,21 +10,21 @@ const people = [
     initials: 'AL',
     name: 'Ada Lovelace',
     role: 'Staff engineer',
-    tone: { bg: 'var(--blue-100)', fg: 'var(--blue-700)' },
+    tone: { bg: 'light-dark(var(--blue-100), var(--blue-900))', fg: 'light-dark(var(--blue-700), var(--blue-300))' },
     chip: { text: 'Online', color: 'green' as const },
   },
   {
     initials: 'GH',
     name: 'Grace Hopper',
     role: 'Design lead',
-    tone: { bg: 'var(--purple-100)', fg: 'var(--purple-700)' },
+    tone: { bg: 'light-dark(var(--purple-100), var(--purple-900))', fg: 'light-dark(var(--purple-700), var(--purple-300))' },
     chip: { text: 'In a meeting', color: 'orange' as const },
   },
   {
     initials: 'AT',
     name: 'Alan Turing',
     role: 'Research',
-    tone: { bg: 'var(--teal-100)', fg: 'var(--teal-700)' },
+    tone: { bg: 'light-dark(var(--teal-100), var(--teal-900))', fg: 'light-dark(var(--teal-700), var(--teal-300))' },
     chip: { text: 'Away', color: 'gray' as const },
   },
 ];
@@ -56,7 +56,7 @@ export function CardTeam() {
                   {person.initials}
                 </span>
                 <Flex flexDirection="column" gap="var(--space-2)" flexGrow={1}>
-                  <span style={{ fontWeight: 600, color: 'var(--gray-800)', lineHeight: 1.3 }}>{person.name}</span>
+                  <span style={{ fontWeight: 600, color: 'light-dark(var(--gray-800), var(--gray-200))', lineHeight: 1.3 }}>{person.name}</span>
                   <Paragraph size="sm" color="gray-500">
                     {person.role}
                   </Paragraph>

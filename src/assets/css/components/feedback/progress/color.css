@@ -95,8 +95,8 @@
   &.blue {
     > .bar,
     > svg > .bar {
-      background-color: var(--blue-50);
-      stroke: var(--blue-50);
+      background-color: light-dark(var(--blue-50), var(--blue-950));
+      stroke: light-dark(var(--blue-50), var(--blue-950));
     }
 
     > .bar::after,
@@ -119,15 +119,15 @@
     }
 
     &.type-circle > .percent {
-      color: var(--blue-700);
+      color: light-dark(var(--blue-700), var(--blue-400));
     }
   }
 
   &.purple {
     > .bar,
     > svg > .bar {
-      background-color: var(--purple-50);
-      stroke: var(--purple-50);
+      background-color: light-dark(var(--purple-50), var(--purple-950));
+      stroke: light-dark(var(--purple-50), var(--purple-950));
     }
 
     > .bar::after,
@@ -150,15 +150,15 @@
     }
 
     &.type-circle > .percent {
-      color: var(--purple-700);
+      color: light-dark(var(--purple-700), var(--purple-400));
     }
   }
 
   &.pink {
     > .bar,
     > svg > .bar {
-      background-color: var(--pink-50);
-      stroke: var(--pink-50);
+      background-color: light-dark(var(--pink-50), var(--pink-950));
+      stroke: light-dark(var(--pink-50), var(--pink-950));
     }
 
     > .bar::after,
@@ -181,15 +181,15 @@
     }
 
     &.type-circle > .percent {
-      color: var(--pink-700);
+      color: light-dark(var(--pink-700), var(--pink-400));
     }
   }
 
   &.orange {
     > .bar,
     > svg > .bar {
-      background-color: var(--orange-50);
-      stroke: var(--orange-50);
+      background-color: light-dark(var(--orange-50), var(--orange-950));
+      stroke: light-dark(var(--orange-50), var(--orange-950));
     }
 
     > .bar::after,
@@ -212,15 +212,15 @@
     }
 
     &.type-circle > .percent {
-      color: var(--orange-700);
+      color: light-dark(var(--orange-700), var(--orange-400));
     }
   }
 
   &.yellow {
     > .bar,
     > svg > .bar {
-      background-color: var(--yellow-50);
-      stroke: var(--yellow-50);
+      background-color: light-dark(var(--yellow-50), var(--yellow-950));
+      stroke: light-dark(var(--yellow-50), var(--yellow-950));
     }
 
     > .bar::after,
@@ -243,15 +243,15 @@
     }
 
     &.type-circle > .percent {
-      color: var(--yellow-700);
+      color: light-dark(var(--yellow-700), var(--yellow-400));
     }
   }
 
   &.green {
     > .bar,
     > svg > .bar {
-      background-color: var(--green-50);
-      stroke: var(--green-50);
+      background-color: light-dark(var(--green-50), var(--green-950));
+      stroke: light-dark(var(--green-50), var(--green-950));
     }
 
     > .bar::after,
@@ -274,15 +274,15 @@
     }
 
     &.type-circle > .percent {
-      color: var(--green-700);
+      color: light-dark(var(--green-700), var(--green-400));
     }
   }
 
   &.teal {
     > .bar,
     > svg > .bar {
-      background-color: var(--teal-50);
-      stroke: var(--teal-50);
+      background-color: light-dark(var(--teal-50), var(--teal-950));
+      stroke: light-dark(var(--teal-50), var(--teal-950));
     }
 
     > .bar::after,
@@ -305,15 +305,15 @@
     }
 
     &.type-circle > .percent {
-      color: var(--teal-700);
+      color: light-dark(var(--teal-700), var(--teal-400));
     }
   }
 
   &.cyan {
     > .bar,
     > svg > .bar {
-      background-color: var(--cyan-50);
-      stroke: var(--cyan-50);
+      background-color: light-dark(var(--cyan-50), var(--cyan-950));
+      stroke: light-dark(var(--cyan-50), var(--cyan-950));
     }
 
     > .bar::after,
@@ -336,7 +336,7 @@
     }
 
     &.type-circle > .percent {
-      color: var(--cyan-700);
+      color: light-dark(var(--cyan-700), var(--cyan-400));
     }
   }
 

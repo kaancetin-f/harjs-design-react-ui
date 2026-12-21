@@ -61,15 +61,15 @@
   }
 
   &.gray-50 {
-    color: var(--gray-50);
+    color: light-dark(var(--gray-50), var(--gray-950));
   }
 
   &.gray-100 {
-    color: var(--gray-100);
+    color: light-dark(var(--gray-100), var(--gray-900));
   }
 
   &.gray-200 {
-    color: var(--gray-200);
+    color: light-dark(var(--gray-200), var(--gray-800));
   }
 
   &.gray-300 {

@@ -949,7 +949,7 @@ const Gantt: React.FC<IProps> = ({
                           y={22}
                           textAnchor="middle"
                           className="ar-gantt-unit-primary"
-                          fill={unit.isWorking === false ? "var(--red-500)" : "var(--gray-700)"}
+                          fill={unit.isWorking === false ? "var(--red-500)" : "light-dark(var(--gray-700), var(--gray-300))"}
                         >
                           {unit.label}
                         </text>
@@ -1145,7 +1145,7 @@ const Gantt: React.FC<IProps> = ({
                                 <polygon
                                   points={`0,${-size / 2} ${size / 2},0 0,${size / 2} ${-size / 2},0`}
                                   fill={bar.color}
-                                  stroke={selected ? "var(--gantt-selection, var(--blue-700))" : "none"}
+                                  stroke={selected ? "var(--gantt-selection, light-dark(var(--blue-700), var(--blue-300)))" : "none"}
                                   strokeWidth={selected ? 2 : 0}
                                 />
                               </g>

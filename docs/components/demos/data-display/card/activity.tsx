@@ -20,7 +20,7 @@ export function CardActivity() {
             {index > 0 ? <Divider config={{ margin: "0.75rem 0" }} /> : null}
             <Flex alignItems="center" justifyContent="space-between" gap="var(--space-12)">
               <Flex flexDirection="column" gap="var(--space-2)" flexGrow={1}>
-                <span style={{ fontWeight: 600, color: "var(--gray-800)", lineHeight: 1.35 }}>{event.title}</span>
+                <span style={{ fontWeight: 600, color: "light-dark(var(--gray-800), var(--gray-200))", lineHeight: 1.35 }}>{event.title}</span>
                 <Paragraph size="sm" color="gray-500">
                   {event.meta}
                 </Paragraph>

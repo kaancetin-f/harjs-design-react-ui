@@ -13,16 +13,16 @@ const Pie: React.FC<IProps> = ({ title, data, size }) => {
 
   // variables
   const conicColors = [
-    ["#fff35e", "#000"], // Sarı
-    ["#ffc752", "#000"], // Açık Sarı
-    ["#ff9151", "#fff"], // Turuncu
-    ["#ee544e", "#fff"], // Kırmızı
-    ["#e52b66", "#fff"], // Pembemsi Kırmızı
-    ["#3c1d43", "#fff"], // Koyu Mor
-    ["#582d62", "#fff"], // Mor
-    ["#0470a7", "#fff"], // Açık Mavi
-    ["#068aa8", "#fff"], // Mavi-Turkuaz
-    ["#72a9bb", "#fff"], // Açık Mavi-Gri
+    ["var(--yellow-300)", "var(--black)"],
+    ["var(--yellow-400)", "var(--black)"],
+    ["var(--orange-400)", "var(--white)"],
+    ["var(--red-500)", "var(--white)"],
+    ["var(--pink-600)", "var(--white)"],
+    ["var(--purple-900)", "var(--white)"],
+    ["var(--purple-700)", "var(--white)"],
+    ["var(--blue-700)", "var(--white)"],
+    ["var(--cyan-700)", "var(--white)"],
+    ["var(--teal-400)", "var(--black)"],
   ];
 
   // useEffects
@@ -38,9 +38,9 @@ const Pie: React.FC<IProps> = ({ title, data, size }) => {
     normalizedData.forEach((percent, index) => {
       let end = start + percent;
 
-      if (index === 0) conicGradients.push(`#fff ${start + 0.5}% ${start}%`);
+      if (index === 0) conicGradients.push(`var(--color-background-floating) ${start + 0.5}% ${start}%`);
       conicGradients.push(`${conicColors[index][0]} ${start}% ${end}%`);
-      conicGradients.push(`#fff ${end}% ${end + 0.5}%`);
+      conicGradients.push(`var(--color-background-floating) ${end}% ${end + 0.5}%`);
 
       start = end;
     });

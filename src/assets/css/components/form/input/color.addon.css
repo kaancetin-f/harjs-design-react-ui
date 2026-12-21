@@ -21,41 +21,41 @@
 
   &.blue:focus-within
     > :is(.addon-before, .addon-after):has(input, select, button, textarea) {
-    border-color: var(--blue-700);
+    border-color: light-dark(var(--blue-700), var(--blue-400));
   }
 
   &.purple:focus-within
     > :is(.addon-before, .addon-after):has(input, select, button, textarea) {
-    border-color: var(--purple-700);
+    border-color: light-dark(var(--purple-700), var(--purple-400));
   }
 
   &.pink:focus-within
     > :is(.addon-before, .addon-after):has(input, select, button, textarea) {
-    border-color: var(--pink-700);
+    border-color: light-dark(var(--pink-700), var(--pink-400));
   }
 
   &.orange:focus-within
     > :is(.addon-before, .addon-after):has(input, select, button, textarea) {
-    border-color: var(--orange-700);
+    border-color: light-dark(var(--orange-700), var(--orange-400));
   }
 
   &.yellow:focus-within
     > :is(.addon-before, .addon-after):has(input, select, button, textarea) {
-    border-color: var(--yellow-700);
+    border-color: light-dark(var(--yellow-700), var(--yellow-400));
   }
 
   &.green:focus-within
     > :is(.addon-before, .addon-after):has(input, select, button, textarea) {
-    border-color: var(--green-700);
+    border-color: light-dark(var(--green-700), var(--green-400));
   }
 
   &.teal:focus-within
     > :is(.addon-before, .addon-after):has(input, select, button, textarea) {
-    border-color: var(--teal-700);
+    border-color: light-dark(var(--teal-700), var(--teal-400));
   }
 
   &.cyan:focus-within
     > :is(.addon-before, .addon-after):has(input, select, button, textarea) {
-    border-color: var(--cyan-700);
+    border-color: light-dark(var(--cyan-700), var(--cyan-400));
   }
 }

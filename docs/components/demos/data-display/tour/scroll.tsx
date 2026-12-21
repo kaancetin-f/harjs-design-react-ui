@@ -46,7 +46,7 @@ export function TourScroll() {
         style={{
           maxHeight: 160,
           overflow: "auto",
-          border: "solid var(--stroke-1) var(--gray-200)",
+          border: "solid var(--stroke-1) light-dark(var(--gray-200), var(--gray-800))",
           borderRadius: "var(--radius-8)",
         }}
       >

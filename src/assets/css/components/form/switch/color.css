@@ -64,8 +64,8 @@
       }
 
       &:is(.surface, .surface-borderless) {
-        background-color: var(--blue-50);
-        border-color: var(--blue-700);
+        background-color: light-dark(var(--blue-50), var(--blue-950));
+        border-color: light-dark(var(--blue-700), var(--blue-400));
 
         > .handle {
           background-color: var(--blue-600);
@@ -83,8 +83,8 @@
       }
 
       &:is(.surface, .surface-borderless) {
-        background-color: var(--purple-50);
-        border-color: var(--purple-700);
+        background-color: light-dark(var(--purple-50), var(--purple-950));
+        border-color: light-dark(var(--purple-700), var(--purple-400));
 
         > .handle {
           background-color: var(--purple-600);
@@ -102,8 +102,8 @@
       }
 
       &:is(.surface, .surface-borderless) {
-        background-color: var(--pink-50);
-        border-color: var(--pink-700);
+        background-color: light-dark(var(--pink-50), var(--pink-950));
+        border-color: light-dark(var(--pink-700), var(--pink-400));
 
         > .handle {
           background-color: var(--pink-600);
@@ -121,8 +121,8 @@
       }
 
       &:is(.surface, .surface-borderless) {
-        background-color: var(--orange-50);
-        border-color: var(--orange-700);
+        background-color: light-dark(var(--orange-50), var(--orange-950));
+        border-color: light-dark(var(--orange-700), var(--orange-400));
 
         > .handle {
           background-color: var(--orange-600);
@@ -140,8 +140,8 @@
       }
 
       &:is(.surface, .surface-borderless) {
-        background-color: var(--yellow-50);
-        border-color: var(--yellow-700);
+        background-color: light-dark(var(--yellow-50), var(--yellow-950));
+        border-color: light-dark(var(--yellow-700), var(--yellow-400));
 
         > .handle {
           background-color: var(--yellow-600);
@@ -159,8 +159,8 @@
       }
 
       &:is(.surface, .surface-borderless) {
-        background-color: var(--green-50);
-        border-color: var(--green-700);
+        background-color: light-dark(var(--green-50), var(--green-950));
+        border-color: light-dark(var(--green-700), var(--green-400));
 
         > .handle {
           background-color: var(--green-600);
@@ -178,8 +178,8 @@
       }
 
       &:is(.surface, .surface-borderless) {
-        background-color: var(--teal-50);
-        border-color: var(--teal-700);
+        background-color: light-dark(var(--teal-50), var(--teal-950));
+        border-color: light-dark(var(--teal-700), var(--teal-400));
 
         > .handle {
           background-color: var(--teal-600);
@@ -197,8 +197,8 @@
       }
 
       &:is(.surface, .surface-borderless) {
-        background-color: var(--cyan-50);
-        border-color: var(--cyan-700);
+        background-color: light-dark(var(--cyan-50), var(--cyan-950));
+        border-color: light-dark(var(--cyan-700), var(--cyan-400));
 
         > .handle {
           background-color: var(--cyan-600);

@@ -4,7 +4,7 @@
 @property --_accent {
   syntax: "<color>";
   inherits: true;
-  initial-value: #3b82f6;
+  initial-value: transparent;
 }
 
 .har-dnd {

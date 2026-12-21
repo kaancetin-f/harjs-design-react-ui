@@ -350,57 +350,57 @@
               }
 
               &.color-blue {
-                color: var(--blue-700);
-                background-color: var(--blue-50);
-                border-color: var(--blue-300);
+                color: light-dark(var(--blue-700), var(--blue-300));
+                background-color: light-dark(var(--blue-50), var(--blue-950));
+                border-color: light-dark(var(--blue-300), var(--blue-700));
               }
 
               &.color-purple {
-                color: var(--purple-700);
-                background-color: var(--purple-50);
-                border-color: var(--purple-300);
+                color: light-dark(var(--purple-700), var(--purple-300));
+                background-color: light-dark(var(--purple-50), var(--purple-950));
+                border-color: light-dark(var(--purple-300), var(--purple-700));
               }
 
               &.color-pink {
-                color: var(--pink-700);
-                background-color: var(--pink-50);
-                border-color: var(--pink-300);
+                color: light-dark(var(--pink-700), var(--pink-300));
+                background-color: light-dark(var(--pink-50), var(--pink-950));
+                border-color: light-dark(var(--pink-300), var(--pink-700));
               }
 
               &.color-red {
                 color: var(--color-text-danger);
                 background-color: var(--color-background-danger-weakest);
-                border-color: var(--red-300);
+                border-color: light-dark(var(--red-300), var(--red-700));
               }
 
               &.color-orange {
-                color: var(--orange-700);
-                background-color: var(--orange-50);
-                border-color: var(--orange-300);
+                color: light-dark(var(--orange-700), var(--orange-300));
+                background-color: light-dark(var(--orange-50), var(--orange-950));
+                border-color: light-dark(var(--orange-300), var(--orange-700));
               }
 
               &.color-yellow {
-                color: var(--yellow-700);
-                background-color: var(--yellow-50);
-                border-color: var(--yellow-300);
+                color: light-dark(var(--yellow-700), var(--yellow-300));
+                background-color: light-dark(var(--yellow-50), var(--yellow-950));
+                border-color: light-dark(var(--yellow-300), var(--yellow-700));
               }
 
               &.color-green {
-                color: var(--green-700);
-                background-color: var(--green-50);
-                border-color: var(--green-300);
+                color: light-dark(var(--green-700), var(--green-300));
+                background-color: light-dark(var(--green-50), var(--green-950));
+                border-color: light-dark(var(--green-300), var(--green-700));
               }
 
               &.color-teal {
-                color: var(--teal-700);
-                background-color: var(--teal-50);
-                border-color: var(--teal-300);
+                color: light-dark(var(--teal-700), var(--teal-300));
+                background-color: light-dark(var(--teal-50), var(--teal-950));
+                border-color: light-dark(var(--teal-300), var(--teal-700));
               }
 
               &.color-cyan {
-                color: var(--cyan-700);
-                background-color: var(--cyan-50);
-                border-color: var(--cyan-300);
+                color: light-dark(var(--cyan-700), var(--cyan-300));
+                background-color: light-dark(var(--cyan-50), var(--cyan-950));
+                border-color: light-dark(var(--cyan-300), var(--cyan-700));
               }
 
               &.color-gray {

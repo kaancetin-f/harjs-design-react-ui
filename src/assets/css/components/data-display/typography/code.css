@@ -1,22 +1,11 @@
 .har-typography-code {
-  /* Palet dark'ta gray-50/900 tersine döner; kod zemini her zaman koyu kalsın. */
-  --har-code-bg: #111827;
-  --har-code-ink: #f3f4f6;
-  --har-code-keyword: #f87171;
-  --har-code-string: #7dd3fc;
-  --har-code-number: #93c5fd;
-  --har-code-type: #fb923c;
-  --har-code-tag: #4ade80;
-  --har-code-attr: #7dd3fc;
-  --har-code-comment: #9ca3af;
-  --har-code-ident: #f3f4f6;
-
+  /* Ham palet temadan bağımsızdır; kod zemini her iki temada da koyu kalır. */
   margin: 0;
   overflow: auto;
   padding: var(--space-16);
   border-radius: var(--radius-8);
-  background: var(--har-code-bg);
-  color: var(--har-code-ink);
+  background: var(--gray-900);
+  color: var(--gray-100);
   font-family: var(--font-family-code);
   font-size: var(--font-size-13);
   line-height: var(--line-height-20);
@@ -35,35 +24,35 @@
   }
 
   .tok-comment {
-    color: var(--har-code-comment);
+    color: var(--gray-400);
     font-style: italic;
   }
 
   .tok-string {
-    color: var(--har-code-string);
+    color: var(--cyan-300);
   }
 
   .tok-keyword {
-    color: var(--har-code-keyword);
+    color: var(--red-400);
   }
 
   .tok-number {
-    color: var(--har-code-number);
+    color: var(--blue-300);
   }
 
   .tok-type {
-    color: var(--har-code-type);
+    color: var(--orange-400);
   }
 
   .tok-tag {
-    color: var(--har-code-tag);
+    color: var(--green-400);
   }
 
   .tok-attr {
-    color: var(--har-code-attr);
+    color: var(--cyan-300);
   }
 
   .tok-ident {
-    color: var(--har-code-ident);
+    color: var(--gray-100);
   }
 }

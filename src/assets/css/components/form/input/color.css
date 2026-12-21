@@ -20,42 +20,42 @@
   }
 
   &.blue > .har-input > .input > input:focus {
-    border-color: var(--blue-700);
-    outline-color: var(--blue-700);
+    border-color: light-dark(var(--blue-700), var(--blue-400));
+    outline-color: light-dark(var(--blue-700), var(--blue-400));
   }
 
   &.purple > .har-input > .input > input:focus {
-    border-color: var(--purple-700);
-    outline-color: var(--purple-700);
+    border-color: light-dark(var(--purple-700), var(--purple-400));
+    outline-color: light-dark(var(--purple-700), var(--purple-400));
   }
 
   &.pink > .har-input > .input > input:focus {
-    border-color: var(--pink-700);
-    outline-color: var(--pink-700);
+    border-color: light-dark(var(--pink-700), var(--pink-400));
+    outline-color: light-dark(var(--pink-700), var(--pink-400));
   }
 
   &.orange > .har-input > .input > input:focus {
-    border-color: var(--orange-700);
-    outline-color: var(--orange-700);
+    border-color: light-dark(var(--orange-700), var(--orange-400));
+    outline-color: light-dark(var(--orange-700), var(--orange-400));
   }
 
   &.yellow > .har-input > .input > input:focus {
-    border-color: var(--yellow-700);
-    outline-color: var(--yellow-700);
+    border-color: light-dark(var(--yellow-700), var(--yellow-400));
+    outline-color: light-dark(var(--yellow-700), var(--yellow-400));
   }
 
   &.green > .har-input > .input > input:focus {
-    border-color: var(--green-700);
-    outline-color: var(--green-700);
+    border-color: light-dark(var(--green-700), var(--green-400));
+    outline-color: light-dark(var(--green-700), var(--green-400));
   }
 
   &.teal > .har-input > .input > input:focus {
-    border-color: var(--teal-700);
-    outline-color: var(--teal-700);
+    border-color: light-dark(var(--teal-700), var(--teal-400));
+    outline-color: light-dark(var(--teal-700), var(--teal-400));
   }
 
   &.cyan > .har-input > .input > input:focus {
-    border-color: var(--cyan-700);
-    outline-color: var(--cyan-700);
+    border-color: light-dark(var(--cyan-700), var(--cyan-400));
+    outline-color: light-dark(var(--cyan-700), var(--cyan-400));
   }
 }

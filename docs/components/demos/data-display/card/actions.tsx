@@ -25,7 +25,7 @@ export function CardActions() {
           <Flex flexDirection="column" gap="var(--space-12)">
             <Paragraph>Studio North · due 21 Aug 2026</Paragraph>
             <Flex alignItems="center" justifyContent="space-between" gap="var(--space-12)">
-              <span style={{ fontSize: '1.5rem', fontWeight: 700, letterSpacing: '-0.03em', color: 'var(--gray-800)' }}>
+              <span style={{ fontSize: '1.5rem', fontWeight: 700, letterSpacing: '-0.03em', color: 'light-dark(var(--gray-800), var(--gray-200))' }}>
                 $2,480.00
               </span>
               <Chip text="Awaiting" color="orange" variant="surface" size="sm" />

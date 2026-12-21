@@ -70,7 +70,7 @@ function HeaderNotifications() {
                   display: "flex",
                   gap: 8,
                   padding: "8px 0",
-                  borderTop: index === 0 ? undefined : "1px solid var(--gray-200)",
+                  borderTop: index === 0 ? undefined : "1px solid light-dark(var(--gray-200), var(--gray-800))",
                 }}
               >
                 <span

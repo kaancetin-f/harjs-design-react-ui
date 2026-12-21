@@ -1122,9 +1122,9 @@ html[data-theme="dark"] .docs-grid-cell {
 .layout-demo {
   width: 100%;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 12px;
-  background: var(--surface);
+  background: var(--color-background-canvas);
   --har-layout-header-padding-inline: 1rem;
   --har-layout-section-padding: 1.25rem 1.25rem;
   --har-layout-footer-padding: 0.75rem 1.25rem;
@@ -1190,9 +1190,9 @@ html[data-theme="dark"] .docs-grid-cell {
 .layout-structure-frame {
   height: 168px;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 12px;
-  background: var(--surface);
+  background: var(--color-background-canvas);
 }
 
 .layout-structure-frame > .har-layout,
@@ -1915,11 +1915,11 @@ html[data-theme="dark"] .landing-grain {
   white-space: nowrap;
 
   &.verified {
-    color: var(--teal-700);
+    color: light-dark(var(--teal-700), var(--teal-300));
   }
 
   &.unsupported {
-    color: var(--red-700);
+    color: light-dark(var(--red-700), var(--red-300));
   }
 }
 

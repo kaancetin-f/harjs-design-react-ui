@@ -7,20 +7,20 @@
     var(--color-text-primary) 2%,
     transparent
   );
-  --gantt-row-hover: rgba(37, 99, 235, 0.06);
-  --gantt-row-selected: rgba(37, 99, 235, 0.1);
+  --gantt-row-hover: color-mix(in srgb, var(--blue-600) 6%, transparent);
+  --gantt-row-selected: color-mix(in srgb, var(--blue-600) 10%, transparent);
   --gantt-weekend: var(--red-500);
   --gantt-non-working: color-mix(
     in srgb,
     var(--color-text-primary) 4%,
     transparent
   );
-  --gantt-today: #ef4444;
-  --gantt-dependency: #64748b;
-  --gantt-planned: #94a3b8;
-  --gantt-actual: #f97316;
-  --gantt-progress: rgba(255, 255, 255, 0.28);
-  --gantt-selection: #1d4ed8;
+  --gantt-today: var(--red-500);
+  --gantt-dependency: var(--gray-500);
+  --gantt-planned: var(--gray-400);
+  --gantt-actual: var(--orange-500);
+  --gantt-progress: color-mix(in srgb, var(--white) 28%, transparent);
+  --gantt-selection: var(--blue-700);
   --gantt-header-height: var(--space-56);
   --gantt-row-height: var(--space-44);
 
@@ -28,7 +28,7 @@
   flex-direction: column;
   border: var(--stroke-1) solid var(--color-border-subtle);
   border-radius: var(--radius-8);
-  background: var(--white);
+  background: var(--color-background-canvas);
   overflow: hidden;
   font-family: var(--font-family-interface);
   color: var(--color-text-primary);
