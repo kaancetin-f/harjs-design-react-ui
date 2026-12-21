@@ -30,75 +30,20 @@
     animation-name: har-notification-enter-up;
   }
 
-  /* Çok bildirim birikince hepsi aynı hücrede üst üste durur; en yeni önde, eskiler kenardan içeri
-     doğru kayıp küçülerek arkasında görünür. Sayı sınırın altına inince liste yeniden açılır. */
+  /* Çok bildirim birikince hepsi aynı köşede merdiven gibi üst üste biner: her biri bir öncekinin
+     --space-10 ilerisinde durur ve en yenisi en üsttedir. Bildirimin kendi görünümü değişmez.
+     Sayı sınırın altına inince liste yeniden açılır. */
   &.is-stacked {
     display: grid;
     align-items: start;
 
-    > .har-notification-item {
-      grid-area: 1 / 1;
-      transition:
-        translate var(--motion-duration-220) var(--motion-ease-emphasized),
-        scale var(--motion-duration-220) var(--motion-ease-emphasized),
-        opacity var(--motion-duration-220) var(--motion-ease-emphasized);
-
-      &.depth-0 {
-        z-index: 4;
-      }
-
-      &.depth-1 {
-        z-index: 3;
-        translate: 0 var(--space-8);
-        scale: 0.95;
-      }
-
-      &.depth-2 {
-        z-index: 2;
-        translate: 0 var(--space-16);
-        scale: 0.9;
-      }
-
-      &.depth-3 {
-        z-index: 1;
-        translate: 0 var(--space-24);
-        scale: 0.85;
-      }
-
-      &:not(.depth-0) {
-        > * {
-          opacity: 0;
-        }
-      }
-
-      &.is-hidden {
-        opacity: 0;
-      }
-    }
-
-    &.top-left > .har-notification-item,
-    &.top-right > .har-notification-item {
-      transform-origin: top center;
-    }
-
     &:is(.bottom-left, .bottom-right) {
       align-items: end;
+    }
 
-      > .har-notification-item {
-        transform-origin: bottom center;
-
-        &.depth-1 {
-          translate: 0 calc(var(--space-8) * -1);
-        }
-
-        &.depth-2 {
-          translate: 0 calc(var(--space-16) * -1);
-        }
-
-        &.depth-3 {
-          translate: 0 calc(var(--space-24) * -1);
-        }
-      }
+    > .har-notification-item {
+      grid-area: 1 / 1;
+      transition: translate var(--motion-duration-220) var(--motion-ease-emphasized);
     }
   }
 }
