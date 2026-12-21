@@ -15,7 +15,7 @@ export function LoadingBasic() {
 
   return (
     <>
-      <Button variant="outlined" color="orange" onClick={show}>
+      <Button variant="outlined" color="primary" onClick={show}>
         Show loading
       </Button>
       {visible ? <Loading /> : null}

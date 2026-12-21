@@ -19,7 +19,7 @@ export function PopoverConfirmation() {
         }}
         config={{ buttons: { okay: "Promote", cancel: "Keep staging" } }}
       >
-        <Button variant="outlined" color="green">
+        <Button variant="outlined" color="primary">
           Promote
         </Button>
       </Popover>

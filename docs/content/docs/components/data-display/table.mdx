@@ -31,7 +31,7 @@ A titled Table is a header, an optional toolbar, the grid, and a footer.
 
 - **Header** — `title` and `description` on the first row. The toolbar under them holds `extra` on the left and labeled `actions` plus the column manager on the right.
 - **Filter row** — appears when `config.isSearchable` is on. Each column with `filterDataType` gets a field; `filters` adds a checklist.
-- **Column menu** — `config.isProperties` adds sort (asc, desc, clear) on each heading.
+- **Sort button** — `config.isProperties` turns each heading into a sort button (ascending, descending, off).
 - **Body** — cells from `key`, nested `{ field, nestedKey }`, `render`, or `editable`. `onRowClick` activates a data row.
 - **Footer** — range copy plus `pagination` when you pass it.
 
@@ -55,7 +55,7 @@ A titled Table is a header, an optional toolbar, the grid, and a footer.
 
 ### Search
 
-`config.isSearchable` draws a filter row. Set `filterDataType` on every column you want to query. The filter menu operators are Contains, Does not contain, Equals, Does not equal, Starts with, Ends with, Is empty, and Is not empty.
+`config.globalSearch` adds a search field to the toolbar that matches any visible column. `config.isSearchable` adds a column search button next to the column manager: it opens a row with one field per column, and the focused field widens to 240px. Each header also gets a filter button. Its menu operators are Contains, Does not contain, Equals, Does not equal, Starts with, Ends with, Is empty, and Is not empty. `config.isProperties` turns the header title into a sort button that cycles ascending, descending, and off. `config.isStriped` alternates row backgrounds.
 
 <Example>
   <TableSearchable />
@@ -71,7 +71,7 @@ A titled Table is a header, an optional toolbar, the grid, and a footer.
 
 ### Sorting
 
-`config.isProperties` adds a menu on each heading. Sorting is client-side unless `isServerSide` is on — then `sortedParams` fires with the active keys.
+`config.isProperties` makes each heading title a sort button that cycles ascending, descending, and off. Sorting is client-side unless `isServerSide` is on — then `sortedParams` fires with the active keys.
 
 <Example>
   <TableSorting />
@@ -273,6 +273,8 @@ ref.current?.filterCleaner();
 | ----------------------------- | ---------------------- | ------------------------------- |
 | `locale`                      | `Intl.LocalesArgument` | `"tr"`                          |
 | `isSearchable`                | `boolean`              | `false`                         |
+| `globalSearch`                | `boolean \| { placeholder?; onChange? }` | `false`          |
+| `isStriped`                   | `boolean`              | `false`                         |
 | `isServerSide`                | `boolean`              | `false`                         |
 | `isProperties`                | `boolean`              | —                               |
 | `scroll.maxHeight`            | `number`               | —                               |

@@ -95,248 +95,248 @@
   &.blue {
     > .bar,
     > svg > .bar {
-      background-color: var(--color-background-blue-weakest);
-      stroke: var(--color-background-blue-weakest);
+      background-color: var(--blue-50);
+      stroke: var(--blue-50);
     }
 
     > .bar::after,
     > .value,
     > .value > span:not(.shine) {
-      background-color: var(--color-background-blue-default);
+      background-color: var(--blue-600);
     }
 
     > .value > span:not(.shine) {
       color: var(--color-text-on-dark);
 
       &::before {
-        border-top-color: var(--color-background-blue-default);
+        border-top-color: var(--blue-600);
       }
     }
 
     > svg > .value,
     &.is-idle > svg > .shine {
-      stroke: var(--color-background-blue-default);
+      stroke: var(--blue-600);
     }
 
     &.type-circle > .percent {
-      color: var(--color-text-blue);
+      color: var(--blue-700);
     }
   }
 
   &.purple {
     > .bar,
     > svg > .bar {
-      background-color: var(--color-background-purple-weakest);
-      stroke: var(--color-background-purple-weakest);
+      background-color: var(--purple-50);
+      stroke: var(--purple-50);
     }
 
     > .bar::after,
     > .value,
     > .value > span:not(.shine) {
-      background-color: var(--color-background-purple-default);
+      background-color: var(--purple-600);
     }
 
     > .value > span:not(.shine) {
       color: var(--color-text-on-dark);
 
       &::before {
-        border-top-color: var(--color-background-purple-default);
+        border-top-color: var(--purple-600);
       }
     }
 
     > svg > .value,
     &.is-idle > svg > .shine {
-      stroke: var(--color-background-purple-default);
+      stroke: var(--purple-600);
     }
 
     &.type-circle > .percent {
-      color: var(--color-text-purple);
+      color: var(--purple-700);
     }
   }
 
   &.pink {
     > .bar,
     > svg > .bar {
-      background-color: var(--color-background-pink-weakest);
-      stroke: var(--color-background-pink-weakest);
+      background-color: var(--pink-50);
+      stroke: var(--pink-50);
     }
 
     > .bar::after,
     > .value,
     > .value > span:not(.shine) {
-      background-color: var(--color-background-pink-default);
+      background-color: var(--pink-600);
     }
 
     > .value > span:not(.shine) {
       color: var(--color-text-on-dark);
 
       &::before {
-        border-top-color: var(--color-background-pink-default);
+        border-top-color: var(--pink-600);
       }
     }
 
     > svg > .value,
     &.is-idle > svg > .shine {
-      stroke: var(--color-background-pink-default);
+      stroke: var(--pink-600);
     }
 
     &.type-circle > .percent {
-      color: var(--color-text-pink);
+      color: var(--pink-700);
     }
   }
 
   &.orange {
     > .bar,
     > svg > .bar {
-      background-color: var(--color-background-orange-weakest);
-      stroke: var(--color-background-orange-weakest);
+      background-color: var(--orange-50);
+      stroke: var(--orange-50);
     }
 
     > .bar::after,
     > .value,
     > .value > span:not(.shine) {
-      background-color: var(--color-background-orange-default);
+      background-color: var(--orange-600);
     }
 
     > .value > span:not(.shine) {
       color: var(--color-text-on-dark);
 
       &::before {
-        border-top-color: var(--color-background-orange-default);
+        border-top-color: var(--orange-600);
       }
     }
 
     > svg > .value,
     &.is-idle > svg > .shine {
-      stroke: var(--color-background-orange-default);
+      stroke: var(--orange-600);
     }
 
     &.type-circle > .percent {
-      color: var(--color-text-orange);
+      color: var(--orange-700);
     }
   }
 
   &.yellow {
     > .bar,
     > svg > .bar {
-      background-color: var(--color-background-yellow-weakest);
-      stroke: var(--color-background-yellow-weakest);
+      background-color: var(--yellow-50);
+      stroke: var(--yellow-50);
     }
 
     > .bar::after,
     > .value,
     > .value > span:not(.shine) {
-      background-color: var(--color-background-yellow-default);
+      background-color: var(--yellow-600);
     }
 
     > .value > span:not(.shine) {
       color: var(--color-text-on-dark);
 
       &::before {
-        border-top-color: var(--color-background-yellow-default);
+        border-top-color: var(--yellow-600);
       }
     }
 
     > svg > .value,
     &.is-idle > svg > .shine {
-      stroke: var(--color-background-yellow-default);
+      stroke: var(--yellow-600);
     }
 
     &.type-circle > .percent {
-      color: var(--color-text-yellow);
+      color: var(--yellow-700);
     }
   }
 
   &.green {
     > .bar,
     > svg > .bar {
-      background-color: var(--color-background-green-weakest);
-      stroke: var(--color-background-green-weakest);
+      background-color: var(--green-50);
+      stroke: var(--green-50);
     }
 
     > .bar::after,
     > .value,
     > .value > span:not(.shine) {
-      background-color: var(--color-background-green-default);
+      background-color: var(--green-600);
     }
 
     > .value > span:not(.shine) {
       color: var(--color-text-on-dark);
 
       &::before {
-        border-top-color: var(--color-background-green-default);
+        border-top-color: var(--green-600);
       }
     }
 
     > svg > .value,
     &.is-idle > svg > .shine {
-      stroke: var(--color-background-green-default);
+      stroke: var(--green-600);
     }
 
     &.type-circle > .percent {
-      color: var(--color-text-green);
+      color: var(--green-700);
     }
   }
 
   &.teal {
     > .bar,
     > svg > .bar {
-      background-color: var(--color-background-teal-weakest);
-      stroke: var(--color-background-teal-weakest);
+      background-color: var(--teal-50);
+      stroke: var(--teal-50);
     }
 
     > .bar::after,
     > .value,
     > .value > span:not(.shine) {
-      background-color: var(--color-background-teal-default);
+      background-color: var(--teal-600);
     }
 
     > .value > span:not(.shine) {
       color: var(--color-text-on-dark);
 
       &::before {
-        border-top-color: var(--color-background-teal-default);
+        border-top-color: var(--teal-600);
       }
     }
 
     > svg > .value,
     &.is-idle > svg > .shine {
-      stroke: var(--color-background-teal-default);
+      stroke: var(--teal-600);
     }
 
     &.type-circle > .percent {
-      color: var(--color-text-teal);
+      color: var(--teal-700);
     }
   }
 
   &.cyan {
     > .bar,
     > svg > .bar {
-      background-color: var(--color-background-cyan-weakest);
-      stroke: var(--color-background-cyan-weakest);
+      background-color: var(--cyan-50);
+      stroke: var(--cyan-50);
     }
 
     > .bar::after,
     > .value,
     > .value > span:not(.shine) {
-      background-color: var(--color-background-cyan-default);
+      background-color: var(--cyan-600);
     }
 
     > .value > span:not(.shine) {
       color: var(--color-text-on-dark);
 
       &::before {
-        border-top-color: var(--color-background-cyan-default);
+        border-top-color: var(--cyan-600);
       }
     }
 
     > svg > .value,
     &.is-idle > svg > .shine {
-      stroke: var(--color-background-cyan-default);
+      stroke: var(--cyan-600);
     }
 
     &.type-circle > .percent {
-      color: var(--color-text-cyan);
+      color: var(--cyan-700);
     }
   }
 

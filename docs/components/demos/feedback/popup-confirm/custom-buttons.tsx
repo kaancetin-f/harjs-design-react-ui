@@ -8,7 +8,7 @@ export function PopupConfirmCustomButtons() {
 
   return (
     <>
-      <Button variant="outlined" color="teal" onClick={() => setOpen(true)}>
+      <Button variant="outlined" color="primary" onClick={() => setOpen(true)}>
         Custom labels
       </Button>
       <PopupConfirm

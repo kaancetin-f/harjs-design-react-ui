@@ -7,10 +7,10 @@ const { Flex } = GridSystem;
 export function ButtonShapes() {
   return (
     <Flex flexWrap="wrap" alignItems="center" gap="var(--space-12)">
-      <Button shape="circle" color="blue" icon={{ element: <PlusIcon /> }} />
-      <Button shape="square" color="blue" icon={{ element: <PlusIcon /> }} />
-      <Button shape="circle" color="teal" variant="outlined" icon={{ element: <PlusIcon /> }} />
-      <Button shape="square" color="teal" variant="outlined" icon={{ element: <PlusIcon /> }} />
+      <Button shape="circle" color="primary" icon={{ element: <PlusIcon /> }} />
+      <Button shape="square" color="primary" icon={{ element: <PlusIcon /> }} />
+      <Button shape="circle" color="primary" variant="outlined" icon={{ element: <PlusIcon /> }} />
+      <Button shape="square" color="primary" variant="outlined" icon={{ element: <PlusIcon /> }} />
     </Flex>
   );
 }

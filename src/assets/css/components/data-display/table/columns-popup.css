@@ -1,27 +1,45 @@
+/* Caner Table: Columns paneli; başlık + Show all, sürükleme tutamağı, onay kutusu ve ipucu. */
 .har-table-columns-popup {
   position: fixed;
   display: flex;
   flex-direction: column;
-  background-color: var(--color-background-neutral-weakest);
+  gap: var(--space-8);
+  max-width: calc(100vw - var(--space-32));
+  padding: var(--space-12);
+  background-color: var(--color-background-canvas);
   color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
   border: var(--stroke-1) solid var(--color-border-subtle);
   border-radius: var(--radius-8);
   box-shadow: var(--shadow-default);
   z-index: var(--z-index-popup);
-  overflow: hidden;
   animation: har-table-popup var(--motion-duration-160) ease;
 
   > .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: var(--space-12);
-    padding: var(--space-12) var(--space-12) var(--space-8);
-    border-bottom: var(--stroke-1) solid var(--color-border-subtle);
-    color: var(--color-text-primary);
+    gap: var(--space-8);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
 
-    .har-typography-title {
-      color: var(--color-text-primary);
+    > strong {
+      font-weight: var(--font-weight-strong);
+    }
+
+    > .show-all {
+      padding: var(--space-4);
+      border: 0;
+      background: transparent;
+      color: var(--color-text-secondary);
+      font: inherit;
+      font-size: var(--font-size-12);
+      cursor: pointer;
+
+      &:hover {
+        color: var(--color-text-primary);
+      }
     }
   }
 
@@ -29,21 +47,16 @@
     max-height: var(--size-288);
     overflow-x: hidden;
     overflow-y: auto;
-    padding: var(--space-4) 0;
 
     > .har-dnd {
-      gap: 0;
+      gap: var(--space-2);
 
       > .item {
         align-items: center;
-        gap: var(--space-6);
-        padding: var(--space-6) var(--space-10);
+        gap: var(--space-4);
+        padding: 0;
+        border-radius: var(--radius-4);
         cursor: grab;
-        transition: background-color var(--motion-duration-160) ease;
-
-        &:hover {
-          background-color: var(--color-background-subtle);
-        }
 
         &:focus-visible {
           outline: var(--stroke-2) solid var(--color-border-focus);
@@ -51,12 +64,21 @@
         }
 
         > .move {
-          flex: 0 0 auto;
-          color: var(--color-text-secondary);
-          opacity: 0.7;
+          display: grid;
+          flex: none;
+          place-items: center;
+          width: var(--space-28);
+          height: var(--space-32);
+          border-radius: var(--radius-4);
+          color: var(--color-icon-secondary);
+
+          &:hover {
+            background-color: var(--color-transparent-neutral-8);
+          }
         }
 
         > .content {
+          flex: 1 1 auto;
           min-width: 0;
         }
       }
@@ -66,57 +88,43 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: var(--space-12);
+      gap: var(--space-8);
       width: 100%;
       min-width: 0;
+      min-height: var(--space-32);
 
       > .name {
-        flex: 1 1 auto;
-        min-width: 0;
-        color: var(--color-text-primary);
-        font-size: var(--font-size-12);
-        font-weight: var(--font-weight-strong);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        user-select: none;
-      }
-
-      > .toggles {
         display: flex;
-        flex: 0 0 auto;
+        flex: 1 1 auto;
         align-items: center;
-        gap: var(--space-10);
+        gap: var(--space-8);
+        min-width: 0;
+        padding: var(--space-4);
+        color: var(--color-text-primary);
+        font-size: var(--font-size-14);
+        cursor: pointer;
+        user-select: none;
 
-        > .har-checkbox-wrapper {
-          display: flex;
-          justify-content: center;
-          width: var(--space-20);
-
-          label {
-            margin: 0;
-          }
+        > span {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
       }
     }
   }
 
-  > .footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-8);
-    padding: var(--space-6) var(--space-8) var(--space-8);
-    border-top: var(--stroke-1) solid var(--color-border-subtle);
-
-    > button {
-      flex: 1 1 auto;
-    }
+  > .hint {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-16);
   }
 
-  &:not(.has-pdf) {
-    > .har-table-columns-popup-header > .legend {
-      padding-right: var(--space-6);
-    }
+  > .footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: var(--space-8);
+    border-top: var(--stroke-1) solid var(--color-border-subtle);
   }
 }

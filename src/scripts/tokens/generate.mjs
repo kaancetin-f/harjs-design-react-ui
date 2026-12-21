@@ -94,27 +94,8 @@ function semanticValue(ref) {
   return `${alpha === undefined ? hex : hexAlpha(hex, Number(alpha))}; /* ${ref} */`;
 }
 
-// Uyarlanır palet rampaları: --color-<renk>-<ton> light'ta aynı tonu, dark'ta aynalanmış tonu kullanır.
-const { hues, darkMirror, darkMirrorExtra } = tokens.adaptive;
-const adaptiveEntries = hues.flatMap((hue) =>
-  Object.keys(color[hue]).map((step) => {
-    const mirrored = darkMirrorExtra[hue]?.[step] ?? darkMirror[step] ?? step;
-    return [`color-${hue}-${step}`, [`${hue}-${step}`, `${hue}-${mirrored}`]];
-  }),
-);
-// color prop'u için rol zinciri: --color-<rol>-<renk>-<kademe> (ör. --color-background-blue-default).
-const roleEntries = tokens.roleHues.hues.flatMap((hue) =>
-  Object.entries(tokens.roleHues.recipe).map(([role, [l, d]]) => {
-    const [group, ...rest] = role.split("-");
-    const name = ["color", group, hue, ...rest].join("-");
-    const ref = (v) => {
-      const [step, alpha] = v.split("/");
-      return `${hue}-${step}${alpha === undefined ? "" : `/${alpha}`}`;
-    };
-    return [name, [ref(l), ref(d)]];
-  }),
-);
-const semanticEntries = [...Object.entries(tokens.semantic), ...roleEntries, ...adaptiveEntries];
+// Yalnız Figma semantic değişkenleri üretilir; kütüphane kendi renk değişkenini türetmez.
+const semanticEntries = Object.entries(tokens.semantic);
 const light = semanticEntries.map(([n, [l]]) => `--${n}: ${semanticValue(l)}`);
 const dark = semanticEntries
   .filter(([, [l, d]]) => l !== d)

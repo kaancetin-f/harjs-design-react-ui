@@ -16,7 +16,7 @@ const resolveSharedScript = () => {
   throw new Error("css-cjs-shared.cjs bulunamadı");
 };
 
-const { finalizeGeneratedCss } = require(resolveSharedScript());
+const { finalizeGeneratedCss, PALETTE_HUES, paletteRole } = require(resolveSharedScript());
 
 // Figma Input: renk ekseni yok; color prop'u yalnızca odak çerçevesini ve halkasını belirler.
 // Brand / Neutral odakta Border - Stroke/focus, Danger (validation) Border - Stroke/danger kullanır.
@@ -26,7 +26,7 @@ const colors = {
   white: "--color-border-focus",
   red: "--color-border-danger",
   ...Object.fromEntries(
-    ["blue", "purple", "pink", "orange", "yellow", "green", "teal", "cyan"].map((hue) => [hue, `--color-border-${hue}`]),
+    PALETTE_HUES.map((hue) => [hue, paletteRole(hue).border]),
   ),
 };
 const radiuses = ["0", "2", "4", "6", "8", "12", "16", "20", "40", "full"];

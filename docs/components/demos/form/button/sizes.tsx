@@ -10,7 +10,7 @@ export function ButtonSizes() {
   return (
     <Flex flexWrap="wrap" alignItems="flex-end" gap="var(--space-12)">
       {sizes.map((size) => (
-        <Button key={size} size={size} color="blue">
+        <Button key={size} size={size} color="primary">
           {size}
         </Button>
       ))}

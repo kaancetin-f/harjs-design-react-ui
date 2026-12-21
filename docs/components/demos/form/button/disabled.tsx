@@ -7,13 +7,13 @@ const { Flex } = GridSystem;
 export function ButtonDisabled() {
   return (
     <Flex flexWrap="wrap" alignItems="center" gap="var(--space-12)">
-      <Button color="blue" disabled>
+      <Button color="primary" disabled>
         Disabled
       </Button>
-      <Button variant="outlined" color="blue" disabled>
+      <Button variant="outlined" color="primary" disabled>
         Disabled
       </Button>
-      <Button variant="borderless" color="blue" disabled>
+      <Button variant="borderless" color="primary" disabled>
         Disabled
       </Button>
     </Flex>

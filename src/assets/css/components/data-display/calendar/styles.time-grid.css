@@ -21,6 +21,9 @@
     > .head {
       flex-shrink: 0;
       z-index: 2;
+      /* Gövdeyle aynı kaydırma çubuğu boşluğu: scrollbar-gutter yalnız overflow tanımlıyken uygulanır. */
+      overflow-y: hidden;
+      scrollbar-width: thin;
       background-color: var(--color-background-canvas);
       border-bottom: var(--stroke-1) solid var(--color-border-subtle);
 
@@ -131,7 +134,7 @@
           flex-direction: column;
           height: 100%;
 
-          > .row {
+          > .hour-row {
             display: grid;
             grid-template-columns: repeat(
               var(--calendar-columns),

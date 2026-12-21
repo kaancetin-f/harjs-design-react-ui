@@ -198,9 +198,8 @@ function SaveColumnPdf(key: string, state: ColumnVisibilityState): void {
   }
 }
 
-const COLUMNS_POPUP_WIDTH = 320;
+const COLUMNS_POPUP_WIDTH = 220;
 const FILTER_POPUP_WIDTH = 264;
-const PROPERTIES_POPUP_WIDTH = 225;
 const POPUP_VIEWPORT_PAD = 8;
 const POPUP_GAP = 6;
 
@@ -254,7 +253,6 @@ export {
   SaveColumnPdf,
   COLUMNS_POPUP_WIDTH,
   FILTER_POPUP_WIDTH,
-  PROPERTIES_POPUP_WIDTH,
   PlaceTablePopup,
   ClampTablePopup,
 };

@@ -16,7 +16,7 @@ const resolveSharedScript = () => {
   throw new Error("css-cjs-shared.cjs bulunamadı");
 };
 
-const { finalizeGeneratedCss } = require(resolveSharedScript());
+const { finalizeGeneratedCss, PALETTE_HUES, paletteRole } = require(resolveSharedScript());
 
 // Figma Card: Canvas/default yüzey, Border/subtle, Radius/12. Renk seçilirse rolün zinciri kullanılır:
 // surface Background/{Rol}/Weakest, kenar {Rol}/300, filled Background/{Rol}/Default + Text/on-dark.
@@ -24,7 +24,6 @@ const hue = (name) => ({
   name,
   solid: `--color-background-${name}-default`,
   weak: `--color-background-${name}-weakest`,
-  soft: `--color-${name}-300`,
   line: `--color-border-${name}`,
 });
 
@@ -36,12 +35,12 @@ const neutral = (name) => ({
 });
 
 const colors = [
-  { ...hue("brand"), name: "primary", soft: "--color-primary-300" },
+  { ...hue("brand"), name: "primary", soft: "--primary-300" },
   neutral("gray"),
   // Eski gray-<ton> değerleri nötr kart görünümüne düşer.
   ...[50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((step) => neutral(`gray-${step}`)),
   { ...hue("danger"), name: "red", soft: "--color-border-danger-weaker" },
-  ...["blue", "purple", "pink", "orange", "yellow", "green", "teal", "cyan"].map(hue),
+  ...PALETTE_HUES.map(paletteRole),
   {
     name: "white",
     solid: "--color-background-floating",

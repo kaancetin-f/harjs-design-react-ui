@@ -9,7 +9,6 @@ import {
   DAYS_IN_WEEK,
   endOfDay,
   eventsInRange,
-  getEventColor,
   getMonthGrid,
   getWeekDays,
   isSameDay,
@@ -59,7 +58,7 @@ const Month = function <T>({ trackedBy, data, renderItem, states, config, onEven
         <div className="weekdays" role="row">
           {weekdays.map((day) => (
             <span key={day.toISOString()} role="columnheader">
-              {day.toLocaleString(locale, { weekday: "short" }).toLocaleUpperCase(String(locale))}
+              {day.toLocaleString(locale, { weekday: "short" })}
             </span>
           ))}
         </div>
@@ -90,13 +89,11 @@ const Month = function <T>({ trackedBy, data, renderItem, states, config, onEven
                     <div className="events">
                       {visible.map(({ event, originalIndex }) => {
                         const uniqueValue = event[trackedBy];
-                        const color = getEventColor(uniqueValue as string | number);
                         return (
                           <button
                             key={`${String(uniqueValue)}-${originalIndex}`}
                             type="button"
                             className="event"
-                            style={{ backgroundColor: color.bg, borderColor: color.border }}
                             onMouseEnter={() =>
                               setTooltip({ content: renderItem(event, originalIndex), id: originalIndex })
                             }

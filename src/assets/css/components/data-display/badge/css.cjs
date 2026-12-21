@@ -15,7 +15,7 @@ const resolveSharedScript = () => {
 
   throw new Error("css-cjs-shared.cjs bulunamadı");
 };
-const { finalizeGeneratedCss } = require(resolveSharedScript());
+const { finalizeGeneratedCss, PALETTE_HUES, paletteRole } = require(resolveSharedScript());
 
 // Figma Status Badge: zemin Background/{Ton}/Weakest, kenar Border/{Ton}/Weaker, metin Text/{Ton}, ikon Icon/{Ton}.
 // Dolu işaretler (count, dot, ribbon, filled) rolün Default tonunu, hover Strong tonunu kullanır.
@@ -26,7 +26,6 @@ const hue = (name) => ({
   solidStronger: `--color-background-${name}-stronger`,
   onSolid: "--color-text-on-dark",
   weak: `--color-background-${name}-weakest`,
-  soft: `--color-${name}-300`,
   line: `--color-border-${name}`,
   text: `--color-text-${name}`,
   icon: `--color-icon-${name}`,
@@ -36,7 +35,7 @@ const hue = (name) => ({
 const brand = {
   ...hue("brand"),
   name: "primary",
-  soft: "--color-primary-300",
+  soft: "--primary-300",
 };
 
 const neutral = (name) => ({
@@ -59,7 +58,7 @@ const danger = (name) => ({
 });
 
 const status = (name, role, color) => ({
-  ...hue(color),
+  ...paletteRole(color),
   name,
   weak: `--color-background-${role}-weakest`,
   soft: `--color-border-${role}-weaker`,
@@ -76,7 +75,7 @@ const tones = [
   status("warning", "warning", "orange"),
   danger("danger"),
   danger("red"),
-  ...["blue", "purple", "pink", "orange", "yellow", "green", "teal", "cyan"].map(hue),
+  ...PALETTE_HUES.map(paletteRole),
   {
     name: "white",
     solid: "--color-background-floating",

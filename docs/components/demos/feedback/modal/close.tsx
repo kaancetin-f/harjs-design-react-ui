@@ -25,7 +25,7 @@ export function ModalClose() {
           <Paragraph>
             Backdrop click and Escape are off. Use the close control in the header, or Done. The close control stays in the header even without a title.
           </Paragraph>
-          <Button color="green" onClick={() => setOpen(false)}>
+          <Button color="primary" onClick={() => setOpen(false)}>
             Done
           </Button>
         </Flex>

@@ -44,6 +44,11 @@ const files = [];
   }
 })(cssRoot);
 
+// core/tokens altında tanımlı değişken adları.
+const DEFINED = new Set();
+for (const name of readdirSync(join(cssRoot, "core/tokens")))
+  for (const [, v] of readFileSync(join(cssRoot, "core/tokens", name), "utf8").matchAll(/(--[\w-]+)\s*:/g)) DEFINED.add(v);
+
 const problems = [];
 
 for (const file of files) {
@@ -96,11 +101,11 @@ for (const file of files) {
     const { prop, value, line: lineNo } = declaration;
     declaration = null;
 
-    // Bileşenler palete doğrudan bağlanmaz: semantic ya da --color-<renk>-<ton> rampası kullanılır.
-    if (/var\(--(gray|primary|white|red|orange|yellow|green|teal|cyan|blue|purple|pink|light|dark)-\d+\b/.test(value))
-      problems.push(
-        `${rel}:${lineNo}  ${prop}: ${value.trim()}  (ham palet token'ı)`,
-      );
+    // Renkler yalnız Colors sayfasındakilerdir: primitive palet (--blue-600) ya da Figma semantic token'ı.
+    // core/tokens altında tanımlı olmayan --color-* değişkeni kullanılamaz (kütüphane renk türetmez).
+    for (const [, name] of value.matchAll(/var\((--color-[\w-]+)/g))
+      if (!DEFINED.has(name))
+        problems.push(`${rel}:${lineNo}  ${prop}: ${value.trim()}  (tanımsız renk token'ı ${name})`);
 
     if (prop.startsWith("--")) return;
     const clean = value

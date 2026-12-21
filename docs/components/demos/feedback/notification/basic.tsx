@@ -8,7 +8,7 @@ export function NotificationBasic() {
 
   return (
     <>
-      <Button variant="outlined" color="teal" onClick={() => setTrigger((value) => !value)}>
+      <Button variant="outlined" color="primary" onClick={() => setTrigger((value) => !value)}>
         Show toast
       </Button>
       <Notification

@@ -16,7 +16,7 @@ const resolveSharedScript = () => {
   throw new Error("css-cjs-shared.cjs bulunamadı");
 };
 
-const { finalizeGeneratedCss } = require(resolveSharedScript());
+const { finalizeGeneratedCss, PALETTE_HUES, paletteRole } = require(resolveSharedScript());
 
 // Figma Switch Md: track 36×20, thumb 16, iç boşluk 2px. Off: Background/Neutral/Weak; On: Brand Default/Strong/Stronger.
 const role = (hue) => ({
@@ -33,7 +33,7 @@ const colors = {
   gray: { ...role("neutral"), border: "--color-border-strong", subtle: "--color-background-neutral-weaker" },
   red: role("danger"),
   ...Object.fromEntries(
-    ["blue", "purple", "pink", "orange", "yellow", "green", "teal", "cyan"].map((hue) => [hue, role(hue)]),
+    PALETTE_HUES.map((hue) => [hue, paletteRole(hue)]),
   ),
   white: {
     ...role("neutral"),

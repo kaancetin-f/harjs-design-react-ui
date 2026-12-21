@@ -28,7 +28,8 @@ export function TourScroll() {
   return (
     <Flex flexDirection="column" gap="var(--space-16)" width="100%">
       <Button
-        color="blue"
+        color="primary"
+        style={{ alignSelf: "flex-start" }}
         onClick={() => {
           setStep(0);
           setOpen(true);
@@ -45,7 +46,7 @@ export function TourScroll() {
         style={{
           maxHeight: 160,
           overflow: "auto",
-          border: "solid var(--stroke-1) var(--color-gray-200)",
+          border: "solid var(--stroke-1) var(--gray-200)",
           borderRadius: "var(--radius-8)",
         }}
       >

@@ -9,7 +9,7 @@ export function PopoverFullWidth() {
       title="Full-width trigger"
       message="fullWidth stretches the trigger wrapper, not the floating panel."
     >
-      <Button variant="outlined" color="blue" fullWidth>
+      <Button variant="outlined" color="primary" fullWidth>
         Open along the row
       </Button>
     </Popover>

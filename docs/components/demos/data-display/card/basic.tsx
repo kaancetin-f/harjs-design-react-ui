@@ -10,7 +10,7 @@ export function CardBasic() {
     <Card
       title="Aurora Release"
       actions={
-        <Button variant="borderless" color="blue" size="sm">
+        <Button variant="borderless" color="primary" size="sm">
           Open
         </Button>
       }

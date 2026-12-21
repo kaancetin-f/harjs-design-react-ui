@@ -7,7 +7,7 @@ import useAnchoredPosition from "./popup/useAnchoredPosition";
 interface IProps {
   refs: {
     tableContent: MutableRefObject<HTMLDivElement | null>;
-    buttons: MutableRefObject<(HTMLSpanElement | null)[]>;
+    buttons: MutableRefObject<(HTMLElement | null)[]>;
   };
   states: {
     open: { get: boolean; set: Dispatch<SetStateAction<boolean>> };

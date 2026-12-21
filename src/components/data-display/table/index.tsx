@@ -30,9 +30,10 @@ import FilterPopup from "./FilterPopup";
 import { FilterOperator } from "../../../libs/infrastructure/shared/Enums";
 import Select from "../../form/select";
 import THeadCell from "./THeadCell";
-import PropertiesPopup from "./PropertiesPopup";
+import { CountActiveSearches, MatchesGlobalSearch } from "./search";
 import {
   ExtractKey,
+  GetColumnValue,
   BuildColumnGroups,
   GetColumnStorageKey,
   LoadColumnVisibility,
@@ -60,7 +61,6 @@ import TableTR from "../../../libs/core/application/locales/table/tr";
 import TableEN from "../../../libs/core/application/locales/table/en";
 import ITableLocale from "../../../libs/core/application/locales/table/ITableLocale";
 import ColumnsPopup from "./ColumnsPopup";
-import Tooltip from "../../feedback/tooltip";
 import { DateRangeValue } from "../../form/date-picker/Props";
 import DatePicker from "../../form/date-picker";
 import GridSystem from "../../layout/grid-system";
@@ -103,8 +103,8 @@ const Table = forwardRef(
     const _filterCheckboxItems = useRef<(HTMLInputElement | null)[]>([]);
     const _searchTextInputs = useRef<(HTMLInputElement | null)[]>([]);
     const _searchTimeOut = useRef<NodeJS.Timeout | null>(null);
-    const _propertiesButton = useRef<(HTMLSpanElement | null)[]>([]);
-    const _filterButton = useRef<(HTMLSpanElement | null)[]>([]);
+    const _filterButton = useRef<(HTMLButtonElement | null)[]>([]);
+    const _globalSearchInput = useRef<HTMLInputElement>(null);
     const _selectionItems = useRef<T[]>([]);
     const _lastSentRef = useRef<T[]>([]);
     const _selectionsRef = useRef(selections);
@@ -115,6 +115,7 @@ const Table = forwardRef(
     const _subrowButton: boolean = config.subrow?.button ?? false;
 
     const _tableClassName: string[] = ["har-table", "scroll"];
+    if (config.isStriped) _tableClassName.push("is-striped");
 
     // states
     const [columnNumber, setColumnNumber] = useState<number>(0);
@@ -125,12 +126,6 @@ const Table = forwardRef(
     const [_searchedParams, setSearchedParams] = useState<SearchedParam | null>(null);
     const [checkboxSelectedParams, setCheckboxSelectedParams] = useState<SearchedParam | null>(null);
     const [sortConfig, setSortConfig] = useState<Sort<T>[]>([]);
-    const [sortCurrentColumn, setSortCurrentColumn] = useState<TableColumnProps<T> | null>(null);
-    const [openProperties, setOpenProperties] = useState<boolean>(false);
-    const [propertiesButtonCoordinate, setPropertiesButtonCoordinate] = useState<{ x: number; y: number }>({
-      x: 0,
-      y: 0,
-    });
     const [filterButtonCoordinate, setFilterButtonCoordinate] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
     const [filterPopupContent, setFilterPopupContent] = useState<React.ReactNode | null>(null);
     const [filterPopupOption, setFilterPopupOption] = useState<{ key: string; option: Option | undefined } | null>(
@@ -142,6 +137,9 @@ const Table = forwardRef(
     const [filterCurrentDataType, setFilterCurrentDataType] = useState<FilterDataType | null>(null);
     const [filterCurrentIndex, setFilterCurrentIndex] = useState<number | null>(null);
     const [currentPage, setCurrentPage] = useState<number>(1);
+    // states -> Search
+    const [columnSearchOpen, setColumnSearchOpen] = useState<boolean>(false);
+    const [globalText, setGlobalText] = useState<string>("");
     const [selectedPerPage, setSelectedPerPage] = useState<number>(pagination?.perPage ?? 10);
     // states -> Columns
     const [openColumnsPopup, setOpenColumnsPopup] = useState<boolean>(false);
@@ -231,8 +229,20 @@ const Table = forwardRef(
       };
     }, [actions, selectedPdfColumns]);
 
+    // Genel arama istemci tarafında görünen sütunların değerlerinde yapılır; sunucu modunda onChange'e bırakılır.
+    const globalSearchData = useMemo(() => {
+      if (config.isServerSide || !globalText.trim()) return data;
+      return data.filter((item) =>
+        MatchesGlobalSearch(
+          visibleColumns.map((c) => GetColumnValue(item, c.key)),
+          globalText,
+          config.locale,
+        ),
+      );
+    }, [config.isServerSide, config.locale, data, globalText, visibleColumns]);
+
     const { rows: tableRows, totalRecords } = useTableQuery({
-      data,
+      data: globalSearchData,
       columns: visibleColumns,
       searchedText,
       sortConfig,
@@ -711,22 +721,57 @@ const Table = forwardRef(
       { value: FilterOperator.NotBlank, text: t("Table.Filters.Where.Input.Item.8.Text") },
     ];
 
-    const hasActiveFilters = useMemo(() => {
-      const params = config.isServerSide ? _searchedParams : searchedText;
-      if (!params) return false;
+    const getColumnKey = (c: TableColumnProps<T>) => (typeof c.key !== "object" ? String(c.key) : String(c.key?.field));
 
-      return Object.values(params).some((param) => {
-        if (Array.isArray(param)) return param.length > 0;
-        if (!param || typeof param !== "object" || !("value" in param)) return false;
+    const isColumnFilterable = useCallback(
+      (c: TableColumnProps<T>) =>
+        Boolean(config.isSearchable && c.key) &&
+        !["date", "datetime-local"].includes(String(c.filterDataType ?? "")),
+      [config.isSearchable],
+    );
 
-        const value = param.value;
-        if (value === "" || value == null) return false;
-        if (typeof value === "object" && "start" in value && "end" in value) {
-          return Boolean(value.start || value.end);
-        }
-        return true;
-      });
-    }, [config.isServerSide, _searchedParams, searchedText]);
+    const isColumnFilterActive = useCallback(
+      (c: TableColumnProps<T>) => {
+        const key = getColumnKey(c);
+        const params = config.isServerSide ? _searchedParams : searchedText;
+        const param = params?.[key];
+        // Huni yalnız filtre menüsünden gelen bir koşul varken vurgulanır; düz metin araması sayılmaz.
+        if (!param || CountActiveSearches({ [key]: param }) === 0) return false;
+        return (
+          Array.isArray(param) ||
+          typeof param.value === "object" ||
+          param.operator !== FilterOperator.Contains ||
+          Boolean(c.filters && c.filters.length > 0)
+        );
+      },
+      // getColumnKey saf bir yardımcı, bağımlılık gerektirmez.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      [config.isServerSide, _searchedParams, searchedText],
+    );
+
+    const handleFilterOpen = (c: TableColumnProps<T>, cIndex: number, rect: DOMRect) => {
+      setFilterPopupOptionSearchText("");
+
+      const firstItem = { ...data[0] };
+      const firstValue = firstItem[getColumnKey(c) as keyof typeof firstItem];
+      const dataType = (firstValue == null ? "string" : typeof firstValue) as FilterDataType;
+
+      setFilterButtonCoordinate(PlaceTablePopup(rect, FILTER_POPUP_WIDTH));
+      setFilterCurrentColumn(c);
+      setFilterCurrentDataType(c.filterDataType ?? dataType);
+      setFilterCurrentIndex(cIndex);
+      setOpenFilter(true);
+
+      handleFilterPopupContent(c, c.filterDataType ?? dataType, cIndex);
+      handleScroll();
+    };
+
+    const handleGlobalSearch = (value: string) => {
+      setGlobalText(value);
+      setCurrentPage(1);
+      if (config.isServerSide && pagination) pagination.onChange?.(1, selectedPerPage);
+      if (typeof config.globalSearch === "object") config.globalSearch.onChange?.(value);
+    };
 
     const handleClearFilters = useCallback(() => {
       setSearchedText(null);
@@ -738,6 +783,7 @@ const Table = forwardRef(
       _searchTextInputs.current.forEach((input) => {
         if (input) input.value = "";
       });
+      setGlobalText("");
       setCurrentPage(1);
       pagination?.onChange?.(1, selectedPerPage);
     }, [pagination, selectedPerPage]);
@@ -748,7 +794,8 @@ const Table = forwardRef(
       return node as HTMLTableElementWithCustomAttributes;
     }, [handleClearFilters]);
 
-    const isActionLabeled = (actions?.appearance ?? "labeled") === "labeled";
+    const activeSearchCount = CountActiveSearches(config.isServerSide ? _searchedParams : searchedText);
+    const hasHiddenColumns = Object.values(columnsVisibility).some((visible) => visible === false);
 
     return (
       <div
@@ -756,7 +803,13 @@ const Table = forwardRef(
         className={_tableClassName.map((c) => c).join(" ")}
         aria-labelledby={title ? titleId : undefined}
       >
-        {(title || description || extra || actions || React.Children.count(children) > 0) && (
+        {(title ||
+          description ||
+          extra ||
+          actions ||
+          config.globalSearch ||
+          config.isSearchable ||
+          React.Children.count(children) > 0) && (
           <Header
             states={{ createTrigger: { get: createTrigger, set: setCreateTrigger } }}
             title={title}
@@ -772,57 +825,87 @@ const Table = forwardRef(
             }
             actions={resolvedActions}
             locale={config.locale}
+            search={
+              config.globalSearch ? (
+                <label className="global-search">
+                  <Icon icon="MagnifyingGlass" size={16} />
+                  <input
+                    ref={_globalSearchInput}
+                    type="search"
+                    value={globalText}
+                    placeholder={
+                      (typeof config.globalSearch === "object" && config.globalSearch.placeholder) ||
+                      t("Table.Search.Global.Placeholder")
+                    }
+                    aria-label={
+                      (typeof config.globalSearch === "object" && config.globalSearch.placeholder) ||
+                      t("Table.Search.Global.Placeholder")
+                    }
+                    autoComplete="off"
+                    onChange={(event) => handleGlobalSearch(event.target.value)}
+                  />
+                  {globalText && (
+                    <button
+                      type="button"
+                      className="search-clear"
+                      aria-label={t("Table.Search.Clear")}
+                      onClick={() => {
+                        handleGlobalSearch("");
+                        _globalSearchInput.current?.focus();
+                      }}
+                    >
+                      <Icon icon="X" size={16} />
+                    </button>
+                  )}
+                </label>
+              ) : undefined
+            }
             tools={
-              (config.isSearchable && hasActiveFilters) || config.columnManagement?.enabled !== false ? (
-                <Flex alignItems="center" gap="var(--space-8)">
-                  {config.isSearchable && hasActiveFilters && (
-                    <Tooltip text={t("Table.Header.Extra.ClearFilters.Button.Text")}>
-                      <Button
-                        variant="outlined"
-                        color="red"
-                        size="sm"
-                        shape={isActionLabeled ? undefined : "square"}
-                        icon={{
-                          element: <Icon icon="Filter" size={16} />,
-                        }}
-                        aria-label={t("Table.Header.Extra.ClearFilters.Button.Text")}
-                        onClick={(event) => {
-                          event.preventDefault();
-                          event.stopPropagation();
-                          handleClearFilters();
-                        }}
-                      >
-                        {isActionLabeled ? t("Table.Header.Extra.ClearFilters.Button.Text") : null}
-                      </Button>
-                    </Tooltip>
+              config.isSearchable || config.columnManagement?.enabled !== false ? (
+                <div className="tool-buttons">
+                  {config.isSearchable && (
+                    <button
+                      type="button"
+                      className="tool-button"
+                      aria-label={t("Table.Search.Column.Toggle")}
+                      title={t("Table.Search.Column.Toggle")}
+                      aria-expanded={columnSearchOpen}
+                      onClick={() => setColumnSearchOpen((prev) => !prev)}
+                    >
+                      <Icon icon="MagnifyingGlass" size={16} />
+                      {activeSearchCount > 0 && (
+                        <span className="count" aria-hidden="true">
+                          {activeSearchCount}
+                        </span>
+                      )}
+                    </button>
                   )}
 
                   {config.columnManagement?.enabled !== false && (
                     <span ref={_columnsButton}>
-                      <Tooltip text={t("Table.Header.Extra.ColumnManager.Button.Text")}>
-                        <Button
-                          variant="outlined"
-                          size="sm"
-                          shape={isActionLabeled ? undefined : "square"}
-                          icon={{
-                            element: <Icon icon="Columns" size={16} />,
-                          }}
-                          aria-label={t("Table.Header.Extra.ColumnManager.Button.Text")}
-                          onClick={(event) => {
-                            event.preventDefault();
-                            event.stopPropagation();
+                      <button
+                        type="button"
+                        className={["tool-button", hasHiddenColumns ? "has-hidden" : undefined]
+                          .filter(Boolean)
+                          .join(" ")}
+                        aria-label={t("Table.Header.Extra.ColumnManager.Button.Text")}
+                        title={t("Table.Header.Extra.ColumnManager.Button.Text")}
+                        aria-haspopup="dialog"
+                        aria-expanded={openColumnsPopup}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          event.stopPropagation();
 
-                            const rect = event.currentTarget.getBoundingClientRect();
-                            setColumnsButtonCoordinate(PlaceTablePopup(rect, COLUMNS_POPUP_WIDTH));
-                            setOpenColumnsPopup((prev) => !prev);
-                          }}
-                        >
-                          {isActionLabeled ? t("Table.Columns.Title.Text") : null}
-                        </Button>
-                      </Tooltip>
+                          const rect = event.currentTarget.getBoundingClientRect();
+                          setColumnsButtonCoordinate(PlaceTablePopup(rect, COLUMNS_POPUP_WIDTH));
+                          setOpenColumnsPopup((prev) => !prev);
+                        }}
+                      >
+                        <Icon icon="Columns" size={16} />
+                      </button>
                     </span>
                   )}
-                </Flex>
+                </div>
               ) : undefined
             }
           />
@@ -868,21 +951,29 @@ const Table = forwardRef(
                 )}
 
                 <THeadCell
-                  refs={{ propertiesButton: _propertiesButton }}
-                  states={{
-                    open: { get: openProperties, set: setOpenProperties },
-                    sort: { get: sortConfig, set: setSortConfig },
-                    sortCurrentColumn: { set: setSortCurrentColumn },
-                    propertiesButtonCoordinate: { set: setPropertiesButtonCoordinate },
+                  refs={{ filterButtons: _filterButton }}
+                  states={{ sort: { get: sortConfig, set: setSortConfig } }}
+                  methods={{
+                    isFilterable: isColumnFilterable,
+                    isFilterActive: isColumnFilterActive,
+                    handleFilter: handleFilterOpen,
                   }}
-                  methods={{ handleScroll }}
                   columns={visibleColumns}
                   config={config}
+                  labels={{
+                    sort: (columnTitle) => t("Table.Sort.Label", columnTitle),
+                    filter: (columnTitle) => t("Table.Filter.Label", columnTitle),
+                  }}
                 />
               </tr>
 
               {config?.isSearchable && (
-                <tr key="isSearchable">
+                <tr
+                  key="isSearchable"
+                  className={["search-row", columnSearchOpen ? "is-open" : undefined].filter(Boolean).join(" ")}
+                  // Kapalı arama satırındaki alanlar klavyeyle ve ekran okuyucuyla erişilemez olur.
+                  inert={!columnSearchOpen}
+                >
                   {hasDndColumn && <th className="dnd-col sticky sticky-left" data-sticky-position="left"></th>}
 
                   {selections && <th className="selection-col sticky sticky-left" data-sticky-position="left"></th>}
@@ -946,6 +1037,8 @@ const Table = forwardRef(
                     const inputDisplayValue = isDate
                       ? dateFilterDisplay
                       : booleanFilterDisplay || ((filterValue as string) ?? "");
+                    // Seçenekli ve tarih aralıklı sütunlarda değer filtre menüsünden gelir, input yalnız gösterir.
+                    const isReadOnlySearch = Boolean((c.filters && c.filters.length > 0) || isDate);
                     const inputTitle =
                       (hasActiveBooleanFilter && booleanFilterDisplay) || dateFilterDisplay || undefined;
 
@@ -958,10 +1051,10 @@ const Table = forwardRef(
                         {...(_className.length > 0 && { className: _className.join(" ") })}
                         {...(c.config?.sticky && { "data-sticky-position": c.config.sticky })}
                       >
-                        {c.key ? (
-                          <div className="filter-field">
-                            <>
-                              {isDateSingle ? (
+                        <div className="search-collapse">
+                          <div className="search-inner">
+                            {c.key ? (
+                              isDateSingle ? (
                                 <DatePicker
                                   color="white"
                                   variant="outlined"
@@ -978,89 +1071,54 @@ const Table = forwardRef(
                                   }}
                                 />
                               ) : (
-                                <>
-                                  <Input
+                                <div className="search-wrap">
+                                  <input
                                     ref={(element) => {
-                                      if (element) _searchTextInputs.current[cIndex] = element;
+                                      _searchTextInputs.current[cIndex] = element;
                                     }}
-                                    color="white"
-                                    variant={(c.filters && c.filters.length > 0) || isDate ? "outlined" : "filled"}
-                                    size="md"
-                                    value={inputDisplayValue}
+                                    type="search"
+                                    tabIndex={columnSearchOpen ? undefined : -1}
+                                    {...(isReadOnlySearch
+                                      ? { value: inputDisplayValue }
+                                      : { defaultValue: inputDisplayValue })}
                                     title={inputTitle}
                                     placeholder={
-                                      inputDisplayValue
-                                        ? undefined
-                                        : filterDataType === "boolean"
-                                          ? t("Table.Filters.Boolean.Placeholder")
-                                          : isDate
-                                            ? t("Table.Filters.DateRange.Placeholder")
-                                            : undefined
+                                      filterDataType === "boolean"
+                                        ? t("Table.Filters.Boolean.Placeholder")
+                                        : isDate
+                                          ? t("Table.Filters.DateRange.Placeholder")
+                                          : t("Table.Search.Column.Placeholder", String(c.title ?? key))
                                     }
+                                    aria-label={t("Table.Search.Column.Placeholder", String(c.title ?? key))}
                                     name={key}
+                                    autoComplete="off"
+                                    readOnly={isReadOnlySearch}
                                     onClick={() => handleScroll()}
-                                    onInput={(event) =>
-                                      handleSearch(event.currentTarget.name, event.currentTarget.value)
-                                    }
-                                    disabled={(c.filters && c.filters.length > 0) || isDate}
+                                    onChange={(event) => handleSearch(event.currentTarget.name, event.currentTarget.value)}
                                   />
-
-                                  <span
-                                    ref={(element) => {
-                                      if (element) _filterButton.current[cIndex] = element;
-                                    }}
-                                    className={`filter-button${hasActiveBooleanFilter || !!dateFilterDisplay ? " has-active-filter" : ""}`}
-                                    onClick={(event) => {
-                                      event.preventDefault();
-                                      event.stopPropagation();
-                                      setFilterPopupOptionSearchText("");
-
-                                      const rect = event.currentTarget.getBoundingClientRect();
-                                      const getDataFirstItem = { ...data[0] };
-                                      const searchKey = typeof c.key !== "object" ? String(c.key) : String(c.key.field);
-
-                                      const getValueByKey =
-                                        getDataFirstItem[searchKey as keyof typeof getDataFirstItem];
-                                      let dataType = typeof getValueByKey;
-                                      if (getValueByKey == null) dataType = "string";
-
-                                      setFilterButtonCoordinate(PlaceTablePopup(rect, FILTER_POPUP_WIDTH));
-                                      setFilterCurrentColumn(c);
-                                      setFilterCurrentDataType(c.filterDataType ?? (dataType as FilterDataType));
-                                      setFilterCurrentIndex(cIndex);
-                                      setOpenFilter(true);
-
-                                      handleFilterPopupContent(
-                                        c,
-                                        c.filterDataType ?? (dataType as FilterDataType),
-                                        cIndex,
-                                      );
-                                      handleScroll();
-                                    }}
-                                  >
-                                    <Button
-                                      variant="filled"
-                                      color="white"
-                                      size="md"
-                                      shape="square"
-                                      icon={{
-                                        element: ["date-multiple", "datetime-local-multiple"].includes(
-                                          filterDataType,
-                                        ) ? (
-                                          <Icon icon="Calendar" size={16} />
-                                        ) : (
-                                          <Icon icon="TextAlingCenter" size={16} />
-                                        ),
+                                  {inputDisplayValue && !isReadOnlySearch && (
+                                    <button
+                                      type="button"
+                                      className="search-clear"
+                                      tabIndex={columnSearchOpen ? undefined : -1}
+                                      aria-label={t("Table.Search.Clear")}
+                                      // Odak inputta kalsın: blur olursa alan daralır ve tıklama düğmeyi kaçırır.
+                                      onMouseDown={(event) => event.preventDefault()}
+                                      onClick={() => {
+                                        const input = _searchTextInputs.current[cIndex];
+                                        if (input) input.value = "";
+                                        handleSearch(key, "");
+                                        input?.focus();
                                       }}
-                                    />
-                                  </span>
-                                </>
-                              )}
-                            </>
+                                    >
+                                      <Icon icon="X" size={16} />
+                                    </button>
+                                  )}
+                                </div>
+                              )
+                            ) : null}
                           </div>
-                        ) : (
-                          <div className="filter-field filter-field--filler" aria-hidden="true" />
-                        )}
+                        </div>
                       </th>
                     );
                   })}
@@ -1102,18 +1160,6 @@ const Table = forwardRef(
           {filterPopupContent}
         </FilterPopup>
 
-        {config.isProperties && (
-          <PropertiesPopup
-            refs={{ tableContent: _tableContent, buttons: _propertiesButton }}
-            states={{
-              open: { get: openProperties, set: setOpenProperties },
-              sort: { get: sortConfig, set: setSortConfig, currentColumn: sortCurrentColumn },
-            }}
-            methods={{ handleScroll }}
-            coordinate={propertiesButtonCoordinate}
-            config={config}
-          />
-        )}
 
         {config.columnManagement?.enabled !== false && (
           <ColumnsPopup
@@ -1131,28 +1177,28 @@ const Table = forwardRef(
         )}
 
         <div className="footer">
-          <span>
-            {t(
-              "Table.Pagination.Information.Text",
-              (currentPage - 1) * selectedPerPage + 1,
-              Math.min(currentPage * selectedPerPage, totalRecords),
-              totalRecords,
-            )}
-          </span>
-
-          {pagination && (
+          {pagination ? (
             <Pagination
               totalRecords={totalRecords}
               currentPage={currentPage}
               perPage={selectedPerPage}
               locale={config.locale}
-              showTotal={false}
+              showFirstLast={false}
               onChange={(nextPage, perPage) => {
                 setCurrentPage(nextPage);
                 setSelectedPerPage(perPage);
                 pagination.onChange?.(nextPage, perPage);
               }}
             />
+          ) : (
+            <span>
+              {t(
+                "Table.Pagination.Information.Text",
+                totalRecords === 0 ? 0 : 1,
+                totalRecords,
+                totalRecords,
+              )}
+            </span>
           )}
         </div>
       </div>

@@ -22,7 +22,7 @@ export function TabsResponsive() {
         width: "100%",
         maxWidth: "22rem",
         padding: "var(--space-12)",
-        border: "var(--stroke-1) solid var(--color-gray-200)",
+        border: "var(--stroke-1) solid var(--gray-200)",
         borderRadius: "var(--radius-8)",
         backgroundColor: "var(--color-background-floating)",
       }}

@@ -17,7 +17,7 @@ export function PopoverContent() {
         </Flex>
       }
     >
-      <Button variant="outlined" color="teal">
+      <Button variant="outlined" color="primary">
         View owners
       </Button>
     </Popover>

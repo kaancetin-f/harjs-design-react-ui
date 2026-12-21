@@ -7,13 +7,13 @@ const { Flex } = GridSystem;
 export function ButtonIcons() {
   return (
     <Flex flexWrap="wrap" alignItems="center" gap="var(--space-12)">
-      <Button color="blue" icon={{ element: <ArrowIcon />, position: "start" }}>
+      <Button color="primary" icon={{ element: <ArrowIcon />, position: "start" }}>
         Continue
       </Button>
-      <Button variant="outlined" color="blue" icon={{ element: <ArrowIcon />, position: "end" }}>
+      <Button variant="outlined" color="primary" icon={{ element: <ArrowIcon />, position: "end" }}>
         Next
       </Button>
-      <Button color="blue" shape="square" icon={{ element: <PlusIcon /> }} />
+      <Button color="primary" shape="square" icon={{ element: <PlusIcon /> }} />
     </Flex>
   );
 }

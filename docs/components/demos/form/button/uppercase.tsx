@@ -7,11 +7,11 @@ const { Flex } = GridSystem;
 export function ButtonUpperCase() {
   return (
     <Flex flexWrap="wrap" alignItems="center" gap="var(--space-12)">
-      <Button color="blue">normal case</Button>
-      <Button color="blue" upperCase>
+      <Button color="primary">normal case</Button>
+      <Button color="primary" upperCase>
         upper case
       </Button>
-      <Button variant="outlined" color="teal" upperCase>
+      <Button variant="outlined" color="primary" upperCase>
         save changes
       </Button>
     </Flex>

@@ -8,7 +8,7 @@ export function PopupConfirmBasic() {
 
   return (
     <>
-      <Button variant="outlined" color="blue" onClick={() => setOpen(true)}>
+      <Button variant="outlined" color="primary" onClick={() => setOpen(true)}>
         Confirm action
       </Button>
       <PopupConfirm

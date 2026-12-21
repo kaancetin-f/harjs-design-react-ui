@@ -60,6 +60,7 @@ const Pagination: React.FC<IProps> = ({
   locale,
   showTotal = true,
   showQuickJumper = false,
+  showFirstLast = true,
   loading = false,
   onChange,
 }) => {
@@ -181,14 +182,16 @@ const Pagination: React.FC<IProps> = ({
 
       {showPager && (
         <ul onKeyDown={onPagerKeyDown}>
-          <PagerButton
-            kind="first"
-            label={t("Pagination.First")}
-            disabled={isFirst}
-            loading={loading}
-            icon="CaretDoubleLeft"
-            onClick={() => goTo(1)}
-          />
+          {showFirstLast && (
+            <PagerButton
+              kind="first"
+              label={t("Pagination.First")}
+              disabled={isFirst}
+              loading={loading}
+              icon="CaretDoubleLeft"
+              onClick={() => goTo(1)}
+            />
+          )}
           <PagerButton
             kind="previous"
             label={t("Pagination.Previous")}
@@ -250,14 +253,16 @@ const Pagination: React.FC<IProps> = ({
             icon="CaretRight"
             onClick={() => goTo(activePage + 1)}
           />
-          <PagerButton
-            kind="last"
-            label={t("Pagination.Last")}
-            disabled={isLast}
-            loading={loading}
-            icon="CaretDoubleRight"
-            onClick={() => goTo(totalPageCount)}
-          />
+          {showFirstLast && (
+            <PagerButton
+              kind="last"
+              label={t("Pagination.Last")}
+              disabled={isLast}
+              loading={loading}
+              icon="CaretDoubleRight"
+              onClick={() => goTo(totalPageCount)}
+            />
+          )}
         </ul>
       )}
 

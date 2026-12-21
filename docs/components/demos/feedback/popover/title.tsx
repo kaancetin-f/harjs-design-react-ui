@@ -8,7 +8,7 @@ export function PopoverTitle() {
       title="Sprint 24"
       message="Design is signed off. API review is next."
     >
-      <Button variant="outlined" color="blue">
+      <Button variant="outlined" color="primary">
         Sprint status
       </Button>
     </Popover>

@@ -8,7 +8,7 @@ export function NotificationStack() {
 
   return (
     <>
-      <Button variant="outlined" color="orange" onClick={() => setTrigger((value) => !value)}>
+      <Button variant="outlined" color="primary" onClick={() => setTrigger((value) => !value)}>
         Push toast
       </Button>
       <Notification

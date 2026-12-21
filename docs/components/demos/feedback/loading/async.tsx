@@ -22,7 +22,7 @@ function SaveButton() {
   }
 
   return (
-    <Button color="orange" onClick={() => void save()} disabled={isLoading}>
+    <Button color="primary" onClick={() => void save()} disabled={isLoading}>
       Save
     </Button>
   );

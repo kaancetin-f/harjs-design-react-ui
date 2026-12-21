@@ -16,7 +16,7 @@ const resolveSharedScript = () => {
   throw new Error("css-cjs-shared.cjs bulunamadı");
 };
 
-const { finalizeGeneratedCss } = require(resolveSharedScript());
+const { finalizeGeneratedCss, PALETTE_HUES, paletteRole } = require(resolveSharedScript());
 
 // Figma Input Value Chip: Outlined, Border/{Rol}, Background/{Rol}/Weakest, Text/{Rol}, Icon/{Rol}; kaldır düğmesi hover %8.
 // primary → Brand, gray → Neutral, red → Danger, diğer palet renkleri kendi rol zinciri.
@@ -25,7 +25,6 @@ const hue = (name) => ({
   solid: `--color-background-${name}-default`,
   onSolid: "--color-text-on-dark",
   weak: `--color-background-${name}-weakest`,
-  soft: `--color-${name}-300`,
   line: `--color-border-${name}`,
   text: `--color-text-${name}`,
   icon: `--color-icon-${name}`,
@@ -33,7 +32,7 @@ const hue = (name) => ({
 });
 
 const colors = [
-  { ...hue("brand"), name: "primary", soft: "--color-primary-300" },
+  { ...hue("brand"), name: "primary", soft: "--primary-300" },
   {
     ...hue("neutral"),
     name: "gray",
@@ -43,7 +42,7 @@ const colors = [
     icon: "--color-icon-secondary",
   },
   { ...hue("danger"), name: "red", soft: "--color-border-danger-weaker" },
-  ...["blue", "purple", "pink", "orange", "yellow", "green", "teal", "cyan"].map(hue),
+  ...PALETTE_HUES.map(paletteRole),
   {
     name: "white",
     solid: "--color-background-floating",

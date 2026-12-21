@@ -18,7 +18,7 @@
 
     &:is(.surface, .surface-borderless) {
       background-color: var(--color-background-brand-weakest);
-      border-color: var(--color-primary-300);
+      border-color: var(--primary-300);
       color: var(--color-text-brand);
 
       > .icon {
@@ -222,19 +222,19 @@
 
 .har-badge.information {
   > .har-badge-count {
-    background-color: var(--color-background-blue-default);
+    background-color: var(--blue-600);
     color: var(--color-text-on-dark);
   }
 
   > .har-badge-dot {
-    background-color: var(--color-background-blue-default);
-    color: var(--color-background-blue-default);
+    background-color: var(--blue-600);
+    color: var(--blue-600);
   }
 
   &.token {
     &.filled {
-      background-color: var(--color-background-blue-default);
-      border-color: var(--color-background-blue-default);
+      background-color: var(--blue-600);
+      border-color: var(--blue-600);
       color: var(--color-text-on-dark);
     }
 
@@ -253,7 +253,7 @@
     }
 
     &:is(.outlined, .dashed) {
-      border-color: var(--color-border-blue);
+      border-color: var(--blue-700);
       color: var(--color-text-info);
     }
 
@@ -263,14 +263,14 @@
 
     &:is(.interactive, .is-hover):not(:disabled, .disabled) {
       &.filled:is(:hover, .is-hover) {
-        background-color: var(--color-background-blue-strong);
-        border-color: var(--color-background-blue-strong);
+        background-color: var(--blue-700);
+        border-color: var(--blue-700);
       }
 
       &:not(.filled):is(:hover, .is-hover) {
         background-image: linear-gradient(
-          var(--color-transparent-blue-8),
-          var(--color-transparent-blue-8)
+          color-mix(in srgb, var(--blue-500) 8%, transparent),
+          color-mix(in srgb, var(--blue-500) 8%, transparent)
         );
       }
     }
@@ -279,36 +279,36 @@
 
 .har-badge-ribbon-host.information {
   > .har-badge-ribbon {
-    background-color: var(--color-background-blue-default);
+    background-color: var(--blue-600);
     color: var(--color-text-on-dark);
   }
 
   &.placement-end > .har-badge-ribbon::after {
-    border-inline-end-color: var(--color-background-blue-stronger);
-    border-bottom-color: var(--color-background-blue-stronger);
+    border-inline-end-color: var(--blue-800);
+    border-bottom-color: var(--blue-800);
   }
 
   &.placement-start > .har-badge-ribbon::after {
-    border-inline-start-color: var(--color-background-blue-stronger);
-    border-bottom-color: var(--color-background-blue-stronger);
+    border-inline-start-color: var(--blue-800);
+    border-bottom-color: var(--blue-800);
   }
 }
 
 .har-badge.success {
   > .har-badge-count {
-    background-color: var(--color-background-green-default);
+    background-color: var(--green-600);
     color: var(--color-text-on-dark);
   }
 
   > .har-badge-dot {
-    background-color: var(--color-background-green-default);
-    color: var(--color-background-green-default);
+    background-color: var(--green-600);
+    color: var(--green-600);
   }
 
   &.token {
     &.filled {
-      background-color: var(--color-background-green-default);
-      border-color: var(--color-background-green-default);
+      background-color: var(--green-600);
+      border-color: var(--green-600);
       color: var(--color-text-on-dark);
     }
 
@@ -327,7 +327,7 @@
     }
 
     &:is(.outlined, .dashed) {
-      border-color: var(--color-border-green);
+      border-color: var(--green-700);
       color: var(--color-text-success);
     }
 
@@ -337,14 +337,14 @@
 
     &:is(.interactive, .is-hover):not(:disabled, .disabled) {
       &.filled:is(:hover, .is-hover) {
-        background-color: var(--color-background-green-strong);
-        border-color: var(--color-background-green-strong);
+        background-color: var(--green-700);
+        border-color: var(--green-700);
       }
 
       &:not(.filled):is(:hover, .is-hover) {
         background-image: linear-gradient(
-          var(--color-transparent-green-8),
-          var(--color-transparent-green-8)
+          color-mix(in srgb, var(--green-500) 8%, transparent),
+          color-mix(in srgb, var(--green-500) 8%, transparent)
         );
       }
     }
@@ -353,36 +353,36 @@
 
 .har-badge-ribbon-host.success {
   > .har-badge-ribbon {
-    background-color: var(--color-background-green-default);
+    background-color: var(--green-600);
     color: var(--color-text-on-dark);
   }
 
   &.placement-end > .har-badge-ribbon::after {
-    border-inline-end-color: var(--color-background-green-stronger);
-    border-bottom-color: var(--color-background-green-stronger);
+    border-inline-end-color: var(--green-800);
+    border-bottom-color: var(--green-800);
   }
 
   &.placement-start > .har-badge-ribbon::after {
-    border-inline-start-color: var(--color-background-green-stronger);
-    border-bottom-color: var(--color-background-green-stronger);
+    border-inline-start-color: var(--green-800);
+    border-bottom-color: var(--green-800);
   }
 }
 
 .har-badge.warning {
   > .har-badge-count {
-    background-color: var(--color-background-orange-default);
+    background-color: var(--orange-600);
     color: var(--color-text-on-dark);
   }
 
   > .har-badge-dot {
-    background-color: var(--color-background-orange-default);
-    color: var(--color-background-orange-default);
+    background-color: var(--orange-600);
+    color: var(--orange-600);
   }
 
   &.token {
     &.filled {
-      background-color: var(--color-background-orange-default);
-      border-color: var(--color-background-orange-default);
+      background-color: var(--orange-600);
+      border-color: var(--orange-600);
       color: var(--color-text-on-dark);
     }
 
@@ -401,7 +401,7 @@
     }
 
     &:is(.outlined, .dashed) {
-      border-color: var(--color-border-orange);
+      border-color: var(--orange-700);
       color: var(--color-text-warning);
     }
 
@@ -411,14 +411,14 @@
 
     &:is(.interactive, .is-hover):not(:disabled, .disabled) {
       &.filled:is(:hover, .is-hover) {
-        background-color: var(--color-background-orange-strong);
-        border-color: var(--color-background-orange-strong);
+        background-color: var(--orange-700);
+        border-color: var(--orange-700);
       }
 
       &:not(.filled):is(:hover, .is-hover) {
         background-image: linear-gradient(
-          var(--color-transparent-orange-8),
-          var(--color-transparent-orange-8)
+          color-mix(in srgb, var(--orange-500) 8%, transparent),
+          color-mix(in srgb, var(--orange-500) 8%, transparent)
         );
       }
     }
@@ -427,18 +427,18 @@
 
 .har-badge-ribbon-host.warning {
   > .har-badge-ribbon {
-    background-color: var(--color-background-orange-default);
+    background-color: var(--orange-600);
     color: var(--color-text-on-dark);
   }
 
   &.placement-end > .har-badge-ribbon::after {
-    border-inline-end-color: var(--color-background-orange-stronger);
-    border-bottom-color: var(--color-background-orange-stronger);
+    border-inline-end-color: var(--orange-800);
+    border-bottom-color: var(--orange-800);
   }
 
   &.placement-start > .har-badge-ribbon::after {
-    border-inline-start-color: var(--color-background-orange-stronger);
-    border-bottom-color: var(--color-background-orange-stronger);
+    border-inline-start-color: var(--orange-800);
+    border-bottom-color: var(--orange-800);
   }
 }
 
@@ -592,29 +592,29 @@
 
 .har-badge.blue {
   > .har-badge-count {
-    background-color: var(--color-background-blue-default);
+    background-color: var(--blue-600);
     color: var(--color-text-on-dark);
   }
 
   > .har-badge-dot {
-    background-color: var(--color-background-blue-default);
-    color: var(--color-background-blue-default);
+    background-color: var(--blue-600);
+    color: var(--blue-600);
   }
 
   &.token {
     &.filled {
-      background-color: var(--color-background-blue-default);
-      border-color: var(--color-background-blue-default);
+      background-color: var(--blue-600);
+      border-color: var(--blue-600);
       color: var(--color-text-on-dark);
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-blue-weakest);
-      border-color: var(--color-blue-300);
-      color: var(--color-text-blue);
+      background-color: var(--blue-50);
+      border-color: var(--blue-300);
+      color: var(--blue-700);
 
       > .icon {
-        color: var(--color-icon-blue);
+        color: var(--blue-700);
       }
     }
 
@@ -623,24 +623,24 @@
     }
 
     &:is(.outlined, .dashed) {
-      border-color: var(--color-border-blue);
-      color: var(--color-text-blue);
+      border-color: var(--blue-700);
+      color: var(--blue-700);
     }
 
     &.borderless {
-      color: var(--color-text-blue);
+      color: var(--blue-700);
     }
 
     &:is(.interactive, .is-hover):not(:disabled, .disabled) {
       &.filled:is(:hover, .is-hover) {
-        background-color: var(--color-background-blue-strong);
-        border-color: var(--color-background-blue-strong);
+        background-color: var(--blue-700);
+        border-color: var(--blue-700);
       }
 
       &:not(.filled):is(:hover, .is-hover) {
         background-image: linear-gradient(
-          var(--color-transparent-blue-8),
-          var(--color-transparent-blue-8)
+          color-mix(in srgb, var(--blue-500) 8%, transparent),
+          color-mix(in srgb, var(--blue-500) 8%, transparent)
         );
       }
     }
@@ -649,46 +649,46 @@
 
 .har-badge-ribbon-host.blue {
   > .har-badge-ribbon {
-    background-color: var(--color-background-blue-default);
+    background-color: var(--blue-600);
     color: var(--color-text-on-dark);
   }
 
   &.placement-end > .har-badge-ribbon::after {
-    border-inline-end-color: var(--color-background-blue-stronger);
-    border-bottom-color: var(--color-background-blue-stronger);
+    border-inline-end-color: var(--blue-800);
+    border-bottom-color: var(--blue-800);
   }
 
   &.placement-start > .har-badge-ribbon::after {
-    border-inline-start-color: var(--color-background-blue-stronger);
-    border-bottom-color: var(--color-background-blue-stronger);
+    border-inline-start-color: var(--blue-800);
+    border-bottom-color: var(--blue-800);
   }
 }
 
 .har-badge.purple {
   > .har-badge-count {
-    background-color: var(--color-background-purple-default);
+    background-color: var(--purple-600);
     color: var(--color-text-on-dark);
   }
 
   > .har-badge-dot {
-    background-color: var(--color-background-purple-default);
-    color: var(--color-background-purple-default);
+    background-color: var(--purple-600);
+    color: var(--purple-600);
   }
 
   &.token {
     &.filled {
-      background-color: var(--color-background-purple-default);
-      border-color: var(--color-background-purple-default);
+      background-color: var(--purple-600);
+      border-color: var(--purple-600);
       color: var(--color-text-on-dark);
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-purple-weakest);
-      border-color: var(--color-purple-300);
-      color: var(--color-text-purple);
+      background-color: var(--purple-50);
+      border-color: var(--purple-300);
+      color: var(--purple-700);
 
       > .icon {
-        color: var(--color-icon-purple);
+        color: var(--purple-700);
       }
     }
 
@@ -697,24 +697,24 @@
     }
 
     &:is(.outlined, .dashed) {
-      border-color: var(--color-border-purple);
-      color: var(--color-text-purple);
+      border-color: var(--purple-700);
+      color: var(--purple-700);
     }
 
     &.borderless {
-      color: var(--color-text-purple);
+      color: var(--purple-700);
     }
 
     &:is(.interactive, .is-hover):not(:disabled, .disabled) {
       &.filled:is(:hover, .is-hover) {
-        background-color: var(--color-background-purple-strong);
-        border-color: var(--color-background-purple-strong);
+        background-color: var(--purple-700);
+        border-color: var(--purple-700);
       }
 
       &:not(.filled):is(:hover, .is-hover) {
         background-image: linear-gradient(
-          var(--color-transparent-purple-8),
-          var(--color-transparent-purple-8)
+          color-mix(in srgb, var(--purple-500) 8%, transparent),
+          color-mix(in srgb, var(--purple-500) 8%, transparent)
         );
       }
     }
@@ -723,46 +723,46 @@
 
 .har-badge-ribbon-host.purple {
   > .har-badge-ribbon {
-    background-color: var(--color-background-purple-default);
+    background-color: var(--purple-600);
     color: var(--color-text-on-dark);
   }
 
   &.placement-end > .har-badge-ribbon::after {
-    border-inline-end-color: var(--color-background-purple-stronger);
-    border-bottom-color: var(--color-background-purple-stronger);
+    border-inline-end-color: var(--purple-800);
+    border-bottom-color: var(--purple-800);
   }
 
   &.placement-start > .har-badge-ribbon::after {
-    border-inline-start-color: var(--color-background-purple-stronger);
-    border-bottom-color: var(--color-background-purple-stronger);
+    border-inline-start-color: var(--purple-800);
+    border-bottom-color: var(--purple-800);
   }
 }
 
 .har-badge.pink {
   > .har-badge-count {
-    background-color: var(--color-background-pink-default);
+    background-color: var(--pink-600);
     color: var(--color-text-on-dark);
   }
 
   > .har-badge-dot {
-    background-color: var(--color-background-pink-default);
-    color: var(--color-background-pink-default);
+    background-color: var(--pink-600);
+    color: var(--pink-600);
   }
 
   &.token {
     &.filled {
-      background-color: var(--color-background-pink-default);
-      border-color: var(--color-background-pink-default);
+      background-color: var(--pink-600);
+      border-color: var(--pink-600);
       color: var(--color-text-on-dark);
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-pink-weakest);
-      border-color: var(--color-pink-300);
-      color: var(--color-text-pink);
+      background-color: var(--pink-50);
+      border-color: var(--pink-300);
+      color: var(--pink-700);
 
       > .icon {
-        color: var(--color-icon-pink);
+        color: var(--pink-700);
       }
     }
 
@@ -771,24 +771,24 @@
     }
 
     &:is(.outlined, .dashed) {
-      border-color: var(--color-border-pink);
-      color: var(--color-text-pink);
+      border-color: var(--pink-700);
+      color: var(--pink-700);
     }
 
     &.borderless {
-      color: var(--color-text-pink);
+      color: var(--pink-700);
     }
 
     &:is(.interactive, .is-hover):not(:disabled, .disabled) {
       &.filled:is(:hover, .is-hover) {
-        background-color: var(--color-background-pink-strong);
-        border-color: var(--color-background-pink-strong);
+        background-color: var(--pink-700);
+        border-color: var(--pink-700);
       }
 
       &:not(.filled):is(:hover, .is-hover) {
         background-image: linear-gradient(
-          var(--color-transparent-pink-8),
-          var(--color-transparent-pink-8)
+          color-mix(in srgb, var(--pink-500) 8%, transparent),
+          color-mix(in srgb, var(--pink-500) 8%, transparent)
         );
       }
     }
@@ -797,46 +797,46 @@
 
 .har-badge-ribbon-host.pink {
   > .har-badge-ribbon {
-    background-color: var(--color-background-pink-default);
+    background-color: var(--pink-600);
     color: var(--color-text-on-dark);
   }
 
   &.placement-end > .har-badge-ribbon::after {
-    border-inline-end-color: var(--color-background-pink-stronger);
-    border-bottom-color: var(--color-background-pink-stronger);
+    border-inline-end-color: var(--pink-800);
+    border-bottom-color: var(--pink-800);
   }
 
   &.placement-start > .har-badge-ribbon::after {
-    border-inline-start-color: var(--color-background-pink-stronger);
-    border-bottom-color: var(--color-background-pink-stronger);
+    border-inline-start-color: var(--pink-800);
+    border-bottom-color: var(--pink-800);
   }
 }
 
 .har-badge.orange {
   > .har-badge-count {
-    background-color: var(--color-background-orange-default);
+    background-color: var(--orange-600);
     color: var(--color-text-on-dark);
   }
 
   > .har-badge-dot {
-    background-color: var(--color-background-orange-default);
-    color: var(--color-background-orange-default);
+    background-color: var(--orange-600);
+    color: var(--orange-600);
   }
 
   &.token {
     &.filled {
-      background-color: var(--color-background-orange-default);
-      border-color: var(--color-background-orange-default);
+      background-color: var(--orange-600);
+      border-color: var(--orange-600);
       color: var(--color-text-on-dark);
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-orange-weakest);
-      border-color: var(--color-orange-300);
-      color: var(--color-text-orange);
+      background-color: var(--orange-50);
+      border-color: var(--orange-300);
+      color: var(--orange-700);
 
       > .icon {
-        color: var(--color-icon-orange);
+        color: var(--orange-700);
       }
     }
 
@@ -845,24 +845,24 @@
     }
 
     &:is(.outlined, .dashed) {
-      border-color: var(--color-border-orange);
-      color: var(--color-text-orange);
+      border-color: var(--orange-700);
+      color: var(--orange-700);
     }
 
     &.borderless {
-      color: var(--color-text-orange);
+      color: var(--orange-700);
     }
 
     &:is(.interactive, .is-hover):not(:disabled, .disabled) {
       &.filled:is(:hover, .is-hover) {
-        background-color: var(--color-background-orange-strong);
-        border-color: var(--color-background-orange-strong);
+        background-color: var(--orange-700);
+        border-color: var(--orange-700);
       }
 
       &:not(.filled):is(:hover, .is-hover) {
         background-image: linear-gradient(
-          var(--color-transparent-orange-8),
-          var(--color-transparent-orange-8)
+          color-mix(in srgb, var(--orange-500) 8%, transparent),
+          color-mix(in srgb, var(--orange-500) 8%, transparent)
         );
       }
     }
@@ -871,46 +871,46 @@
 
 .har-badge-ribbon-host.orange {
   > .har-badge-ribbon {
-    background-color: var(--color-background-orange-default);
+    background-color: var(--orange-600);
     color: var(--color-text-on-dark);
   }
 
   &.placement-end > .har-badge-ribbon::after {
-    border-inline-end-color: var(--color-background-orange-stronger);
-    border-bottom-color: var(--color-background-orange-stronger);
+    border-inline-end-color: var(--orange-800);
+    border-bottom-color: var(--orange-800);
   }
 
   &.placement-start > .har-badge-ribbon::after {
-    border-inline-start-color: var(--color-background-orange-stronger);
-    border-bottom-color: var(--color-background-orange-stronger);
+    border-inline-start-color: var(--orange-800);
+    border-bottom-color: var(--orange-800);
   }
 }
 
 .har-badge.yellow {
   > .har-badge-count {
-    background-color: var(--color-background-yellow-default);
+    background-color: var(--yellow-600);
     color: var(--color-text-on-dark);
   }
 
   > .har-badge-dot {
-    background-color: var(--color-background-yellow-default);
-    color: var(--color-background-yellow-default);
+    background-color: var(--yellow-600);
+    color: var(--yellow-600);
   }
 
   &.token {
     &.filled {
-      background-color: var(--color-background-yellow-default);
-      border-color: var(--color-background-yellow-default);
+      background-color: var(--yellow-600);
+      border-color: var(--yellow-600);
       color: var(--color-text-on-dark);
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-yellow-weakest);
-      border-color: var(--color-yellow-300);
-      color: var(--color-text-yellow);
+      background-color: var(--yellow-50);
+      border-color: var(--yellow-300);
+      color: var(--yellow-700);
 
       > .icon {
-        color: var(--color-icon-yellow);
+        color: var(--yellow-700);
       }
     }
 
@@ -919,24 +919,24 @@
     }
 
     &:is(.outlined, .dashed) {
-      border-color: var(--color-border-yellow);
-      color: var(--color-text-yellow);
+      border-color: var(--yellow-700);
+      color: var(--yellow-700);
     }
 
     &.borderless {
-      color: var(--color-text-yellow);
+      color: var(--yellow-700);
     }
 
     &:is(.interactive, .is-hover):not(:disabled, .disabled) {
       &.filled:is(:hover, .is-hover) {
-        background-color: var(--color-background-yellow-strong);
-        border-color: var(--color-background-yellow-strong);
+        background-color: var(--yellow-700);
+        border-color: var(--yellow-700);
       }
 
       &:not(.filled):is(:hover, .is-hover) {
         background-image: linear-gradient(
-          var(--color-transparent-yellow-8),
-          var(--color-transparent-yellow-8)
+          color-mix(in srgb, var(--yellow-500) 8%, transparent),
+          color-mix(in srgb, var(--yellow-500) 8%, transparent)
         );
       }
     }
@@ -945,46 +945,46 @@
 
 .har-badge-ribbon-host.yellow {
   > .har-badge-ribbon {
-    background-color: var(--color-background-yellow-default);
+    background-color: var(--yellow-600);
     color: var(--color-text-on-dark);
   }
 
   &.placement-end > .har-badge-ribbon::after {
-    border-inline-end-color: var(--color-background-yellow-stronger);
-    border-bottom-color: var(--color-background-yellow-stronger);
+    border-inline-end-color: var(--yellow-800);
+    border-bottom-color: var(--yellow-800);
   }
 
   &.placement-start > .har-badge-ribbon::after {
-    border-inline-start-color: var(--color-background-yellow-stronger);
-    border-bottom-color: var(--color-background-yellow-stronger);
+    border-inline-start-color: var(--yellow-800);
+    border-bottom-color: var(--yellow-800);
   }
 }
 
 .har-badge.green {
   > .har-badge-count {
-    background-color: var(--color-background-green-default);
+    background-color: var(--green-600);
     color: var(--color-text-on-dark);
   }
 
   > .har-badge-dot {
-    background-color: var(--color-background-green-default);
-    color: var(--color-background-green-default);
+    background-color: var(--green-600);
+    color: var(--green-600);
   }
 
   &.token {
     &.filled {
-      background-color: var(--color-background-green-default);
-      border-color: var(--color-background-green-default);
+      background-color: var(--green-600);
+      border-color: var(--green-600);
       color: var(--color-text-on-dark);
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-green-weakest);
-      border-color: var(--color-green-300);
-      color: var(--color-text-green);
+      background-color: var(--green-50);
+      border-color: var(--green-300);
+      color: var(--green-700);
 
       > .icon {
-        color: var(--color-icon-green);
+        color: var(--green-700);
       }
     }
 
@@ -993,24 +993,24 @@
     }
 
     &:is(.outlined, .dashed) {
-      border-color: var(--color-border-green);
-      color: var(--color-text-green);
+      border-color: var(--green-700);
+      color: var(--green-700);
     }
 
     &.borderless {
-      color: var(--color-text-green);
+      color: var(--green-700);
     }
 
     &:is(.interactive, .is-hover):not(:disabled, .disabled) {
       &.filled:is(:hover, .is-hover) {
-        background-color: var(--color-background-green-strong);
-        border-color: var(--color-background-green-strong);
+        background-color: var(--green-700);
+        border-color: var(--green-700);
       }
 
       &:not(.filled):is(:hover, .is-hover) {
         background-image: linear-gradient(
-          var(--color-transparent-green-8),
-          var(--color-transparent-green-8)
+          color-mix(in srgb, var(--green-500) 8%, transparent),
+          color-mix(in srgb, var(--green-500) 8%, transparent)
         );
       }
     }
@@ -1019,46 +1019,46 @@
 
 .har-badge-ribbon-host.green {
   > .har-badge-ribbon {
-    background-color: var(--color-background-green-default);
+    background-color: var(--green-600);
     color: var(--color-text-on-dark);
   }
 
   &.placement-end > .har-badge-ribbon::after {
-    border-inline-end-color: var(--color-background-green-stronger);
-    border-bottom-color: var(--color-background-green-stronger);
+    border-inline-end-color: var(--green-800);
+    border-bottom-color: var(--green-800);
   }
 
   &.placement-start > .har-badge-ribbon::after {
-    border-inline-start-color: var(--color-background-green-stronger);
-    border-bottom-color: var(--color-background-green-stronger);
+    border-inline-start-color: var(--green-800);
+    border-bottom-color: var(--green-800);
   }
 }
 
 .har-badge.teal {
   > .har-badge-count {
-    background-color: var(--color-background-teal-default);
+    background-color: var(--teal-600);
     color: var(--color-text-on-dark);
   }
 
   > .har-badge-dot {
-    background-color: var(--color-background-teal-default);
-    color: var(--color-background-teal-default);
+    background-color: var(--teal-600);
+    color: var(--teal-600);
   }
 
   &.token {
     &.filled {
-      background-color: var(--color-background-teal-default);
-      border-color: var(--color-background-teal-default);
+      background-color: var(--teal-600);
+      border-color: var(--teal-600);
       color: var(--color-text-on-dark);
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-teal-weakest);
-      border-color: var(--color-teal-300);
-      color: var(--color-text-teal);
+      background-color: var(--teal-50);
+      border-color: var(--teal-300);
+      color: var(--teal-700);
 
       > .icon {
-        color: var(--color-icon-teal);
+        color: var(--teal-700);
       }
     }
 
@@ -1067,24 +1067,24 @@
     }
 
     &:is(.outlined, .dashed) {
-      border-color: var(--color-border-teal);
-      color: var(--color-text-teal);
+      border-color: var(--teal-700);
+      color: var(--teal-700);
     }
 
     &.borderless {
-      color: var(--color-text-teal);
+      color: var(--teal-700);
     }
 
     &:is(.interactive, .is-hover):not(:disabled, .disabled) {
       &.filled:is(:hover, .is-hover) {
-        background-color: var(--color-background-teal-strong);
-        border-color: var(--color-background-teal-strong);
+        background-color: var(--teal-700);
+        border-color: var(--teal-700);
       }
 
       &:not(.filled):is(:hover, .is-hover) {
         background-image: linear-gradient(
-          var(--color-transparent-teal-8),
-          var(--color-transparent-teal-8)
+          color-mix(in srgb, var(--teal-500) 8%, transparent),
+          color-mix(in srgb, var(--teal-500) 8%, transparent)
         );
       }
     }
@@ -1093,46 +1093,46 @@
 
 .har-badge-ribbon-host.teal {
   > .har-badge-ribbon {
-    background-color: var(--color-background-teal-default);
+    background-color: var(--teal-600);
     color: var(--color-text-on-dark);
   }
 
   &.placement-end > .har-badge-ribbon::after {
-    border-inline-end-color: var(--color-background-teal-stronger);
-    border-bottom-color: var(--color-background-teal-stronger);
+    border-inline-end-color: var(--teal-800);
+    border-bottom-color: var(--teal-800);
   }
 
   &.placement-start > .har-badge-ribbon::after {
-    border-inline-start-color: var(--color-background-teal-stronger);
-    border-bottom-color: var(--color-background-teal-stronger);
+    border-inline-start-color: var(--teal-800);
+    border-bottom-color: var(--teal-800);
   }
 }
 
 .har-badge.cyan {
   > .har-badge-count {
-    background-color: var(--color-background-cyan-default);
+    background-color: var(--cyan-600);
     color: var(--color-text-on-dark);
   }
 
   > .har-badge-dot {
-    background-color: var(--color-background-cyan-default);
-    color: var(--color-background-cyan-default);
+    background-color: var(--cyan-600);
+    color: var(--cyan-600);
   }
 
   &.token {
     &.filled {
-      background-color: var(--color-background-cyan-default);
-      border-color: var(--color-background-cyan-default);
+      background-color: var(--cyan-600);
+      border-color: var(--cyan-600);
       color: var(--color-text-on-dark);
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-cyan-weakest);
-      border-color: var(--color-cyan-300);
-      color: var(--color-text-cyan);
+      background-color: var(--cyan-50);
+      border-color: var(--cyan-300);
+      color: var(--cyan-700);
 
       > .icon {
-        color: var(--color-icon-cyan);
+        color: var(--cyan-700);
       }
     }
 
@@ -1141,24 +1141,24 @@
     }
 
     &:is(.outlined, .dashed) {
-      border-color: var(--color-border-cyan);
-      color: var(--color-text-cyan);
+      border-color: var(--cyan-700);
+      color: var(--cyan-700);
     }
 
     &.borderless {
-      color: var(--color-text-cyan);
+      color: var(--cyan-700);
     }
 
     &:is(.interactive, .is-hover):not(:disabled, .disabled) {
       &.filled:is(:hover, .is-hover) {
-        background-color: var(--color-background-cyan-strong);
-        border-color: var(--color-background-cyan-strong);
+        background-color: var(--cyan-700);
+        border-color: var(--cyan-700);
       }
 
       &:not(.filled):is(:hover, .is-hover) {
         background-image: linear-gradient(
-          var(--color-transparent-cyan-8),
-          var(--color-transparent-cyan-8)
+          color-mix(in srgb, var(--cyan-500) 8%, transparent),
+          color-mix(in srgb, var(--cyan-500) 8%, transparent)
         );
       }
     }
@@ -1167,18 +1167,18 @@
 
 .har-badge-ribbon-host.cyan {
   > .har-badge-ribbon {
-    background-color: var(--color-background-cyan-default);
+    background-color: var(--cyan-600);
     color: var(--color-text-on-dark);
   }
 
   &.placement-end > .har-badge-ribbon::after {
-    border-inline-end-color: var(--color-background-cyan-stronger);
-    border-bottom-color: var(--color-background-cyan-stronger);
+    border-inline-end-color: var(--cyan-800);
+    border-bottom-color: var(--cyan-800);
   }
 
   &.placement-start > .har-badge-ribbon::after {
-    border-inline-start-color: var(--color-background-cyan-stronger);
-    border-bottom-color: var(--color-background-cyan-stronger);
+    border-inline-start-color: var(--cyan-800);
+    border-bottom-color: var(--cyan-800);
   }
 }
 

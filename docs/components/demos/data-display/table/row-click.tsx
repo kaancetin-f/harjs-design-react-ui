@@ -47,7 +47,7 @@ export function TableRowClick() {
       ]}
       onRowClick={(item) => setSelectedId(item.id)}
       rowBackgroundColor={(item) =>
-        item.id === selectedId ? "color-mix(in srgb, var(--color-blue-500) 12%, transparent)" : "transparent"
+        item.id === selectedId ? "color-mix(in srgb, var(--blue-500) 12%, transparent)" : "transparent"
       }
       config={{ locale: "en", columnManagement: { enabled: false } }}
     />

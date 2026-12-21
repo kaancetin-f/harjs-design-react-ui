@@ -9,12 +9,12 @@ const STEPS = [
   {
     key: "plan",
     title: "Plan",
-    content: <Paragraph>Token names such as purple map to var(--color-purple-500).</Paragraph>,
+    content: <Paragraph>Token names such as purple map to var(--purple-500).</Paragraph>,
   },
   {
     key: "build",
     title: "Build",
-    content: <Paragraph>Raw CSS values also work: var(--color-cyan-500) or #7c3aed.</Paragraph>,
+    content: <Paragraph>Raw CSS values also work: var(--cyan-500) or #7c3aed.</Paragraph>,
   },
   {
     key: "ship",

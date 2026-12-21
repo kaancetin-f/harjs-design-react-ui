@@ -7,13 +7,13 @@ const { Flex } = GridSystem;
 export function ButtonAlign() {
   return (
     <Flex flexDirection="column" gap="var(--space-12)" width="100%">
-      <Button color="blue" fullWidth align="left" icon={{ element: <ArrowIcon />, position: "start" }}>
+      <Button color="primary" fullWidth align="left" icon={{ element: <ArrowIcon />, position: "start" }}>
         Left
       </Button>
-      <Button color="blue" fullWidth align="center" icon={{ element: <ArrowIcon />, position: "start" }}>
+      <Button color="primary" fullWidth align="center" icon={{ element: <ArrowIcon />, position: "start" }}>
         Center
       </Button>
-      <Button color="blue" fullWidth align="right" icon={{ element: <ArrowIcon />, position: "start" }}>
+      <Button color="primary" fullWidth align="right" icon={{ element: <ArrowIcon />, position: "start" }}>
         Right
       </Button>
       <Button

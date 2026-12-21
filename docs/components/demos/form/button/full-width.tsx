@@ -7,10 +7,10 @@ const { Flex } = GridSystem;
 export function ButtonFullWidth() {
   return (
     <Flex flexDirection="column" gap="var(--space-16)" width="100%">
-      <Button color="blue" fullWidth>
+      <Button color="primary" fullWidth>
         Full width
       </Button>
-      <Button variant="outlined" color="blue" fullWidth>
+      <Button variant="outlined" color="primary" fullWidth>
         Full width outlined
       </Button>
     </Flex>

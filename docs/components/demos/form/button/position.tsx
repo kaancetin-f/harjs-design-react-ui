@@ -6,28 +6,28 @@ export function ButtonPosition() {
   return (
     <div className="preview-position">
       <Button
-        color="blue"
+        color="primary"
         size="sm"
         position={{ type: 'absolute', inset: ['top', 'left'] }}
       >
         top left
       </Button>
       <Button
-        color="teal"
+        color="primary"
         size="sm"
         position={{ type: 'absolute', inset: ['top', 'right'] }}
       >
         top right
       </Button>
       <Button
-        color="orange"
+        color="primary"
         size="sm"
         position={{ type: 'absolute', inset: ['bottom', 'left'] }}
       >
         bottom left
       </Button>
       <Button
-        color="purple"
+        color="primary"
         size="sm"
         position={{ type: 'absolute', inset: ['bottom', 'right'] }}
       >

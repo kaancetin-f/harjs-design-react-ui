@@ -16,7 +16,7 @@ export function LayoutSelectedColors() {
         theme={{
           sider: {
             background: "#fff",
-            borderColor: "var(--color-gray-200)",
+            borderColor: "var(--gray-200)",
           },
         }}
         menu={

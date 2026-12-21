@@ -12,7 +12,7 @@ export function PopupConfirmResult() {
 
   return (
     <Flex flexDirection="column" gap="var(--space-12)">
-      <Button variant="outlined" color="green" onClick={() => setOpen(true)}>
+      <Button variant="outlined" color="primary" onClick={() => setOpen(true)}>
         Promote
       </Button>
       <PopupConfirm

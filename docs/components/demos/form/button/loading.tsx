@@ -7,13 +7,13 @@ const { Flex } = GridSystem;
 export function ButtonLoading() {
   return (
     <Flex flexWrap="wrap" alignItems="center" gap="var(--space-12)">
-      <Button color="blue" loading>
+      <Button color="primary" loading>
         Saving
       </Button>
-      <Button variant="outlined" color="blue" loading>
+      <Button variant="outlined" color="primary" loading>
         Saving
       </Button>
-      <Button variant="borderless" color="blue" loading>
+      <Button variant="borderless" color="primary" loading>
         Saving
       </Button>
       <Button
@@ -23,7 +23,7 @@ export function ButtonLoading() {
       >
         Continue
       </Button>
-      <Button shape="circle" color="blue" loading />
+      <Button shape="circle" color="primary" loading />
     </Flex>
   );
 }
@@ -31,13 +31,13 @@ export function ButtonLoading() {
 export function ButtonLoadingSpinner() {
   return (
     <Flex flexWrap="wrap" alignItems="center" gap="var(--space-12)">
-      <Button color="teal" loading spinner={<DotsSpinner />}>
+      <Button color="primary" loading spinner={<DotsSpinner />}>
         Uploading
       </Button>
-      <Button variant="outlined" color="teal" loading spinner={<DotsSpinner />}>
+      <Button variant="outlined" color="primary" loading spinner={<DotsSpinner />}>
         Uploading
       </Button>
-      <Button shape="square" color="teal" loading spinner={<DotsSpinner />} />
+      <Button shape="square" color="primary" loading spinner={<DotsSpinner />} />
     </Flex>
   );
 }

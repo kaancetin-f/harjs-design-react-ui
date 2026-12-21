@@ -5,6 +5,7 @@ const CalendarEN: ICalendarLocale = {
   "Calendar.Previous": "Previous",
   "Calendar.Next": "Next",
   "Calendar.Label": "Calendar",
+  "Calendar.View": "View",
   "Calendar.View.Day": "Day",
   "Calendar.View.Week": "Week",
   "Calendar.View.Month": "Month",

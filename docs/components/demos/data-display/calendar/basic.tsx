@@ -32,6 +32,7 @@ export function CalendarBasic() {
   return (
       <Calendar
         trackedBy="id"
+        defaultView="Month"
         data={events}
         renderItem={(item) => <span>{item.title}</span>}
         config={{ locale: 'en' }}

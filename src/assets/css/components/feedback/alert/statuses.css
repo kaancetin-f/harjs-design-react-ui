@@ -15,8 +15,8 @@
     }
 
     &.filled {
-      background-color: var(--color-background-blue-default);
-      border-color: var(--color-background-blue-default);
+      background-color: var(--blue-600);
+      border-color: var(--blue-600);
     }
 
     &.has-bar::before {
@@ -38,8 +38,8 @@
     }
 
     &.filled {
-      background-color: var(--color-background-green-default);
-      border-color: var(--color-background-green-default);
+      background-color: var(--green-600);
+      border-color: var(--green-600);
     }
 
     &.has-bar::before {
@@ -61,8 +61,8 @@
     }
 
     &.filled {
-      background-color: var(--color-background-orange-default);
-      border-color: var(--color-background-orange-default);
+      background-color: var(--orange-600);
+      border-color: var(--orange-600);
     }
 
     &.has-bar::before {

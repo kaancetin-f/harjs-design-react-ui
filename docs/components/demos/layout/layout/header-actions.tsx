@@ -70,7 +70,7 @@ function HeaderNotifications() {
                   display: "flex",
                   gap: 8,
                   padding: "8px 0",
-                  borderTop: index === 0 ? undefined : "1px solid var(--color-gray-200)",
+                  borderTop: index === 0 ? undefined : "1px solid var(--gray-200)",
                 }}
               >
                 <span
@@ -81,7 +81,7 @@ function HeaderNotifications() {
                     marginTop: 6,
                     borderRadius: "50%",
                     flexShrink: 0,
-                    background: item.unread ? "var(--color-blue-500)" : "transparent",
+                    background: item.unread ? "var(--blue-500)" : "transparent",
                   }}
                 />
                 <div style={{ minWidth: 0 }}>
@@ -149,7 +149,7 @@ function HeaderProfile() {
         </Flex>
       }
     >
-      <Button size="sm" shape="circle" color="blue" aria-label="Open account menu">
+      <Button size="sm" shape="circle" color="primary" aria-label="Open account menu">
         KA
       </Button>
     </Popover>

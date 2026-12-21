@@ -11,7 +11,7 @@ export function ModalFooter() {
 
   return (
     <>
-      <Button variant="outlined" color="orange" onClick={() => setOpen(true)}>
+      <Button variant="outlined" color="primary" onClick={() => setOpen(true)}>
         Open with footer
       </Button>
       <Modal
@@ -23,7 +23,7 @@ export function ModalFooter() {
             <Button variant="outlined" color="gray" onClick={() => setOpen(false)}>
               Cancel
             </Button>
-            <Button color="orange" onClick={() => setOpen(false)}>
+            <Button color="primary" onClick={() => setOpen(false)}>
               Publish
             </Button>
           </Flex>

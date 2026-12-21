@@ -34,7 +34,8 @@ export function TourBasic() {
   return (
     <Flex flexDirection="column" gap="var(--space-16)" width="100%">
       <Button
-        color="blue"
+        color="primary"
+        style={{ alignSelf: "flex-start" }}
         onClick={() => {
           setStep(0);
           setOpen(true);
@@ -48,7 +49,7 @@ export function TourBasic() {
           <Chip text="Search ⌘K" color="gray" variant="surface" size="sm" />
         </span>
         <span id="tour-docs-create">
-          <Button color="blue" size="sm">
+          <Button color="primary" size="sm">
             Create
           </Button>
         </span>

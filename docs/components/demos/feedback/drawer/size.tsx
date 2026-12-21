@@ -18,7 +18,7 @@ export function DrawerSize() {
         <Button
           key={value}
           variant={size === value ? 'filled' : 'outlined'}
-          color="blue"
+          color="primary"
           onClick={() => {
             setSize(value);
             setOpen(true);

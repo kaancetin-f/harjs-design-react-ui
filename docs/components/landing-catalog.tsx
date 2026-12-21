@@ -124,7 +124,7 @@ export function LandingCatalog() {
                   width: 40,
                   height: 40,
                   borderRadius: "var(--radius-8)",
-                  background: "var(--color-gray-200)",
+                  background: "var(--gray-200)",
                 }}
               />
             </Badge>
@@ -135,7 +135,7 @@ export function LandingCatalog() {
                   width: 40,
                   height: 40,
                   borderRadius: "var(--radius-8)",
-                  background: "var(--color-gray-200)",
+                  background: "var(--gray-200)",
                 }}
               />
             </Badge>

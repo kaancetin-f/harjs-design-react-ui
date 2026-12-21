@@ -13,8 +13,6 @@ import ITableLocale from "../../../libs/core/application/locales/table/ITableLoc
 import TableTR from "../../../libs/core/application/locales/table/tr";
 import TableEN from "../../../libs/core/application/locales/table/en";
 import { useTranslation } from "@harjs/translation";
-import Title from "../typography/title/Title";
-import GridSystem from "../../layout/grid-system";
 
 interface IProps<T extends object> {
   refs: {
@@ -37,7 +35,6 @@ interface IProps<T extends object> {
   config: Config<T>;
 }
 
-const { Flex } = GridSystem;
 
 function ColumnsPopup<T extends object>({ refs, states, coordinate, columns, config }: IProps<T>) {
   // refs
@@ -129,9 +126,10 @@ function ColumnsPopup<T extends object>({ refs, states, coordinate, columns, con
         style={{ top: position.y, left: position.x, width: COLUMNS_POPUP_WIDTH }}
       >
         <div className="header">
-          <Title size="sm" style={{ fontWeight: 600 }}>
-            {t("Table.Columns.Title.Text")}
-          </Title>
+          <strong>{t("Table.Columns.Title.Text")}</strong>
+          <button type="button" className="show-all" onClick={() => setAllVisibility(true)}>
+            {t("Table.Columns.ShowAll.Text")}
+          </button>
         </div>
 
         <div className="body">
@@ -147,37 +145,35 @@ function ColumnsPopup<T extends object>({ refs, states, coordinate, columns, con
 
               return (
                 <div className="rows">
-                  <span className="name" title={c.title ?? key}>
-                    {c.title ?? key}
-                  </span>
-
-                  <div className="toggles">
+                  <label className="name" title={c.title ?? key}>
                     <Checkbox
                       variant="filled"
                       color="primary"
                       checked={isVisible}
                       disabled={isLastVisible}
-                      size="xs"
+                      size="sm"
                       onChange={(event) => {
                         event.stopPropagation();
                         states.visibility.set(key, event.target.checked);
                       }}
                     />
+                    <span>{c.title ?? key}</span>
+                  </label>
 
-                    {pdfExportEnabled && (
-                      <Checkbox
-                        variant="filled"
-                        color="red"
-                        checked={isPdf}
-                        disabled={isLastPdf}
-                        size="xs"
-                        onChange={(event) => {
-                          event.stopPropagation();
-                          states.pdf.set(key, event.target.checked);
-                        }}
-                      />
-                    )}
-                  </div>
+                  {pdfExportEnabled && (
+                    <Checkbox
+                      variant="filled"
+                      color="red"
+                      checked={isPdf}
+                      disabled={isLastPdf}
+                      size="xs"
+                      aria-label={t("Table.Columns.Pdf.Text")}
+                      onChange={(event) => {
+                        event.stopPropagation();
+                        states.pdf.set(key, event.target.checked);
+                      }}
+                    />
+                  )}
                 </div>
               );
             }}
@@ -185,19 +181,15 @@ function ColumnsPopup<T extends object>({ refs, states, coordinate, columns, con
           />
         </div>
 
-        <div className="footer">
-          <Flex justifyContent="flex-end" gap="var(--space-4)">
-            <Button variant="surface" size="xs" onClick={() => setAllVisibility(true)}>
-              {t("Table.Columns.ShowAll.Text")}
-            </Button>
+        <p className="hint">{t("Table.Columns.Hint.Text")}</p>
 
-            {pdfExportEnabled && (
-              <Button variant="surface" color="red" size="xs" onClick={() => setAllPdf(true)}>
-                {t("Table.Columns.Pdf.SelectAll.Text")}
-              </Button>
-            )}
-          </Flex>
-        </div>
+        {pdfExportEnabled && (
+          <div className="footer">
+            <Button variant="surface" color="red" size="xs" onClick={() => setAllPdf(true)}>
+              {t("Table.Columns.Pdf.SelectAll.Text")}
+            </Button>
+          </div>
+        )}
       </div>,
       document.body,
     )

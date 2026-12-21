@@ -16,7 +16,7 @@ function Trigger() {
 
   return (
     <Flex alignItems="center" gap="var(--space-12)">
-      <Button variant="outlined" color="orange" onClick={show} disabled={isLoading}>
+      <Button variant="outlined" color="primary" onClick={show} disabled={isLoading}>
         Show loading
       </Button>
     </Flex>
