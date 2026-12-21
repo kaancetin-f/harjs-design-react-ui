@@ -23,7 +23,7 @@ export const navigation: NavItem[] = [
     title: "Foundations",
     items: [
       { title: "Colors", href: "/docs/foundations/colors" },
-      { title: "Spacing & geometry", href: "/docs/foundations/spacing" },
+      { title: "Spacing & Geometry", href: "/docs/foundations/spacing" },
       { title: "Typography", href: "/docs/foundations/typography" },
       { title: "Effects", href: "/docs/foundations/effects" },
     ],
