@@ -1,4 +1,4 @@
-import { Status } from "../../../libs/core/application/contexts/Notification";
+import type { Status } from "../../../libs/core/application/contexts/Notification";
 
 const SEMANTIC_STATUSES: readonly Status[] = [
   "success",
@@ -60,4 +60,22 @@ export const createNotificationId = (): string => {
 
   fallbackCount += 1;
   return `har-notification-${Date.now()}-${fallbackCount}`;
+};
+
+// Bir köşedeki bildirim sayısı sınırı aşınca öğeler üst üste yığılır; sayı düşünce liste yeniden açılır.
+export const STACK_THRESHOLD = 5;
+// Yığında arkada görünen en fazla katman; daha eskileri en arka katmanın altında gizlenir.
+export const STACK_VISIBLE_DEPTH = 3;
+
+export type StackLayer = {
+  depth: number; // 0 = en yeni (önde)
+  hidden: boolean;
+};
+
+export const isStacked = (count: number, threshold = STACK_THRESHOLD) => count > threshold;
+
+// index: eskiden yeniye sıralı listedeki konum.
+export const getStackLayer = (index: number, total: number, visibleDepth = STACK_VISIBLE_DEPTH): StackLayer => {
+  const depth = Math.max(0, total - 1 - index);
+  return { depth: Math.min(depth, visibleDepth), hidden: depth > visibleDepth };
 };
