@@ -44,17 +44,18 @@
     }
   }
 
+  /* Tasarım sistemi Checkbox Card: nötr ince çerçeve, birincil metin, hover/pressed %8/%12 katman */
   &.outlined {
     background-color: transparent;
-    border: solid var(--stroke-1) var(--color-border-default);
-    color: var(--color-text-secondary);
+    border: solid var(--stroke-1) var(--color-border-subtle);
+    color: var(--color-text-primary);
 
     &:hover {
-      background-color: var(--color-background-subtle);
+      background-color: var(--color-transparent-neutral-8);
     }
 
     &:active {
-      background-color: var(--color-background-surface);
+      background-color: var(--color-transparent-neutral-12);
     }
   }
 

@@ -8,6 +8,35 @@
   width: 100%;
   user-select: none;
 
+  /* Standard Select: etiket üstte sabit, alanla arasında 4px. */
+  &.has-label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    > .har-input-label {
+      color: var(--color-text-primary);
+      font-family: var(--font-family-interface);
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-20);
+      letter-spacing: var(--letter-spacing-minus-1);
+
+      > .required {
+        color: var(--color-text-danger);
+      }
+    }
+
+    /* Etiket üstte durduğu için yüzen yer tutucu kullanılmaz. */
+    .placeholder.visible {
+      display: none;
+    }
+
+    /* Tekli seçimde etiket Input içinde çizilir; oklar etiketin altındaki alana hizalanır. */
+    > .har-select > .single > .actions {
+      top: calc(var(--line-height-20) + var(--space-4));
+    }
+  }
+
   > .har-select {
     display: flex;
     flex-direction: column;
@@ -23,6 +52,11 @@
       .har-input > .input > input {
         padding-right: calc(var(--space-16) + var(--space-24) * 2 + var(--space-4));
         cursor: pointer;
+
+        /* Disabled alan açılmaz; imleç de bunu gösterir. */
+        &:disabled {
+          cursor: not-allowed;
+        }
       }
 
       > .actions {
@@ -124,7 +158,7 @@
         min-height: var(--space-52);
         padding: var(--space-4) var(--space-16);
         border: var(--stroke-1) solid var(--color-border-default);
-        background-color: var(--color-background-canvas);
+        background-color: var(--color-background-default);
         color: var(--color-text-primary);
         font-family: var(--font-family-interface);
         letter-spacing: var(--letter-spacing-minus-1);
@@ -151,6 +185,17 @@
 
         &.red:not(:focus-within) {
           border-color: var(--color-border-danger);
+        }
+
+        /* Disabled çoklu seçim açılmaz: imleç, çerçeve ve metin bunu gösterir. */
+        &.disabled {
+          cursor: not-allowed;
+          border-color: var(--color-border-disabled);
+          color: var(--color-text-disabled);
+
+          &:hover {
+            border-color: var(--color-border-disabled);
+          }
         }
 
         > .items {
@@ -210,7 +255,7 @@
             transform: translateY(-50%);
             left: var(--space-12);
             padding: 0 var(--space-4);
-            background-color: var(--color-background-canvas);
+            background-color: var(--color-background-default);
             color: var(--color-text-secondary);
             font-size: var(--font-size-12);
             line-height: var(--line-height-16);

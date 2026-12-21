@@ -9,6 +9,8 @@ import {
 
 type Props = {
   label?: string;
+  /** Etiketin altında, etiketle hizalı açıklama metni. */
+  description?: string;
   /** Kısmi seçim (Figma Selection = Indeterminate). `checked` ile birlikte etkin olmaz. */
   indeterminate?: boolean;
 } & IVariantProps<{ component: "checkbox" }> &

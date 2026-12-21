@@ -17,10 +17,19 @@ export function SelectBasic() {
 
   return (
     <Select
-      placeholder="Framework"
+      label="Framework"
+      placeholder="Choose a framework"
+      required
       options={options}
       value={value}
       onChange={setValue}
     />
   );
+}
+
+// Floating Select: label verilmezse placeholder alanla birlikte hareket eden etiket olur.
+export function SelectFloating() {
+  const [value, setValue] = useState<Option | undefined>(undefined);
+
+  return <Select placeholder="Framework" options={options} value={value} onChange={setValue} />;
 }

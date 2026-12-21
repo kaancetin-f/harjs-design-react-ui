@@ -21,12 +21,55 @@
     flex: 1 1 auto;
     min-height: 0;
     max-height: var(--size-288);
+    gap: var(--space-12);
     padding: var(--space-12);
     overflow: hidden;
+
+    /* Kolon adı + Clear: hangi kolonun filtrelendiği her zaman görünür */
+    > .filter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-8);
+      flex-shrink: 0;
+
+      > .title {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: var(--font-size-14);
+        line-height: var(--line-height-20);
+        font-weight: var(--font-weight-strong);
+        color: var(--color-text-primary);
+      }
+    }
+
+    > .number-range {
+      flex-shrink: 0;
+
+      > .har-input-wrapper {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+
+      > .range-separator {
+        color: var(--color-text-secondary);
+      }
+    }
+
+    .empty {
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-20);
+      color: var(--color-text-secondary);
+    }
 
     > .flex {
       flex: 1 1 auto;
       min-height: 0;
+      /* Odak halkası ve yüzen etiket kesilmesin diye taşmaya içeriden pay bırakılır */
+      margin: calc(var(--space-4) * -1);
+      padding: var(--space-4);
       overflow: hidden;
 
       > .har-input-wrapper,
@@ -39,11 +82,12 @@
       position: relative;
       flex: 1 1 auto;
       min-height: 0;
-      margin-left: calc(var(--space-12) * -1);
-      margin-right: calc(var(--space-12) * -1);
-      padding: var(--space-8) var(--space-4) var(--space-12) var(--space-12);
+      margin-inline: calc(var(--space-16) * -1);
+      padding: var(--space-4) var(--space-8) var(--space-4) var(--space-16);
       overflow-x: hidden;
       overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-border-default) transparent;
     }
   }
 }

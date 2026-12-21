@@ -1,7 +1,7 @@
 "use client";
 
 import Utils from "../../../libs/infrastructure/shared/Utils";
-import React, { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef } from "react";
 import "../../../assets/css/components/form/checkbox/styles.css";
 import Props from "./Props";
 
@@ -9,6 +9,7 @@ const Checkbox = forwardRef<HTMLInputElement, Props>(
   (
     {
       label,
+      description,
       variant = "filled",
       color = "primary",
       border = { radius: "4" },
@@ -40,8 +41,14 @@ const Checkbox = forwardRef<HTMLInputElement, Props>(
     if (attributes.disabled) _checkboxClassName.push("disabled");
 
     // hooks
+    const descriptionId = useId();
     // Dışarıdan gelen ref'i _innerRef'e bağla.
     useImperativeHandle(ref, () => _innerRef.current as HTMLInputElement);
+
+    // variables
+    const describedBy =
+      [attributes["aria-describedby"], description ? descriptionId : undefined].filter(Boolean).join(" ") ||
+      undefined;
 
     // useEffects
     // indeterminate yalnızca DOM property'si olarak ayarlanabilir; checked ile aynı anda etkin olmaz.
@@ -56,6 +63,7 @@ const Checkbox = forwardRef<HTMLInputElement, Props>(
             ref={_innerRef}
             type={"checkbox"}
             {...attributes}
+            aria-describedby={describedBy}
             size={0}
             onChange={(event) => {
               (() => attributes.onChange && attributes.onChange(event))();
@@ -68,6 +76,12 @@ const Checkbox = forwardRef<HTMLInputElement, Props>(
             {label && <span className="label">{upperCase ? label.toUpperCase() : label}</span>}
           </span>
         </label>
+
+        {description && (
+          <span id={descriptionId} className="description">
+            {description}
+          </span>
+        )}
 
         {validation?.text && <div className="har-validation-text">{validation.text}</div>}
       </div>

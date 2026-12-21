@@ -32,6 +32,7 @@
 
   /* Çok bildirim birikince hepsi aynı köşede merdiven gibi üst üste biner: her biri bir öncekinin
      --space-10 ilerisinde durur ve en yenisi en üsttedir. Bildirimin kendi görünümü değişmez.
+     Hover ya da klavye odağı yığına gelince kartlar açılır ve her bildirim okunabilir.
      Sayı sınırın altına inince liste yeniden açılır. */
   &.is-stacked {
     display: grid;
@@ -43,7 +44,18 @@
 
     > .har-notification-item {
       grid-area: 1 / 1;
+      translate: 0 calc(var(--space-10) * var(--_notification-step, 0));
       transition: translate var(--motion-duration-220) var(--motion-ease-emphasized);
+    }
+
+    &:is(:hover, :focus-within) {
+      display: flex;
+      max-height: calc(100vh - var(--space-48));
+      overflow-y: auto;
+
+      > .har-notification-item {
+        translate: none;
+      }
     }
   }
 }

@@ -17,6 +17,14 @@ interface IProps
     ISizeProps,
     IUpperCaseProps,
     IValidationProps,
-    Omit<React.InputHTMLAttributes<HTMLInputElement>, "children" | "color" | "size"> {}
+    Omit<React.InputHTMLAttributes<HTMLInputElement>, "children" | "color" | "size"> {
+  /** Alanın üstünde sabit duran etiket (Standard Input). Verilmezse placeholder yüzen etiket olur. */
+  label?: string;
+  config?: {
+    /** type="password" iken sağdaki göster/gizle düğmesi. Varsayılan: true. */
+    passwordToggle?: boolean;
+    locale?: Intl.LocalesArgument;
+  };
+}
 
 export default IProps;

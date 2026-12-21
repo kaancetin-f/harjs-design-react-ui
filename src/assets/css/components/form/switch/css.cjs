@@ -37,11 +37,11 @@ const colors = {
   ),
   white: {
     ...role("neutral"),
-    solid: "--color-background-canvas",
+    solid: "--color-background-default",
     solidHover: "--color-background-neutral-weakest",
     solidPressed: "--color-background-neutral-weaker",
     border: "--color-border-default",
-    subtle: "--color-background-canvas",
+    subtle: "--color-background-default",
   },
 };
 const radiuses = ["0", "2", "4", "6", "8", "12", "16", "20", "40", "full"];

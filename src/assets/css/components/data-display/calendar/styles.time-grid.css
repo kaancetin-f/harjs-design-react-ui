@@ -7,7 +7,7 @@
     min-height: 0;
     flex: 1 1 auto;
     overflow: hidden;
-    background-color: var(--color-background-canvas);
+    background-color: var(--color-background-default);
     border: var(--stroke-1) solid var(--color-border-subtle);
     border-radius: var(--radius-8);
 
@@ -24,7 +24,7 @@
       /* Gövdeyle aynı kaydırma çubuğu boşluğu: scrollbar-gutter yalnız overflow tanımlıyken uygulanır. */
       overflow-y: hidden;
       scrollbar-width: thin;
-      background-color: var(--color-background-canvas);
+      background-color: var(--color-background-default);
       border-bottom: var(--stroke-1) solid var(--color-border-subtle);
 
       > .gutter {
@@ -108,7 +108,7 @@
             top: 0;
             right: var(--space-8);
             padding: 0 var(--space-2);
-            background-color: var(--color-background-canvas);
+            background-color: var(--color-background-default);
             color: var(--color-text-disabled);
             font-size: var(--font-size-12);
             font-variant-numeric: tabular-nums;

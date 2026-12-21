@@ -47,12 +47,12 @@ const colors = {
   // Açık yüzey üstündeki beyaz buton: canvas zemin, nötr etkileşim katmanları.
   white: {
     ...role("neutral"),
-    solid: "--color-background-canvas",
+    solid: "--color-background-default",
     solidHover: "--color-background-neutral-weakest",
     solidPressed: "--color-background-neutral-weaker",
     tone: "--color-text-primary",
     border: "--color-border-default",
-    subtle: "--color-background-canvas",
+    subtle: "--color-background-default",
     subtleText: "--color-text-primary",
   },
 };

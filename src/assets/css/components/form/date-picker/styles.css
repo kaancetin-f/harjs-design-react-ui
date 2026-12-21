@@ -26,7 +26,7 @@
       box-sizing: border-box;
       width: 100%;
       border: var(--stroke-1) solid var(--color-border-default);
-      background-color: var(--color-background-canvas);
+      background-color: var(--color-background-default);
       color: var(--color-text-primary);
       font-family: var(--font-family-interface);
       letter-spacing: var(--letter-spacing-minus-1);

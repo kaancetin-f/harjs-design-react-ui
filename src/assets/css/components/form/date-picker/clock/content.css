@@ -37,8 +37,11 @@
         );
       }
 
+      /* Liste başı ve sonu fade yüksekliği kadar boşluk taşır; ilk/son ve seçili saat fade altında kalmaz. */
       > ul {
+        box-sizing: border-box;
         width: 50%;
+        padding-block: var(--space-24);
         overflow-x: hidden;
         overflow-y: auto;
         scrollbar-width: none;

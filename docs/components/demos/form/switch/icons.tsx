@@ -13,7 +13,7 @@ export function SwitchIcons() {
     <Flex flexWrap="wrap" alignItems="center" gap="var(--space-16)">
       <Switch
         label="Dark mode"
-        color="purple"
+       
         checked={dark}
         onChange={(e) => setDark(e.target.checked)}
         icon={{

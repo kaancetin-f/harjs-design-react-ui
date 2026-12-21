@@ -15,8 +15,6 @@ export function RadioGroupCards() {
         name="vertical-plan"
         title="Vertical"
         orientation="vertical"
-        variant="outlined"
-        color="blue"
         onChange={(e) => setVertical(e.target.value)}
       >
         <Radio.Card
@@ -37,21 +35,18 @@ export function RadioGroupCards() {
         name="horizontal-plan"
         title="Horizontal"
         orientation="horizontal"
-        variant="outlined"
         onChange={(e) => setHorizontal(e.target.value)}
       >
         <Radio.Card
           title="Starter"
           description="For small teams getting started."
           value="starter"
-          color="green"
           checked={horizontal === "starter"}
         />
         <Radio.Card
           title="Pro"
           description="Unlimited projects and priority support."
           value="pro"
-          color="orange"
           checked={horizontal === "pro"}
         />
       </Radio.Group>

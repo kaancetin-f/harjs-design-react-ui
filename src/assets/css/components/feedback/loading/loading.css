@@ -9,7 +9,8 @@
   z-index: var(--z-index-floating);
 
   /* Caner: overlay spinner'ı 900ms linear döner, overlay geçişsiz gelir */
-  > .har-spinner {
+  /* Spinner durum rengini ezmek için özgüllük artırıldı: overlay üstünde her zaman beyaz görünür. */
+  > .har-spinner.har-spinner {
     color: var(--color-icon-on-dark);
 
     > .track {

@@ -8,7 +8,7 @@ import { toggleKey } from "./helpers";
 
 const Accordion: React.FC<IProps> = ({
   items,
-  multiple = false,
+  multiple = true,
   value,
   defaultValue = [],
   onChange,

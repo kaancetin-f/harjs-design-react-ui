@@ -8,7 +8,8 @@ export function CheckboxBasic() {
 
   return (
     <Checkbox
-      label="Accept terms"
+      label="Include weekly summary"
+      description="Receive a short overview of recent activity."
       checked={checked}
       onChange={(e) => setChecked(e.target.checked)}
     />

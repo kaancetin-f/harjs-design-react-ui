@@ -65,22 +65,6 @@ The selected leaf gets a quiet accent fill, a 2px left indicator, and `aria-curr
   <MenuLocked />
 </Example>
 
-### Custom theme
-
-`theme.textColor` sets the idle label color. `theme.iconColor` sets idle icons and arrows (falls back to `textColor`). `theme.hover` and `theme.selected` map to CSS variables on the `nav`. Palette tokens flip under `html[data-theme="dark"]`, so `light-dark(var(--cyan-700), var(--cyan-300))` stays readable in both modes.
-
-<Example>
-  <MenuTheme />
-</Example>
-
-### Icons
-
-Pass `icon` as an SVG node. Missing icons keep a placeholder so rows stay aligned.
-
-<Example>
-  <MenuIcons />
-</Example>
-
 ### Keyboard
 
 Tab into the list. Arrow Up/Down move. Arrow Right opens a group. Arrow Left closes it. Escape closes the open submenu.

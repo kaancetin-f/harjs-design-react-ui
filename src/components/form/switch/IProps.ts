@@ -19,6 +19,8 @@ interface IProps
     IDisabledProps,
     Omit<React.InputHTMLAttributes<HTMLInputElement>, "children" | "size" | "color"> {
   label?: string;
+  /** Etiketin altında, etiketle hizalı açıklama metni. */
+  description?: string;
   icon?: {
     checked?: React.ReactNode;
     unchecked?: React.ReactNode;

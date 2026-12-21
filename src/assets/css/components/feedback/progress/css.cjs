@@ -36,7 +36,7 @@ const colors = [
   {
     name: "white",
     track: "--color-transparent-neutral-12",
-    fill: "--color-background-canvas",
+    fill: "--color-background-default",
     text: "--color-text-primary",
     onFill: "--color-text-primary",
   },

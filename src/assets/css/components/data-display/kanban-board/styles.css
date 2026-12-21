@@ -28,7 +28,7 @@
       padding: 0;
       border: var(--stroke-1) solid var(--color-border-subtle);
       border-radius: var(--radius-full);
-      background: var(--color-background-canvas);
+      background: var(--color-background-default);
       color: var(--color-icon-primary);
       box-shadow: var(--shadow-subtle);
       cursor: pointer;
@@ -48,7 +48,7 @@
       &:hover {
         background:
           linear-gradient(var(--color-transparent-neutral-8), var(--color-transparent-neutral-8)),
-          var(--color-background-canvas);
+          var(--color-background-default);
       }
 
       &:focus-visible {
@@ -87,7 +87,7 @@
   overflow-y: hidden;
   border: var(--stroke-1) solid var(--color-border-subtle);
   border-radius: var(--radius-12);
-  background: var(--color-background-canvas);
+  background: var(--color-background-default);
   font-family: var(--font-family-interface);
   letter-spacing: var(--letter-spacing-minus-1);
   color: var(--color-text-primary);
@@ -277,9 +277,9 @@
           border-radius: var(--radius-8);
           background: linear-gradient(
             90deg,
-            var(--color-background-canvas) 0%,
+            var(--color-background-default) 0%,
             var(--color-background-subtle) 50%,
-            var(--color-background-canvas) 100%
+            var(--color-background-default) 100%
           );
           background-size: 200% 100%;
           animation: har-kanban-shimmer var(--motion-duration-1600) linear infinite;
@@ -313,7 +313,7 @@
         padding: var(--space-16);
         border: var(--stroke-1) solid var(--color-border-subtle);
         border-radius: var(--radius-8);
-        background: var(--color-background-canvas);
+        background: var(--color-background-default);
         color: var(--color-text-primary);
         font-size: var(--font-size-14);
         font-weight: var(--font-weight-default);
@@ -335,9 +335,12 @@
       &.drag-item,
       &.drag-item:hover {
         opacity: 1;
+        outline: none;
+        background: none;
 
         > .content,
         > .content:has(.har-card) {
+          visibility: visible;
           border: var(--stroke-1) dashed var(--color-border-subtle);
           background: var(--color-background-neutral-weaker);
           box-shadow: none;
@@ -419,7 +422,7 @@
       padding: var(--space-16);
       border: var(--stroke-1) solid var(--color-border-subtle);
       border-radius: var(--radius-8);
-      background: var(--color-background-canvas);
+      background: var(--color-background-default);
       box-shadow: var(--shadow-default);
       color: var(--color-text-primary);
       font-size: var(--font-size-14);
@@ -453,7 +456,7 @@
   padding: var(--space-8);
   border: var(--stroke-1) solid var(--color-border-subtle);
   border-radius: var(--radius-8);
-  background: var(--color-background-canvas);
+  background: var(--color-background-default);
   z-index: 6;
 
   > .search {

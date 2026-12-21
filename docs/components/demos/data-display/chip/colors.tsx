@@ -28,7 +28,7 @@ export function ChipColors() {
           <span className="preview-color-label">{color}</span>
           <Flex flexWrap="wrap" alignItems="center" gap="var(--space-12)">
             {variants.map((variant) => (
-              <Chip key={variant} text="Chip" color={color} variant={variant} />
+              <Chip key={variant} text={variant} color={color} variant={variant} />
             ))}
           </Flex>
         </div>

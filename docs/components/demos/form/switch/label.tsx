@@ -9,7 +9,7 @@ export function SwitchLabel() {
   return (
     <Switch
       label="Email notifications"
-      color="blue"
+     
       checked={checked}
       onChange={(e) => setChecked(e.target.checked)}
     />

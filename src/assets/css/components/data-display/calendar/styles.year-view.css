@@ -14,7 +14,7 @@
       padding: var(--space-12);
       border: var(--stroke-1) solid var(--color-border-subtle);
       border-radius: var(--radius-8);
-      background-color: var(--color-background-canvas);
+      background-color: var(--color-background-default);
       cursor: pointer;
 
       &:hover {

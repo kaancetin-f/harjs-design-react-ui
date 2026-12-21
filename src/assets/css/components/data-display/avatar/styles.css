@@ -76,7 +76,7 @@
     box-sizing: border-box;
     width: var(--space-10);
     height: var(--space-10);
-    border: var(--stroke-2) solid var(--color-background-canvas);
+    border: var(--stroke-2) solid var(--color-background-default);
     border-radius: var(--radius-full);
     pointer-events: none;
 

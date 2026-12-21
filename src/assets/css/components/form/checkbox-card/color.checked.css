@@ -856,18 +856,18 @@
           }
         }
 
+        /* Tasarım sistemi Checkbox Card: seçiliyken Transparent/Neutral %8 zemin */
         &.outlined {
-          background-color: var(--color-background-subtle);
-          border: solid var(--stroke-1) var(--color-border-strong);
+          background-color: var(--color-transparent-neutral-8);
+          border: solid var(--stroke-1) var(--color-border-default);
           color: var(--color-text-primary);
 
           &:hover {
-            background-color: var(--color-background-floating);
-            border-color: var(--color-border-strong);
+            background-color: var(--color-transparent-neutral-12);
           }
 
           &:active {
-            background-color: var(--color-background-surface);
+            background-color: var(--color-transparent-neutral-12);
           }
         }
 

@@ -6,6 +6,7 @@
 import { CodeBlock } from '@/components/copy-button';
 import { Example } from '@/components/example';
 import { Preview, Cards, Card } from '@/components/preview';
+import { IconGallery } from '@/components/ds/icon-gallery';
 import {
   EffectTokens,
   FontTokens,
@@ -19,11 +20,9 @@ import {
 import { ButtonBasic } from '@/components/demos/form/button/basic';
 import { ButtonVariants } from '@/components/demos/form/button/variants';
 import { ButtonSizes } from '@/components/demos/form/button/sizes';
-import { ButtonColors } from '@/components/demos/form/button/colors';
 import { ButtonRadius } from '@/components/demos/form/button/radius';
 import { ButtonShapes } from '@/components/demos/form/button/shapes';
 import { ButtonIcons } from '@/components/demos/form/button/icons';
-import { ButtonUpperCase } from '@/components/demos/form/button/uppercase';
 import { ButtonFullWidth } from '@/components/demos/form/button/full-width';
 import { ButtonAlign } from '@/components/demos/form/button/align';
 import { ButtonDisabled } from '@/components/demos/form/button/disabled';
@@ -34,11 +33,9 @@ import { ButtonSplitBasic } from '@/components/demos/form/button/split/basic';
 import { ButtonGroupBasic } from '@/components/demos/form/button/group/basic';
 import { ButtonGroupVariants } from '@/components/demos/form/button/group/variants';
 import { CheckboxBasic } from '@/components/demos/form/checkbox/basic';
-import { CheckboxColors } from '@/components/demos/form/checkbox/colors';
 import { CheckboxSizes } from '@/components/demos/form/checkbox/sizes';
 import { CheckboxDisabled } from '@/components/demos/form/checkbox/disabled';
 import { CheckboxValidation, CheckboxValidationGroup } from '@/components/demos/form/checkbox/validation';
-import { CheckboxVariants } from '@/components/demos/form/checkbox/variants';
 import { CheckboxCardBasic } from '@/components/demos/form/checkbox/card/basic';
 import { CheckboxCardOrientation } from '@/components/demos/form/checkbox/card/orientation';
 import { CheckboxCardVariants } from '@/components/demos/form/checkbox/card/variants';
@@ -46,8 +43,7 @@ import { CheckboxCardIcons } from '@/components/demos/form/checkbox/card/icons';
 import { CheckboxGroupBasic } from '@/components/demos/form/checkbox/group/basic';
 import { CheckboxGroupOrientation } from '@/components/demos/form/checkbox/group/orientation';
 import { CheckboxGroupCards } from '@/components/demos/form/checkbox/group/cards';
-import { InputBasic } from '@/components/demos/form/input/basic';
-import { InputVariants } from '@/components/demos/form/input/variants';
+import { InputBasic, InputFloating, InputPassword, InputTextarea } from '@/components/demos/form/input/basic';
 import { InputSizes } from '@/components/demos/form/input/sizes';
 import { InputValidation } from '@/components/demos/form/input/validation';
 import { InputIcons } from '@/components/demos/form/input/icons';
@@ -60,11 +56,9 @@ import { InputFormattedDecimal } from '@/components/demos/form/input/formatted-d
 import { InputPhone } from '@/components/demos/form/input/phone';
 import { InputDisabled } from '@/components/demos/form/input/disabled';
 import { RadioBasic } from '@/components/demos/form/radio/basic';
-import { RadioColors } from '@/components/demos/form/radio/colors';
 import { RadioSizes } from '@/components/demos/form/radio/sizes';
 import { RadioDisabled } from '@/components/demos/form/radio/disabled';
 import { RadioValidation, RadioValidationGroup } from '@/components/demos/form/radio/validation';
-import { RadioVariants } from '@/components/demos/form/radio/variants';
 import { RadioCardBasic } from '@/components/demos/form/radio/card/basic';
 import { RadioCardOrientation } from '@/components/demos/form/radio/card/orientation';
 import { RadioCardVariants } from '@/components/demos/form/radio/card/variants';
@@ -72,16 +66,13 @@ import { RadioCardIcons } from '@/components/demos/form/radio/card/icons';
 import { RadioGroupBasic } from '@/components/demos/form/radio/group/basic';
 import { RadioGroupOrientation } from '@/components/demos/form/radio/group/orientation';
 import { RadioGroupCards } from '@/components/demos/form/radio/group/cards';
-import { SelectBasic } from '@/components/demos/form/select/basic';
-import { SelectVariants } from '@/components/demos/form/select/variants';
+import { SelectBasic, SelectFloating } from '@/components/demos/form/select/basic';
 import { SelectSizes } from '@/components/demos/form/select/sizes';
 import { SelectMultiple } from '@/components/demos/form/select/multiple';
 import { SelectSelectionCount } from '@/components/demos/form/select/selection-count';
 import { SelectDisabled } from '@/components/demos/form/select/disabled';
 import { SelectValidation } from '@/components/demos/form/select/validation';
 import { SwitchBasic } from '@/components/demos/form/switch/basic';
-import { SwitchVariants } from '@/components/demos/form/switch/variants';
-import { SwitchColors } from '@/components/demos/form/switch/colors';
 import { SwitchDisabled } from '@/components/demos/form/switch/disabled';
 import { SwitchLabel } from '@/components/demos/form/switch/label';
 import { SwitchIcons } from '@/components/demos/form/switch/icons';
@@ -121,16 +112,12 @@ import { BadgeRibbon } from '@/components/demos/data-display/badge/ribbon';
 import { BadgeColors } from '@/components/demos/data-display/badge/colors';
 import { BadgeIcons } from '@/components/demos/data-display/badge/icons';
 import { ChipBasic } from '@/components/demos/data-display/chip/basic';
-import { ChipVariants } from '@/components/demos/data-display/chip/variants';
 import { ChipColors } from '@/components/demos/data-display/chip/colors';
 import { ChipSizes } from '@/components/demos/data-display/chip/sizes';
 import { ChipRadius } from '@/components/demos/data-display/chip/radius';
 import { ChipImage } from '@/components/demos/data-display/chip/image';
-import { ChipFontWeight } from '@/components/demos/data-display/chip/font-weight';
-import { ChipUpperCase } from '@/components/demos/data-display/chip/uppercase';
 import { ChipIcons } from '@/components/demos/data-display/chip/icons';
 import { ChipDelete } from '@/components/demos/data-display/chip/delete';
-import { ChipCustomColor } from '@/components/demos/data-display/chip/custom-color';
 import { ChipStatus } from '@/components/demos/data-display/chip/status';
 import { ChipFilters } from '@/components/demos/data-display/chip/filters';
 import { CardBasic } from '@/components/demos/data-display/card/basic';
@@ -151,7 +138,6 @@ import { DividerBasic } from '@/components/demos/data-display/divider/basic';
 import { DividerLabel } from '@/components/demos/data-display/divider/label';
 import { DividerVertical } from '@/components/demos/data-display/divider/vertical';
 import { DividerVariants } from '@/components/demos/data-display/divider/variants';
-import { DividerColors } from '@/components/demos/data-display/divider/colors';
 import { TypographyBasic } from '@/components/demos/data-display/typography/basic';
 import { TypographyTitle } from '@/components/demos/data-display/typography/title';
 import { TypographyTitleFontWeight } from '@/components/demos/data-display/typography/title-font-weight';
@@ -266,8 +252,7 @@ import { MenuVariants } from '@/components/demos/navigation/menu/variants';
 import { MenuNested } from '@/components/demos/navigation/menu/nested';
 import { MenuSelected } from '@/components/demos/navigation/menu/selected';
 import { MenuLocked } from '@/components/demos/navigation/menu/locked';
-import { MenuTheme } from '@/components/demos/navigation/menu/theme';
-import { MenuIcons, MenuRealWorld, MenuKeyboard } from '@/components/demos/navigation/menu/examples';
+import { MenuRealWorld, MenuKeyboard } from '@/components/demos/navigation/menu/examples';
 import { PaginationBasic } from '@/components/demos/navigation/pagination/basic';
 import {
   PaginationPageSize,
@@ -394,16 +379,15 @@ export const mdxComponents = {
   FontTokens,
   TypeStyles,
   EffectTokens,
+  IconGallery,
   Cards,
   Card,
   ButtonBasic,
   ButtonVariants,
   ButtonSizes,
-  ButtonColors,
   ButtonRadius,
   ButtonShapes,
   ButtonIcons,
-  ButtonUpperCase,
   ButtonFullWidth,
   ButtonAlign,
   ButtonDisabled,
@@ -415,8 +399,6 @@ export const mdxComponents = {
   ButtonGroupBasic,
   ButtonGroupVariants,
   CheckboxBasic,
-  CheckboxVariants,
-  CheckboxColors,
   CheckboxSizes,
   CheckboxDisabled,
   CheckboxValidation,
@@ -429,7 +411,9 @@ export const mdxComponents = {
   CheckboxGroupOrientation,
   CheckboxGroupCards,
   InputBasic,
-  InputVariants,
+  InputFloating,
+  InputTextarea,
+  InputPassword,
   InputSizes,
   InputValidation,
   InputIcons,
@@ -442,8 +426,6 @@ export const mdxComponents = {
   InputPhone,
   InputDisabled,
   RadioBasic,
-  RadioVariants,
-  RadioColors,
   RadioSizes,
   RadioDisabled,
   RadioValidation,
@@ -456,15 +438,13 @@ export const mdxComponents = {
   RadioGroupOrientation,
   RadioGroupCards,
   SelectBasic,
-  SelectVariants,
+  SelectFloating,
   SelectSizes,
   SelectMultiple,
   SelectSelectionCount,
   SelectDisabled,
   SelectValidation,
   SwitchBasic,
-  SwitchVariants,
-  SwitchColors,
   SwitchDisabled,
   SwitchLabel,
   SwitchIcons,
@@ -504,16 +484,12 @@ export const mdxComponents = {
   BadgeColors,
   BadgeIcons,
   ChipBasic,
-  ChipVariants,
   ChipColors,
   ChipSizes,
   ChipRadius,
   ChipImage,
-  ChipFontWeight,
-  ChipUpperCase,
   ChipIcons,
   ChipDelete,
-  ChipCustomColor,
   ChipStatus,
   ChipFilters,
   CardBasic,
@@ -534,7 +510,6 @@ export const mdxComponents = {
   DividerLabel,
   DividerVertical,
   DividerVariants,
-  DividerColors,
   TypographyBasic,
   TypographyTitle,
   TypographyTitleFontWeight,
@@ -654,8 +629,6 @@ export const mdxComponents = {
   MenuNested,
   MenuSelected,
   MenuLocked,
-  MenuTheme,
-  MenuIcons,
   MenuRealWorld,
   MenuKeyboard,
   PaginationBasic,

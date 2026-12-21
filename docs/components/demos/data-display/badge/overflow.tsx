@@ -1,6 +1,7 @@
 'use client';
 
 import { Badge, GridSystem } from '@/lib/ui';
+import { DemoItem } from '@/components/ds/demo-item';
 
 const { Flex } = GridSystem;
 
@@ -21,18 +22,26 @@ function Host() {
 export function BadgeOverflow() {
   return (
     <Flex flexWrap="wrap" alignItems="flex-end" gap="var(--space-24)">
-      <Badge count={99}>
-        <Host />
-      </Badge>
-      <Badge count={100}>
-        <Host />
-      </Badge>
-      <Badge count={99} config={{ overflowCount: 10 }}>
-        <Host />
-      </Badge>
-      <Badge count={1000} config={{ overflowCount: 999 }}>
-        <Host />
-      </Badge>
+      <DemoItem label="99">
+        <Badge count={99}>
+          <Host />
+        </Badge>
+      </DemoItem>
+      <DemoItem label="100 → 99+">
+        <Badge count={100}>
+          <Host />
+        </Badge>
+      </DemoItem>
+      <DemoItem label="overflowCount 10">
+        <Badge count={99} config={{ overflowCount: 10 }}>
+          <Host />
+        </Badge>
+      </DemoItem>
+      <DemoItem label="overflowCount 999">
+        <Badge count={1000} config={{ overflowCount: 999 }}>
+          <Host />
+        </Badge>
+      </DemoItem>
     </Flex>
   );
 }

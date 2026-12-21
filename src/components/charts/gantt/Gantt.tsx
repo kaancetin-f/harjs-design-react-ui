@@ -998,7 +998,7 @@ const Gantt: React.FC<IProps> = ({
                           : "var(--color-background-neutral-weakest)"
                         : index % 2
                           ? "var(--gantt-row-alt)"
-                          : "var(--color-background-canvas)";
+                          : "var(--color-background-default)";
                       return (
                         <rect
                           key={`bg-${row.id}`}

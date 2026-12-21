@@ -24,22 +24,6 @@ import { Switch } from "@harjs/react-ui";
 
 ## Examples
 
-### Variants
-
-`variant` controls the track surface. `outlined`, `dashed`, and `borderless` are not available on Switch.
-
-<Example>
-  <SwitchVariants />
-</Example>
-
-### Colors
-
-`color` is independent of `variant`. Each row below is a color token; columns are variants.
-
-<Example>
-  <SwitchColors />
-</Example>
-
 ### Label
 
 `label` sits beside the track.
@@ -75,6 +59,7 @@ Pass your own SVGs through `icon.checked` and `icon.unchecked`. They sit in the 
 | Prop             | Type                                                                                                                | Default      |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------- | ------------ |
 | `label`          | `string`                                                                                                            | —            |
+| `description` | `string` (shown under the label, aligned with it) | — |
 | `variant`        | `"filled" \| "surface" \| "surface-borderless"`                                                                     | `"filled"`   |
 | `color`          | `"blue" \| "purple" \| "pink" \| "red" \| "orange" \| "yellow" \| "green" \| "teal" \| "cyan" \| "gray" \| "white"` | `"blue"`     |
 | `size`           | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"`                                                                     | —            |

@@ -15,7 +15,6 @@ export function CheckboxCardBasic() {
         description="Unlimited projects and priority support."
         checked={checked}
         onChange={(e) => setChecked(e.target.checked)}
-        color="blue"
       />
     </Flex>
   );

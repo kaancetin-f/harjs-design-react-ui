@@ -63,7 +63,7 @@ A titled Table is a header, an optional toolbar, the grid, and a footer.
 
 ### Filters
 
-`filters` is a checklist of `{ value, text }` options. `filterDataType: "boolean"` uses a true / false control. Combine both with free-text columns on the same row.
+`filters` is a checklist of `{ value, text }` options with its own search. `filterDataType: "number"` filters by a min / max range, `"date-multiple"` by a date range, and `"boolean"` uses a true / false list. Each panel shows the column name and a Clear action. Combine them with free-text columns on the same row.
 
 <Example>
   <TableFilters />

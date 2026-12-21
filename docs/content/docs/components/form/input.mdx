@@ -16,6 +16,7 @@ import { Input } from '@harjs/react-ui'
 <Input.AddonBefore>...</Input.AddonBefore>
 <Input.AddonAfter>...</Input.AddonAfter>
 <Input.Icon position="start">...</Input.Icon>
+<Input.Textarea label="Message" />
 <Input.Pin character={4} />
 <Input.Decimal locale="tr-TR" />
 <Input.FormattedDecimal locale="tr-TR" />
@@ -24,18 +25,36 @@ import { Input } from '@harjs/react-ui'
 
 ## Usage
 
+The design system has three text fields. **Standard** keeps `label` fixed above the field; add `required` to show the marker.
+
 <Example>
   <InputBasic />
 </Example>
 
 ## Examples
 
-### Variants
+### Floating label
 
-`variant` controls the field surface. `surface` is not available on Input.
+Without `label`, the `placeholder` becomes a floating label that moves up when the field has focus or a value.
 
 <Example>
-  <InputVariants />
+  <InputFloating />
+</Example>
+
+### Textarea
+
+`Input.Textarea` is the multi-line field. It takes `label`, `required` and `validation` like Input.
+
+<Example>
+  <InputTextarea />
+</Example>
+
+### Password
+
+`type="password"` adds an eye button on the right that shows or hides the value (`config.passwordToggle: false` turns it off). Put a lock icon on the left with `Input.Icon`.
+
+<Example>
+  <InputPassword />
 </Example>
 
 ### Sizes
@@ -132,7 +151,11 @@ Pass a `Select` as an addon child for protocols, currencies, or units. Disable `
 
 | Prop | Type | Default |
 | --- | --- | --- |
-| `variant` | `"filled" \| "outlined" \| "dashed" \| "borderless"` | `"outlined"` |
+| `label` | `string` (fixed label above the field; without it the placeholder floats) | — |
+| `required` | `boolean` (shows the `*` marker next to the label) | — |
+| `config.passwordToggle` | `boolean` (eye button for `type="password"`) | `true` |
+| `config.locale` | `Intl.LocalesArgument` (eye button label) | `"tr"` |
+| `variant` | `"outlined"` (design system). `filled`, `dashed`, `borderless` remain for compatibility. | `"outlined"` |
 | `color` | `"blue" \| "purple" \| "pink" \| "red" \| "orange" \| "yellow" \| "green" \| "teal" \| "cyan" \| "gray" \| "white"` | `"gray"` |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"md"` |
 | `border.radius` | `"0" \| "2" \| "4" \| "6" \| "8" \| "12" \| "16" \| "20" \| "40" \| "full"` | `"4"` |
@@ -144,6 +167,16 @@ Pass a `Select` as an addon child for protocols, currencies, or units. Disable `
 | `children` | `Input.Icon \| Input.AddonBefore \| Input.AddonAfter` | — |
 
 Also accepts standard `input` HTML attributes (except `children`, `size`, `color`).
+
+### Input.Textarea
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `label` | `string` | — |
+| `required` | `boolean` | — |
+| `validation` | `{ text?: string; scrollTo?: boolean }` | — |
+
+Also accepts standard `textarea` HTML attributes.
 
 ### Input.AddonBefore / Input.AddonAfter
 

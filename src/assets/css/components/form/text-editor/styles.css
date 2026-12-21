@@ -30,7 +30,7 @@
       flex-direction: column;
       overflow: hidden;
       border: var(--stroke-1) solid var(--color-border-default);
-      background-color: var(--color-background-canvas);
+      background-color: var(--color-background-default);
       outline: var(--stroke-2) solid transparent;
       outline-offset: var(--stroke-1);
       transition:

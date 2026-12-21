@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import { DocsShell } from "@/components/shell";
 import { Playground } from "@/components/ds/playground";
 import { DesignGuidelines, getDesignEntry } from "@/components/ds/guidelines";
+import { PLAYGROUND_SLUGS } from "@/lib/playground-slugs";
 import { mdxComponents } from "@/components/mdx";
 import {
   extractToc,
@@ -53,6 +54,26 @@ export default async function DocsPage({ params }: PageProps) {
   const href = doc.meta.href;
   const componentSlug = href.replace(/^\/docs\/components\//, "");
   const design = href.startsWith("/docs/components/") ? getDesignEntry(componentSlug) : undefined;
+  const isComponent = href.startsWith("/docs/components/");
+  const hasPlayground = isComponent && (PLAYGROUND_SLUGS as readonly string[]).includes(componentSlug);
+
+  // Playground'u olmayan sayfalarda önce Usage örneği görünür; When to use ve diğer yönergeler ondan sonra gelir.
+  const usageAt = doc.content.search(/^## Usage\b/m);
+  const nextAt = usageAt === -1 ? -1 : doc.content.slice(usageAt + 1).search(/^## /m);
+  const splitAt = isComponent && !hasPlayground && nextAt !== -1 ? usageAt + 1 + nextAt : -1;
+  const sections = splitAt === -1 ? [doc.content] : [doc.content.slice(0, splitAt), doc.content.slice(splitAt)];
+  const renderMdx = (source: string) => (
+    <MDXRemote
+      source={source}
+      components={mdxComponents}
+      options={{
+        mdxOptions: {
+          remarkPlugins: [remarkGfm, remarkExampleDemoName],
+          rehypePlugins: [rehypeHeadingIds],
+        },
+      }}
+    />
+  );
 
   return (
     <DocsShell currentPath={href} toc={toc} figma={design?.figma ?? undefined}>
@@ -66,25 +87,18 @@ export default async function DocsPage({ params }: PageProps) {
         ) : null}
       </header>
 
-      {href.startsWith("/docs/components/") ? (
+      {hasPlayground ? (
         <>
           <Playground slug={componentSlug} />
           <DesignGuidelines slug={componentSlug} />
         </>
       ) : null}
 
-      <div className="prose">
-        <MDXRemote
-          source={doc.content}
-          components={mdxComponents}
-          options={{
-            mdxOptions: {
-              remarkPlugins: [remarkGfm, remarkExampleDemoName],
-              rehypePlugins: [rehypeHeadingIds],
-            },
-          }}
-        />
-      </div>
+      <div className="prose">{renderMdx(sections[0])}</div>
+
+      {isComponent && !hasPlayground ? <DesignGuidelines slug={componentSlug} /> : null}
+
+      {sections[1] ? <div className="prose">{renderMdx(sections[1])}</div> : null}
     </DocsShell>
   );
 }

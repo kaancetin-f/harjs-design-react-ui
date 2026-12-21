@@ -15,7 +15,7 @@ export function LayoutSelectedColors() {
       <LayoutShell
         theme={{
           sider: {
-            background: "var(--color-background-canvas)",
+            background: "var(--color-background-default)",
             borderColor: "light-dark(var(--gray-200), var(--gray-800))",
           },
         }}

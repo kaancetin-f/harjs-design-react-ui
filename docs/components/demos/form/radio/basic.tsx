@@ -8,7 +8,8 @@ export function RadioBasic() {
 
   return (
     <Radio
-      label="Notify me"
+      label="Email notifications"
+      description="Send updates to your inbox."
       checked={checked}
       onChange={(e) => setChecked(e.target.checked)}
     />

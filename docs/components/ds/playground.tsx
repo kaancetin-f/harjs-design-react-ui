@@ -4,9 +4,11 @@ import { useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { ExampleView } from "@/components/example-view";
 import { useDocsLayout } from "@/components/shell";
-import { CaretDownIcon, CloseIcon } from "@/components/ds/icons";
+import { CloseIcon } from "@/components/ds/icons";
+import { Checkbox, Input, Select } from "@/lib/ui";
 import { playgrounds, type Field, type Values } from "@/components/ds/playgrounds";
 
+// Component Options alanları tarayıcı varsayılanı yerine kütüphanenin kendi bileşenleriyle çizilir.
 function OptionField({
   field,
   value,
@@ -18,31 +20,32 @@ function OptionField({
 }) {
   if (field.type === "checkbox") {
     return (
-      <label className="ds-option ds-option--check">
-        <input type="checkbox" checked={value === true} onChange={(event) => onChange(event.target.checked)} />
+      <div className="ds-option ds-option--check">
+        <Checkbox label={field.label} checked={value === true} onChange={(event) => onChange(event.target.checked)} />
+      </div>
+    );
+  }
+
+  if (field.type === "select") {
+    const options = field.options.map((option) => ({ value: option, text: option }));
+    return (
+      <div className="ds-option">
         <span>{field.label}</span>
-      </label>
+        <Select
+          options={options}
+          value={options.find((option) => option.value === String(value))}
+          onChange={(option) => option && onChange(String(option.value))}
+          config={{ clear: false }}
+        />
+      </div>
     );
   }
 
   return (
-    <label className="ds-option">
+    <div className="ds-option">
       <span>{field.label}</span>
-      {field.type === "select" ? (
-        <span className="ds-select">
-          <select value={String(value)} onChange={(event) => onChange(event.target.value)}>
-            {field.options.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-          <CaretDownIcon />
-        </span>
-      ) : (
-        <input value={String(value)} maxLength={60} onChange={(event) => onChange(event.target.value)} />
-      )}
-    </label>
+      <Input value={String(value)} maxLength={60} onChange={(event) => onChange(event.target.value)} />
+    </div>
   );
 }
 

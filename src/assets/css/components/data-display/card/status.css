@@ -513,7 +513,7 @@
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-canvas);
+      background-color: var(--color-background-default);
       border-color: var(--color-border-subtle);
     }
 

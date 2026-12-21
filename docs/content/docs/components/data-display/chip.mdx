@@ -23,17 +23,9 @@ import { Chip } from "@harjs/react-ui";
 
 ## Examples
 
-### Variants
+### Variants and colors
 
-`variant` controls emphasis. The default is `outlined`. Use `filled` for a selected state, `surface` for a quiet tint, and `dashed` / `borderless` when the chip should recede.
-
-<Example>
-  <ChipVariants />
-</Example>
-
-### Colors
-
-`color` is independent of `variant`. Each row is a color token; columns are filled, surface, and outlined.
+`variant` controls emphasis and `color` is independent of it. Each row is a color; each chip is labeled with its variant. The default is `outlined`; use `filled` for a selected state and `surface` for a quiet tint.
 
 <Example>
   <ChipColors />
@@ -63,22 +55,6 @@ Pass `image` with a `src`. `position` is `start` (left) by default; set `end` fo
   <ChipImage />
 </Example>
 
-### Font weight
-
-`fontWeight` accepts numeric tokens from `100` to `900`.
-
-<Example>
-  <ChipFontWeight />
-</Example>
-
-### Uppercase
-
-`upperCase` uppercases `text`.
-
-<Example>
-  <ChipUpperCase />
-</Example>
-
 ### Icons
 
 Pass `icon.element`. `position` is `start` by default; set `end` to place the mark after the label.
@@ -93,14 +69,6 @@ Pass `icon.element`. `position` is `start` by default; set `end` to place the ma
 
 <Example>
   <ChipDelete />
-</Example>
-
-### Custom color
-
-`customColor` overrides the background. Pair it with `variant="borderless"` when you do not want a token border.
-
-<Example>
-  <ChipCustomColor />
 </Example>
 
 ### Status

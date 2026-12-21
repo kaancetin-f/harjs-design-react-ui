@@ -6,7 +6,7 @@
   /* Figma _Select Menu: Radius/16, 8px padding, subtle border, Shadow/default */
   box-sizing: border-box;
   padding: var(--space-8);
-  background-color: var(--color-background-canvas);
+  background-color: var(--color-background-default);
   border: solid var(--stroke-1) var(--color-border-subtle);
   border-radius: var(--radius-16);
   box-shadow: var(--shadow-default);
@@ -154,7 +154,7 @@
       min-height: var(--space-40);
       padding: var(--space-8) var(--space-12);
       border-radius: var(--radius-8);
-      background-color: var(--color-background-canvas);
+      background-color: var(--color-background-default);
       cursor: pointer;
 
       &:hover,

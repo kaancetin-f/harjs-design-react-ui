@@ -7,6 +7,7 @@ export enum FilterOperator {
   EndsWith = 6,
   Blank = 7,
   NotBlank = 8,
+  Between = 9,
 }
 
 export enum SessionStorage {

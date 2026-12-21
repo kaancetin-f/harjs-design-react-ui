@@ -19,7 +19,7 @@
 
   &.is-header {
     padding: var(--space-24) var(--space-28) var(--space-20);
-    background-color: var(--color-background-canvas);
+    background-color: var(--color-background-default);
     border: var(--stroke-1) solid var(--color-border-subtle);
     border-radius: var(--radius-16);
 
@@ -152,7 +152,7 @@
 
           &.pending {
             color: var(--color-text-primary);
-            background-color: var(--color-background-canvas);
+            background-color: var(--color-background-default);
             border-color: var(--steps-pending, var(--color-border-subtle));
           }
 
@@ -161,7 +161,7 @@
             color: var(--color-icon-on-dark);
             background-color: var(--steps-current, var(--color-background-brand-default));
             border-color: var(--steps-current, var(--color-border-brand));
-            box-shadow: inset 0 0 0 var(--space-4) var(--color-background-canvas);
+            box-shadow: inset 0 0 0 var(--space-4) var(--color-background-default);
           }
 
           &.completed {

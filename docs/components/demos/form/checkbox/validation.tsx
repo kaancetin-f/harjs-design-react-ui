@@ -7,12 +7,15 @@ export function CheckboxValidation() {
   const [checked, setChecked] = useState(false);
 
   return (
-    <Checkbox
-      label="Accept terms"
-      checked={checked}
-      onChange={(e) => setChecked(e.target.checked)}
-      validation={!checked ? { text: 'This field is required' } : undefined}
-    />
+    // Doğrulama metni açılıp kapanırken kontrol yerinde kalsın: alan önceden ayrılır
+    <div style={{ minHeight: 'var(--space-40)' }}>
+      <Checkbox
+        label="Accept terms"
+        checked={checked}
+        onChange={(e) => setChecked(e.target.checked)}
+        validation={!checked ? { text: 'This field is required' } : undefined}
+      />
+    </div>
   );
 }
 
@@ -26,27 +29,30 @@ export function CheckboxValidationGroup() {
   const hasSelection = Object.values(values).some(Boolean);
 
   return (
-    <Checkbox.Group
-      title="Features"
-      orientation="vertical"
-      color="blue"
-      validation={!hasSelection ? { text: 'Select at least one option' } : undefined}
-    >
-      <Checkbox
-        label="Design system"
-        checked={values.design}
-        onChange={(e) => setValues((v) => ({ ...v, design: e.target.checked }))}
-      />
-      <Checkbox
-        label="Documentation"
-        checked={values.docs}
-        onChange={(e) => setValues((v) => ({ ...v, docs: e.target.checked }))}
-      />
-      <Checkbox
-        label="Accessibility"
-        checked={values.a11y}
-        onChange={(e) => setValues((v) => ({ ...v, a11y: e.target.checked }))}
-      />
-    </Checkbox.Group>
+    // Doğrulama metni açılıp kapanırken kontrol yerinde kalsın: alan önceden ayrılır
+    <div style={{ minHeight: 'var(--size-160)' }}>
+      <Checkbox.Group
+        title="Features"
+        orientation="vertical"
+       
+        validation={!hasSelection ? { text: 'Select at least one option' } : undefined}
+      >
+        <Checkbox
+          label="Design system"
+          checked={values.design}
+          onChange={(e) => setValues((v) => ({ ...v, design: e.target.checked }))}
+        />
+        <Checkbox
+          label="Documentation"
+          checked={values.docs}
+          onChange={(e) => setValues((v) => ({ ...v, docs: e.target.checked }))}
+        />
+        <Checkbox
+          label="Accessibility"
+          checked={values.a11y}
+          onChange={(e) => setValues((v) => ({ ...v, a11y: e.target.checked }))}
+        />
+      </Checkbox.Group>
+    </div>
   );
 }

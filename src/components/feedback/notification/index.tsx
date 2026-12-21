@@ -48,19 +48,16 @@ const NotificationItem = ({
 
   // variables
   const isAlert = item.status === "error" || item.status === "warning";
-  // Yığında arkada kalan katmanlar yalnız görseldir; odak ve ekran okuyucu en öndekine gider.
-  const isBehind = Boolean(layer && !layer.front);
-  // Her katman kenardan --space-10 kadar ileri kayar (üst köşede aşağı, alt köşede yukarı).
-  const stackStyle: React.CSSProperties | undefined = layer
-    ? { translate: `0 calc(var(--space-10) * ${edge === "top" ? layer.step : -layer.step})`, zIndex: layer.step + 1 }
+  // Yığında her katman kenardan bir adım (--space-10) ilerler; üst köşede aşağı, alt köşede yukarı.
+  // Adım sayısı CSS'e sayı olarak verilir; hover veya odakta yığın açılınca CSS bu kaydırmayı kaldırır.
+  const stackStyle = layer
+    ? ({ "--_notification-step": edge === "top" ? layer.step : -layer.step, zIndex: layer.step + 1 } as React.CSSProperties)
     : undefined;
 
   return (
     <div
       className={_itemClassName.join(" ")}
       style={stackStyle}
-      aria-hidden={isBehind || undefined}
-      inert={isBehind || undefined}
       role={isAlert ? "alert" : "status"}
       aria-live={isAlert ? "assertive" : "polite"}
       aria-atomic="true"
@@ -113,6 +110,9 @@ const Notification = ({
     duration,
   });
   const _timeoutsRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
+  // Kapanma zamanı (deadline) ve hover/odakta duraklatılan kalan süreler.
+  const _deadlinesRef = useRef<Map<string, number>>(new Map());
+  const _pausedRef = useRef<Map<string, number>>(new Map());
 
   // states
   const [items, setItems] = useState<NotificationItemData[]>([]);
@@ -126,6 +126,8 @@ const Notification = ({
       clearTimeout(timeoutId);
       _timeoutsRef.current.delete(id);
     }
+    _deadlinesRef.current.delete(id);
+    _pausedRef.current.delete(id);
     setItems((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
@@ -141,8 +143,33 @@ const Notification = ({
 
       const timeoutId = setTimeout(() => removeNotification(id), nextDuration);
       _timeoutsRef.current.set(id, timeoutId);
+      _deadlinesRef.current.set(id, Date.now() + nextDuration);
     },
     [removeNotification],
+  );
+
+  // Kullanıcı bir köşedeki bildirimleri okurken (hover ya da klavye odağı) süreleri durur.
+  const pauseTimers = useCallback((ids: string[]) => {
+    ids.forEach((id) => {
+      const timeoutId = _timeoutsRef.current.get(id);
+      const deadline = _deadlinesRef.current.get(id);
+      if (timeoutId === undefined || deadline === undefined) return;
+      clearTimeout(timeoutId);
+      _timeoutsRef.current.delete(id);
+      _pausedRef.current.set(id, Math.max(0, deadline - Date.now()));
+    });
+  }, []);
+
+  const resumeTimers = useCallback(
+    (ids: string[]) => {
+      ids.forEach((id) => {
+        const remaining = _pausedRef.current.get(id);
+        if (remaining === undefined) return;
+        _pausedRef.current.delete(id);
+        scheduleTimeout(id, Math.max(remaining, 1));
+      });
+    },
+    [scheduleTimeout],
   );
 
   // useEffects
@@ -218,7 +245,19 @@ const Notification = ({
         const stacked = isStacked(cornerItems.length);
 
         return (
-          <div key={corner} className={`har-notification ${corner}${stacked ? " is-stacked" : ""}`}>
+          <div
+            key={corner}
+            className={`har-notification ${corner}${stacked ? " is-stacked" : ""}`}
+            onMouseEnter={() => pauseTimers(cornerItems.map((item) => item.id))}
+            onMouseLeave={(event) => {
+              if (!event.currentTarget.contains(document.activeElement)) resumeTimers(cornerItems.map((item) => item.id));
+            }}
+            onFocus={() => pauseTimers(cornerItems.map((item) => item.id))}
+            onBlur={(event) => {
+              const next = event.relatedTarget as Node | null;
+              if (!next || !event.currentTarget.contains(next)) resumeTimers(cornerItems.map((item) => item.id));
+            }}
+          >
             {cornerItems.map((item, index) => (
               <NotificationItem
                 key={item.id}

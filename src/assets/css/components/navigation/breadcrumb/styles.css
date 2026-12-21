@@ -128,7 +128,7 @@
   padding: var(--space-8);
   border: solid var(--stroke-1) var(--color-border-subtle);
   border-radius: var(--radius-16);
-  background-color: var(--color-background-canvas);
+  background-color: var(--color-background-default);
   box-shadow: var(--shadow-default);
   color: var(--color-text-primary);
 

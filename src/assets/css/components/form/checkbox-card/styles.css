@@ -61,6 +61,22 @@
       }
     }
 
+    /* Tasarım sistemi: kontrol solda, başlığın ilk satırıyla hizalı */
+    &:not(.has-icon) {
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: var(--space-12);
+
+      > .har-checkbox-wrapper {
+        order: -1;
+        margin-block-start: var(--space-2);
+      }
+    }
+
+    &.white:not(.disabled) > .content .har-typography-paragraph {
+      color: var(--color-text-secondary);
+    }
+
     > .har-checkbox-wrapper {
       flex-shrink: 0;
       width: auto;

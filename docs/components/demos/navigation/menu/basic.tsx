@@ -11,7 +11,7 @@ export const menuPreviewStyle: CSSProperties = {
   borderRadius: "var(--radius-8)",
   // Figma'da Menu Canvas üzerinde durur; Floating yüzey dark'ta seçili satırın
   // Neutral/Weaker zeminiyle aynı tona düşüp seçimi görünmez yapıyordu.
-  backgroundColor: "var(--color-background-canvas)",
+  backgroundColor: "var(--color-background-default)",
 };
 
 export function MenuPreview({

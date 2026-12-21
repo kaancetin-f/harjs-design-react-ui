@@ -151,6 +151,30 @@
     font-size: var(--font-size-12);
     line-height: var(--line-height-16);
   }
+
+  /* Açıklama etiketin hizasından başlar: anahtar genişliği + etiket boşluğu kadar içeride */
+  > .description {
+    padding-inline-start: calc(var(--space-36) + var(--space-8));
+    color: var(--color-text-secondary);
+    font-family: var(--font-family-interface);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+    letter-spacing: var(--letter-spacing-minus-1);
+  }
+
+  &:has(.har-switch.size-xs) > .description {
+    padding-inline-start: calc(var(--space-28) + var(--space-8));
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-16);
+  }
+
+  &:has(.har-switch.size-md) > .description {
+    padding-inline-start: calc(var(--space-44) + var(--space-8));
+  }
+
+  &:has(> label > input:disabled) > .description {
+    color: var(--color-text-disabled);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

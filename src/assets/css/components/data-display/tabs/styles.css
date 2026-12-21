@@ -111,11 +111,26 @@
     }
   }
 
-  > .tabs > .nav {
+  /* Kaydırma okları içeriğin üstünde durur; hover ve disabled hallerinde de zemin opak kalır ki
+     alttaki sekme metni görünmesin. Etkileşim katmanı zemine background-image olarak eklenir. */
+  > .tabs > .nav.har-button.har-button {
     position: absolute;
     z-index: 3;
-    background-color: var(--color-background-canvas);
-    box-shadow: 0 0 0 var(--space-4) var(--color-background-canvas);
+    background-color: var(--color-background-default);
+    box-shadow: 0 0 0 var(--space-4) var(--color-background-default);
+
+    &:hover:not(:disabled) {
+      background-image: linear-gradient(var(--color-transparent-neutral-8) 0 0);
+    }
+
+    &:active:not(:disabled) {
+      background-image: linear-gradient(var(--color-transparent-neutral-12) 0 0);
+    }
+
+    &:disabled {
+      opacity: 1;
+      color: var(--color-icon-disabled);
+    }
   }
 
   > .tabs.is-overflow::before,
@@ -156,8 +171,8 @@
       left: 0;
       background: linear-gradient(
         to right,
-        var(--color-background-canvas) 0%,
-        color-mix(in srgb, var(--color-background-canvas) 70%, transparent) 55%,
+        var(--color-background-default) 0%,
+        color-mix(in srgb, var(--color-background-default) 70%, transparent) 55%,
         transparent 100%
       );
     }
@@ -166,8 +181,8 @@
       right: 0;
       background: linear-gradient(
         to left,
-        var(--color-background-canvas) 0%,
-        color-mix(in srgb, var(--color-background-canvas) 70%, transparent) 55%,
+        var(--color-background-default) 0%,
+        color-mix(in srgb, var(--color-background-default) 70%, transparent) 55%,
         transparent 100%
       );
     }
@@ -239,8 +254,8 @@
       top: 0;
       background: linear-gradient(
         to bottom,
-        var(--color-background-canvas) 0%,
-        color-mix(in srgb, var(--color-background-canvas) 70%, transparent) 55%,
+        var(--color-background-default) 0%,
+        color-mix(in srgb, var(--color-background-default) 70%, transparent) 55%,
         transparent 100%
       );
     }
@@ -249,8 +264,8 @@
       bottom: 0;
       background: linear-gradient(
         to top,
-        var(--color-background-canvas) 0%,
-        color-mix(in srgb, var(--color-background-canvas) 70%, transparent) 55%,
+        var(--color-background-default) 0%,
+        color-mix(in srgb, var(--color-background-default) 70%, transparent) 55%,
         transparent 100%
       );
     }
@@ -426,10 +441,10 @@
       margin-bottom: calc(var(--stroke-1) * -1);
 
       &.is-active {
-        background: var(--color-background-canvas);
+        background: var(--color-background-default);
         border-color: var(--color-border-subtle);
         border-top-color: var(--color-border-subtle);
-        border-bottom-color: var(--color-background-canvas);
+        border-bottom-color: var(--color-background-default);
       }
     }
   }
@@ -448,11 +463,11 @@
       margin-right: calc(var(--stroke-1) * -1);
 
       &.is-active {
-        background: var(--color-background-canvas);
+        background: var(--color-background-default);
         border-color: var(--color-border-subtle);
         border-left-width: var(--stroke-2);
         border-left-color: var(--color-background-brand-default);
-        border-right-color: var(--color-background-canvas);
+        border-right-color: var(--color-background-default);
       }
     }
   }

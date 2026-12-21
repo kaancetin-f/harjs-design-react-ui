@@ -43,7 +43,7 @@
       top: 0;
       left: 0;
       border-radius: var(--radius-8);
-      background-color: var(--color-background-canvas);
+      background-color: var(--color-background-default);
       pointer-events: none;
       transition:
         transform var(--motion-duration-260) var(--motion-ease-emphasized),
@@ -151,7 +151,7 @@
     flex-direction: column;
     min-width: 0;
     min-height: 0;
-    background-color: var(--color-background-canvas);
+    background-color: var(--color-background-default);
     border-left: solid var(--stroke-1) var(--color-border-subtle);
 
     > .header {

@@ -28,7 +28,7 @@
   flex-direction: column;
   border: var(--stroke-1) solid var(--color-border-subtle);
   border-radius: var(--radius-8);
-  background: var(--color-background-canvas);
+  background: var(--color-background-default);
   overflow: hidden;
   font-family: var(--font-family-interface);
   color: var(--color-text-primary);
@@ -61,7 +61,7 @@
     border-bottom: var(--stroke-1) solid var(--color-border-subtle);
     background: linear-gradient(
       180deg,
-      var(--color-background-canvas) 0%,
+      var(--color-background-default) 0%,
       var(--color-background-neutral-weakest) 100%
     );
   }
@@ -125,7 +125,7 @@
     display: flex;
     flex: 0 0 auto;
     overflow: hidden;
-    background: var(--color-background-canvas);
+    background: var(--color-background-default);
   }
 
   /* ── Left panel (table) ──────────────────────────────────── */
@@ -134,7 +134,7 @@
     display: flex;
     flex-direction: column;
     border-right: var(--stroke-1) solid var(--color-border-subtle);
-    background: var(--color-background-canvas);
+    background: var(--color-background-default);
     z-index: 2;
     box-shadow: var(--shadow-subtle);
   }
@@ -201,7 +201,7 @@
     /* Same hairline as timeline: inset shadow sits on the bottom edge */
     box-shadow: inset 0 calc(var(--stroke-1) * -1) 0 var(--gantt-row-line);
     cursor: pointer;
-    background: var(--color-background-canvas);
+    background: var(--color-background-default);
 
     &.is-alt {
       background: var(--gantt-row-alt);
@@ -382,7 +382,7 @@
     overflow: hidden;
     position: relative;
     cursor: grab;
-    background: var(--color-background-canvas);
+    background: var(--color-background-default);
 
     &:active {
       cursor: grabbing;
@@ -430,7 +430,7 @@
     padding: var(--space-10) var(--space-12);
     border: var(--stroke-1) solid var(--color-border-subtle);
     border-radius: var(--radius-8);
-    background: var(--color-background-canvas);
+    background: var(--color-background-default);
     box-shadow: var(--shadow-default);
     pointer-events: none;
     font-size: var(--font-size-12);
@@ -462,7 +462,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-12) var(--space-16);
-    background: var(--color-background-canvas);
+    background: var(--color-background-default);
     border-top: var(--stroke-1) solid var(--color-border-subtle);
     padding: var(--space-12) var(--space-16);
     font-size: var(--font-size-12);

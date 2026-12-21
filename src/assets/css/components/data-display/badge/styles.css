@@ -39,7 +39,7 @@
     min-width: var(--space-20);
     height: var(--space-20);
     padding: 0 var(--space-6);
-    border: var(--stroke-2) solid var(--color-background-canvas);
+    border: var(--stroke-2) solid var(--color-background-default);
     border-radius: var(--radius-full);
     white-space: nowrap;
   }
@@ -49,7 +49,7 @@
     box-sizing: content-box;
     width: var(--space-8);
     height: var(--space-8);
-    border: var(--stroke-2) solid var(--color-background-canvas);
+    border: var(--stroke-2) solid var(--color-background-default);
     border-radius: var(--radius-full);
   }
 
