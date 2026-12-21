@@ -12,7 +12,7 @@ function Host() {
         width: 40,
         height: 40,
         borderRadius: 'var(--radius-8)',
-        background: 'var(--gray-200)',
+        background: 'light-dark(var(--gray-200), var(--gray-800))',
       }}
     />
   );

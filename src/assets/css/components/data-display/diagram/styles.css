@@ -143,7 +143,7 @@
             position: absolute;
             left: 50%;
             transform: translateX(-50%);
-            background-color: var(--white);
+            background-color: var(--color-background-floating);
             width: var(--space-10);
             height: var(--space-10);
             border: solid var(--stroke-1)
@@ -212,7 +212,7 @@
             gap: var(--space-10);
             padding: var(--space-8) var(--space-12) var(--space-8)
               var(--space-8);
-            background: var(--white);
+            background: var(--color-background-floating);
             border: var(--stroke-1) solid var(--color-border-subtle);
             border-radius: var(--radius-12);
             box-shadow:
@@ -230,7 +230,7 @@
               background: color-mix(
                 in srgb,
                 var(--diagram-edge-color, var(--purple-500)) 8%,
-                var(--white)
+                var(--color-background-floating)
               );
               border-color: color-mix(
                 in srgb,
@@ -278,7 +278,7 @@
             gap: var(--space-8);
             padding: var(--space-8) var(--space-12) var(--space-8)
               var(--space-12);
-            background: var(--white);
+            background: var(--color-background-floating);
             border: var(--stroke-1) dashed
               color-mix(
                 in srgb,

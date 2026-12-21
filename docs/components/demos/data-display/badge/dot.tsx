@@ -14,8 +14,8 @@ function Host() {
         width: 40,
         height: 40,
         borderRadius: 'var(--radius-8)',
-        background: 'var(--gray-200)',
-        color: 'var(--gray-700)',
+        background: 'light-dark(var(--gray-200), var(--gray-800))',
+        color: 'light-dark(var(--gray-700), var(--gray-300))',
       }}
     >
       <Icon icon="Inbox-Fill" size={18} />

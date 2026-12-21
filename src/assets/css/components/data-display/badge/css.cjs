@@ -35,7 +35,7 @@ const hue = (name) => ({
 const brand = {
   ...hue("brand"),
   name: "primary",
-  soft: "--primary-300",
+  soft: "--primary-300|--primary-700",
 };
 
 const neutral = (name) => ({

@@ -4,7 +4,7 @@
 // Kurallar:
 // - Uzunluk, renk ve weight değerleri var(--...) token'ı ile yazılır. Ör. border-radius: var(--radius-4).
 // - Ham değer yalnızca token tanımlarında yazılabilir: src/assets/css/core/ altındaki token dosyaları ve
-//   bileşen içi custom property tanımları (--_<ad>: ...).
+//   bileşen içi custom property tanımları (--_<ad>: ...). Bu tanımlarda da ham renk (hex/rgb) yazılamaz.
 // - @media / @container sorgularındaki kırılım değerleri, em ve yüzde gibi göreli birimler serbesttir.
 // - @font-face ve @property blokları tanım bloğudur, denetlenmez.
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -107,10 +107,16 @@ for (const file of files) {
       if (!DEFINED.has(name))
         problems.push(`${rel}:${lineNo}  ${prop}: ${value.trim()}  (tanımsız renk token'ı ${name})`);
 
-    if (prop.startsWith("--")) return;
     const clean = value
       .replace(/url\([^)]*\)/g, "")
       .replace(/var\([^()]*\)/g, "");
+
+    // Custom property tanımı ölçek dışı ham uzunluk taşıyabilir ama renk her zaman token'dan gelir.
+    if (prop.startsWith("--")) {
+      for (const rule of RULES.filter((r) => r.name !== "uzunluk"))
+        if (rule.test(clean)) problems.push(`${rel}:${lineNo}  ${prop}: ${value.trim()}  (${rule.name})`);
+      return;
+    }
 
     for (const rule of RULES) {
       if (rule.test(clean))

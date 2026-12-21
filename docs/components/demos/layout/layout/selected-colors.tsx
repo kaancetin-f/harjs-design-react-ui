@@ -15,8 +15,8 @@ export function LayoutSelectedColors() {
       <LayoutShell
         theme={{
           sider: {
-            background: "#fff",
-            borderColor: "var(--gray-200)",
+            background: "var(--color-background-canvas)",
+            borderColor: "light-dark(var(--gray-200), var(--gray-800))",
           },
         }}
         menu={
@@ -24,9 +24,9 @@ export function LayoutSelectedColors() {
             data={layoutDemoMenuData}
             theme={{
               selected: {
-                color: "#0369a1",
-                backgroundColor: "#0284c7",
-                ringColor: "rgba(2, 132, 199, 0.25)",
+                color: "light-dark(var(--blue-700), var(--blue-300))",
+                backgroundColor: "var(--blue-600)",
+                ringColor: "color-mix(in srgb, var(--blue-600) 25%, transparent)",
               },
             }}
           />

@@ -32,7 +32,7 @@ const hue = (name) => ({
 });
 
 const colors = [
-  { ...hue("brand"), name: "primary", soft: "--primary-300" },
+  { ...hue("brand"), name: "primary", soft: "--primary-300|--primary-700" },
   {
     ...hue("neutral"),
     name: "gray",

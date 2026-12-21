@@ -9,28 +9,28 @@ export function LayoutTheme() {
       <LayoutShell
         theme={{
           common: {
-            background: "#eef2ff",
+            background: "var(--primary-50)",
           },
           sider: {
-            background: "#242629",
-            borderColor: "#3a3d40",
-            textColor: "#f7f8f8",
+            background: "var(--gray-800)",
+            borderColor: "var(--gray-700)",
+            textColor: "var(--gray-50)",
             lockButton: {
-              background: "#303336",
-              color: "#d0d4d8",
-              shadow: "0 8px 24px -14px rgba(0, 0, 0, 0.45)",
+              background: "var(--gray-700)",
+              color: "var(--gray-300)",
+              shadow: "0 8px 24px -14px color-mix(in srgb, var(--black) 45%, transparent)",
             },
           },
           header: {
-            background: "#ffffff",
-            textColor: "#0f172a",
+            background: "var(--white)",
+            textColor: "var(--gray-900)",
           },
           content: {
-            background: "#f8fafc",
+            background: "var(--gray-50)",
           },
           footer: {
-            background: "#ffffff",
-            textColor: "#64748b",
+            background: "var(--white)",
+            textColor: "var(--gray-500)",
           },
         }}
         menu={
@@ -38,9 +38,9 @@ export function LayoutTheme() {
             data={layoutDemoMenuData}
             theme={{
               selected: {
-                color: "#ffffff",
-                backgroundColor: "#4f46e5",
-                ringColor: "rgba(79, 70, 229, 0.35)",
+                color: "var(--white)",
+                backgroundColor: "var(--primary-600)",
+                ringColor: "color-mix(in srgb, var(--primary-600) 35%, transparent)",
               },
             }}
           />

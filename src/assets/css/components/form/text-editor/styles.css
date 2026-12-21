@@ -268,38 +268,38 @@
     line-height: var(--line-height-12);
 
     &.is-blue {
-      background-color: var(--blue-100);
-      color: var(--blue-700);
+      background-color: light-dark(var(--blue-100), var(--blue-900));
+      color: light-dark(var(--blue-700), var(--blue-300));
     }
 
     &.is-purple {
-      background-color: var(--purple-100);
-      color: var(--purple-700);
+      background-color: light-dark(var(--purple-100), var(--purple-900));
+      color: light-dark(var(--purple-700), var(--purple-300));
     }
 
     &.is-pink {
-      background-color: var(--pink-100);
-      color: var(--pink-700);
+      background-color: light-dark(var(--pink-100), var(--pink-900));
+      color: light-dark(var(--pink-700), var(--pink-300));
     }
 
     &.is-teal {
-      background-color: var(--teal-100);
-      color: var(--teal-700);
+      background-color: light-dark(var(--teal-100), var(--teal-900));
+      color: light-dark(var(--teal-700), var(--teal-300));
     }
 
     &.is-cyan {
-      background-color: var(--cyan-100);
-      color: var(--cyan-700);
+      background-color: light-dark(var(--cyan-100), var(--cyan-900));
+      color: light-dark(var(--cyan-700), var(--cyan-300));
     }
 
     &.is-green {
-      background-color: var(--green-100);
-      color: var(--green-700);
+      background-color: light-dark(var(--green-100), var(--green-900));
+      color: light-dark(var(--green-700), var(--green-300));
     }
 
     &.is-orange {
-      background-color: var(--orange-100);
-      color: var(--orange-700);
+      background-color: light-dark(var(--orange-100), var(--orange-900));
+      color: light-dark(var(--orange-700), var(--orange-300));
     }
   }
 

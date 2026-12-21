@@ -26,31 +26,31 @@
   }
 
   &.blue {
-    color: var(--blue-300);
+    color: light-dark(var(--blue-300), var(--blue-700));
 
     > .label {
-      color: var(--blue-700);
+      color: light-dark(var(--blue-700), var(--blue-300));
     }
   }
 
   &.purple {
-    color: var(--purple-300);
+    color: light-dark(var(--purple-300), var(--purple-700));
 
     > .label {
-      color: var(--purple-700);
+      color: light-dark(var(--purple-700), var(--purple-300));
     }
   }
 
   &.pink {
-    color: var(--pink-300);
+    color: light-dark(var(--pink-300), var(--pink-700));
 
     > .label {
-      color: var(--pink-700);
+      color: light-dark(var(--pink-700), var(--pink-300));
     }
   }
 
   &.red {
-    color: var(--red-300);
+    color: light-dark(var(--red-300), var(--red-700));
 
     > .label {
       color: var(--color-text-danger);
@@ -58,42 +58,42 @@
   }
 
   &.orange {
-    color: var(--orange-300);
+    color: light-dark(var(--orange-300), var(--orange-700));
 
     > .label {
-      color: var(--orange-700);
+      color: light-dark(var(--orange-700), var(--orange-300));
     }
   }
 
   &.yellow {
-    color: var(--yellow-300);
+    color: light-dark(var(--yellow-300), var(--yellow-700));
 
     > .label {
-      color: var(--yellow-700);
+      color: light-dark(var(--yellow-700), var(--yellow-300));
     }
   }
 
   &.green {
-    color: var(--green-300);
+    color: light-dark(var(--green-300), var(--green-700));
 
     > .label {
-      color: var(--green-700);
+      color: light-dark(var(--green-700), var(--green-300));
     }
   }
 
   &.teal {
-    color: var(--teal-300);
+    color: light-dark(var(--teal-300), var(--teal-700));
 
     > .label {
-      color: var(--teal-700);
+      color: light-dark(var(--teal-700), var(--teal-300));
     }
   }
 
   &.cyan {
-    color: var(--cyan-300);
+    color: light-dark(var(--cyan-300), var(--cyan-700));
 
     > .label {
-      color: var(--cyan-700);
+      color: light-dark(var(--cyan-700), var(--cyan-300));
     }
   }
 
@@ -106,7 +106,7 @@
   }
 
   &.primary {
-    color: var(--primary-300);
+    color: light-dark(var(--primary-300), var(--primary-700));
 
     > .label {
       color: var(--color-text-brand);

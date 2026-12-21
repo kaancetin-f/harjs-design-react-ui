@@ -18,63 +18,64 @@
       }
 
       &.surface {
-        background-color: var(--blue-100);
-        border: solid var(--stroke-1) var(--blue-200);
-        color: var(--blue-700);
+        background-color: light-dark(var(--blue-100), var(--blue-900));
+        border: solid var(--stroke-1)
+          light-dark(var(--blue-200), var(--blue-800));
+        color: light-dark(var(--blue-700), var(--blue-300));
 
         &:hover {
-          background-color: var(--blue-200);
+          background-color: light-dark(var(--blue-200), var(--blue-800));
         }
 
         &:active {
-          background-color: var(--blue-300);
-          border-color: var(--blue-300);
+          background-color: light-dark(var(--blue-300), var(--blue-700));
+          border-color: light-dark(var(--blue-300), var(--blue-700));
         }
       }
 
       &.surface-borderless {
-        background-color: var(--blue-100);
+        background-color: light-dark(var(--blue-100), var(--blue-900));
         border: solid var(--stroke-1) transparent;
-        color: var(--blue-700);
+        color: light-dark(var(--blue-700), var(--blue-300));
 
         &:hover {
-          background-color: var(--blue-200);
+          background-color: light-dark(var(--blue-200), var(--blue-800));
         }
 
         &:active {
-          background-color: var(--blue-300);
+          background-color: light-dark(var(--blue-300), var(--blue-700));
         }
       }
 
       &.outlined {
         background-color: transparent;
         border: solid var(--stroke-1) var(--blue-500);
-        color: var(--blue-700);
+        color: light-dark(var(--blue-700), var(--blue-300));
 
         &:hover {
-          background-color: var(--blue-100);
+          background-color: light-dark(var(--blue-100), var(--blue-900));
         }
 
         &:active {
-          background-color: var(--blue-200);
+          background-color: light-dark(var(--blue-200), var(--blue-800));
         }
       }
 
       &.dashed {
         background-color: transparent;
         border: dashed var(--stroke-1) var(--blue-500);
-        color: var(--blue-700);
+        color: light-dark(var(--blue-700), var(--blue-300));
 
         &:hover {
-          border-color: var(--blue-300);
-          color: var(--blue-300);
-          background-color: var(--blue-50);
+          border-color: light-dark(var(--blue-300), var(--blue-700));
+          color: light-dark(var(--blue-300), var(--blue-700));
+          background-color: light-dark(var(--blue-50), var(--blue-950));
         }
 
         &:active {
           border-color: var(--blue-500);
-          color: var(--blue-700);
-          background-color: var(--blue-100);
+          color: light-dark(var(--blue-700), var(--blue-300));
+          background-color: light-dark(var(--blue-100), var(--blue-900));
         }
       }
     }
@@ -97,63 +98,64 @@
       }
 
       &.surface {
-        background-color: var(--purple-100);
-        border: solid var(--stroke-1) var(--purple-200);
-        color: var(--purple-700);
+        background-color: light-dark(var(--purple-100), var(--purple-900));
+        border: solid var(--stroke-1)
+          light-dark(var(--purple-200), var(--purple-800));
+        color: light-dark(var(--purple-700), var(--purple-300));
 
         &:hover {
-          background-color: var(--purple-200);
+          background-color: light-dark(var(--purple-200), var(--purple-800));
         }
 
         &:active {
-          background-color: var(--purple-300);
-          border-color: var(--purple-300);
+          background-color: light-dark(var(--purple-300), var(--purple-700));
+          border-color: light-dark(var(--purple-300), var(--purple-700));
         }
       }
 
       &.surface-borderless {
-        background-color: var(--purple-100);
+        background-color: light-dark(var(--purple-100), var(--purple-900));
         border: solid var(--stroke-1) transparent;
-        color: var(--purple-700);
+        color: light-dark(var(--purple-700), var(--purple-300));
 
         &:hover {
-          background-color: var(--purple-200);
+          background-color: light-dark(var(--purple-200), var(--purple-800));
         }
 
         &:active {
-          background-color: var(--purple-300);
+          background-color: light-dark(var(--purple-300), var(--purple-700));
         }
       }
 
       &.outlined {
         background-color: transparent;
         border: solid var(--stroke-1) var(--purple-500);
-        color: var(--purple-700);
+        color: light-dark(var(--purple-700), var(--purple-300));
 
         &:hover {
-          background-color: var(--purple-100);
+          background-color: light-dark(var(--purple-100), var(--purple-900));
         }
 
         &:active {
-          background-color: var(--purple-200);
+          background-color: light-dark(var(--purple-200), var(--purple-800));
         }
       }
 
       &.dashed {
         background-color: transparent;
         border: dashed var(--stroke-1) var(--purple-500);
-        color: var(--purple-700);
+        color: light-dark(var(--purple-700), var(--purple-300));
 
         &:hover {
-          border-color: var(--purple-300);
-          color: var(--purple-300);
-          background-color: var(--purple-50);
+          border-color: light-dark(var(--purple-300), var(--purple-700));
+          color: light-dark(var(--purple-300), var(--purple-700));
+          background-color: light-dark(var(--purple-50), var(--purple-950));
         }
 
         &:active {
           border-color: var(--purple-500);
-          color: var(--purple-700);
-          background-color: var(--purple-100);
+          color: light-dark(var(--purple-700), var(--purple-300));
+          background-color: light-dark(var(--purple-100), var(--purple-900));
         }
       }
     }
@@ -176,63 +178,64 @@
       }
 
       &.surface {
-        background-color: var(--pink-100);
-        border: solid var(--stroke-1) var(--pink-200);
-        color: var(--pink-700);
+        background-color: light-dark(var(--pink-100), var(--pink-900));
+        border: solid var(--stroke-1)
+          light-dark(var(--pink-200), var(--pink-800));
+        color: light-dark(var(--pink-700), var(--pink-300));
 
         &:hover {
-          background-color: var(--pink-200);
+          background-color: light-dark(var(--pink-200), var(--pink-800));
         }
 
         &:active {
-          background-color: var(--pink-300);
-          border-color: var(--pink-300);
+          background-color: light-dark(var(--pink-300), var(--pink-700));
+          border-color: light-dark(var(--pink-300), var(--pink-700));
         }
       }
 
       &.surface-borderless {
-        background-color: var(--pink-100);
+        background-color: light-dark(var(--pink-100), var(--pink-900));
         border: solid var(--stroke-1) transparent;
-        color: var(--pink-700);
+        color: light-dark(var(--pink-700), var(--pink-300));
 
         &:hover {
-          background-color: var(--pink-200);
+          background-color: light-dark(var(--pink-200), var(--pink-800));
         }
 
         &:active {
-          background-color: var(--pink-300);
+          background-color: light-dark(var(--pink-300), var(--pink-700));
         }
       }
 
       &.outlined {
         background-color: transparent;
         border: solid var(--stroke-1) var(--pink-500);
-        color: var(--pink-700);
+        color: light-dark(var(--pink-700), var(--pink-300));
 
         &:hover {
-          background-color: var(--pink-100);
+          background-color: light-dark(var(--pink-100), var(--pink-900));
         }
 
         &:active {
-          background-color: var(--pink-200);
+          background-color: light-dark(var(--pink-200), var(--pink-800));
         }
       }
 
       &.dashed {
         background-color: transparent;
         border: dashed var(--stroke-1) var(--pink-500);
-        color: var(--pink-700);
+        color: light-dark(var(--pink-700), var(--pink-300));
 
         &:hover {
-          border-color: var(--pink-300);
-          color: var(--pink-300);
-          background-color: var(--pink-50);
+          border-color: light-dark(var(--pink-300), var(--pink-700));
+          color: light-dark(var(--pink-300), var(--pink-700));
+          background-color: light-dark(var(--pink-50), var(--pink-950));
         }
 
         &:active {
           border-color: var(--pink-500);
-          color: var(--pink-700);
-          background-color: var(--pink-100);
+          color: light-dark(var(--pink-700), var(--pink-300));
+          background-color: light-dark(var(--pink-100), var(--pink-900));
         }
       }
     }
@@ -255,63 +258,63 @@
       }
 
       &.surface {
-        background-color: var(--red-100);
-        border: solid var(--stroke-1) var(--red-200);
-        color: var(--red-700);
+        background-color: light-dark(var(--red-100), var(--red-900));
+        border: solid var(--stroke-1) light-dark(var(--red-200), var(--red-800));
+        color: light-dark(var(--red-700), var(--red-300));
 
         &:hover {
-          background-color: var(--red-200);
+          background-color: light-dark(var(--red-200), var(--red-800));
         }
 
         &:active {
-          background-color: var(--red-300);
-          border-color: var(--red-300);
+          background-color: light-dark(var(--red-300), var(--red-700));
+          border-color: light-dark(var(--red-300), var(--red-700));
         }
       }
 
       &.surface-borderless {
-        background-color: var(--red-100);
+        background-color: light-dark(var(--red-100), var(--red-900));
         border: solid var(--stroke-1) transparent;
-        color: var(--red-700);
+        color: light-dark(var(--red-700), var(--red-300));
 
         &:hover {
-          background-color: var(--red-200);
+          background-color: light-dark(var(--red-200), var(--red-800));
         }
 
         &:active {
-          background-color: var(--red-300);
+          background-color: light-dark(var(--red-300), var(--red-700));
         }
       }
 
       &.outlined {
         background-color: transparent;
         border: solid var(--stroke-1) var(--red-500);
-        color: var(--red-700);
+        color: light-dark(var(--red-700), var(--red-300));
 
         &:hover {
-          background-color: var(--red-100);
+          background-color: light-dark(var(--red-100), var(--red-900));
         }
 
         &:active {
-          background-color: var(--red-200);
+          background-color: light-dark(var(--red-200), var(--red-800));
         }
       }
 
       &.dashed {
         background-color: transparent;
         border: dashed var(--stroke-1) var(--red-500);
-        color: var(--red-700);
+        color: light-dark(var(--red-700), var(--red-300));
 
         &:hover {
-          border-color: var(--red-300);
-          color: var(--red-300);
-          background-color: var(--red-50);
+          border-color: light-dark(var(--red-300), var(--red-700));
+          color: light-dark(var(--red-300), var(--red-700));
+          background-color: light-dark(var(--red-50), var(--red-950));
         }
 
         &:active {
           border-color: var(--red-500);
-          color: var(--red-700);
-          background-color: var(--red-100);
+          color: light-dark(var(--red-700), var(--red-300));
+          background-color: light-dark(var(--red-100), var(--red-900));
         }
       }
     }
@@ -334,63 +337,64 @@
       }
 
       &.surface {
-        background-color: var(--orange-100);
-        border: solid var(--stroke-1) var(--orange-200);
-        color: var(--orange-700);
+        background-color: light-dark(var(--orange-100), var(--orange-900));
+        border: solid var(--stroke-1)
+          light-dark(var(--orange-200), var(--orange-800));
+        color: light-dark(var(--orange-700), var(--orange-300));
 
         &:hover {
-          background-color: var(--orange-200);
+          background-color: light-dark(var(--orange-200), var(--orange-800));
         }
 
         &:active {
-          background-color: var(--orange-300);
-          border-color: var(--orange-300);
+          background-color: light-dark(var(--orange-300), var(--orange-700));
+          border-color: light-dark(var(--orange-300), var(--orange-700));
         }
       }
 
       &.surface-borderless {
-        background-color: var(--orange-100);
+        background-color: light-dark(var(--orange-100), var(--orange-900));
         border: solid var(--stroke-1) transparent;
-        color: var(--orange-700);
+        color: light-dark(var(--orange-700), var(--orange-300));
 
         &:hover {
-          background-color: var(--orange-200);
+          background-color: light-dark(var(--orange-200), var(--orange-800));
         }
 
         &:active {
-          background-color: var(--orange-300);
+          background-color: light-dark(var(--orange-300), var(--orange-700));
         }
       }
 
       &.outlined {
         background-color: transparent;
         border: solid var(--stroke-1) var(--orange-500);
-        color: var(--orange-700);
+        color: light-dark(var(--orange-700), var(--orange-300));
 
         &:hover {
-          background-color: var(--orange-100);
+          background-color: light-dark(var(--orange-100), var(--orange-900));
         }
 
         &:active {
-          background-color: var(--orange-200);
+          background-color: light-dark(var(--orange-200), var(--orange-800));
         }
       }
 
       &.dashed {
         background-color: transparent;
         border: dashed var(--stroke-1) var(--orange-500);
-        color: var(--orange-700);
+        color: light-dark(var(--orange-700), var(--orange-300));
 
         &:hover {
-          border-color: var(--orange-300);
-          color: var(--orange-300);
-          background-color: var(--orange-50);
+          border-color: light-dark(var(--orange-300), var(--orange-700));
+          color: light-dark(var(--orange-300), var(--orange-700));
+          background-color: light-dark(var(--orange-50), var(--orange-950));
         }
 
         &:active {
           border-color: var(--orange-500);
-          color: var(--orange-700);
-          background-color: var(--orange-100);
+          color: light-dark(var(--orange-700), var(--orange-300));
+          background-color: light-dark(var(--orange-100), var(--orange-900));
         }
       }
     }
@@ -413,63 +417,64 @@
       }
 
       &.surface {
-        background-color: var(--yellow-100);
-        border: solid var(--stroke-1) var(--yellow-200);
-        color: var(--yellow-700);
+        background-color: light-dark(var(--yellow-100), var(--yellow-900));
+        border: solid var(--stroke-1)
+          light-dark(var(--yellow-200), var(--yellow-800));
+        color: light-dark(var(--yellow-700), var(--yellow-300));
 
         &:hover {
-          background-color: var(--yellow-200);
+          background-color: light-dark(var(--yellow-200), var(--yellow-800));
         }
 
         &:active {
-          background-color: var(--yellow-300);
-          border-color: var(--yellow-300);
+          background-color: light-dark(var(--yellow-300), var(--yellow-700));
+          border-color: light-dark(var(--yellow-300), var(--yellow-700));
         }
       }
 
       &.surface-borderless {
-        background-color: var(--yellow-100);
+        background-color: light-dark(var(--yellow-100), var(--yellow-900));
         border: solid var(--stroke-1) transparent;
-        color: var(--yellow-700);
+        color: light-dark(var(--yellow-700), var(--yellow-300));
 
         &:hover {
-          background-color: var(--yellow-200);
+          background-color: light-dark(var(--yellow-200), var(--yellow-800));
         }
 
         &:active {
-          background-color: var(--yellow-300);
+          background-color: light-dark(var(--yellow-300), var(--yellow-700));
         }
       }
 
       &.outlined {
         background-color: transparent;
         border: solid var(--stroke-1) var(--yellow-500);
-        color: var(--yellow-700);
+        color: light-dark(var(--yellow-700), var(--yellow-300));
 
         &:hover {
-          background-color: var(--yellow-100);
+          background-color: light-dark(var(--yellow-100), var(--yellow-900));
         }
 
         &:active {
-          background-color: var(--yellow-200);
+          background-color: light-dark(var(--yellow-200), var(--yellow-800));
         }
       }
 
       &.dashed {
         background-color: transparent;
         border: dashed var(--stroke-1) var(--yellow-500);
-        color: var(--yellow-700);
+        color: light-dark(var(--yellow-700), var(--yellow-300));
 
         &:hover {
-          border-color: var(--yellow-300);
-          color: var(--yellow-300);
-          background-color: var(--yellow-50);
+          border-color: light-dark(var(--yellow-300), var(--yellow-700));
+          color: light-dark(var(--yellow-300), var(--yellow-700));
+          background-color: light-dark(var(--yellow-50), var(--yellow-950));
         }
 
         &:active {
           border-color: var(--yellow-500);
-          color: var(--yellow-700);
-          background-color: var(--yellow-100);
+          color: light-dark(var(--yellow-700), var(--yellow-300));
+          background-color: light-dark(var(--yellow-100), var(--yellow-900));
         }
       }
     }
@@ -492,63 +497,64 @@
       }
 
       &.surface {
-        background-color: var(--green-100);
-        border: solid var(--stroke-1) var(--green-200);
-        color: var(--green-700);
+        background-color: light-dark(var(--green-100), var(--green-900));
+        border: solid var(--stroke-1)
+          light-dark(var(--green-200), var(--green-800));
+        color: light-dark(var(--green-700), var(--green-300));
 
         &:hover {
-          background-color: var(--green-200);
+          background-color: light-dark(var(--green-200), var(--green-800));
         }
 
         &:active {
-          background-color: var(--green-300);
-          border-color: var(--green-300);
+          background-color: light-dark(var(--green-300), var(--green-700));
+          border-color: light-dark(var(--green-300), var(--green-700));
         }
       }
 
       &.surface-borderless {
-        background-color: var(--green-100);
+        background-color: light-dark(var(--green-100), var(--green-900));
         border: solid var(--stroke-1) transparent;
-        color: var(--green-700);
+        color: light-dark(var(--green-700), var(--green-300));
 
         &:hover {
-          background-color: var(--green-200);
+          background-color: light-dark(var(--green-200), var(--green-800));
         }
 
         &:active {
-          background-color: var(--green-300);
+          background-color: light-dark(var(--green-300), var(--green-700));
         }
       }
 
       &.outlined {
         background-color: transparent;
         border: solid var(--stroke-1) var(--green-500);
-        color: var(--green-700);
+        color: light-dark(var(--green-700), var(--green-300));
 
         &:hover {
-          background-color: var(--green-100);
+          background-color: light-dark(var(--green-100), var(--green-900));
         }
 
         &:active {
-          background-color: var(--green-200);
+          background-color: light-dark(var(--green-200), var(--green-800));
         }
       }
 
       &.dashed {
         background-color: transparent;
         border: dashed var(--stroke-1) var(--green-500);
-        color: var(--green-700);
+        color: light-dark(var(--green-700), var(--green-300));
 
         &:hover {
-          border-color: var(--green-300);
-          color: var(--green-300);
-          background-color: var(--green-50);
+          border-color: light-dark(var(--green-300), var(--green-700));
+          color: light-dark(var(--green-300), var(--green-700));
+          background-color: light-dark(var(--green-50), var(--green-950));
         }
 
         &:active {
           border-color: var(--green-500);
-          color: var(--green-700);
-          background-color: var(--green-100);
+          color: light-dark(var(--green-700), var(--green-300));
+          background-color: light-dark(var(--green-100), var(--green-900));
         }
       }
     }
@@ -571,63 +577,64 @@
       }
 
       &.surface {
-        background-color: var(--teal-100);
-        border: solid var(--stroke-1) var(--teal-200);
-        color: var(--teal-700);
+        background-color: light-dark(var(--teal-100), var(--teal-900));
+        border: solid var(--stroke-1)
+          light-dark(var(--teal-200), var(--teal-800));
+        color: light-dark(var(--teal-700), var(--teal-300));
 
         &:hover {
-          background-color: var(--teal-200);
+          background-color: light-dark(var(--teal-200), var(--teal-800));
         }
 
         &:active {
-          background-color: var(--teal-300);
-          border-color: var(--teal-300);
+          background-color: light-dark(var(--teal-300), var(--teal-700));
+          border-color: light-dark(var(--teal-300), var(--teal-700));
         }
       }
 
       &.surface-borderless {
-        background-color: var(--teal-100);
+        background-color: light-dark(var(--teal-100), var(--teal-900));
         border: solid var(--stroke-1) transparent;
-        color: var(--teal-700);
+        color: light-dark(var(--teal-700), var(--teal-300));
 
         &:hover {
-          background-color: var(--teal-200);
+          background-color: light-dark(var(--teal-200), var(--teal-800));
         }
 
         &:active {
-          background-color: var(--teal-300);
+          background-color: light-dark(var(--teal-300), var(--teal-700));
         }
       }
 
       &.outlined {
         background-color: transparent;
         border: solid var(--stroke-1) var(--teal-500);
-        color: var(--teal-700);
+        color: light-dark(var(--teal-700), var(--teal-300));
 
         &:hover {
-          background-color: var(--teal-100);
+          background-color: light-dark(var(--teal-100), var(--teal-900));
         }
 
         &:active {
-          background-color: var(--teal-200);
+          background-color: light-dark(var(--teal-200), var(--teal-800));
         }
       }
 
       &.dashed {
         background-color: transparent;
         border: dashed var(--stroke-1) var(--teal-500);
-        color: var(--teal-700);
+        color: light-dark(var(--teal-700), var(--teal-300));
 
         &:hover {
-          border-color: var(--teal-300);
-          color: var(--teal-300);
-          background-color: var(--teal-50);
+          border-color: light-dark(var(--teal-300), var(--teal-700));
+          color: light-dark(var(--teal-300), var(--teal-700));
+          background-color: light-dark(var(--teal-50), var(--teal-950));
         }
 
         &:active {
           border-color: var(--teal-500);
-          color: var(--teal-700);
-          background-color: var(--teal-100);
+          color: light-dark(var(--teal-700), var(--teal-300));
+          background-color: light-dark(var(--teal-100), var(--teal-900));
         }
       }
     }
@@ -650,63 +657,64 @@
       }
 
       &.surface {
-        background-color: var(--cyan-100);
-        border: solid var(--stroke-1) var(--cyan-200);
-        color: var(--cyan-700);
+        background-color: light-dark(var(--cyan-100), var(--cyan-900));
+        border: solid var(--stroke-1)
+          light-dark(var(--cyan-200), var(--cyan-800));
+        color: light-dark(var(--cyan-700), var(--cyan-300));
 
         &:hover {
-          background-color: var(--cyan-200);
+          background-color: light-dark(var(--cyan-200), var(--cyan-800));
         }
 
         &:active {
-          background-color: var(--cyan-300);
-          border-color: var(--cyan-300);
+          background-color: light-dark(var(--cyan-300), var(--cyan-700));
+          border-color: light-dark(var(--cyan-300), var(--cyan-700));
         }
       }
 
       &.surface-borderless {
-        background-color: var(--cyan-100);
+        background-color: light-dark(var(--cyan-100), var(--cyan-900));
         border: solid var(--stroke-1) transparent;
-        color: var(--cyan-700);
+        color: light-dark(var(--cyan-700), var(--cyan-300));
 
         &:hover {
-          background-color: var(--cyan-200);
+          background-color: light-dark(var(--cyan-200), var(--cyan-800));
         }
 
         &:active {
-          background-color: var(--cyan-300);
+          background-color: light-dark(var(--cyan-300), var(--cyan-700));
         }
       }
 
       &.outlined {
         background-color: transparent;
         border: solid var(--stroke-1) var(--cyan-500);
-        color: var(--cyan-700);
+        color: light-dark(var(--cyan-700), var(--cyan-300));
 
         &:hover {
-          background-color: var(--cyan-100);
+          background-color: light-dark(var(--cyan-100), var(--cyan-900));
         }
 
         &:active {
-          background-color: var(--cyan-200);
+          background-color: light-dark(var(--cyan-200), var(--cyan-800));
         }
       }
 
       &.dashed {
         background-color: transparent;
         border: dashed var(--stroke-1) var(--cyan-500);
-        color: var(--cyan-700);
+        color: light-dark(var(--cyan-700), var(--cyan-300));
 
         &:hover {
-          border-color: var(--cyan-300);
-          color: var(--cyan-300);
-          background-color: var(--cyan-50);
+          border-color: light-dark(var(--cyan-300), var(--cyan-700));
+          color: light-dark(var(--cyan-300), var(--cyan-700));
+          background-color: light-dark(var(--cyan-50), var(--cyan-950));
         }
 
         &:active {
           border-color: var(--cyan-500);
-          color: var(--cyan-700);
-          background-color: var(--cyan-100);
+          color: light-dark(var(--cyan-700), var(--cyan-300));
+          background-color: light-dark(var(--cyan-100), var(--cyan-900));
         }
       }
     }
@@ -729,63 +737,64 @@
       }
 
       &.surface {
-        background-color: var(--gray-100);
-        border: solid var(--stroke-1) var(--gray-200);
-        color: var(--gray-700);
+        background-color: light-dark(var(--gray-100), var(--gray-900));
+        border: solid var(--stroke-1)
+          light-dark(var(--gray-200), var(--gray-800));
+        color: light-dark(var(--gray-700), var(--gray-300));
 
         &:hover {
-          background-color: var(--gray-200);
+          background-color: light-dark(var(--gray-200), var(--gray-800));
         }
 
         &:active {
-          background-color: var(--gray-300);
-          border-color: var(--gray-300);
+          background-color: light-dark(var(--gray-300), var(--gray-700));
+          border-color: light-dark(var(--gray-300), var(--gray-700));
         }
       }
 
       &.surface-borderless {
-        background-color: var(--gray-100);
+        background-color: light-dark(var(--gray-100), var(--gray-900));
         border: solid var(--stroke-1) transparent;
-        color: var(--gray-700);
+        color: light-dark(var(--gray-700), var(--gray-300));
 
         &:hover {
-          background-color: var(--gray-200);
+          background-color: light-dark(var(--gray-200), var(--gray-800));
         }
 
         &:active {
-          background-color: var(--gray-300);
+          background-color: light-dark(var(--gray-300), var(--gray-700));
         }
       }
 
       &.outlined {
         background-color: transparent;
         border: solid var(--stroke-1) var(--gray-500);
-        color: var(--gray-700);
+        color: light-dark(var(--gray-700), var(--gray-300));
 
         &:hover {
-          background-color: var(--gray-100);
+          background-color: light-dark(var(--gray-100), var(--gray-900));
         }
 
         &:active {
-          background-color: var(--gray-200);
+          background-color: light-dark(var(--gray-200), var(--gray-800));
         }
       }
 
       &.dashed {
         background-color: transparent;
         border: dashed var(--stroke-1) var(--gray-500);
-        color: var(--gray-700);
+        color: light-dark(var(--gray-700), var(--gray-300));
 
         &:hover {
-          border-color: var(--gray-300);
-          color: var(--gray-300);
-          background-color: var(--gray-50);
+          border-color: light-dark(var(--gray-300), var(--gray-700));
+          color: light-dark(var(--gray-300), var(--gray-700));
+          background-color: light-dark(var(--gray-50), var(--gray-950));
         }
 
         &:active {
           border-color: var(--gray-500);
-          color: var(--gray-700);
-          background-color: var(--gray-100);
+          color: light-dark(var(--gray-700), var(--gray-300));
+          background-color: light-dark(var(--gray-100), var(--gray-900));
         }
       }
     }

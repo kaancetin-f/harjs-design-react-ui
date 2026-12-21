@@ -10,18 +10,18 @@
     }
 
     &:active {
-      background-color: var(--__COLOR__-700);
-      border-color: var(--__COLOR__-700);
+      background-color: light-dark(var(--__COLOR__-700), var(--__COLOR__-300));
+      border-color: light-dark(var(--__COLOR__-700), var(--__COLOR__-300));
     }
   }
 
   &.surface {
-    background-color: var(--__COLOR__-200);
-    border: solid var(--stroke-1) var(--__COLOR__-300);
-    color: var(--__COLOR__-800);
+    background-color: light-dark(var(--__COLOR__-200), var(--__COLOR__-800));
+    border: solid var(--stroke-1) light-dark(var(--__COLOR__-300), var(--__COLOR__-700));
+    color: light-dark(var(--__COLOR__-800), var(--__COLOR__-200));
 
     &:hover {
-      background-color: var(--__COLOR__-300);
+      background-color: light-dark(var(--__COLOR__-300), var(--__COLOR__-700));
       border-color: var(--__COLOR__-400);
     }
 
@@ -31,12 +31,12 @@
   }
 
   &.surface-borderless {
-    background-color: var(--__COLOR__-200);
+    background-color: light-dark(var(--__COLOR__-200), var(--__COLOR__-800));
     border: solid var(--stroke-1) transparent;
-    color: var(--__COLOR__-800);
+    color: light-dark(var(--__COLOR__-800), var(--__COLOR__-200));
 
     &:hover {
-      background-color: var(--__COLOR__-300);
+      background-color: light-dark(var(--__COLOR__-300), var(--__COLOR__-700));
     }
 
     &:active {
@@ -45,35 +45,35 @@
   }
 
   &.outlined {
-    background-color: var(--__COLOR__-50);
+    background-color: light-dark(var(--__COLOR__-50), var(--__COLOR__-950));
     border: solid var(--stroke-1) var(--__COLOR__-600);
-    color: var(--__COLOR__-800);
+    color: light-dark(var(--__COLOR__-800), var(--__COLOR__-200));
 
     &:hover {
-      background-color: var(--__COLOR__-100);
-      border-color: var(--__COLOR__-700);
+      background-color: light-dark(var(--__COLOR__-100), var(--__COLOR__-900));
+      border-color: light-dark(var(--__COLOR__-700), var(--__COLOR__-300));
     }
 
     &:active {
-      background-color: var(--__COLOR__-200);
+      background-color: light-dark(var(--__COLOR__-200), var(--__COLOR__-800));
     }
   }
 
   &.dashed {
-    background-color: var(--__COLOR__-50);
+    background-color: light-dark(var(--__COLOR__-50), var(--__COLOR__-950));
     border: dashed var(--stroke-1) var(--__COLOR__-600);
-    color: var(--__COLOR__-800);
+    color: light-dark(var(--__COLOR__-800), var(--__COLOR__-200));
 
     &:hover {
       border-color: var(--__COLOR__-500);
-      color: var(--__COLOR__-900);
-      background-color: var(--__COLOR__-100);
+      color: light-dark(var(--__COLOR__-900), var(--__COLOR__-100));
+      background-color: light-dark(var(--__COLOR__-100), var(--__COLOR__-900));
     }
 
     &:active {
-      border-color: var(--__COLOR__-700);
-      color: var(--__COLOR__-950);
-      background-color: var(--__COLOR__-200);
+      border-color: light-dark(var(--__COLOR__-700), var(--__COLOR__-300));
+      color: light-dark(var(--__COLOR__-950), var(--__COLOR__-50));
+      background-color: light-dark(var(--__COLOR__-200), var(--__COLOR__-800));
     }
   }
 }

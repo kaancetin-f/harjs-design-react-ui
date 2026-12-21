@@ -18,9 +18,9 @@ type Task = {
   assignee: { initials: string; name: string; bg: string; fg: string };
 };
 
-const ada = { initials: 'AL', name: 'Ada Lovelace', bg: 'var(--blue-100)', fg: 'var(--blue-700)' };
-const grace = { initials: 'GH', name: 'Grace Hopper', bg: 'var(--purple-100)', fg: 'var(--purple-700)' };
-const alan = { initials: 'AT', name: 'Alan Turing', bg: 'var(--teal-100)', fg: 'var(--teal-700)' };
+const ada = { initials: 'AL', name: 'Ada Lovelace', bg: 'light-dark(var(--blue-100), var(--blue-900))', fg: 'light-dark(var(--blue-700), var(--blue-300))' };
+const grace = { initials: 'GH', name: 'Grace Hopper', bg: 'light-dark(var(--purple-100), var(--purple-900))', fg: 'light-dark(var(--purple-700), var(--purple-300))' };
+const alan = { initials: 'AT', name: 'Alan Turing', bg: 'light-dark(var(--teal-100), var(--teal-900))', fg: 'light-dark(var(--teal-700), var(--teal-300))' };
 
 const work: [string, string, TagColor, string][] = [
   ['Collect requirements', 'Intake, scope, and success metrics', 'blue', 'Research'],

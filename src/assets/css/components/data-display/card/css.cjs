@@ -35,7 +35,7 @@ const neutral = (name) => ({
 });
 
 const colors = [
-  { ...hue("brand"), name: "primary", soft: "--primary-300" },
+  { ...hue("brand"), name: "primary", soft: "--primary-300|--primary-700" },
   neutral("gray"),
   // Eski gray-<ton> değerleri nötr kart görünümüne düşer.
   ...[50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((step) => neutral(`gray-${step}`)),
