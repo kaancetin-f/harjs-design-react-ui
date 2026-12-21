@@ -22,9 +22,10 @@
     overflow: hidden;
 
     > .clock {
+      /* Yan panel konumu (left: 100% + 8px) sıfırlanmazsa saat kutunun dışına kayıp kırpılıyordu */
       position: relative;
       top: auto;
-      right: auto;
+      left: auto;
       width: 100%;
       border: none;
       border-radius: inherit;
