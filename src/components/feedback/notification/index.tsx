@@ -4,13 +4,12 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import IProps from "./IProps";
 import "../../../assets/css/components/feedback/notification/styles.css";
 import { Direction, Status } from "../../../libs/core/application/contexts/Notification";
-import { createNotificationId, normalizeStatus } from "./helpers";
+import { createNotificationId, getStackLayer, isStacked, normalizeStatus } from "./helpers";
 import Spinner from "../spinner";
 import Button from "../../form/button";
 import { Icon } from "../../icons";
 import { Icons } from "../../../libs/infrastructure/types";
 
-const MAX_VISIBLE_NOTIFICATIONS = 5;
 const NOTIFICATION_TIMEOUT = 3000;
 const DIRECTIONS: Direction[] = ["top-left", "top-right", "bottom-left", "bottom-right"];
 
@@ -32,13 +31,30 @@ type NotificationItemData = {
 };
 
 // Tek bir bildirim satırını render eder; konum ve yığın düzeni köşe kapsayıcısına aittir.
-const NotificationItem = ({ item, onClose }: { item: NotificationItemData; onClose: (id: string) => void }) => {
+const NotificationItem = ({
+  item,
+  layer,
+  onClose,
+}: {
+  item: NotificationItemData;
+  layer?: { depth: number; hidden: boolean };
+  onClose: (id: string) => void;
+}) => {
+  // refs
+  const _itemClassName: string[] = ["har-notification-item", item.pending ? "loading" : item.status];
+  if (layer) _itemClassName.push(`depth-${layer.depth}`);
+  if (layer?.hidden) _itemClassName.push("is-hidden");
+
   // variables
   const isAlert = item.status === "error" || item.status === "warning";
+  // Yığında arkada kalan katmanlar yalnız görseldir; odak ve ekran okuyucu en öndekine gider.
+  const isBehind = Boolean(layer && layer.depth > 0);
 
   return (
     <div
-      className={`har-notification-item ${item.pending ? "loading" : item.status}`}
+      className={_itemClassName.join(" ")}
+      aria-hidden={isBehind || undefined}
+      inert={isBehind || undefined}
       role={isAlert ? "alert" : "status"}
       aria-live={isAlert ? "assertive" : "polite"}
       aria-atomic="true"
@@ -189,13 +205,21 @@ const Notification = ({
   return (
     <>
       {DIRECTIONS.map((corner) => {
-        const cornerItems = items.filter((item) => item.direction === corner).slice(-MAX_VISIBLE_NOTIFICATIONS);
+        const cornerItems = items.filter((item) => item.direction === corner);
         if (cornerItems.length === 0) return null;
 
+        // Sınır aşılınca bildirimler üst üste yığılır; kapandıkça sayı düşerse liste yeniden açılır.
+        const stacked = isStacked(cornerItems.length);
+
         return (
-          <div key={corner} className={`har-notification ${corner}`}>
-            {cornerItems.map((item) => (
-              <NotificationItem key={item.id} item={item} onClose={removeNotification} />
+          <div key={corner} className={`har-notification ${corner}${stacked ? " is-stacked" : ""}`}>
+            {cornerItems.map((item, index) => (
+              <NotificationItem
+                key={item.id}
+                item={item}
+                layer={stacked ? getStackLayer(index, cornerItems.length) : undefined}
+                onClose={removeNotification}
+              />
             ))}
           </div>
         );
