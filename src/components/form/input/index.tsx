@@ -112,6 +112,7 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
         if (React.isValidElement(child))
           return (
             <div
+              key={child.key ?? `addon-${position}-${index}`}
               className={[
                 `addon-${position}`,
                 position === "after" && isFirst && addons.length > 1 ? "n-first" : "first",

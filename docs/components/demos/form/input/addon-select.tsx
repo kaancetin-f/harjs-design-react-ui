@@ -56,7 +56,7 @@ export function InputAddonSelect() {
             value={currency}
             onChange={setCurrency}
             config={{ clear: false }}
-            style={{ width: 108 }}
+            style={{ width: 120 }}
           />
         </Input.AddonBefore>
       </Input>
