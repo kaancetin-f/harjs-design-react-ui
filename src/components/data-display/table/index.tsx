@@ -756,13 +756,17 @@ const Table = forwardRef(
       const firstValue = firstItem[getColumnKey(c) as keyof typeof firstItem];
       const dataType = (firstValue == null ? "string" : typeof firstValue) as FilterDataType;
 
+      // Hazır seçenek listesi (filters) olan sütunda menü metin koşulu yerine seçim listesi gösterir.
+      const popupType: FilterDataType =
+        c.filters && c.filters.length > 0 && c.filterDataType !== "boolean" ? "object" : (c.filterDataType ?? dataType);
+
       setFilterButtonCoordinate(PlaceTablePopup(rect, FILTER_POPUP_WIDTH));
       setFilterCurrentColumn(c);
-      setFilterCurrentDataType(c.filterDataType ?? dataType);
+      setFilterCurrentDataType(popupType);
       setFilterCurrentIndex(cIndex);
       setOpenFilter(true);
 
-      handleFilterPopupContent(c, c.filterDataType ?? dataType, cIndex);
+      handleFilterPopupContent(c, popupType, cIndex);
       handleScroll();
     };
 
@@ -992,8 +996,11 @@ const Table = forwardRef(
 
                     const filterState = config.isServerSide ? _searchedParams?.[key] : searchedText?.[key];
                     const filterValue = Array.isArray(filterState) ? "" : (filterState as FilterValue)?.value;
+                    const hasOptionList = Boolean(c.filters && c.filters.length > 0);
                     const selectedBooleanFilters =
-                      filterDataType === "boolean" && Array.isArray(filterState) ? (filterState as FilterValue[]) : [];
+                      (filterDataType === "boolean" || hasOptionList) && Array.isArray(filterState)
+                        ? (filterState as FilterValue[])
+                        : [];
                     const isAllBooleanFiltersSelected =
                       selectedBooleanFilters.length > 0 && selectedBooleanFilters.length === (c.filters?.length ?? 0);
                     const hasActiveBooleanFilter = selectedBooleanFilters.length > 0;
@@ -1070,6 +1077,41 @@ const Table = forwardRef(
                                     step: { minutes: c.config?.step?.minutes },
                                   }}
                                 />
+                              ) : hasOptionList || filterDataType === "boolean" ? (
+                                // Seçenekli sütunda arama alanı yerine seçim alanı: menüyü bu hücreye bağlı açar.
+                                <div className="search-select">
+                                  <button
+                                    type="button"
+                                    className={["trigger", hasActiveBooleanFilter ? "has-value" : undefined]
+                                      .filter(Boolean)
+                                      .join(" ")}
+                                    tabIndex={columnSearchOpen ? undefined : -1}
+                                    title={inputTitle}
+                                    aria-haspopup="dialog"
+                                    aria-label={`${String(c.title ?? key)}: ${
+                                      booleanFilterDisplay || t("Table.Filters.Boolean.Placeholder")
+                                    }`}
+                                    onClick={(event) => {
+                                      event.preventDefault();
+                                      event.stopPropagation();
+                                      handleFilterOpen(c, cIndex, event.currentTarget.getBoundingClientRect());
+                                    }}
+                                  >
+                                    <span>{booleanFilterDisplay || t("Table.Filters.Boolean.Placeholder")}</span>
+                                    <Icon icon="ChevronDown" size={16} />
+                                  </button>
+                                  {hasActiveBooleanFilter && (
+                                    <button
+                                      type="button"
+                                      className="search-clear"
+                                      tabIndex={columnSearchOpen ? undefined : -1}
+                                      aria-label={t("Table.Search.Clear")}
+                                      onClick={() => setCheckboxSelectedParams((prev) => ({ ...prev, [key]: [] }))}
+                                    >
+                                      <Icon icon="X" size={16} />
+                                    </button>
+                                  )}
+                                </div>
                               ) : (
                                 <div className="search-wrap">
                                   <input
@@ -1083,11 +1125,9 @@ const Table = forwardRef(
                                       : { defaultValue: inputDisplayValue })}
                                     title={inputTitle}
                                     placeholder={
-                                      filterDataType === "boolean"
-                                        ? t("Table.Filters.Boolean.Placeholder")
-                                        : isDate
-                                          ? t("Table.Filters.DateRange.Placeholder")
-                                          : t("Table.Search.Column.Placeholder", String(c.title ?? key))
+                                      isDate
+                                        ? t("Table.Filters.DateRange.Placeholder")
+                                        : t("Table.Search.Column.Placeholder", String(c.title ?? key))
                                     }
                                     aria-label={t("Table.Search.Column.Placeholder", String(c.title ?? key))}
                                     name={key}

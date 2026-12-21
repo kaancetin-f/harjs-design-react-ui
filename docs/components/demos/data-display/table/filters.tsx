@@ -48,7 +48,16 @@ export function TableFilters() {
           ],
           render: (item) => <Chip text={item.status} color={statusColor[item.status]} variant="surface" size="sm" />,
         },
-        { title: "Billable", key: "billable", filterDataType: "boolean" },
+        {
+          title: "Billable",
+          key: "billable",
+          filterDataType: "boolean",
+          filters: [
+            { value: "true", text: "Yes" },
+            { value: "false", text: "No" },
+          ],
+          render: (item) => (item.billable ? "Yes" : "No"),
+        },
       ]}
       config={{ locale: "en", isSearchable: true, columnManagement: { enabled: false } }}
     />

@@ -601,6 +601,63 @@
               }
             }
 
+            /* Seçenekli sütunlarda seçim alanı (select görünümü). */
+            .search-select {
+              position: relative;
+              margin: var(--space-6) 0;
+
+              > .trigger {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--space-8);
+                width: 100%;
+                height: var(--space-36);
+                padding: 0 var(--space-8);
+                border: var(--stroke-1) solid var(--color-border-default);
+                border-radius: var(--radius-4);
+                background-color: var(--color-background-canvas);
+                color: var(--color-text-tertiary);
+                font: inherit;
+                font-size: var(--font-size-14);
+                font-weight: var(--font-weight-default);
+                text-align: left;
+                cursor: pointer;
+
+                > span {
+                  min-width: 0;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                  white-space: nowrap;
+                }
+
+                > svg {
+                  flex: none;
+                  color: var(--color-icon-secondary);
+                }
+
+                &.has-value {
+                  color: var(--color-text-primary);
+                  padding-right: var(--space-32);
+
+                  > svg {
+                    display: none;
+                  }
+                }
+
+                &:focus-visible {
+                  outline: var(--stroke-2) solid var(--color-border-focus);
+                  outline-offset: var(--stroke-1);
+                }
+              }
+
+              > .search-clear {
+                position: absolute;
+                top: var(--space-6);
+                right: var(--space-6);
+              }
+            }
+
             /* Son sütunda alan sola doğru genişler. */
             > th:last-child .search-wrap {
               &::before {
