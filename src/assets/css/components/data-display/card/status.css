@@ -1,7 +1,7 @@
 .har-card {
   &.primary {
     &:is(.outlined, .dashed) {
-      border-color: var(--color-primary-300);
+      border-color: var(--primary-300);
     }
 
     &.dashed {
@@ -10,7 +10,7 @@
 
     &:is(.surface, .surface-borderless) {
       background-color: var(--color-background-brand-weakest);
-      border-color: var(--color-primary-300);
+      border-color: var(--primary-300);
     }
 
     &.surface-borderless {
@@ -313,16 +313,16 @@
 
   &.blue {
     &:is(.outlined, .dashed) {
-      border-color: var(--color-blue-300);
+      border-color: var(--blue-300);
     }
 
     &.dashed {
-      border-color: var(--color-border-blue);
+      border-color: var(--blue-700);
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-blue-weakest);
-      border-color: var(--color-blue-300);
+      background-color: var(--blue-50);
+      border-color: var(--blue-300);
     }
 
     &.surface-borderless {
@@ -330,23 +330,23 @@
     }
 
     &.filled {
-      background-color: var(--color-background-blue-default);
-      border-color: var(--color-background-blue-default);
+      background-color: var(--blue-600);
+      border-color: var(--blue-600);
     }
   }
 
   &.purple {
     &:is(.outlined, .dashed) {
-      border-color: var(--color-purple-300);
+      border-color: var(--purple-300);
     }
 
     &.dashed {
-      border-color: var(--color-border-purple);
+      border-color: var(--purple-700);
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-purple-weakest);
-      border-color: var(--color-purple-300);
+      background-color: var(--purple-50);
+      border-color: var(--purple-300);
     }
 
     &.surface-borderless {
@@ -354,23 +354,23 @@
     }
 
     &.filled {
-      background-color: var(--color-background-purple-default);
-      border-color: var(--color-background-purple-default);
+      background-color: var(--purple-600);
+      border-color: var(--purple-600);
     }
   }
 
   &.pink {
     &:is(.outlined, .dashed) {
-      border-color: var(--color-pink-300);
+      border-color: var(--pink-300);
     }
 
     &.dashed {
-      border-color: var(--color-border-pink);
+      border-color: var(--pink-700);
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-pink-weakest);
-      border-color: var(--color-pink-300);
+      background-color: var(--pink-50);
+      border-color: var(--pink-300);
     }
 
     &.surface-borderless {
@@ -378,23 +378,23 @@
     }
 
     &.filled {
-      background-color: var(--color-background-pink-default);
-      border-color: var(--color-background-pink-default);
+      background-color: var(--pink-600);
+      border-color: var(--pink-600);
     }
   }
 
   &.orange {
     &:is(.outlined, .dashed) {
-      border-color: var(--color-orange-300);
+      border-color: var(--orange-300);
     }
 
     &.dashed {
-      border-color: var(--color-border-orange);
+      border-color: var(--orange-700);
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-orange-weakest);
-      border-color: var(--color-orange-300);
+      background-color: var(--orange-50);
+      border-color: var(--orange-300);
     }
 
     &.surface-borderless {
@@ -402,23 +402,23 @@
     }
 
     &.filled {
-      background-color: var(--color-background-orange-default);
-      border-color: var(--color-background-orange-default);
+      background-color: var(--orange-600);
+      border-color: var(--orange-600);
     }
   }
 
   &.yellow {
     &:is(.outlined, .dashed) {
-      border-color: var(--color-yellow-300);
+      border-color: var(--yellow-300);
     }
 
     &.dashed {
-      border-color: var(--color-border-yellow);
+      border-color: var(--yellow-700);
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-yellow-weakest);
-      border-color: var(--color-yellow-300);
+      background-color: var(--yellow-50);
+      border-color: var(--yellow-300);
     }
 
     &.surface-borderless {
@@ -426,23 +426,23 @@
     }
 
     &.filled {
-      background-color: var(--color-background-yellow-default);
-      border-color: var(--color-background-yellow-default);
+      background-color: var(--yellow-600);
+      border-color: var(--yellow-600);
     }
   }
 
   &.green {
     &:is(.outlined, .dashed) {
-      border-color: var(--color-green-300);
+      border-color: var(--green-300);
     }
 
     &.dashed {
-      border-color: var(--color-border-green);
+      border-color: var(--green-700);
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-green-weakest);
-      border-color: var(--color-green-300);
+      background-color: var(--green-50);
+      border-color: var(--green-300);
     }
 
     &.surface-borderless {
@@ -450,23 +450,23 @@
     }
 
     &.filled {
-      background-color: var(--color-background-green-default);
-      border-color: var(--color-background-green-default);
+      background-color: var(--green-600);
+      border-color: var(--green-600);
     }
   }
 
   &.teal {
     &:is(.outlined, .dashed) {
-      border-color: var(--color-teal-300);
+      border-color: var(--teal-300);
     }
 
     &.dashed {
-      border-color: var(--color-border-teal);
+      border-color: var(--teal-700);
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-teal-weakest);
-      border-color: var(--color-teal-300);
+      background-color: var(--teal-50);
+      border-color: var(--teal-300);
     }
 
     &.surface-borderless {
@@ -474,23 +474,23 @@
     }
 
     &.filled {
-      background-color: var(--color-background-teal-default);
-      border-color: var(--color-background-teal-default);
+      background-color: var(--teal-600);
+      border-color: var(--teal-600);
     }
   }
 
   &.cyan {
     &:is(.outlined, .dashed) {
-      border-color: var(--color-cyan-300);
+      border-color: var(--cyan-300);
     }
 
     &.dashed {
-      border-color: var(--color-border-cyan);
+      border-color: var(--cyan-700);
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-cyan-weakest);
-      border-color: var(--color-cyan-300);
+      background-color: var(--cyan-50);
+      border-color: var(--cyan-300);
     }
 
     &.surface-borderless {
@@ -498,8 +498,8 @@
     }
 
     &.filled {
-      background-color: var(--color-background-cyan-default);
-      border-color: var(--color-background-cyan-default);
+      background-color: var(--cyan-600);
+      border-color: var(--cyan-600);
     }
   }
 

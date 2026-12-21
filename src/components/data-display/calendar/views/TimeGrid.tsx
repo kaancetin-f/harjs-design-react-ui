@@ -97,7 +97,7 @@ const TimeGrid = function <T>({ days, trackedBy, data, renderItem, locale = "tr"
           <div className="board" role="grid">
             <div className="lines">
               {Array.from({ length: HOURS_IN_DAY }, (_, hour) => (
-                <div key={hour} className={["row", hour === 0 ? "is-first" : undefined].filter(Boolean).join(" ")} role="row">
+                <div key={hour} className={["hour-row", hour === 0 ? "is-first" : undefined].filter(Boolean).join(" ")} role="row">
                   {days.map((day) => (
                     <div key={day.toISOString()} className="cell" role="gridcell" />
                   ))}

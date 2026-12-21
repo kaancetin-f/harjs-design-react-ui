@@ -13,12 +13,12 @@ export function TooltipResponsive() {
       }}
     >
       <Tooltip text="Flips when the left edge has no room" direction="left">
-        <Button variant="outlined" color="cyan">
+        <Button variant="outlined" color="primary">
           Left edge
         </Button>
       </Tooltip>
       <Tooltip text="Stays inside the viewport near the right edge" direction="right">
-        <Button variant="outlined" color="cyan">
+        <Button variant="outlined" color="primary">
           Right edge
         </Button>
       </Tooltip>

@@ -3,6 +3,7 @@
 import React from "react";
 import { useTranslation } from "@harjs/translation";
 import Button from "../../form/button";
+import SegmentedControl from "../../form/segmented-control";
 import { Icon } from "../../icons";
 import Flex from "../../layout/grid-system/flex/Flex";
 import ICalendarLocale from "../../../libs/core/application/locales/calendar/ICalendarLocale";
@@ -49,9 +50,9 @@ const Header = ({ states, config }: IProps) => {
           color="gray"
           border={{ radius: "full" }}
           shape="square"
-          size="md"
+          size="sm"
           aria-label={t("Calendar.Previous")}
-          icon={{ element: <Icon icon="ArrowLeft" stroke="currentColor" /> }}
+          icon={{ element: <Icon icon="CaretLeft" size={16} fill="currentColor" /> }}
           onClick={() => changeDate("prev")}
         />
         <Button
@@ -59,9 +60,9 @@ const Header = ({ states, config }: IProps) => {
           color="gray"
           border={{ radius: "full" }}
           shape="square"
-          size="md"
+          size="sm"
           aria-label={t("Calendar.Next")}
-          icon={{ element: <Icon icon="ArrowRight" stroke="currentColor" /> }}
+          icon={{ element: <Icon icon="CaretRight" size={16} fill="currentColor" /> }}
           onClick={() => changeDate("next")}
         />
         <h2 className="title">
@@ -69,19 +70,17 @@ const Header = ({ states, config }: IProps) => {
         </h2>
       </Flex>
 
-      <Button.Group size="md" color="gray" border={{ radius: "8" }} variant="outlined">
-        {VIEWS.map((item) => (
-          <Button
-            key={item}
-            variant={view === item ? "filled" : "outlined"}
-            color={view === item ? "blue" : "gray"}
-            aria-pressed={view === item}
-            onClick={() => states.view.set(item)}
-          >
-            {t(`Calendar.View.${item}` as keyof ICalendarLocale)}
-          </Button>
-        ))}
-      </Button.Group>
+      {/* Figma: görünüm seçimi Segmented Control ile yapılır */}
+      <SegmentedControl
+        size="sm"
+        aria-label={t("Calendar.View")}
+        value={view}
+        options={VIEWS.map((item) => ({
+          value: item,
+          label: t(`Calendar.View.${item}` as keyof ICalendarLocale),
+        }))}
+        onChange={(next) => states.view.set(next as typeof view)}
+      />
     </div>
   );
 };

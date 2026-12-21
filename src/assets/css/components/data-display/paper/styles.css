@@ -30,8 +30,8 @@
       color: var(--color-text-primary);
       font-size: var(--font-size-16);
       font-weight: var(--font-weight-strong);
-      letter-spacing: var(--letter-spacing-tight);
-      line-height: var(--line-height-snug);
+      letter-spacing: var(--letter-spacing-minus-2);
+      line-height: var(--line-height-24);
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -56,8 +56,8 @@
     color: var(--color-text-tertiary);
     font-size: var(--font-size-14);
     font-weight: var(--font-weight-default);
-    letter-spacing: var(--letter-spacing-snug);
-    line-height: var(--line-height-normal);
+    letter-spacing: var(--letter-spacing-minus-1);
+    line-height: var(--line-height-20);
   }
 
   &.elevation-0 {

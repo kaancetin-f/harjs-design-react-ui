@@ -1,10 +1,14 @@
 import ITableLocale from "./ITableLocale";
 
 const TableTR: ITableLocale = {
-  // Properties
-  "Table.Properties.Asc.Text": "Artan Sırada Sırala",
-  "Table.Properties.Desc.Text": "Azalan Sırada Sırala",
-  "Table.Properties.ClearSort.Text": "Sıralamayı Temizle",
+
+  // Search
+  "Table.Search.Global.Placeholder": "Ara...",
+  "Table.Search.Column.Toggle": "Sütun araması",
+  "Table.Search.Column.Placeholder": "{0} ara",
+  "Table.Search.Clear": "Aramayı temizle",
+  "Table.Sort.Label": "{0} sütununa göre sırala",
+  "Table.Filter.Label": "{0} filtrele",
 
   // Filters
   "Table.Filters.Where.Input.Placeholder": "Koşul",
@@ -23,7 +27,6 @@ const TableTR: ITableLocale = {
   "Table.Filters.Boolean.Placeholder": "Seçim yapın...",
   "Table.Filters.DateRange.Placeholder": "Tarih aralığı seçin...",
   "Table.Filters.Popup.Label": "Kolon filtreleri",
-  "Table.Properties.Popup.Label": "Kolonu sırala",
 
   // Actions
   "Table.Actions.Create.Button.Text": "Oluştur",
@@ -46,7 +49,8 @@ const TableTR: ITableLocale = {
   "Table.Header.Extra.ClearFilters.Button.Text": "Filtreyi Temizle",
   "Table.Header.Extra.ColumnManager.Button.Text": "Kolonları Yönet",
   "Table.Columns.Title.Text": "Kolonlar",
-  "Table.Columns.ShowAll.Text": "Tümünü Göster",
+  "Table.Columns.ShowAll.Text": "Tümünü göster",
+  "Table.Columns.Hint.Text": "Gizlenen sütunların arama ve filtreleri korunur.",
   "Table.Columns.Visibility.Text": "Görünür",
   "Table.Columns.Pdf.Text": "PDF",
   "Table.Columns.Pdf.SelectAll.Text": "PDF Tümü",

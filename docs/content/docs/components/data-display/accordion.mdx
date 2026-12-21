@@ -1,0 +1,53 @@
+---
+title: Accordion
+description: Stacks sections whose content opens and closes under a header.
+---
+
+Accordion shows a list of headers. Each header opens its content below it. Pass `items`, and use `multiple` to keep more than one item open. It works controlled (`value` + `onChange`) or uncontrolled (`defaultValue`). The indicator comes in the four Figma styles under `config.indicator`.
+
+## Import
+
+```tsx
+import { Accordion } from "@harjs/react-ui";
+```
+
+## Usage
+
+By default only one item is open at a time and the indicator is a chevron.
+
+<Example>
+  <AccordionBasic />
+</Example>
+
+## Examples
+
+### Indicators
+
+`chevron` rotates, `plus` turns into a close icon, `plus-minus` retracts its vertical stroke and `chevron-close` extends into a close icon while a divider appears under the header. The content and the indicator move together over 220ms.
+
+<Example>
+  <AccordionIndicators />
+</Example>
+
+### Multiple and disabled
+
+`multiple` lets several items stay open. A `disabled` item cannot be toggled.
+
+<Example>
+  <AccordionMultiple />
+</Example>
+
+## Accessibility
+
+Each header is a button with `aria-expanded` and `aria-controls`. The content is a `region` labelled by its header. Reduced motion opens and closes immediately.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `items` | `{ key: string; title: ReactNode; content: ReactNode; disabled?: boolean }[]` | |
+| `multiple` | `boolean` | `false` |
+| `value` | `string[]` | |
+| `defaultValue` | `string[]` | `[]` |
+| `onChange` | `(value: string[]) => void` | |
+| `config.indicator` | `"chevron" \| "plus" \| "plus-minus" \| "chevron-close"` | `"chevron"` |

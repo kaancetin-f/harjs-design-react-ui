@@ -11,7 +11,7 @@ function HookButtons() {
     <Flex flexWrap="wrap" alignItems="center" gap="var(--space-8)">
       <Button
         variant="outlined"
-        color="teal"
+        color="primary"
         onClick={() => {
           notification.success("Aurora is live", {
             message: "Sprint 24 shipped to production.",
@@ -33,7 +33,7 @@ function HookButtons() {
       </Button>
       <Button
         variant="outlined"
-        color="orange"
+        color="primary"
         onClick={() => {
           notification.warning("Contracts drifted");
         }}

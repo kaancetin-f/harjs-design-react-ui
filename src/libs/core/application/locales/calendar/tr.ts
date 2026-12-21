@@ -5,6 +5,7 @@ const CalendarTR: ICalendarLocale = {
   "Calendar.Previous": "Önceki",
   "Calendar.Next": "Sonraki",
   "Calendar.Label": "Takvim",
+  "Calendar.View": "Görünüm",
   "Calendar.View.Day": "Gün",
   "Calendar.View.Week": "Hafta",
   "Calendar.View.Month": "Ay",

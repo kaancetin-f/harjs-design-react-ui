@@ -50,7 +50,7 @@ export function CardForm() {
             checked={notify}
             onChange={(event) => setNotify(event.target.checked)}
           />
-          <Button type="submit" color="blue" fullWidth>
+          <Button type="submit" color="primary" fullWidth>
             Send invite
           </Button>
         </Flex>

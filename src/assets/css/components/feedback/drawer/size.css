@@ -1,7 +1,7 @@
 .har-drawer-wrapper {
   > .har-drawer {
     &.size-xs {
-      width: var(--size-320);
+      width: var(--space-320);
     }
 
     &.size-sm {

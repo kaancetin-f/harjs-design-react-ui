@@ -1,0 +1,40 @@
+---
+title: Skeleton
+description: Placeholder shapes for content whose layout is known while data loads.
+---
+
+Skeleton draws a neutral placeholder with a soft highlight that travels across it every 1.6 seconds. Match the shape to the expected content to avoid layout shifts. Line is 120×10, Circle 32×32 and Block 96×48 by default.
+
+## Import
+
+```tsx
+import { Skeleton } from "@harjs/react-ui";
+```
+
+## Usage
+
+<Example>
+  <SkeletonBasic />
+</Example>
+
+## Examples
+
+### Composition
+
+Resize lines and blocks to fit their content. Keep circles square.
+
+<Example>
+  <SkeletonComposition />
+</Example>
+
+## Accessibility
+
+Skeletons are hidden from assistive technology. Mark the loading region with `aria-busy="true"`. Reduced motion keeps them static.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `shape` | `"line" \| "circle" \| "block"` | `"line"` |
+| `width` | `number \| string` | per shape |
+| `height` | `number \| string` | per shape, Circle follows `width` |

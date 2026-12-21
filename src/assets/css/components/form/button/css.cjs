@@ -16,7 +16,7 @@ const resolveSharedScript = () => {
   throw new Error("css-cjs-shared.cjs bulunamadı");
 };
 
-const { finalizeGeneratedCss } = require(resolveSharedScript());
+const { finalizeGeneratedCss, PALETTE_HUES, paletteRole } = require(resolveSharedScript());
 
 // Figma'daki rol zinciri: Brand (primary), Neutral (gray), Danger (red); diğer renkler aynı tarifi kendi rol token'larıyla izler.
 const role = (hue) => ({
@@ -42,7 +42,7 @@ const colors = {
   },
   red: role("danger"),
   ...Object.fromEntries(
-    ["blue", "purple", "pink", "orange", "yellow", "green", "teal", "cyan"].map((hue) => [hue, role(hue)]),
+    PALETTE_HUES.map((hue) => [hue, paletteRole(hue)]),
   ),
   // Açık yüzey üstündeki beyaz buton: canvas zemin, nötr etkileşim katmanları.
   white: {

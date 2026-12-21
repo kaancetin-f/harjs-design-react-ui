@@ -36,7 +36,7 @@ export function DrawerTabs() {
           <Button
             key={value}
             variant={orientation === value ? 'filled' : 'outlined'}
-            color="green"
+            color="primary"
             onClick={() => {
               setOrientation(value);
               setOpen(true);
@@ -51,7 +51,7 @@ export function DrawerTabs() {
           <Button
             key={value}
             variant={variant === value ? 'filled' : 'outlined'}
-            color="orange"
+            color="primary"
             onClick={() => {
               setVariant(value);
               setOpen(true);

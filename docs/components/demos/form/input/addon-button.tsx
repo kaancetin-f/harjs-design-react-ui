@@ -15,7 +15,7 @@ export function InputAddonButton() {
           <SearchIcon />
         </Input.Icon>
         <Input.AddonAfter>
-          <Button color="blue">Search</Button>
+          <Button color="primary">Search</Button>
         </Input.AddonAfter>
       </Input>
       <Input value="https://harjs.design" readOnly>
@@ -34,7 +34,7 @@ export function InputAddonButton() {
       </Input>
       <Input placeholder="you@company.com" type="email">
         <Input.AddonAfter>
-          <Button color="blue" variant="outlined">
+          <Button color="primary" variant="outlined">
             Subscribe
           </Button>
         </Input.AddonAfter>

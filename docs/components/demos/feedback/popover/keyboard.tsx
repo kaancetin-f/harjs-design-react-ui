@@ -14,7 +14,7 @@ export function PopoverKeyboard() {
         onConfirm={() => undefined}
         config={{ buttons: { okay: "Got it", cancel: "Close" } }}
       >
-        <Button variant="outlined" color="purple">
+        <Button variant="outlined" color="primary">
           Open with keyboard
         </Button>
       </Popover>

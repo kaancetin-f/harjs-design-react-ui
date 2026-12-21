@@ -46,7 +46,7 @@
     background-color: var(--color-background-subtle);
     background-image: radial-gradient(
       circle,
-      var(--color-gray-400) var(--stroke-1),
+      var(--gray-400) var(--stroke-1),
       transparent var(--stroke-1)
     );
     background-size: var(--space-20) var(--space-20);
@@ -102,7 +102,7 @@
 
             > path.flow {
               fill: none;
-              stroke: var(--diagram-edge-color, var(--color-purple-500));
+              stroke: var(--diagram-edge-color, var(--purple-500));
               stroke-width: 2;
               stroke-linecap: round;
               stroke-dasharray: 8 8;
@@ -114,7 +114,7 @@
 
         > .edge-temp > path {
           fill: none;
-          stroke: var(--diagram-edge-color, var(--color-purple-500));
+          stroke: var(--diagram-edge-color, var(--purple-500));
           stroke-width: 2;
           stroke-linecap: round;
           stroke-dasharray: 8 8;
@@ -147,7 +147,7 @@
             width: var(--space-10);
             height: var(--space-10);
             border: solid var(--stroke-1)
-              var(--diagram-edge-color, var(--color-purple-500));
+              var(--diagram-edge-color, var(--purple-500));
             border-radius: var(--radius-full);
             z-index: 2;
             cursor: crosshair;
@@ -163,12 +163,12 @@
             &.is-target {
               background-color: var(
                 --diagram-edge-color,
-                var(--color-purple-500)
+                var(--purple-500)
               );
               box-shadow: 0 0 0 var(--stroke-4)
                 color-mix(
                   in srgb,
-                  var(--diagram-edge-color, var(--color-purple-500)) 28%,
+                  var(--diagram-edge-color, var(--purple-500)) 28%,
                   transparent
                 );
             }
@@ -201,7 +201,7 @@
             max-width: 100%;
             color: var(--color-text-secondary);
             font-family: var(--font-family-interface);
-            line-height: var(--line-height-tight);
+            line-height: var(--line-height-16);
             pointer-events: none;
           }
 
@@ -223,18 +223,18 @@
             color: var(--color-text-primary);
             font-size: var(--font-size-13);
             font-weight: var(--font-weight-strong);
-            letter-spacing: var(--letter-spacing-snug);
+            letter-spacing: var(--letter-spacing-minus-1);
             white-space: nowrap;
 
             &.is-accent {
               background: color-mix(
                 in srgb,
-                var(--diagram-edge-color, var(--color-purple-500)) 8%,
+                var(--diagram-edge-color, var(--purple-500)) 8%,
                 var(--white)
               );
               border-color: color-mix(
                 in srgb,
-                var(--diagram-edge-color, var(--color-purple-500)) 32%,
+                var(--diagram-edge-color, var(--purple-500)) 32%,
                 transparent
               );
             }
@@ -250,10 +250,10 @@
             border-radius: var(--radius-8);
             background: color-mix(
               in srgb,
-              var(--diagram-edge-color, var(--color-purple-500)) 14%,
+              var(--diagram-edge-color, var(--purple-500)) 14%,
               transparent
             );
-            color: var(--diagram-edge-color, var(--color-purple-500));
+            color: var(--diagram-edge-color, var(--purple-500));
 
             > svg {
               width: var(--space-16);
@@ -267,7 +267,7 @@
             width: var(--space-28);
             height: var(--space-28);
             border-radius: var(--radius-8);
-            background: var(--diagram-edge-color, var(--color-purple-500));
+            background: var(--diagram-edge-color, var(--purple-500));
             box-shadow: 0 var(--stroke-1) var(--stroke-3)
               color-mix(in srgb, var(--black) 12%, transparent);
           }
@@ -282,7 +282,7 @@
             border: var(--stroke-1) dashed
               color-mix(
                 in srgb,
-                var(--diagram-edge-color, var(--color-purple-500)) 45%,
+                var(--diagram-edge-color, var(--purple-500)) 45%,
                 transparent
               );
             border-radius: var(--radius-12);
@@ -291,7 +291,7 @@
             color: var(--color-text-secondary);
             font-size: var(--font-size-13);
             font-weight: var(--font-weight-strong);
-            letter-spacing: var(--letter-spacing-tight);
+            letter-spacing: var(--letter-spacing-minus-2);
             white-space: nowrap;
           }
 
@@ -299,7 +299,7 @@
             width: var(--space-6);
             height: var(--space-6);
             border-radius: var(--radius-full);
-            background: var(--diagram-edge-color, var(--color-purple-500));
+            background: var(--diagram-edge-color, var(--purple-500));
             flex-shrink: 0;
           }
         }

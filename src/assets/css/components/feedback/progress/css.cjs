@@ -16,7 +16,7 @@ const resolveSharedScript = () => {
   throw new Error("css-cjs-shared.cjs bulunamadı");
 };
 
-const { finalizeGeneratedCss } = require(resolveSharedScript());
+const { finalizeGeneratedCss, PALETTE_HUES, paletteRole } = require(resolveSharedScript());
 
 // Figma Linear Progress: iz Background/{Rol}/Weakest, dolgu Background/{Rol}/Default.
 // primary → Brand, gray → Neutral, red → Danger, diğer palet renkleri kendi rol zinciri.
@@ -32,7 +32,7 @@ const colors = [
   { ...role("brand"), name: "primary" },
   { ...role("neutral"), name: "gray", text: "--color-text-primary" },
   { ...role("danger"), name: "red" },
-  ...["blue", "purple", "pink", "orange", "yellow", "green", "teal", "cyan"].map(role),
+  ...PALETTE_HUES.map(paletteRole),
   {
     name: "white",
     track: "--color-transparent-neutral-12",

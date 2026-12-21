@@ -17,7 +17,7 @@ export function NotificationDirection() {
         <Button
           key={value}
           variant={direction === value ? 'filled' : 'outlined'}
-          color="purple"
+          color="primary"
           onClick={() => {
             setDirection(value);
             setTrigger((current) => !current);

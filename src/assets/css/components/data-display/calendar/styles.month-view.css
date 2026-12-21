@@ -8,20 +8,26 @@
     overflow: hidden;
     background-color: var(--color-background-canvas);
     border: var(--stroke-1) solid var(--color-border-subtle);
-    border-radius: var(--radius-8);
+    border-radius: var(--radius-12);
 
     > .weekdays {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       border-bottom: var(--stroke-1) solid var(--color-border-subtle);
+      background-color: var(--color-background-canvas);
 
+      /* Figma Calendar / Month: 36px hafta günü satırı, Body/md Text/secondary, sola dayalı */
       > span {
-        padding: var(--space-10) var(--space-8);
-        color: var(--color-text-disabled);
-        font-size: var(--font-size-12);
-        font-weight: var(--font-weight-strong);
-        letter-spacing: var(--letter-spacing-wider);
-        text-align: center;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        height: var(--space-36);
+        padding-left: var(--space-12);
+        overflow: hidden;
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-14);
+        line-height: var(--line-height-20);
+        text-align: left;
       }
     }
 
@@ -35,7 +41,7 @@
         display: grid;
         grid-template-columns: repeat(7, minmax(0, 1fr));
         flex: 1 1 auto;
-        min-height: var(--size-120);
+        min-height: var(--size-112);
         border-bottom: var(--stroke-1) solid var(--color-border-subtle);
 
         &:last-child {
@@ -45,10 +51,11 @@
         > .day {
           display: flex;
           flex-direction: column;
+          align-items: flex-start;
           gap: var(--space-4);
           min-width: 0;
-          min-height: var(--size-120);
-          padding: var(--space-8);
+          min-height: var(--size-112);
+          padding: var(--space-8) var(--space-8) 0;
           border-left: var(--stroke-1) solid var(--color-border-subtle);
           background: transparent;
           text-align: left;
@@ -58,20 +65,25 @@
             border-left: 0;
           }
 
+          /* Ay dışı günler Neutral/Weaker taşıdığı için hover %8 katman olarak eklenir */
           &:hover {
-            background-color: var(--color-background-neutral-weaker);
+            background-image: linear-gradient(
+              var(--color-transparent-neutral-8),
+              var(--color-transparent-neutral-8)
+            );
           }
 
           > .date {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            align-self: flex-end;
-            width: var(--space-28);
-            height: var(--space-28);
+            flex: none;
+            width: var(--space-24);
+            height: var(--space-24);
             color: var(--color-text-primary);
-            font-size: var(--font-size-13);
+            font-size: var(--font-size-14);
             font-weight: var(--font-weight-strong);
+            line-height: var(--line-height-20);
             border-radius: var(--radius-full);
           }
 
@@ -79,21 +91,22 @@
             display: flex;
             flex-direction: column;
             gap: var(--space-2);
+            width: 100%;
             min-width: 0;
 
             > .event {
               display: block;
               width: 100%;
               min-width: 0;
-              padding: var(--stroke-1) var(--space-6);
+              padding: 0 var(--space-4);
               border: 0;
-              border-left: var(--stroke-3) solid;
               border-radius: var(--radius-4);
-              color: var(--color-text-on-dark);
+              /* Figma: etkinlikler Brand/Weakest zemin + Text/brand */
+              background-color: var(--color-background-brand-weakest);
+              color: var(--color-text-brand);
               font-family: inherit;
-              font-size: var(--font-size-12);
-              font-weight: var(--font-weight-medium);
-              line-height: var(--line-height-snug);
+              font-size: var(--font-size-14);
+              line-height: var(--line-height-20);
               text-align: left;
               overflow: hidden;
               text-overflow: ellipsis;
@@ -102,10 +115,10 @@
             }
 
             > .more {
-              padding: 0 var(--space-6);
-              color: var(--color-text-tertiary);
-              font-size: var(--font-size-12);
-              font-weight: var(--font-weight-strong);
+              padding: 0 var(--space-4);
+              color: var(--color-text-secondary);
+              font-size: var(--font-size-14);
+              line-height: var(--line-height-20);
             }
           }
 
@@ -113,7 +126,7 @@
             background-color: var(--color-background-neutral-weaker);
 
             > .date {
-              color: var(--color-text-disabled);
+              color: var(--color-text-tertiary);
             }
           }
 

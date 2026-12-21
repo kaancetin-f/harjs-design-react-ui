@@ -6,13 +6,13 @@ const { Flex } = GridSystem;
 
 export function ButtonGroupVariants() {
   return (
-    <Flex flexDirection="column" gap="var(--space-16)" width="100%">
-      <Button.Group variant="filled" color="blue" size="md">
+    <Flex flexDirection="column" alignItems="flex-start" gap="var(--space-16)">
+      <Button.Group variant="filled" color="primary">
         <Button>One</Button>
         <Button>Two</Button>
         <Button>Three</Button>
       </Button.Group>
-      <Button.Group variant="outlined" color="teal" size="sm">
+      <Button.Group variant="outlined" color="primary" size="sm">
         <Button>One</Button>
         <Button>Two</Button>
         <Button>Three</Button>

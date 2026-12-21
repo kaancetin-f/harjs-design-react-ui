@@ -1,0 +1,123 @@
+/* Caner Avatar: Radius/full; Sm 24 / Md 32 / Lg 40px; fallback zemini Neutral/Weaker, Neutral'da 1px Border subtle */
+.har-avatar {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--space-32);
+  height: var(--space-32);
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-neutral-weaker);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  font-weight: var(--font-weight-strong);
+  vertical-align: middle;
+
+  > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+
+  > .initials {
+    white-space: nowrap;
+  }
+
+  > svg {
+    color: var(--color-icon-secondary);
+  }
+
+  &.gray:not(.content-photo) {
+    border: var(--stroke-1) solid var(--color-border-subtle);
+  }
+
+  &.primary {
+    background-color: var(--color-background-brand-weakest);
+    color: var(--color-text-brand);
+
+    > svg {
+      color: var(--color-icon-brand);
+    }
+  }
+
+  /* Caption/md strong 10/14, Caption/lg strong 12/16, Body/md strong 14/20 */
+  &.size-sm {
+    width: var(--space-24);
+    height: var(--space-24);
+    font-size: var(--font-size-10);
+    line-height: var(--line-height-14);
+  }
+
+  &.size-md {
+    width: var(--space-32);
+    height: var(--space-32);
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-16);
+    letter-spacing: var(--letter-spacing-minus-1);
+  }
+
+  &.size-lg {
+    width: var(--space-40);
+    height: var(--space-40);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+    letter-spacing: var(--letter-spacing-minus-1);
+  }
+
+  /* Durum noktası: Sm 8 / Md 10 / Lg 12px, 2px Canvas/default çerçeve */
+  > .status {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    box-sizing: border-box;
+    width: var(--space-10);
+    height: var(--space-10);
+    border: var(--stroke-2) solid var(--color-background-canvas);
+    border-radius: var(--radius-full);
+    pointer-events: none;
+
+    &.online {
+      background-color: var(--color-background-status-online);
+    }
+
+    &.away {
+      background-color: var(--color-background-status-away);
+    }
+
+    &.busy {
+      background-color: var(--color-background-status-busy);
+    }
+  }
+
+  &.size-sm > .status {
+    width: var(--space-8);
+    height: var(--space-8);
+  }
+
+  &.size-lg > .status {
+    width: var(--space-12);
+    height: var(--space-12);
+  }
+}
+
+/* Caner Avatar Group: Sm/Md/Lg avatarlar 6/8/10px üst üste biner */
+.har-avatar-group {
+  display: inline-flex;
+  align-items: center;
+
+  > .har-avatar + .har-avatar {
+    margin-left: calc(var(--space-8) * -1);
+  }
+
+  &.size-sm > .har-avatar + .har-avatar {
+    margin-left: calc(var(--space-6) * -1);
+  }
+
+  &.size-lg > .har-avatar + .har-avatar {
+    margin-left: calc(var(--space-10) * -1);
+  }
+}

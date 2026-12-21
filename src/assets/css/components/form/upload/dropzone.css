@@ -185,7 +185,7 @@
       flex-direction: column;
       gap: var(--space-4);
       width: var(--size-224);
-      max-height: var(--size-320);
+      max-height: var(--space-320);
       overflow-y: auto;
 
       > .items-header {

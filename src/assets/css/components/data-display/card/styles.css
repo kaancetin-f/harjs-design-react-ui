@@ -103,7 +103,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, var(--black-alpha-80) 0%, var(--black-alpha-30) 48%, var(--black-alpha-10) 100%);
+      background: linear-gradient(to top, var(--color-transparent-overlay) 0%, transparent 100%);
     }
 
     > .title,
@@ -117,7 +117,7 @@
     }
 
     > .content {
-      color: var(--white-alpha-90);
+      color: var(--color-text-on-dark);
     }
   }
 
@@ -167,7 +167,7 @@
     }
 
     > .content {
-      color: var(--white-alpha-80);
+      color: var(--color-text-on-dark);
     }
   }
 

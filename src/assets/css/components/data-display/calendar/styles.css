@@ -25,10 +25,11 @@
       > .title {
         margin: 0;
         color: var(--color-text-primary);
-        font-size: var(--font-size-20);
+        /* Figma Calendar başlığı: 24/32 Strong, -2.5% */
+        font-size: var(--font-size-24);
         font-weight: var(--font-weight-strong);
-        letter-spacing: var(--letter-spacing-tight);
-        line-height: var(--line-height-tight);
+        letter-spacing: var(--letter-spacing-minus-2-5);
+        line-height: var(--line-height-32);
         white-space: nowrap;
       }
     }
@@ -44,7 +45,7 @@
   color: var(--color-text-inverse);
   font-family: var(--font-family-interface);
   font-size: var(--font-size-13);
-  line-height: var(--line-height-snug);
+  line-height: var(--line-height-20);
   pointer-events: none;
   z-index: var(--z-index-raised);
   box-shadow: var(--shadow-default);

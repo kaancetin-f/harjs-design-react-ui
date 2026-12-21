@@ -10,7 +10,7 @@ export function ModalClosePopover() {
 
   return (
     <>
-      <Button variant="outlined" color="purple" onClick={() => setOpen(true)}>
+      <Button variant="outlined" color="primary" onClick={() => setOpen(true)}>
         Open with confirm close
       </Button>
       <Modal

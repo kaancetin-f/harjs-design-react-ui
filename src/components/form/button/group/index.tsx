@@ -6,7 +6,13 @@ import Alert from "../../../feedback/alert";
 import Props from "./Props";
 import IButtonProps from "../IProps";
 
-const ButtonGroup: React.FC<Props> = ({ children, ...groupProps }) => {
+const ButtonGroup: React.FC<Props> = ({
+  children,
+  variant = "outlined",
+  color = "gray",
+  "aria-label": ariaLabel,
+  ...groupProps
+}) => {
   // states
   const [error, setError] = useState<string | null>(null);
 
@@ -17,6 +23,8 @@ const ButtonGroup: React.FC<Props> = ({ children, ...groupProps }) => {
     return React.Children.map(children, (child) => {
       if (React.isValidElement<IButtonProps>(child)) {
         return React.cloneElement(child, {
+          variant,
+          color,
           ...groupProps,
           ...child.props,
         });
@@ -52,7 +60,11 @@ const ButtonGroup: React.FC<Props> = ({ children, ...groupProps }) => {
     }
   }, [children]);
 
-  return <div className="har-button-group">{renderChildren()}</div>;
+  return (
+    <div className="har-button-group" role="group" aria-label={ariaLabel}>
+      {renderChildren()}
+    </div>
+  );
 };
 
 ButtonGroup.displayName = "Button.Group";

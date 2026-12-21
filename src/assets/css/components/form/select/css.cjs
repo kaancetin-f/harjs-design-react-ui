@@ -16,7 +16,7 @@ const resolveSharedScript = () => {
   throw new Error("css-cjs-shared.cjs bulunamadı");
 };
 
-const { finalizeGeneratedCss } = require(resolveSharedScript());
+const { finalizeGeneratedCss, PALETTE_HUES, paletteRole } = require(resolveSharedScript());
 
 // Figma Select: alan Floating/Standard Input ile aynı rolleri kullanır; color prop'u yalnızca odak çerçevesini belirler.
 const colors = {
@@ -25,7 +25,7 @@ const colors = {
   white: "--color-border-focus",
   red: "--color-border-danger",
   ...Object.fromEntries(
-    ["blue", "purple", "pink", "orange", "yellow", "green", "teal", "cyan"].map((hue) => [hue, `--color-border-${hue}`]),
+    PALETTE_HUES.map((hue) => [hue, paletteRole(hue).border]),
   ),
 };
 const radiuses = ["0", "2", "4", "6", "8", "12", "16", "20", "40", "full"];

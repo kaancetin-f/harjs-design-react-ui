@@ -10,21 +10,21 @@ const people = [
     initials: 'AL',
     name: 'Ada Lovelace',
     role: 'Staff engineer',
-    tone: { bg: 'var(--color-blue-100)', fg: 'var(--color-blue-700)' },
+    tone: { bg: 'var(--blue-100)', fg: 'var(--blue-700)' },
     chip: { text: 'Online', color: 'green' as const },
   },
   {
     initials: 'GH',
     name: 'Grace Hopper',
     role: 'Design lead',
-    tone: { bg: 'var(--color-purple-100)', fg: 'var(--color-purple-700)' },
+    tone: { bg: 'var(--purple-100)', fg: 'var(--purple-700)' },
     chip: { text: 'In a meeting', color: 'orange' as const },
   },
   {
     initials: 'AT',
     name: 'Alan Turing',
     role: 'Research',
-    tone: { bg: 'var(--color-teal-100)', fg: 'var(--color-teal-700)' },
+    tone: { bg: 'var(--teal-100)', fg: 'var(--teal-700)' },
     chip: { text: 'Away', color: 'gray' as const },
   },
 ];
@@ -56,7 +56,7 @@ export function CardTeam() {
                   {person.initials}
                 </span>
                 <Flex flexDirection="column" gap="var(--space-2)" flexGrow={1}>
-                  <span style={{ fontWeight: 600, color: 'var(--color-gray-800)', lineHeight: 1.3 }}>{person.name}</span>
+                  <span style={{ fontWeight: 600, color: 'var(--gray-800)', lineHeight: 1.3 }}>{person.name}</span>
                   <Paragraph size="sm" color="gray-500">
                     {person.role}
                   </Paragraph>
@@ -64,7 +64,7 @@ export function CardTeam() {
               </Flex>
               <Flex alignItems="center" justifyContent="space-between" gap="var(--space-8)">
                 <Chip text={person.chip.text} color={person.chip.color} variant="surface" size="sm" />
-                <Button variant="borderless" color="blue" size="sm">
+                <Button variant="borderless" color="primary" size="sm">
                   Message
                 </Button>
               </Flex>

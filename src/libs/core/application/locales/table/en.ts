@@ -1,10 +1,14 @@
 import ITableLocale from "./ITableLocale";
 
 const TableEN: ITableLocale = {
-  // Properties
-  "Table.Properties.Asc.Text": "Sort Ascending",
-  "Table.Properties.Desc.Text": "Sort Descending",
-  "Table.Properties.ClearSort.Text": "Clear Sort",
+
+  // Search
+  "Table.Search.Global.Placeholder": "Search...",
+  "Table.Search.Column.Toggle": "Column search",
+  "Table.Search.Column.Placeholder": "Search {0}",
+  "Table.Search.Clear": "Clear search",
+  "Table.Sort.Label": "Sort by {0}",
+  "Table.Filter.Label": "Filter {0}",
 
   // Filters
   "Table.Filters.Where.Input.Placeholder": "Where",
@@ -23,7 +27,6 @@ const TableEN: ITableLocale = {
   "Table.Filters.Boolean.Placeholder": "Select an option...",
   "Table.Filters.DateRange.Placeholder": "Select date range...",
   "Table.Filters.Popup.Label": "Column filters",
-  "Table.Properties.Popup.Label": "Sort column",
 
   // Actions
   "Table.Actions.Create.Button.Text": "Create",
@@ -46,7 +49,8 @@ const TableEN: ITableLocale = {
   "Table.Header.Extra.ClearFilters.Button.Text": "Clear Filters",
   "Table.Header.Extra.ColumnManager.Button.Text": "Manage Columns",
   "Table.Columns.Title.Text": "Columns",
-  "Table.Columns.ShowAll.Text": "Show All",
+  "Table.Columns.ShowAll.Text": "Show all",
+  "Table.Columns.Hint.Text": "Hidden columns keep their active searches and filters.",
   "Table.Columns.Visibility.Text": "Visible",
   "Table.Columns.Pdf.Text": "PDF",
   "Table.Columns.Pdf.SelectAll.Text": "PDF All",

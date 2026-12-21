@@ -337,19 +337,20 @@
     }
   }
 
+  /* Caner Segmented Control: Neutral/Weaker iz, 4px iç boşluk, 2px aralık, Radius/12, Border subtle */
   &.segmented > .tabs > .container {
-    gap: var(--space-4);
+    gap: var(--space-2);
     padding: var(--space-4);
-    border: var(--stroke-1) solid var(--color-border-subtle);
     border-radius: var(--radius-12);
-    background: var(--color-background-subtle);
+    background: var(--color-background-neutral-weaker);
+    box-shadow: inset 0 0 0 var(--stroke-1) var(--color-border-subtle);
   }
 
   &.segmented.is-horizontal > .tabs.is-overflow::before {
     background: linear-gradient(
       to right,
-      var(--color-background-subtle) 0%,
-      color-mix(in srgb, var(--color-background-subtle) 70%, transparent) 55%,
+      var(--color-background-neutral-weaker) 0%,
+      color-mix(in srgb, var(--color-background-neutral-weaker) 70%, transparent) 55%,
       transparent 100%
     );
   }
@@ -357,8 +358,8 @@
   &.segmented.is-horizontal > .tabs.is-overflow::after {
     background: linear-gradient(
       to left,
-      var(--color-background-subtle) 0%,
-      color-mix(in srgb, var(--color-background-subtle) 70%, transparent) 55%,
+      var(--color-background-neutral-weaker) 0%,
+      color-mix(in srgb, var(--color-background-neutral-weaker) 70%, transparent) 55%,
       transparent 100%
     );
   }
@@ -366,8 +367,8 @@
   &.segmented.is-vertical > .tabs.is-overflow::before {
     background: linear-gradient(
       to bottom,
-      var(--color-background-subtle) 0%,
-      color-mix(in srgb, var(--color-background-subtle) 70%, transparent) 55%,
+      var(--color-background-neutral-weaker) 0%,
+      color-mix(in srgb, var(--color-background-neutral-weaker) 70%, transparent) 55%,
       transparent 100%
     );
   }
@@ -375,29 +376,39 @@
   &.segmented.is-vertical > .tabs.is-overflow::after {
     background: linear-gradient(
       to top,
-      var(--color-background-subtle) 0%,
-      color-mix(in srgb, var(--color-background-subtle) 70%, transparent) 55%,
+      var(--color-background-neutral-weaker) 0%,
+      color-mix(in srgb, var(--color-background-neutral-weaker) 70%, transparent) 55%,
       transparent 100%
     );
   }
 
   &.segmented > .tabs > .nav {
-    background-color: var(--color-background-subtle);
-    box-shadow: 0 0 0 var(--space-4) var(--color-background-subtle);
+    background-color: var(--color-background-neutral-weaker);
+    box-shadow: 0 0 0 var(--space-4) var(--color-background-neutral-weaker);
   }
 
+  /* Segment: 36px, 0/12 iç boşluk, Radius/8, Text/secondary; seçili Text/primary Strong, ikon Icon/primary */
   &.segmented > .tabs > .container > .item {
     z-index: 1;
-    border: var(--stroke-1) solid transparent;
+    height: var(--space-36);
+    padding: 0 var(--space-12);
     border-radius: var(--radius-8);
+
+    &.is-active {
+      color: var(--color-text-primary);
+      font-weight: var(--font-weight-strong);
+
+      > .icon {
+        color: var(--color-icon-primary);
+      }
+    }
   }
 
-  /* Segmented seçili zemini: Canvas/floating, Border subtle, Radius/8 */
+  /* Seçili zemin: Background/Neutral/Selected, Shadow/subtle, Radius/8 */
   &.segmented > .tabs > .container > .indicator {
-    box-sizing: border-box;
-    border: var(--stroke-1) solid var(--color-border-subtle);
     border-radius: var(--radius-8);
-    background: var(--color-background-floating);
+    background: var(--color-background-neutral-selected);
+    box-shadow: var(--shadow-subtle);
   }
 
   &.folder.is-horizontal > .tabs {

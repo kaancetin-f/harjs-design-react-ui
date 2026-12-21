@@ -16,7 +16,7 @@ const resolveSharedScript = () => {
   throw new Error("css-cjs-shared.cjs bulunamadı");
 };
 
-const { finalizeGeneratedCss } = require(resolveSharedScript());
+const { finalizeGeneratedCss, PALETTE_HUES, paletteRole } = require(resolveSharedScript());
 
 // Figma Text Editor: renk yalnızca focus çerçevesini belirler (Input ile aynı sözleşme).
 const colors = [
@@ -24,10 +24,7 @@ const colors = [
   { name: "gray", focus: "--color-border-focus" },
   { name: "white", focus: "--color-border-focus" },
   { name: "red", focus: "--color-border-danger" },
-  ...["blue", "purple", "pink", "orange", "yellow", "green", "teal", "cyan"].map((name) => ({
-    name,
-    focus: `--color-border-${name}`,
-  })),
+  ...PALETTE_HUES.map((name) => ({ name, focus: paletteRole(name).focus })),
 ];
 const radiuses = ["0", "2", "4", "6", "8", "12", "16", "20", "40", "full"];
 

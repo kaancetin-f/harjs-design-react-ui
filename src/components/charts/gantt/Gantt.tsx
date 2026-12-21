@@ -928,7 +928,7 @@ const Gantt: React.FC<IProps> = ({
                   markerHeight="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--gantt-dependency, var(--color-gray-600))" />
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--gantt-dependency, var(--gray-600))" />
                 </marker>
                 <pattern id="gantt-weekend-stripes" width="6" height="6" patternUnits="userSpaceOnUse">
                   <rect width="6" height="6" fill="var(--gantt-non-working)" />
@@ -949,7 +949,7 @@ const Gantt: React.FC<IProps> = ({
                           y={22}
                           textAnchor="middle"
                           className="ar-gantt-unit-primary"
-                          fill={unit.isWorking === false ? "var(--color-red-500)" : "var(--color-gray-700)"}
+                          fill={unit.isWorking === false ? "var(--red-500)" : "var(--gray-700)"}
                         >
                           {unit.label}
                         </text>
@@ -959,7 +959,7 @@ const Gantt: React.FC<IProps> = ({
                             y={38}
                             textAnchor="middle"
                             className="ar-gantt-unit-secondary"
-                            fill="var(--color-gray-500)"
+                            fill="var(--gray-500)"
                           >
                             {unit.secondaryLabel}
                           </text>
@@ -1098,7 +1098,7 @@ const Gantt: React.FC<IProps> = ({
                             key={path.id}
                             d={path.d}
                             fill="none"
-                            stroke="var(--gantt-dependency, var(--color-gray-600))"
+                            stroke="var(--gantt-dependency, var(--gray-600))"
                             strokeWidth={theme?.dependency?.width ?? 1.25}
                             markerEnd="url(#gantt-arrow)"
                             pointerEvents="none"
@@ -1145,7 +1145,7 @@ const Gantt: React.FC<IProps> = ({
                                 <polygon
                                   points={`0,${-size / 2} ${size / 2},0 0,${size / 2} ${-size / 2},0`}
                                   fill={bar.color}
-                                  stroke={selected ? "var(--gantt-selection, var(--color-blue-700))" : "none"}
+                                  stroke={selected ? "var(--gantt-selection, var(--blue-700))" : "none"}
                                   strokeWidth={selected ? 2 : 0}
                                 />
                               </g>
@@ -1196,7 +1196,7 @@ const Gantt: React.FC<IProps> = ({
                                   y={bar.y - 3}
                                   width={bar.planned.width}
                                   height={3}
-                                  fill="var(--gantt-planned, var(--color-gray-400))"
+                                  fill="var(--gantt-planned, var(--gray-400))"
                                   opacity={theme?.planned?.opacity ?? 0.7}
                                   rx={1}
                                   pointerEvents="none"
@@ -1209,7 +1209,7 @@ const Gantt: React.FC<IProps> = ({
                                   y={bar.y + bar.height}
                                   width={bar.actual.width}
                                   height={3}
-                                  fill="var(--gantt-actual, var(--color-orange-500))"
+                                  fill="var(--gantt-actual, var(--orange-500))"
                                   opacity={theme?.actual?.opacity ?? 0.85}
                                   rx={1}
                                   pointerEvents="none"
@@ -1229,7 +1229,7 @@ const Gantt: React.FC<IProps> = ({
                                     : isCritical
                                       ? "var(--color-border-danger)"
                                       : searchHit
-                                        ? "var(--color-yellow-600)"
+                                        ? "var(--yellow-600)"
                                         : "transparent"
                                 }
                                 strokeWidth={selected || isCritical || searchHit ? 1.5 : 0}

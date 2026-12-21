@@ -11,7 +11,7 @@ export function DrawerBasic() {
 
   return (
     <>
-      <Button variant="outlined" color="teal" onClick={() => setOpen(true)}>
+      <Button variant="outlined" color="primary" onClick={() => setOpen(true)}>
         Open drawer
       </Button>
       <Drawer title="Release notes" size="md" open={{ get: open, set: setOpen }}>

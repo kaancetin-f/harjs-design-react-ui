@@ -12,34 +12,34 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
-  color: var(--color-blue-500);
+  color: var(--blue-500);
 
   &.blue {
-    color: var(--color-blue-500);
+    color: var(--blue-500);
   }
   &.purple {
-    color: var(--color-purple-500);
+    color: var(--purple-500);
   }
   &.pink {
-    color: var(--color-pink-500);
+    color: var(--pink-500);
   }
   &.red {
-    color: var(--color-red-500);
+    color: var(--red-500);
   }
   &.orange {
-    color: var(--color-orange-500);
+    color: var(--orange-500);
   }
   &.yellow {
-    color: var(--color-yellow-500);
+    color: var(--yellow-500);
   }
   &.green {
-    color: var(--color-green-500);
+    color: var(--green-500);
   }
   &.teal {
-    color: var(--color-teal-500);
+    color: var(--teal-500);
   }
   &.cyan {
-    color: var(--color-cyan-500);
+    color: var(--cyan-500);
   }
   &.gray {
     color: var(--color-text-tertiary);

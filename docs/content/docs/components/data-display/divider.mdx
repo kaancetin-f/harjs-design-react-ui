@@ -3,7 +3,7 @@ title: Divider
 description: A rule for separating content, with an optional label.
 ---
 
-Divider is a separator. The default line fades at both ends. Pass children for a label, `orientation="vertical"` in a row, or `variant` / `color` to change the stroke. `config.margin` overrides the spacing.
+Divider is a separator. The default is a solid 1px line, as in Figma. Pass children for a label, `orientation="vertical"` in a row, or `variant` / `color` to change the stroke. `config.margin` overrides the spacing.
 
 ## Import
 
@@ -21,7 +21,7 @@ import { Divider } from "@harjs/react-ui";
 
 ## Usage
 
-The default is a fade rule. Children sit in the middle of the line.
+The default is a solid rule. Children sit in the middle of the line.
 
 <Example>
   <DividerBasic />
@@ -67,7 +67,7 @@ The default is a fade rule. Children sit in the middle of the line.
 | --- | --- | --- |
 | `children` | `ReactNode` | — |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
-| `variant` | `"fade" \| "solid" \| "dashed"` | `"fade"` |
+| `variant` | `"fade" \| "solid" \| "dashed"` | `"solid"` |
 | `align` | `"start" \| "center" \| "end"` | `"center"` |
 | `color` | `"blue" \| "purple" \| "pink" \| "red" \| "orange" \| "yellow" \| "green" \| "teal" \| "cyan" \| "gray" \| "white"` | `"gray"` |
 | `config.margin` | `string \| number` | — |

@@ -1,0 +1,140 @@
+/* Caner Segmented Control: Md 44 / Sm 36px iz, kayan seçili yüzey 200ms. */
+.har-segmented-control {
+  position: relative;
+  /* Seçenekler eşit genişlikte; en uzun etiket sığacak kadar büyür, kırpılmaz */
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-2);
+  min-width: 0;
+  height: var(--size-control-lg);
+  padding: var(--space-4);
+  border-radius: var(--radius-12);
+  background: var(--color-background-neutral-weaker);
+  box-shadow: inset 0 0 0 var(--stroke-1) var(--color-border-subtle);
+
+  &.size-sm {
+    height: var(--size-control-md);
+  }
+
+  > .indicator {
+    position: absolute;
+    top: var(--space-4);
+    bottom: var(--space-4);
+    border-radius: var(--radius-8);
+    background: var(--color-background-neutral-selected);
+    box-shadow: var(--shadow-subtle);
+    pointer-events: none;
+    transition:
+      left var(--motion-duration-200) var(--motion-ease-emphasized),
+      width var(--motion-duration-200) var(--motion-ease-emphasized);
+  }
+
+  > .option {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+
+    > input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: inherit;
+    }
+
+    > .content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-8);
+      width: 100%;
+      min-width: 0;
+      padding: 0 var(--space-12);
+      border-radius: var(--radius-8);
+      color: var(--color-text-secondary);
+      font-family: var(--font-family-interface);
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-20);
+      font-weight: var(--font-weight-default);
+      pointer-events: none;
+
+      > .icon {
+        display: inline-flex;
+        flex: none;
+        color: var(--color-icon-secondary);
+
+        > svg {
+          width: var(--size-icon-md);
+          height: var(--size-icon-md);
+        }
+      }
+
+      > .text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+
+    &.is-selected > .content {
+      color: var(--color-text-primary);
+      font-weight: var(--font-weight-strong);
+
+      > .icon {
+        color: var(--color-icon-primary);
+      }
+    }
+
+    &:not(.is-selected):not(.is-disabled):hover > .content {
+      background: var(--color-transparent-neutral-8);
+    }
+
+    &:not(.is-selected):not(.is-disabled):active > .content {
+      background: var(--color-transparent-neutral-12);
+    }
+
+    &:has(> input:focus-visible) > .content {
+      outline: var(--stroke-2) solid var(--color-border-focus);
+      outline-offset: 0;
+    }
+
+    &.is-disabled {
+      cursor: not-allowed;
+
+      > .content {
+        color: var(--color-text-disabled);
+
+        > .icon {
+          color: var(--color-icon-disabled);
+        }
+      }
+    }
+  }
+
+  &.size-sm > .option > .content {
+    padding: 0 var(--space-8);
+
+    > .icon > svg {
+      width: var(--size-icon-sm);
+      height: var(--size-icon-sm);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .har-segmented-control > .indicator {
+    transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .har-segmented-control > .option > .content {
+    gap: var(--space-4);
+    padding: 0 var(--space-6);
+  }
+}

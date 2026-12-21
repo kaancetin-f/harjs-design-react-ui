@@ -22,43 +22,43 @@
       }
 
       &.blue:focus-within {
-        border-color: var(--color-border-blue);
-        outline-color: var(--color-border-blue);
+        border-color: var(--blue-700);
+        outline-color: var(--blue-700);
       }
 
       &.purple:focus-within {
-        border-color: var(--color-border-purple);
-        outline-color: var(--color-border-purple);
+        border-color: var(--purple-700);
+        outline-color: var(--purple-700);
       }
 
       &.pink:focus-within {
-        border-color: var(--color-border-pink);
-        outline-color: var(--color-border-pink);
+        border-color: var(--pink-700);
+        outline-color: var(--pink-700);
       }
 
       &.orange:focus-within {
-        border-color: var(--color-border-orange);
-        outline-color: var(--color-border-orange);
+        border-color: var(--orange-700);
+        outline-color: var(--orange-700);
       }
 
       &.yellow:focus-within {
-        border-color: var(--color-border-yellow);
-        outline-color: var(--color-border-yellow);
+        border-color: var(--yellow-700);
+        outline-color: var(--yellow-700);
       }
 
       &.green:focus-within {
-        border-color: var(--color-border-green);
-        outline-color: var(--color-border-green);
+        border-color: var(--green-700);
+        outline-color: var(--green-700);
       }
 
       &.teal:focus-within {
-        border-color: var(--color-border-teal);
-        outline-color: var(--color-border-teal);
+        border-color: var(--teal-700);
+        outline-color: var(--teal-700);
       }
 
       &.cyan:focus-within {
-        border-color: var(--color-border-cyan);
-        outline-color: var(--color-border-cyan);
+        border-color: var(--cyan-700);
+        outline-color: var(--cyan-700);
       }
     }
   }

@@ -3,7 +3,7 @@ title: Calendar
 description: Day, week, month, and year views for timed events. Navigate the range, switch views, and render each event yourself.
 ---
 
-Calendar takes a typed `data` array. Every item must include `start` and `end` as `Date` values. `trackedBy` is the field used as a stable id — for colors, keys, and overlap columns. `renderItem` paints the event body in the grid and in the hover tooltip.
+Calendar takes a typed `data` array. Every item must include `start` and `end` as `Date` values. `trackedBy` is the field used as a stable id — for keys, overlap columns, and event colors in the day and week grids. `renderItem` paints the event body in the grid and in the hover tooltip.
 
 The header owns Today, previous / next, and the view switcher. Day and week scroll a 24-hour grid and mark the current time. Month lists events on each day. Year is a twelve-month overview; a day opens Day view, a month title opens Month view.
 
@@ -25,7 +25,7 @@ import { Calendar } from "@harjs/react-ui";
 
 ## Usage
 
-The default view is `Week`. Date and view are uncontrolled unless you pass `currentDate` / `view`. `config.locale` drives chrome copy and date labels (`"tr"` by default). `config.weekStartsOn` is `1` (Monday); pass `0` for Sunday. `height` sizes the whole calendar — use `"100vh"` or `"100%"` to fill the page.
+The default view is `Week`; the example below opens on `Month`, the view designed in Figma (Brand/Weakest events, today badge, Neutral/Weaker days outside the month). Date and view are uncontrolled unless you pass `currentDate` / `view`. `config.locale` drives chrome copy and date labels (`"tr"` by default). `config.weekStartsOn` is `1` (Monday); pass `0` for Sunday. `height` sizes the whole calendar — use `"100vh"` or `"100%"` to fill the page.
 
 <Example>
   <CalendarBasic />

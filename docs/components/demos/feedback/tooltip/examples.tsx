@@ -8,7 +8,7 @@ const { Paragraph } = Typography;
 export function TooltipButton() {
   return (
     <Tooltip text="Save the current draft">
-      <Button color="blue">Save</Button>
+      <Button color="primary">Save</Button>
     </Tooltip>
   );
 }

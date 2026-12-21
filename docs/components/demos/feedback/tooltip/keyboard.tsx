@@ -9,7 +9,7 @@ export function TooltipKeyboard() {
   return (
     <Flex flexDirection="column" gap="var(--space-12)">
       <Tooltip text="Opens on focus. Escape dismisses. Tab away to close.">
-        <Button variant="outlined" color="purple">
+        <Button variant="outlined" color="primary">
           Focus me
         </Button>
       </Tooltip>

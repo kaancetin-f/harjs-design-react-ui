@@ -13,7 +13,7 @@
   font-family: var(--font-family-interface);
   font-style: italic;
   font-weight: var(--font-weight-default);
-  letter-spacing: var(--letter-spacing-snug);
+  letter-spacing: var(--letter-spacing-minus-1);
   text-wrap: pretty;
 
   > .cite {
@@ -23,8 +23,8 @@
     font-size: var(--font-size-13);
     font-style: normal;
     font-weight: var(--font-weight-medium);
-    letter-spacing: var(--letter-spacing-normal);
-    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-0);
+    line-height: var(--line-height-16);
   }
 
   &.left {
@@ -70,48 +70,48 @@
   }
 
   &.blue {
-    border-left-color: var(--color-blue-500);
-    background: color-mix(in srgb, var(--color-blue-500) 8%, transparent);
+    border-left-color: var(--blue-500);
+    background: color-mix(in srgb, var(--blue-500) 8%, transparent);
   }
 
   &.purple {
-    border-left-color: var(--color-purple-500);
-    background: color-mix(in srgb, var(--color-purple-500) 8%, transparent);
+    border-left-color: var(--purple-500);
+    background: color-mix(in srgb, var(--purple-500) 8%, transparent);
   }
 
   &.pink {
-    border-left-color: var(--color-pink-500);
-    background: color-mix(in srgb, var(--color-pink-500) 8%, transparent);
+    border-left-color: var(--pink-500);
+    background: color-mix(in srgb, var(--pink-500) 8%, transparent);
   }
 
   &.red {
-    border-left-color: var(--color-red-500);
-    background: color-mix(in srgb, var(--color-red-500) 8%, transparent);
+    border-left-color: var(--red-500);
+    background: color-mix(in srgb, var(--red-500) 8%, transparent);
   }
 
   &.orange {
-    border-left-color: var(--color-orange-500);
-    background: color-mix(in srgb, var(--color-orange-500) 8%, transparent);
+    border-left-color: var(--orange-500);
+    background: color-mix(in srgb, var(--orange-500) 8%, transparent);
   }
 
   &.yellow {
-    border-left-color: var(--color-yellow-500);
-    background: color-mix(in srgb, var(--color-yellow-500) 8%, transparent);
+    border-left-color: var(--yellow-500);
+    background: color-mix(in srgb, var(--yellow-500) 8%, transparent);
   }
 
   &.green {
-    border-left-color: var(--color-green-500);
-    background: color-mix(in srgb, var(--color-green-500) 8%, transparent);
+    border-left-color: var(--green-500);
+    background: color-mix(in srgb, var(--green-500) 8%, transparent);
   }
 
   &.teal {
-    border-left-color: var(--color-teal-500);
-    background: color-mix(in srgb, var(--color-teal-500) 8%, transparent);
+    border-left-color: var(--teal-500);
+    background: color-mix(in srgb, var(--teal-500) 8%, transparent);
   }
 
   &.cyan {
-    border-left-color: var(--color-cyan-500);
-    background: color-mix(in srgb, var(--color-cyan-500) 8%, transparent);
+    border-left-color: var(--cyan-500);
+    background: color-mix(in srgb, var(--cyan-500) 8%, transparent);
   }
 
   &.gray {
@@ -175,16 +175,16 @@
 
   &.gray-500 {
     border-left-color: var(--color-border-strong);
-    background: color-mix(in srgb, var(--color-gray-500) 10%, transparent);
+    background: color-mix(in srgb, var(--gray-500) 10%, transparent);
   }
 
   &.gray-600 {
     border-left-color: var(--color-border-strong);
-    background: color-mix(in srgb, var(--color-gray-600) 10%, transparent);
+    background: color-mix(in srgb, var(--gray-600) 10%, transparent);
   }
 
   &.gray-700 {
-    border-left-color: var(--color-gray-700);
+    border-left-color: var(--gray-700);
     background: color-mix(
       in srgb,
       var(--color-background-neutral-default) 10%,
@@ -193,7 +193,7 @@
   }
 
   &.gray-800 {
-    border-left-color: var(--color-gray-800);
+    border-left-color: var(--gray-800);
     background: color-mix(
       in srgb,
       var(--color-background-neutral-default) 8%,
@@ -202,7 +202,7 @@
   }
 
   &.gray-900 {
-    border-left-color: var(--color-gray-900);
+    border-left-color: var(--gray-900);
     background: color-mix(
       in srgb,
       var(--color-background-neutral-strong) 8%,

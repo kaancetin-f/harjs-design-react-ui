@@ -7,127 +7,132 @@
   border: var(--stroke-1) solid var(--color-border-default);
   border-radius: var(--radius-4);
   background: var(--color-background-neutral-weakest);
-  box-shadow: 0 var(--stroke-1) 0 var(--color-gray-300);
+  box-shadow: 0 var(--stroke-1) 0 var(--gray-300);
   color: var(--color-text-primary);
   font-family: var(--font-family-code);
   font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-wide);
-  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-2);
   white-space: nowrap;
   vertical-align: 0.05em;
 
   &.size-xs {
     font-size: var(--font-size-10);
+    line-height: var(--line-height-12);
   }
 
   &.size-sm {
     font-size: var(--font-size-12);
+    line-height: var(--line-height-14-4);
   }
 
   &.size-md {
     font-size: var(--font-size-13);
+    line-height: var(--line-height-15-6);
   }
 
   &.size-lg {
     font-size: var(--font-size-14);
+    line-height: var(--line-height-16-8);
   }
 
   &.size-xl {
     font-size: var(--font-size-16);
+    line-height: var(--line-height-19-2);
   }
 
   &.size-2xl {
     font-size: var(--font-size-18);
+    line-height: var(--line-height-21-6);
   }
 
   &.blue {
-    border-color: var(--color-blue-400);
+    border-color: var(--blue-400);
     background: color-mix(
       in srgb,
-      var(--color-blue-500) 10%,
+      var(--blue-500) 10%,
       var(--color-background-neutral-weakest)
     );
-    color: var(--color-blue-700);
+    color: var(--blue-700);
   }
 
   &.purple {
-    border-color: var(--color-purple-400);
+    border-color: var(--purple-400);
     background: color-mix(
       in srgb,
-      var(--color-purple-500) 10%,
+      var(--purple-500) 10%,
       var(--color-background-neutral-weakest)
     );
-    color: var(--color-purple-700);
+    color: var(--purple-700);
   }
 
   &.pink {
-    border-color: var(--color-pink-400);
+    border-color: var(--pink-400);
     background: color-mix(
       in srgb,
-      var(--color-pink-500) 10%,
+      var(--pink-500) 10%,
       var(--color-background-neutral-weakest)
     );
-    color: var(--color-pink-700);
+    color: var(--pink-700);
   }
 
   &.red {
-    border-color: var(--color-red-400);
+    border-color: var(--red-400);
     background: color-mix(
       in srgb,
-      var(--color-red-500) 10%,
+      var(--red-500) 10%,
       var(--color-background-neutral-weakest)
     );
-    color: var(--color-red-700);
+    color: var(--red-700);
   }
 
   &.orange {
-    border-color: var(--color-orange-400);
+    border-color: var(--orange-400);
     background: color-mix(
       in srgb,
-      var(--color-orange-500) 10%,
+      var(--orange-500) 10%,
       var(--color-background-neutral-weakest)
     );
-    color: var(--color-orange-700);
+    color: var(--orange-700);
   }
 
   &.yellow {
-    border-color: var(--color-yellow-400);
+    border-color: var(--yellow-400);
     background: color-mix(
       in srgb,
-      var(--color-yellow-500) 10%,
+      var(--yellow-500) 10%,
       var(--color-background-neutral-weakest)
     );
-    color: var(--color-yellow-700);
+    color: var(--yellow-700);
   }
 
   &.green {
-    border-color: var(--color-green-400);
+    border-color: var(--green-400);
     background: color-mix(
       in srgb,
-      var(--color-green-500) 10%,
+      var(--green-500) 10%,
       var(--color-background-neutral-weakest)
     );
-    color: var(--color-green-700);
+    color: var(--green-700);
   }
 
   &.teal {
-    border-color: var(--color-teal-400);
+    border-color: var(--teal-400);
     background: color-mix(
       in srgb,
-      var(--color-teal-500) 10%,
+      var(--teal-500) 10%,
       var(--color-background-neutral-weakest)
     );
-    color: var(--color-teal-700);
+    color: var(--teal-700);
   }
 
   &.cyan {
-    border-color: var(--color-cyan-400);
+    border-color: var(--cyan-400);
     background: color-mix(
       in srgb,
-      var(--color-cyan-500) 10%,
+      var(--cyan-500) 10%,
       var(--color-background-neutral-weakest)
     );
-    color: var(--color-cyan-700);
+    color: var(--cyan-700);
   }
 
   &.gray {
@@ -169,36 +174,36 @@
   &.gray-400 {
     border-color: var(--color-border-strong);
     background: var(--color-background-neutral-weak);
-    color: var(--color-gray-50);
+    color: var(--gray-50);
   }
 
   &.gray-500 {
     border-color: var(--color-border-strong);
-    background: var(--color-gray-500);
-    color: var(--color-gray-50);
+    background: var(--gray-500);
+    color: var(--gray-50);
   }
 
   &.gray-600 {
-    border-color: var(--color-gray-700);
-    background: var(--color-gray-600);
-    color: var(--color-gray-50);
+    border-color: var(--gray-700);
+    background: var(--gray-600);
+    color: var(--gray-50);
   }
 
   &.gray-700 {
-    border-color: var(--color-gray-800);
+    border-color: var(--gray-800);
     background: var(--color-background-neutral-default);
-    color: var(--color-gray-50);
+    color: var(--gray-50);
   }
 
   &.gray-800 {
-    border-color: var(--color-gray-900);
+    border-color: var(--gray-900);
     background: var(--color-background-neutral-default);
-    color: var(--color-gray-50);
+    color: var(--gray-50);
   }
 
   &.gray-900 {
-    border-color: var(--color-gray-900);
+    border-color: var(--gray-900);
     background: var(--color-background-neutral-strong);
-    color: var(--color-gray-50);
+    color: var(--gray-50);
   }
 }

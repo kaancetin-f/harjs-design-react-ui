@@ -44,7 +44,7 @@ export function InputAddonSelect() {
           />
         </Input.AddonBefore>
         <Input.AddonAfter>
-          <Button color="blue">Go</Button>
+          <Button color="primary">Go</Button>
         </Input.AddonAfter>
       </Input>
       <Input placeholder="Amount">

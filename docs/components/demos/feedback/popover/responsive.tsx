@@ -10,7 +10,7 @@ export function PopoverResponsive() {
         title="Fits the viewport"
         message="The panel clamps to the viewport with a gutter. On a narrow screen it stays on-screen instead of overflowing."
       >
-        <Button variant="outlined" color="cyan" fullWidth>
+        <Button variant="outlined" color="primary" fullWidth>
           Open in a narrow column
         </Button>
       </Popover>

@@ -7,7 +7,7 @@ export function LayoutHeaderContentFooter() {
   return (
     <LayoutDemoFrame height={280}>
       <Layout name="docs-layout-hcf" headerHeight={56}>
-        <Layout.Header actions={<span style={{ fontSize: 13, color: "var(--color-gray-500)" }}>Account</span>}>
+        <Layout.Header actions={<span style={{ fontSize: 13, color: "var(--gray-500)" }}>Account</span>}>
           <strong style={{ fontSize: 14, flexShrink: 0 }}>HarJS</strong>
           <Menu
             variant="horizontal"
@@ -22,7 +22,7 @@ export function LayoutHeaderContentFooter() {
           </Layout.Section>
         </Layout.Content>
         <Layout.Footer>
-          <span style={{ fontSize: 12, color: "var(--color-gray-500)" }}>© HarJS</span>
+          <span style={{ fontSize: 12, color: "var(--gray-500)" }}>© HarJS</span>
         </Layout.Footer>
       </Layout>
     </LayoutDemoFrame>

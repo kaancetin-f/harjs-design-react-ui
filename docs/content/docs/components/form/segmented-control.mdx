@@ -1,0 +1,54 @@
+---
+title: Segmented Control
+description: Chooses one value from a small group of related options.
+---
+
+Segmented Control is a single-select radio group. Use it for two to five mutually exclusive values that change a setting in the same context. Use Tabs for navigation between panels. Default `size` is `"md"` (44px).
+
+## Import
+
+```tsx
+import { SegmentedControl } from "@harjs/react-ui";
+```
+
+## Usage
+
+The selected surface slides to the new option over 200ms.
+
+<Example>
+  <SegmentedControlBasic />
+</Example>
+
+## Examples
+
+### Icons
+
+Options can hold text, an icon or a leading icon with text. Give icon-only options an `aria-label`.
+
+<Example>
+  <SegmentedControlIcons />
+</Example>
+
+### Sizes and disabled
+
+Sm is 36px and Md is 44px high. A disabled option is skipped by the arrow keys.
+
+<Example>
+  <SegmentedControlSizes />
+</Example>
+
+## Accessibility
+
+The group has `role="radiogroup"`; give it an `aria-label`. Arrow keys, Home and End move the selection and skip disabled options. Reduced motion moves the surface immediately.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `options` | `{ value: string; label?: ReactNode; icon?: ReactNode; disabled?: boolean; "aria-label"?: string }[]` | |
+| `value` | `string` | |
+| `defaultValue` | `string` | first enabled option |
+| `onChange` | `(value: string) => void` | |
+| `size` | `"sm" \| "md"` | `"md"` |
+| `name` | `string` | auto |
+| `disabled` | `boolean` | `false` |
