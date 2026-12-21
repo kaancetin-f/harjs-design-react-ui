@@ -40,6 +40,8 @@
         transform: translateY(-50%);
         left: var(--space-12);
         padding: 0 var(--space-4);
+        /* Figma Floating Input: etiket çerçeveyi Canvas zeminiyle keser; zeminsiz kalınca çizgi ve odak halkası yazının içinden geçiyordu */
+        background-color: var(--color-background-canvas);
         font-size: var(--font-size-12);
         line-height: var(--line-height-16);
         letter-spacing: var(--letter-spacing-minus-1);
