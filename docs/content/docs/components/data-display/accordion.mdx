@@ -3,7 +3,7 @@ title: Accordion
 description: Stacks sections whose content opens and closes under a header.
 ---
 
-Accordion shows a list of headers. Each header opens its content below it. Pass `items`, and use `multiple` to keep more than one item open. It works controlled (`value` + `onChange`) or uncontrolled (`defaultValue`). The indicator comes in the four Figma styles under `config.indicator`.
+Accordion shows a list of headers. Each header opens its content below it. Pass `items`, and items stay open until the user closes them. Set `multiple={false}` when opening one item should close the others. It works controlled (`value` + `onChange`) or uncontrolled (`defaultValue`). The indicator comes in the four Figma styles under `config.indicator`.
 
 ## Import
 
@@ -31,7 +31,7 @@ By default only one item is open at a time and the indicator is a chevron.
 
 ### Multiple and disabled
 
-`multiple` lets several items stay open. A `disabled` item cannot be toggled.
+`multiple` is on by default, so opening an item never closes another. Set it to `false` for one-at-a-time behavior. A `disabled` item cannot be toggled.
 
 <Example>
   <AccordionMultiple />
@@ -46,7 +46,7 @@ Each header is a button with `aria-expanded` and `aria-controls`. The content is
 | Prop | Type | Default |
 | --- | --- | --- |
 | `items` | `{ key: string; title: ReactNode; content: ReactNode; disabled?: boolean }[]` | |
-| `multiple` | `boolean` | `false` |
+| `multiple` | `boolean` | `true` |
 | `value` | `string[]` | |
 | `defaultValue` | `string[]` | `[]` |
 | `onChange` | `(value: string[]) => void` | |

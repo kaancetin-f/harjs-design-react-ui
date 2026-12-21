@@ -31,6 +31,11 @@ import Utils from "../../../libs/infrastructure/shared/Utils";
 import Tooltip from "../../feedback/tooltip";
 import { Icon } from "../../icons";
 
+// Açılır panel ile input arasındaki boşluk (px): --space-4.
+const POPUP_GAP = 4;
+// Saat listelerinin üst fade yüksekliği (px): --space-24. Seçili saat bu alanın altına kaydırılır.
+const CLOCK_FADE = 24;
+
 const DatePicker: React.FC<Props> = ({
   variant = "outlined",
   color = "gray",
@@ -381,7 +386,9 @@ const DatePicker: React.FC<Props> = ({
       ? inputRect.right - calendarRect.width - rightOverhang + sx
       : inputRect.left + leftOverhang + sx;
 
-    const top = (openAbove ? inputRect.top - calendarRect.height : inputRect.top + inputRect.height) + sy;
+    // Panel inputtan POPUP_GAP kadar uzakta açılır; inputun odak çerçevesi görünür kalır.
+    const top =
+      (openAbove ? inputRect.top - calendarRect.height - POPUP_GAP : inputRect.top + inputRect.height + POPUP_GAP) + sy;
 
     const visualWidth = calendarRect.width + leftOverhang + rightOverhang;
     const originLeft = left - leftOverhang;
@@ -1202,14 +1209,14 @@ const DatePicker: React.FC<Props> = ({
 
     if (hourLiElement) {
       _hoursListElement.current?.scrollTo({
-        top: hourLiElement.offsetTop - _hoursListElement.current.offsetTop - 8,
+        top: hourLiElement.offsetTop - _hoursListElement.current.offsetTop - CLOCK_FADE,
         behavior: "smooth",
       });
     }
 
     if (minuteLiElement) {
       _minutesListElement.current?.scrollTo({
-        top: minuteLiElement.offsetTop - _minutesListElement.current.offsetTop - 8,
+        top: minuteLiElement.offsetTop - _minutesListElement.current.offsetTop - CLOCK_FADE,
         behavior: "smooth",
       });
     }
@@ -1637,9 +1644,6 @@ const DatePicker: React.FC<Props> = ({
                     <Flex flexDirection="row" alignItems="center">
                       <Button variant="borderless" color="red" size="sm" onClick={() => setClearButton()}>
                         {t("DatePicker.Button.Clear")}
-                      </Button>
-                      <Button variant="borderless" color="gray" size="sm" onClick={() => setNowButton()}>
-                        {t("DatePicker.Button.Now")}
                       </Button>
                     </Flex>
 

@@ -26,6 +26,7 @@ export const navigation: NavItem[] = [
       { title: "Spacing & Geometry", href: "/docs/foundations/spacing" },
       { title: "Typography", href: "/docs/foundations/typography" },
       { title: "Effects", href: "/docs/foundations/effects" },
+      { title: "Icons", href: "/docs/foundations/icons" },
     ],
   },
   componentLinks("Form", [

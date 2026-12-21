@@ -11,7 +11,7 @@ export function RadioGroupBasic() {
       name="plan"
       title="Plan"
       orientation="vertical"
-      color="blue"
+     
       onChange={(e) => setSelected(e.target.value)}
     >
       <Radio label="Starter" value="starter" checked={selected === 'starter'} />

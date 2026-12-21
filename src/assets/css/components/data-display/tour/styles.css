@@ -23,7 +23,7 @@
     pointer-events: none;
     border-radius: var(--radius-8);
     box-shadow:
-      0 0 0 var(--space-6) var(--color-background-canvas),
+      0 0 0 var(--space-6) var(--color-background-default),
       0 0 0 var(--_tour-spotlight-spread) var(--color-transparent-overlay);
     transition:
       top var(--motion-duration-160) ease,

@@ -5,10 +5,13 @@ import { FilterOperator } from "../../../libs/infrastructure/shared/Enums";
 import { DateRangeValue } from "../../form/date-picker/Props";
 
 export type Operator =
-  "Contains" | "DoesNotContains" | "Equals" | "DoesNotEquals" | "BeginsWith" | "EndsWith" | "Blank" | "NotBlank";
+  "Contains" | "DoesNotContains" | "Equals" | "DoesNotEquals" | "BeginsWith" | "EndsWith" | "Blank" | "NotBlank" | "Between";
+
+/** Sayısal kolon filtresi: boş bırakılan uç sınır uygulanmaz. */
+export type NumberRangeValue = { min?: number; max?: number };
 
 export type FilterValue = {
-  value: string | number | boolean | DateRangeValue;
+  value: string | number | boolean | DateRangeValue | NumberRangeValue;
   operator: FilterOperator;
 };
 

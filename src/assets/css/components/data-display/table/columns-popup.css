@@ -6,7 +6,7 @@
   gap: var(--space-8);
   max-width: calc(100vw - var(--space-32));
   padding: var(--space-12);
-  background-color: var(--color-background-canvas);
+  background-color: var(--color-background-default);
   color: var(--color-text-primary);
   font-family: var(--font-family-interface);
   letter-spacing: var(--letter-spacing-minus-1);

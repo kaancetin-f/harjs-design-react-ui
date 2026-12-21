@@ -1,6 +1,7 @@
 'use client';
 
 import { Badge, GridSystem } from '@/lib/ui';
+import { DemoItem } from '@/components/ds/demo-item';
 
 const { Flex } = GridSystem;
 
@@ -21,15 +22,21 @@ function Host() {
 export function BadgeSizes() {
   return (
     <Flex flexWrap="wrap" alignItems="flex-end" gap="var(--space-24)">
-      <Badge count={5} size="sm">
-        <Host />
-      </Badge>
-      <Badge count={5} size="md">
-        <Host />
-      </Badge>
-      <Badge count={5} size="lg">
-        <Host />
-      </Badge>
+      <DemoItem label="sm">
+        <Badge count={5} size="sm">
+          <Host />
+        </Badge>
+      </DemoItem>
+      <DemoItem label="md">
+        <Badge count={5} size="md">
+          <Host />
+        </Badge>
+      </DemoItem>
+      <DemoItem label="lg">
+        <Badge count={5} size="lg">
+          <Host />
+        </Badge>
+      </DemoItem>
     </Flex>
   );
 }

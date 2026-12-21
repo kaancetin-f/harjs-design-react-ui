@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { CountActiveSearches, MatchesGlobalSearch, NextSortDirection } from "./search.ts";
+import { CountActiveSearches, InNumberRange, MatchesGlobalSearch, NextSortDirection } from "./search.ts";
 
 test("global search matches any primitive cell value", () => {
   assert.equal(MatchesGlobalSearch(["Northstar", "Maya Chen", 12], "maya"), true);
@@ -29,4 +29,14 @@ test("active search count ignores empty values", () => {
     }),
     3,
   );
+});
+
+test("number range keeps values between min and max", () => {
+  assert.equal(InNumberRange(5, {}), true);
+  assert.equal(InNumberRange(5, { min: 1, max: 10 }), true);
+  assert.equal(InNumberRange(0, { min: 1 }), false);
+  assert.equal(InNumberRange(11, { max: 10 }), false);
+  assert.equal(InNumberRange("7", { min: 7, max: 7 }), true);
+  assert.equal(InNumberRange("abc", { min: 1 }), false);
+  assert.equal(InNumberRange(null, { max: 3 }), false);
 });

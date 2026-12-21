@@ -46,23 +46,36 @@
     height: auto;
 
     > ul.submenu {
-      max-height: 0;
-      margin: var(--space-4) 0 0;
-      padding: 0;
+      /* Alt menü yüksekliği 0 → auto yumuşak açılır (interpolate-size). Desteklemeyen tarayıcıda
+         max-height yedeği çalışır. Sol girinti baştan verilir ki açılırken içerik yana kaymasın. */
+      interpolate-size: allow-keywords;
+      height: 0;
+      max-height: var(--size-1200);
+      margin: 0;
+      padding: 0 0 0 var(--space-16);
       overflow: hidden;
       border: 0;
       border-radius: 0;
       background-color: transparent;
       opacity: 0;
+      visibility: hidden;
       /* Caner: alt öğeler 220ms standard eğriyle açılır, opaklık 180ms ease-out */
       transition:
-        max-height var(--motion-duration-220) var(--motion-ease-standard),
-        opacity var(--motion-duration-180) ease-out;
+        height var(--motion-duration-220) var(--motion-ease-standard),
+        margin var(--motion-duration-220) var(--motion-ease-standard),
+        opacity var(--motion-duration-180) ease-out,
+        visibility 0s linear var(--motion-duration-220);
 
       &.opened {
-        max-height: var(--size-1200);
-        padding: 0 0 0 var(--space-16);
+        height: auto;
+        margin-top: var(--space-4);
         opacity: 1;
+        visibility: visible;
+        transition:
+          height var(--motion-duration-220) var(--motion-ease-standard),
+          margin var(--motion-duration-220) var(--motion-ease-standard),
+          opacity var(--motion-duration-180) ease-out,
+          visibility 0s;
       }
 
       > li + li {
@@ -303,6 +316,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .har-menu li > ul.submenu,
+  .har-menu li > ul.submenu.opened,
   .har-menu li .item-render,
   .har-menu li .item-render > .icon,
   .har-menu li .item-render > .submenu-arrow {

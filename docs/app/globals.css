@@ -15,8 +15,8 @@ html[data-theme="light"] {
   --logo-tip: #f0a020;
   --logo-mid: #e04a0a;
   --logo-base: #9b1212;
-  --code-bg: #1c1410;
-  --code-ink: #f4eee8;
+  --code-bg: #f7f3ef;
+  --code-ink: #1c1410;
   --header-bg: rgba(255, 253, 251, 0.86);
   --hover: rgba(28, 20, 16, 0.04);
   --kbd-bg: #ffffff;
@@ -514,6 +514,10 @@ html[data-theme="dark"] .docs-logo-mark {
 }
 
 .nav-group {
+  display: flex;
+  flex-direction: column;
+  /* Hover ve aktif zeminler birbirine yapışmasın. */
+  gap: 2px;
   margin-top: 20px;
 
   &[data-active="true"] > .nav-group-title {
@@ -1124,7 +1128,7 @@ html[data-theme="dark"] .docs-grid-cell {
   overflow: hidden;
   border: 1px solid var(--color-border-subtle);
   border-radius: 12px;
-  background: var(--color-background-canvas);
+  background: var(--color-background-default);
   --har-layout-header-padding-inline: 1rem;
   --har-layout-section-padding: 1.25rem 1.25rem;
   --har-layout-footer-padding: 0.75rem 1.25rem;
@@ -1192,7 +1196,7 @@ html[data-theme="dark"] .docs-grid-cell {
   overflow: hidden;
   border: 1px solid var(--color-border-subtle);
   border-radius: 12px;
-  background: var(--color-background-canvas);
+  background: var(--color-background-default);
 }
 
 .layout-structure-frame > .har-layout,
@@ -2236,5 +2240,31 @@ html[data-theme="dark"] .landing-grain {
 
   .prose > h2 {
     font-size: 1.2rem;
+  }
+}
+
+/* Site teması değişince yeni tema yukarıdan aşağı açılır. */
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: docs-theme-reveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes docs-theme-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }

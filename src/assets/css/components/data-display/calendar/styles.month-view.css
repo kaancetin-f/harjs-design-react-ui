@@ -6,7 +6,7 @@
     min-height: 0;
     flex: 1 1 auto;
     overflow: hidden;
-    background-color: var(--color-background-canvas);
+    background-color: var(--color-background-default);
     border: var(--stroke-1) solid var(--color-border-subtle);
     border-radius: var(--radius-12);
 
@@ -14,7 +14,7 @@
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       border-bottom: var(--stroke-1) solid var(--color-border-subtle);
-      background-color: var(--color-background-canvas);
+      background-color: var(--color-background-default);
 
       /* Figma Calendar / Month: 36px hafta günü satırı, Body/md Text/secondary, sola dayalı */
       > span {

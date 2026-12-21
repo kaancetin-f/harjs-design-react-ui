@@ -25,22 +25,6 @@ import { Radio } from "@harjs/react-ui";
 
 ## Examples
 
-### Variants
-
-`variant` controls the control surface. `borderless` is not available on Radio.
-
-<Example>
-  <RadioVariants />
-</Example>
-
-### Colors
-
-`color` is independent of `variant`. Each row below is a color token; columns are variants.
-
-<Example>
-  <RadioColors />
-</Example>
-
 ### Sizes
 
 <Example>
@@ -69,7 +53,7 @@ On `Radio.Group`, the same prop paints every child red and shows one message und
 
 ## Radio.Card
 
-`Radio.Card` is a selectable surface. Click anywhere on the card to select it. Pass `title`, `description`, and optional `icon`. `filled` uses a white radio on the saturated surface; other variants use the card color. A selected card stays selected until another option in the same group is chosen.
+`Radio.Card` is a selectable surface. Click anywhere on the card to toggle. Pass `title`, `description`, and optional `icon`. By default the card is neutral (`variant="outlined"`, `color="white"`) with the radio on the left, as in the design system; the selected card gets a light neutral background.
 
 <Example>
   <RadioCardBasic />
@@ -77,7 +61,7 @@ On `Radio.Group`, the same prop paints every child red and shows one message und
 
 ### Variants
 
-`variant` uses the same tokens as Radio. `filled` uses a white radio so it stays visible on the saturated surface.
+Like the Button examples, each card names its style. The neutral outlined card is the default; colored styles are available when a choice needs emphasis.
 
 <Example>
   <RadioCardVariants />
@@ -85,7 +69,7 @@ On `Radio.Group`, the same prop paints every child red and shows one message und
 
 ### Orientation
 
-`orientation` lays out title and description in a column or a row.
+`orientation` lays out title and description in a column or a row. Both cards use the same neutral style so only the layout differs.
 
 <Example>
   <RadioCardOrientation />
@@ -115,9 +99,7 @@ On `Radio.Group`, the same prop paints every child red and shows one message und
   <RadioGroupOrientation />
 </Example>
 
-### Cards
-
-`Radio.Group` also accepts `Radio.Card` children. `orientation="horizontal"` places the cards in a row.
+The same layout works with `Radio.Card` children; cards keep one neutral color so only the layout changes.
 
 <Example>
   <RadioGroupCards />
@@ -130,6 +112,7 @@ On `Radio.Group`, the same prop paints every child red and shows one message und
 | Prop             | Type                                                                                                                | Default      |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------- | ------------ |
 | `label`          | `string`                                                                                                            | —            |
+| `description` | `string` (shown under the label, aligned with it) | — |
 | `variant`        | `"filled" \| "surface" \| "surface-borderless" \| "outlined" \| "dashed"`                                           | `"outlined"` |
 | `color`          | `"blue" \| "purple" \| "pink" \| "red" \| "orange" \| "yellow" \| "green" \| "teal" \| "cyan" \| "gray" \| "white"` | `"blue"`     |
 | `size`           | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"`                                                                     | `"sm"`       |
@@ -153,8 +136,8 @@ Also accepts standard radio `input` attributes (except `children`, `size`, `colo
 | `description`    | `string`                                | —            |
 | `icon`           | `ReactNode`                             | —            |
 | `orientation`    | `"horizontal" \| "vertical"`            | `"vertical"` |
-| `variant`        | Radio `variant`                         | `"surface"`  |
-| `color`          | Radio `color`                           | `"blue"`     |
+| `variant`        | Radio `variant`                         | `"outlined"`  |
+| `color`          | Radio `color`                           | `"white"` (neutral)     |
 | `border.radius`  | border radius tokens                    | `"6"`        |
 | `value`          | `string`                                | —            |
 | `name`           | `string`                                | —            |

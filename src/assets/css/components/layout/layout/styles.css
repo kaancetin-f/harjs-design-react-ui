@@ -258,7 +258,7 @@
     overflow: auto;
     background-color: var(
       --har-layout-content-bg,
-      var(--color-background-canvas)
+      var(--color-background-default)
     );
   }
 

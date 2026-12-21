@@ -1,11 +1,11 @@
 .har-typography-code {
-  /* Ham palet temadan bağımsızdır; kod zemini her iki temada da koyu kalır. */
+  /* Kod teması sayfa temasını izler: light'ta açık, dark'ta koyu zemin. */
   margin: 0;
   overflow: auto;
   padding: var(--space-16);
   border-radius: var(--radius-8);
-  background: var(--gray-900);
-  color: var(--gray-100);
+  background: light-dark(var(--gray-50), var(--gray-900));
+  color: light-dark(var(--gray-900), var(--gray-100));
   font-family: var(--font-family-code);
   font-size: var(--font-size-13);
   line-height: var(--line-height-20);
@@ -24,35 +24,35 @@
   }
 
   .tok-comment {
-    color: var(--gray-400);
+    color: light-dark(var(--gray-500), var(--gray-400));
     font-style: italic;
   }
 
   .tok-string {
-    color: var(--cyan-300);
+    color: light-dark(var(--cyan-700), var(--cyan-300));
   }
 
   .tok-keyword {
-    color: var(--red-400);
+    color: light-dark(var(--red-600), var(--red-400));
   }
 
   .tok-number {
-    color: var(--blue-300);
+    color: light-dark(var(--blue-700), var(--blue-300));
   }
 
   .tok-type {
-    color: var(--orange-400);
+    color: light-dark(var(--orange-700), var(--orange-400));
   }
 
   .tok-tag {
-    color: var(--green-400);
+    color: light-dark(var(--green-700), var(--green-400));
   }
 
   .tok-attr {
-    color: var(--cyan-300);
+    color: light-dark(var(--cyan-700), var(--cyan-300));
   }
 
   .tok-ident {
-    color: var(--gray-100);
+    color: light-dark(var(--gray-900), var(--gray-100));
   }
 }

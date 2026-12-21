@@ -429,7 +429,7 @@
   }
 
   &.white {
-    background-color: var(--color-background-canvas);
+    background-color: var(--color-background-default);
     border-color: var(--color-border-default);
     color: var(--color-text-primary);
 

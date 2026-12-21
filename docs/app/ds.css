@@ -2,6 +2,8 @@
 
 /* #region Controls */
 .ds-segmented {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -30,11 +32,42 @@
 
     &[aria-pressed="true"],
     &[aria-selected="true"] {
-      background: var(--surface);
-      box-shadow: var(--shadow-subtle);
       color: var(--ink);
       font-weight: var(--font-weight-strong);
     }
+  }
+
+  /* Seçili zemin tek bir gösterge olarak seçenekler arasında kayar. */
+  > .ds-segmented-indicator {
+    position: absolute;
+    top: var(--space-2);
+    bottom: var(--space-2);
+    left: 0;
+    z-index: -1;
+    border-radius: var(--radius-8);
+    background: var(--surface);
+    box-shadow: var(--shadow-subtle);
+    transition:
+      transform var(--motion-duration-220) var(--motion-ease-emphasized),
+      width var(--motion-duration-220) var(--motion-ease-emphasized);
+  }
+
+  .ds-segmented-label {
+    display: inline-grid;
+
+    &::after {
+      content: attr(data-text);
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      font-weight: var(--font-weight-strong);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-segmented > .ds-segmented-indicator {
+    transition: none;
   }
 }
 
@@ -50,11 +83,16 @@
   color: var(--ink-soft);
   cursor: pointer;
 
-  &:hover,
+  &:hover {
+    background: var(--hover);
+    color: var(--ink);
+  }
+
+  /* Caner'in sitesindeki gibi açık araçlar (X-ray, Component options) nötr seçili zeminle gösterilir. */
   &[aria-pressed="true"],
   &[aria-expanded="true"] {
-    background: var(--accent-soft);
-    color: var(--accent);
+    background: var(--color-transparent-neutral-12);
+    color: var(--ink);
   }
 
   &:disabled {
@@ -96,7 +134,7 @@
 .ds-preview {
   border: var(--stroke-1) solid var(--line);
   border-radius: var(--radius-16);
-  background: var(--color-background-canvas);
+  background: var(--color-background-default);
   color: var(--color-text-primary);
   overflow: hidden;
 
@@ -227,53 +265,9 @@
   gap: var(--space-8);
   color: var(--ink);
 
-  select,
-  input {
+  > .har-select,
+  > .har-input-wrapper {
     width: 100%;
-    height: var(--space-40);
-    padding: 0 var(--space-12);
-    border: var(--stroke-1) solid var(--line-strong);
-    border-radius: var(--radius-4);
-    background-color: var(--surface);
-    color: var(--ink-soft);
-    font: inherit;
-
-    &:focus-visible {
-      outline: var(--stroke-2) solid var(--accent);
-      outline-offset: var(--stroke-1);
-    }
-  }
-
-  .ds-select {
-    position: relative;
-    display: block;
-
-    select {
-      appearance: none;
-      padding-right: var(--space-36);
-    }
-
-    svg {
-      position: absolute;
-      top: 50%;
-      right: var(--space-12);
-      transform: translateY(-50%);
-      color: var(--ink-soft);
-      pointer-events: none;
-    }
-  }
-
-  &.ds-option--check {
-    display: flex;
-    align-items: center;
-    gap: var(--space-12);
-
-    input {
-      width: var(--space-20);
-      height: var(--space-20);
-      padding: 0;
-      accent-color: var(--accent);
-    }
   }
 }
 /* #endregion */
@@ -866,3 +860,150 @@
   }
 }
 /* #endregion */
+
+/* Örnek parçalarının altındaki açıklayıcı başlık */
+.ds-demo-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+
+  > .ds-demo-item-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--space-40);
+  }
+
+  > figcaption {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-16);
+    white-space: nowrap;
+  }
+}
+
+/* Notification örneği: bağlam kartı + iki sütunlu nötr aksiyonlar (dar alanda tek sütun) */
+.demo-notification-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: min(100%, var(--size-480));
+  padding: var(--space-20);
+  border: var(--stroke-1) solid var(--color-border-subtle);
+  border-radius: var(--radius-12);
+  background: var(--color-background-floating);
+  color: var(--color-text-primary);
+
+  > .demo-notification-card-head {
+    display: flex;
+    gap: var(--space-12);
+    align-items: flex-start;
+
+    strong {
+      display: block;
+      font-size: var(--font-size-16);
+      line-height: var(--line-height-24);
+    }
+
+    p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-20);
+    }
+  }
+
+  .demo-notification-card-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-40);
+    height: var(--space-40);
+    border-radius: var(--radius-8);
+    background: var(--color-transparent-neutral-8);
+    color: var(--color-icon-primary);
+  }
+
+  > .demo-notification-card-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+
+    .har-button .text > span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 520px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+/* Foundations → Icons */
+.ds-icon-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin-block: var(--space-24);
+
+  > .har-search-field {
+    max-width: var(--size-320);
+  }
+
+  > .ds-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--size-112), 1fr));
+    gap: var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      margin: 0;
+      padding: 0;
+    }
+
+    button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-8);
+      width: 100%;
+      padding: var(--space-16) var(--space-8);
+      border: var(--stroke-1) solid var(--line);
+      border-radius: var(--radius-8);
+      background: var(--color-background-floating);
+      color: var(--color-icon-primary);
+      cursor: pointer;
+      transition: background-color var(--motion-duration-160) ease;
+
+      &:hover {
+        background: var(--hover);
+      }
+
+      &:focus-visible {
+        outline: var(--stroke-2) solid var(--color-border-focus);
+        outline-offset: var(--stroke-2);
+      }
+
+      > span {
+        max-width: 100%;
+        overflow: hidden;
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-12);
+        line-height: var(--line-height-16);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  > .ds-icon-empty {
+    color: var(--color-text-secondary);
+  }
+}

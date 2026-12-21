@@ -6,37 +6,6 @@ import { MenuPreview } from "./basic";
 const { Flex } = GridSystem;
 const { Paragraph } = Typography;
 
-export function MenuIcons() {
-  return (
-    <Flex flexDirection="column" gap="var(--space-12)">
-      <MenuPreview>
-        <Menu
-          data={[
-            {
-              key: "inbox",
-              render: "Inbox",
-              icon: <Icon icon="Inbox-Fill" size={16} fill="currentColor" />,
-            },
-            {
-              key: "files",
-              render: "Files",
-              icon: <Icon icon="Folder" size={16} fill="currentColor" />,
-            },
-            {
-              key: "uploads",
-              render: "Uploads",
-              icon: <Icon icon="CloudUpload-Fill" size={16} fill="currentColor" />,
-            },
-          ]}
-        />
-      </MenuPreview>
-      <Paragraph size="sm" color="gray-600">
-        Items without an icon keep the placeholder so the row stays aligned.
-      </Paragraph>
-    </Flex>
-  );
-}
-
 export function MenuRealWorld() {
   return (
     <MenuPreview>

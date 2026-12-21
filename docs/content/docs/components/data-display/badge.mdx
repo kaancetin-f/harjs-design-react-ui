@@ -5,14 +5,6 @@ description: Small count or status marks on a host. Use a dot when the number do
 
 Badge sits on a child — an avatar, an icon, or a link — or stands alone as a count. Chip is still the labeled token for tags and filters.
 
-## When to use
-
-- Notification counts on an icon or avatar.
-- Status of a record next to a short label.
-- A standalone count when there is no host.
-
-`status` uses the shared tokens. Error is `danger`. Default/neutral is `secondary`. Processing uses `information` and pulses.
-
 ## Import
 
 ```tsx
@@ -29,15 +21,15 @@ import { Badge } from "@harjs/react-ui";
 </Badge.Ribbon>
 ```
 
-## Examples
-
-### Basic
+## Usage
 
 Wrap a host. `count={0}` hides the mark unless `config.showZero` is set. Values above `99` become `99+`.
 
 <Example>
   <BadgeBasic />
 </Example>
+
+## Examples
 
 ### Overflow
 
@@ -57,7 +49,7 @@ Wrap a host. `count={0}` hides the mark unless `config.showZero` is set. Values 
 
 ### Status
 
-A status mark plus a short label. No host.
+`status` uses the shared tokens. Error is `danger`. Default/neutral is `secondary`. Processing uses `information` and pulses. A status mark plus a short label. No host.
 
 <Example>
   <BadgeStatus />

@@ -13,8 +13,8 @@ const RadioCard: React.FC<IProps> = ({
   title,
   description,
   icon,
-  variant = "surface",
-  color = "blue",
+  variant = "outlined",
+  color = "white",
   border = { radius: "6" },
   size = "sm",
   orientation = "vertical",
@@ -37,7 +37,7 @@ const RadioCard: React.FC<IProps> = ({
 
   const _radioVariant = attributes.disabled
     ? "surface-borderless"
-    : variant === "filled" || variant === "surface" || variant === "surface-borderless"
+    : color === "white" || variant === "filled" || variant === "surface" || variant === "surface-borderless"
       ? "filled"
       : variant;
 
@@ -45,6 +45,8 @@ const RadioCard: React.FC<IProps> = ({
   if (validation?.text) _radioColor = "red";
   else if (attributes.disabled) _radioColor = "gray";
   else if (variant === "filled" && color !== "white") _radioColor = "white";
+  // Nötr (white) kart tasarım sistemindeki gibi standart Brand kontrolü kullanır
+  else if (color === "white") _radioColor = "primary";
 
   _contentClassName.push(orientation === "horizontal" ? "horizontal" : "vertical");
   _cardClassName.push(isChecked ? "checked" : "unchecked");

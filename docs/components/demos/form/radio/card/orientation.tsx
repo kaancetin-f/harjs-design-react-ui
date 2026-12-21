@@ -11,14 +11,12 @@ export function RadioCardOrientation() {
         title="Vertical"
         description="Title and description stack in a column."
         orientation="vertical"
-        color="teal"
         defaultChecked
       />
       <Radio.Card
         title="Horizontal"
         description="Title and description sit in a row."
         orientation="horizontal"
-        color="purple"
       />
     </Flex>
   );

@@ -4,7 +4,7 @@ import { Checkbox } from "@/lib/ui";
 
 export function CheckboxCardIcons() {
   return (
-    <Checkbox.Group orientation="horizontal" columns={3} variant="outlined" color="gray">
+    <Checkbox.Group orientation="horizontal" columns={3}>
       <Checkbox.Card title="Admin" description="Give full access" icon={<ShieldIcon />} defaultChecked />
       <Checkbox.Card title="User" description="Give limited access" icon={<UserIcon />} />
       <Checkbox.Card title="Guest" description="Give read-only access" icon={<GlobeIcon />} />

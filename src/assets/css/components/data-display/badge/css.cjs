@@ -82,7 +82,7 @@ const tones = [
     solidHover: "--color-background-subtle",
     solidStronger: "--color-border-default",
     onSolid: "--color-text-primary",
-    weak: "--color-background-canvas",
+    weak: "--color-background-default",
     soft: "--color-border-subtle",
     line: "--color-border-default",
     text: "--color-text-primary",

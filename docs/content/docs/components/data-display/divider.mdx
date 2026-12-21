@@ -3,7 +3,7 @@ title: Divider
 description: A rule for separating content, with an optional label.
 ---
 
-Divider is a separator. The default is a solid 1px line, as in Figma. Pass children for a label, `orientation="vertical"` in a row, or `variant` / `color` to change the stroke. `config.margin` overrides the spacing.
+Divider is a separator. The default is a solid 1px line, as in Figma. Pass children for a label, `orientation="vertical"` in a row, or `variant` to change the stroke. The line always uses the neutral border color (`--color-border-subtle`), as in the design system. `config.margin` overrides the spacing.
 
 ## Import
 
@@ -15,7 +15,7 @@ import { Divider } from "@harjs/react-ui";
 <Divider />
 <Divider>or</Divider>
 <Divider orientation="vertical" />
-<Divider variant="dashed" color="blue" />
+<Divider variant="dashed" />
 <Divider config={{ margin: "1.5rem 0" }} />
 ```
 
@@ -39,7 +39,7 @@ The default is a solid rule. Children sit in the middle of the line.
 
 ### Vertical
 
-`orientation="vertical"` stretch-fills a flex row. `variant`, `color`, and label work the same way.
+`orientation="vertical"` stretch-fills a flex row. `variant` and label work the same way.
 
 <Example>
   <DividerVertical />
@@ -53,14 +53,6 @@ The default is a solid rule. Children sit in the middle of the line.
   <DividerVariants />
 </Example>
 
-### Colors
-
-`color` tints the line and the label. The default is `gray`.
-
-<Example>
-  <DividerColors />
-</Example>
-
 ## Props
 
 | Prop | Type | Default |
@@ -69,7 +61,7 @@ The default is a solid rule. Children sit in the middle of the line.
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
 | `variant` | `"fade" \| "solid" \| "dashed"` | `"solid"` |
 | `align` | `"start" \| "center" \| "end"` | `"center"` |
-| `color` | `"blue" \| "purple" \| "pink" \| "red" \| "orange" \| "yellow" \| "green" \| "teal" \| "cyan" \| "gray" \| "white"` | `"gray"` |
+| `color` | Kept for compatibility; use the default neutral `"gray"`. | `"gray"` |
 | `config.margin` | `string \| number` | — |
 
 `align` only applies when `children` is set. Vertical dividers stretch to the height of the flex row. `config.margin` replaces the orientation default (`24px 0` horizontal, `0 16px` vertical).

@@ -22,6 +22,9 @@ interface ITableLocale {
   "Table.Filters.All.Text": string;
   "Table.Filters.SelectAll.Text": string;
   "Table.Filters.Clear.Text": string;
+  "Table.Filters.Number.Min.Placeholder": string;
+  "Table.Filters.Number.Max.Placeholder": string;
+  "Table.Filters.Empty.Text": string;
   "Table.Filters.Boolean.Placeholder": string;
   "Table.Filters.DateRange.Placeholder": string;
 

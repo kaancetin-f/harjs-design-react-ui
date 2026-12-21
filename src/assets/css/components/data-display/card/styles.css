@@ -8,7 +8,7 @@
   min-width: 0;
   overflow: hidden;
   border: var(--stroke-1) solid var(--color-border-subtle);
-  background-color: var(--color-background-canvas);
+  background-color: var(--color-background-default);
   color: var(--color-text-primary);
   font-family: var(--font-family-interface);
   letter-spacing: var(--letter-spacing-minus-1);

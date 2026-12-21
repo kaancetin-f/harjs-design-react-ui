@@ -4,7 +4,7 @@ import { Checkbox } from "@/lib/ui";
 
 export function CheckboxGroupOrientation() {
   return (
-    <Checkbox.Group title="Horizontal" orientation="horizontal" color="blue">
+    <Checkbox.Group title="Horizontal" orientation="horizontal">
       <Checkbox label="One" defaultChecked />
       <Checkbox label="Two" />
       <Checkbox label="Three" />

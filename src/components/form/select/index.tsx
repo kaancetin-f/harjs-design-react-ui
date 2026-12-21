@@ -15,6 +15,9 @@ import ISelectLocale from "../../../libs/core/application/locales/select/ISelect
 import SelectTR from "../../../libs/core/application/locales/select/tr";
 import SelectEN from "../../../libs/core/application/locales/select/en";
 
+// Seçenek listesi ile alan arasındaki boşluk (px): --space-4. Odak çerçevesi görünür kalır.
+const OPTIONS_GAP = 4;
+
 const Select: React.FC<Props> = (props) => {
   const selectionCount = props.multiple === true && props.selectionCount === true;
   const {
@@ -36,6 +39,7 @@ const Select: React.FC<Props> = (props) => {
     upperCase,
     disabled,
     readOnly,
+    label,
     config = { clear: true, validation: { text: "visible" } },
   } = props;
   // refs
@@ -72,6 +76,7 @@ const Select: React.FC<Props> = (props) => {
   _selectionClassName.push(
     ...Utils.GetClassName(variant, undefined, validation?.text ? "red" : "gray", border, size, undefined, undefined),
   );
+  if (disabled) _selectionClassName.push("disabled");
 
   // methods
   const handleClickOutSide = (event: MouseEvent) => {
@@ -123,8 +128,8 @@ const Select: React.FC<Props> = (props) => {
         _options.current.style.opacity = "1";
         _options.current.style.top = `${
           (InpuRect.top > screenCenter
-            ? InpuRect.top - optionRect.height - (multiple ? 0 : 5)
-            : InpuRect.top + InpuRect.height) + sy
+            ? InpuRect.top - optionRect.height - OPTIONS_GAP
+            : InpuRect.top + InpuRect.height + OPTIONS_GAP) + sy
         }px`;
         _options.current.style.left = `${InpuRect.left + sx}px`;
         _options.current.style.minWidth = "var(--size-200)";
@@ -336,13 +341,24 @@ const Select: React.FC<Props> = (props) => {
     multiple && filteredOptions.length > 0 && selectedFilteredCount === filteredOptions.length;
 
   return (
-    <div ref={_arSelect} className="har-select-wrapper">
+    <div ref={_arSelect} className={`har-select-wrapper${label ? " has-label" : ""}`}>
+      {/* Standard Select: çoklu seçimde etiket alanın üstünde sabit durur; tekli seçimde Input çizer. */}
+      {multiple && label ? (
+        <span className="har-input-label">
+          {label}
+          {validation ? (
+            <span className="required" aria-hidden="true">
+              {" *"}
+            </span>
+          ) : null}
+        </span>
+      ) : null}
       {/* :Begin: Select and Multiple Select Field */}
       <div ref={_multipleInput} className="har-select">
         {multiple ? (
           <div className={_mWrapperClassName.map((c) => c).join(" ")}>
             <div
-              {...(value.length > 0
+              {...(value.length > 0 && !label
                 ? {
                     style: {
                       clipPath: `polygon(
@@ -430,6 +446,7 @@ const Select: React.FC<Props> = (props) => {
               size={size}
               value={singleInputText}
               onClick={() => {
+                if (disabled || readOnly) return;
                 onClick && onClick();
                 setOptionsOpen((prev) => !prev);
               }}
@@ -443,6 +460,7 @@ const Select: React.FC<Props> = (props) => {
                 setSearchText(event.currentTarget.value);
               }}
               placeholder={placeholder}
+              label={label}
               validation={{
                 ...validation,
                 text: config.validation?.text === "visible" ? validation?.text : "",

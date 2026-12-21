@@ -12,7 +12,7 @@
     padding: var(--space-32);
     border: var(--stroke-1) dashed var(--color-border-default);
     border-radius: var(--radius-12);
-    background-color: var(--color-background-canvas);
+    background-color: var(--color-background-default);
     color: var(--color-text-primary);
     cursor: pointer;
     user-select: none;

@@ -18,18 +18,20 @@ import { Select } from "@harjs/react-ui";
 
 ## Usage
 
+The design system has three selects. **Standard** selects one value and keeps `label` fixed above the field; `required` adds the marker.
+
 <Example>
   <SelectBasic />
 </Example>
 
 ## Examples
 
-### Variants
+### Floating label
 
-`variant` uses the same tokens as Input. `surface` is not available on Select.
+Without `label`, the `placeholder` is a floating label that moves up once a value is selected or the field has focus.
 
 <Example>
-  <SelectVariants />
+  <SelectFloating />
 </Example>
 
 ### Sizes
@@ -41,6 +43,8 @@ import { Select } from "@harjs/react-ui";
 </Example>
 
 ### Multiple
+
+**Multiple** selects several values; each one is a chip with its own remove button.
 
 Set `multiple` and pass an `Option[]` value. The dropdown includes search and a **Select all** action for the visible options.
 
@@ -82,7 +86,9 @@ Set `multiple` and pass an `Option[]` value. The dropdown includes search and a 
 | `multiple`    | `boolean`                                                                                                           | `false`          |
 | `selectionCount` | `boolean`                                                                                                        | —                |
 | `placeholder` | `string`                                                                                                            | —                |
-| `variant`     | `"filled" \| "outlined" \| "dashed" \| "borderless"`                                                                | `"outlined"`     |
+| `label` | `string` (fixed label above the field; without it the placeholder floats) | — |
+| `required` | `boolean` (shows the `*` marker) | — |
+| `variant` | `"outlined"` (design system). `filled`, `dashed`, `borderless` remain for compatibility. | `"outlined"` |
 | `color`       | `"blue" \| "purple" \| "pink" \| "red" \| "orange" \| "yellow" \| "green" \| "teal" \| "cyan" \| "gray" \| "white"` | `"gray"`         |
 | `size`        | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"`                                                                     | `"md"`           |
 | `disabled`    | `boolean`                                                                                                           | —                |

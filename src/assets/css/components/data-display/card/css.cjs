@@ -44,7 +44,7 @@ const colors = [
   {
     name: "white",
     solid: "--color-background-floating",
-    weak: "--color-background-canvas",
+    weak: "--color-background-default",
     soft: "--color-border-subtle",
     line: "--color-border-default",
   },

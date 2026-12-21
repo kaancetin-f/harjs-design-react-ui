@@ -695,7 +695,7 @@
 
   &.white {
     &.filled {
-      background-color: var(--color-background-canvas);
+      background-color: var(--color-background-default);
       border-color: transparent;
       color: var(--color-text-on-dark);
     }
@@ -713,7 +713,7 @@
     }
 
     &:is(.surface, .surface-borderless) {
-      background-color: var(--color-background-canvas);
+      background-color: var(--color-background-default);
       border-color: var(--color-border-subtle);
       color: var(--color-text-primary);
     }

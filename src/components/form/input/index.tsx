@@ -7,17 +7,23 @@ import React, {
   useImperativeHandle,
   useLayoutEffect,
   useRef,
+  useId,
   useState,
 } from "react";
 import "../../../assets/css/components/form/input/styles.css";
 import IProps from "./IProps";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import { Icon } from "../../icons";
+import { useTranslation } from "@harjs/translation";
+import IInputLocale from "../../../libs/core/application/locales/input/IInputLocale";
+import InputTR from "../../../libs/core/application/locales/input/tr";
+import InputEN from "../../../libs/core/application/locales/input/en";
 import FormattedDecimal from "./formatted-decimal/FormattedDecimal";
 import Phone from "./phone/Phone";
 import Decimal from "./decimal/Decimal";
 import { IChildrenProps } from "../../../libs/infrastructure/types/IGlobalProps";
 import Pin from "./pin/Pin";
+import Textarea from "./textarea/Textarea";
 
 const BaseInput = forwardRef<HTMLInputElement, IProps>(
   (
@@ -29,6 +35,8 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
       size = "md",
       upperCase,
       validation,
+      config,
+      label,
       ...attributes
     },
     ref,
@@ -41,12 +49,24 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
     const [value, setValue] = useState<string | number | readonly string[] | undefined>("");
     const [labelMaxWidth, setLabelMaxWidth] = useState<number | undefined>(undefined);
     const [labelClipWidth, setLabelClipWidth] = useState<number>(0);
+    const [passwordVisible, setPasswordVisible] = useState(false);
+
     // hooks
+    const generatedId = useId();
+    const { t } = useTranslation<IInputLocale>(String(config?.locale ?? "tr"), {
+      tr: { ...InputTR },
+      en: { ...InputEN },
+    });
     // Dışarıdan gelen ref'i _innerRef'e bağla.
     useImperativeHandle(ref, () => _innerRef.current as HTMLInputElement);
 
     // variables
     const _wrapperClassName: string[] = ["har-input-wrapper"];
+    const hasPasswordToggle = attributes.type === "password" && config?.passwordToggle !== false;
+    const inputType = hasPasswordToggle && passwordVisible ? "text" : attributes.type;
+    // label verilince etiket alanın üstünde sabit durur; placeholder yalnız yer tutucudur.
+    const isFloating = !label;
+    const inputId = attributes.id ?? generatedId;
 
     _wrapperClassName.push(
       ...Utils.GetClassName(
@@ -86,13 +106,32 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
         return React.isValidElement(child) && child.type === Input.Icon;
       });
 
-      if (iconElements.length === 0) return null;
+      // Parola alanında sağdaki göz düğmesi parolayı gösterip gizler.
+      const passwordToggle = hasPasswordToggle ? (
+        <span key="password-toggle" className="icon end password-toggle">
+          <button
+            type="button"
+            aria-label={t(passwordVisible ? "Input.Password.Hide" : "Input.Password.Show")}
+            aria-pressed={passwordVisible}
+            disabled={attributes.disabled}
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => setPasswordVisible((visible) => !visible)}
+          >
+            <Icon icon={passwordVisible ? "EyeSlash" : "Eye"} size={16} />
+          </button>
+        </span>
+      ) : null;
 
-      return iconElements.map((child) => {
-        if (React.isValidElement(child)) return React.cloneElement(child);
+      if (iconElements.length === 0 && !passwordToggle) return null;
 
-        return child;
-      });
+      return [
+        ...iconElements.map((child) => {
+          if (React.isValidElement(child)) return React.cloneElement(child);
+
+          return child;
+        }),
+        passwordToggle,
+      ];
     };
 
     const renderAddon = (position: "before" | "after") => {
@@ -188,7 +227,7 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
       return () => resizeObserver.disconnect();
     }, [value, attributes.placeholder]);
 
-    return (
+    const field = (
       <div
         className={_wrapperClassName.map((c) => c).join(" ")}
         {...(validation?.text ? { style: { marginBottom: "var(--space-20)" } } : {})}
@@ -198,7 +237,7 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
         <div className="har-input">
           {renderIcon() && <div className="icon-element">{renderIcon()}</div>}
 
-          {attributes.placeholder && (
+          {isFloating && attributes.placeholder && (
             <label
               ref={_label}
               className={value ? "visible" : "hidden"}
@@ -213,8 +252,9 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
             <input
               ref={_innerRef}
               {...attributes}
-              type={attributes.type === "number" ? "text" : attributes.type}
-              placeholder={`${validation ? "* " : ""}${attributes.placeholder ?? ""}`}
+              id={inputId}
+              type={inputType === "number" ? "text" : inputType}
+              placeholder={isFloating ? `${validation ? "* " : ""}${attributes.placeholder ?? ""}` : attributes.placeholder}
               value={value ?? attributes.value} // `value` varsa onu kullan, yoksa `internalValue`'yu kullan
               // size={attributes.size || 20}
               // className={_inputClassName.map((c) => c).join(" ")}
@@ -228,7 +268,7 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
                     },
                   }
                 : {})}
-              {...(value && labelClipWidth > 0 && attributes.placeholder
+              {...(isFloating && value && labelClipWidth > 0 && attributes.placeholder
                 ? {
                     style: {
                       ...attributes.style,
@@ -297,6 +337,22 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
         {renderAddon("after")}
       </div>
     );
+
+    if (isFloating) return field;
+
+    return (
+      <div className="har-input-field">
+        <label className="har-input-label" htmlFor={inputId}>
+          {label}
+          {validation ? (
+            <span className="required" aria-hidden="true">
+              {" *"}
+            </span>
+          ) : null}
+        </label>
+        {field}
+      </div>
+    );
   },
 );
 
@@ -310,6 +366,7 @@ type InputComponent = typeof BaseInput & {
   FormattedDecimal: typeof FormattedDecimal;
   Pin: typeof Pin;
   Phone: typeof Phone;
+  Textarea: typeof Textarea;
 };
 
 const Input = BaseInput as InputComponent;
@@ -330,6 +387,7 @@ Input.Decimal = Decimal;
 Input.FormattedDecimal = FormattedDecimal;
 Input.Phone = Phone;
 Input.Pin = Pin;
+Input.Textarea = Textarea;
 
 BaseInput.displayName = "Input";
 export default Input;

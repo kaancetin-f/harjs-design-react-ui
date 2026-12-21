@@ -9,6 +9,7 @@ export function SwitchBasic() {
   return (
     <Switch
       label="Notifications"
+      description="Get notified about new activity."
       checked={checked}
       onChange={(e) => setChecked(e.target.checked)}
     />

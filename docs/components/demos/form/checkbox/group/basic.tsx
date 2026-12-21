@@ -11,7 +11,7 @@ export function CheckboxGroupBasic() {
   });
 
   return (
-    <Checkbox.Group title="Features" orientation="vertical" color="blue">
+    <Checkbox.Group title="Features" orientation="vertical">
       <Checkbox
         label="Design system"
         checked={values.design}

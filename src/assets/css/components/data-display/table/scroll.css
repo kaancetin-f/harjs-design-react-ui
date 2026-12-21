@@ -107,7 +107,7 @@
           > td {
             &.sticky-left,
             &.sticky-right {
-              background-color: var(--color-background-canvas);
+              background-color: var(--color-background-default);
             }
 
             &.sticky-left {

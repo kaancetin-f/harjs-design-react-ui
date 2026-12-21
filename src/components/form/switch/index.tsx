@@ -1,6 +1,6 @@
 "use client";
 
-import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
+import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from "react";
 import "../../../assets/css/components/form/switch/styles.css";
 import IProps from "./IProps";
 import Utils from "../../../libs/infrastructure/shared/Utils";
@@ -9,6 +9,7 @@ const Switch = forwardRef<HTMLInputElement, IProps>(
   (
     {
       label,
+      description,
       variant = "filled",
       color = "primary",
       border = { radius: "full" },
@@ -52,7 +53,13 @@ const Switch = forwardRef<HTMLInputElement, IProps>(
     if (icon?.checked || icon?.unchecked) _switchClassName.push("has-icon");
 
     // hooks
+    const descriptionId = useId();
     useImperativeHandle(ref, () => _switchInput.current as HTMLInputElement);
+
+    // variables
+    const describedBy =
+      [attributes["aria-describedby"], description ? descriptionId : undefined].filter(Boolean).join(" ") ||
+      undefined;
 
     return (
       <div className="har-switch-wrapper">
@@ -61,6 +68,7 @@ const Switch = forwardRef<HTMLInputElement, IProps>(
             ref={_switchInput}
             type={"checkbox"}
             {...attributes}
+            aria-describedby={describedBy}
             className={_inputClassName.join(" ")}
             checked={isChecked}
             size={0}
@@ -89,6 +97,12 @@ const Switch = forwardRef<HTMLInputElement, IProps>(
 
           {label && <span className="label">{upperCase ? label.toUpperCase() : label}</span>}
         </label>
+
+        {description && (
+          <span id={descriptionId} className="description">
+            {description}
+          </span>
+        )}
 
         {validation?.text && <div className="har-validation-text">{validation.text}</div>}
       </div>

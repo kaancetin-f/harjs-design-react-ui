@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import type { PlaygroundSlug } from "@/lib/playground-slugs";
 import {
   Alert,
   Badge,
@@ -20,9 +21,20 @@ import {
 export type Values = Record<string, string | boolean>;
 
 export type Field =
-  | { name: string; label: string; type: "select"; options: string[]; when?: (v: Values) => boolean }
+  | {
+      name: string;
+      label: string;
+      type: "select";
+      options: string[];
+      when?: (v: Values) => boolean;
+    }
   | { name: string; label: string; type: "text"; when?: (v: Values) => boolean }
-  | { name: string; label: string; type: "checkbox"; when?: (v: Values) => boolean };
+  | {
+      name: string;
+      label: string;
+      type: "checkbox";
+      when?: (v: Values) => boolean;
+    };
 
 export type PlaygroundDefinition = {
   title: string;
@@ -36,7 +48,8 @@ export type PlaygroundDefinition = {
 type Variant = "filled" | "surface" | "surface-borderless" | "outlined" | "dashed" | "borderless";
 type Size = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 type Radius = "0" | "2" | "4" | "6" | "8" | "12" | "16" | "20" | "40" | "full";
-type Color = "primary" | "blue" | "purple" | "pink" | "red" | "orange" | "yellow" | "green" | "teal" | "cyan" | "gray" | "white";
+type Color =
+  "primary" | "blue" | "purple" | "pink" | "red" | "orange" | "yellow" | "green" | "teal" | "cyan" | "gray" | "white";
 type Status = "primary" | "secondary" | "success" | "danger" | "warning" | "information";
 
 const SIZES: Size[] = ["xs", "sm", "md", "lg", "xl", "2xl"];
@@ -51,17 +64,33 @@ const flag = (name: string, on: unknown) => (on === true ? ` ${name}` : "");
 const radiusAttr = (radius: string, fallback = "4") =>
   radius && radius !== fallback ? ` border={{ radius: "${radius}" }}` : "";
 
+// Satır/sütun başlıklarında API adı yerine tasarım sistemindeki ad gösterilir (ör. borderless → Ghost).
+const DS_LABELS: Record<string, string> = {
+  filled: "Filled",
+  outlined: "Outlined",
+  borderless: "Ghost",
+  "surface-borderless": "Subtle",
+  primary: "Brand",
+  gray: "Neutral",
+  red: "Danger",
+};
+
 const matrix = (rows: string[], cols: string[], cell: (row: string, col: string) => ReactNode) => (
-  <div className="ds-matrix" style={{ gridTemplateColumns: `auto repeat(${cols.length}, minmax(0, 1fr))` }}>
+  <div
+    className="ds-matrix"
+    style={{
+      gridTemplateColumns: `auto repeat(${cols.length}, minmax(0, 1fr))`,
+    }}
+  >
     <span className="ds-matrix-head">Variant</span>
     {cols.map((col) => (
       <span key={col} className="ds-matrix-head">
-        {col}
+        {DS_LABELS[col] ?? col}
       </span>
     ))}
     {rows.map((row) => (
       <div key={row} className="ds-matrix-row">
-        <span className="ds-matrix-label">{row}</span>
+        <span className="ds-matrix-label">{DS_LABELS[row] ?? row}</span>
         {cols.map((col) => (
           <div key={col} className="ds-matrix-cell">
             {cell(row, col)}
@@ -81,15 +110,28 @@ const button: PlaygroundDefinition = {
   note: "These settings apply to all button examples.",
   fields: [
     { name: "size", label: "Size", type: "select", options: SIZES },
-    { name: "state", label: "State", type: "select", options: ["default", "disabled", "loading"] },
+    {
+      name: "state",
+      label: "State",
+      type: "select",
+      options: ["default", "disabled", "loading"],
+    },
     { name: "radius", label: "Radius", type: "select", options: RADII },
     { name: "text", label: "Text", type: "text" },
     { name: "leading", label: "Show Leading Icon", type: "checkbox" },
     { name: "trailing", label: "Show Trailing Icon", type: "checkbox" },
   ],
-  defaults: { size: "md", state: "default", radius: "4", text: "Continue", leading: false, trailing: true },
+  defaults: {
+    size: "md",
+    state: "default",
+    radius: "4",
+    text: "Continue",
+    leading: false,
+    trailing: true,
+  },
+  // Tasarım sistemi stilleri: Filled, Outlined, Ghost (borderless), Subtle (surface-borderless)
   render: (v) =>
-    matrix(["filled", "outlined", "surface", "borderless", "dashed"], BUTTON_COLORS, (variant, color) => (
+    matrix(["filled", "outlined", "borderless", "surface-borderless"], BUTTON_COLORS, (variant, color) => (
       <Button
         variant={variant as Variant}
         color={color as Color}
@@ -98,10 +140,10 @@ const button: PlaygroundDefinition = {
         disabled={v.state === "disabled"}
         loading={v.state === "loading"}
         icon={
-          v.trailing
-            ? { element: <Icon icon="ArrowRight" />, position: "end" }
-            : v.leading
-              ? { element: <Icon icon="ArrowLeft" />, position: "start" }
+          v.leading
+            ? { element: <Icon icon="ArrowLeft" />, position: "start" }
+            : v.trailing
+              ? { element: <Icon icon="ArrowRight" />, position: "end" }
               : undefined
         }
       >
@@ -113,31 +155,40 @@ const button: PlaygroundDefinition = {
       "disabled",
       v.state === "disabled",
     )}${flag("loading", v.state === "loading")}${
-      v.trailing
-        ? ` icon={{ element: <Icon icon="ArrowRight" />, position: "end" }}`
-        : v.leading
-          ? ` icon={{ element: <Icon icon="ArrowLeft" />, position: "start" }}`
+      v.leading
+        ? ` icon={{ element: <Icon icon="ArrowLeft" />, position: "start" }}`
+        : v.trailing
+          ? ` icon={{ element: <Icon icon="ArrowRight" />, position: "end" }}`
           : ""
     }>\n  ${s(v, "text") || "Button"}\n</Button>`,
 };
 
+// Tasarım sistemindeki üç kullanım: Standard (sabit etiket), Floating label ve Textarea.
 function InputPreview({ v }: { v: Values }) {
   const [value, setValue] = useState("");
+  const [text, setText] = useState("");
+  const common = {
+    size: s(v, "size") as Size,
+    border: { radius: s(v, "radius") as Radius },
+    disabled: v.disabled === true,
+    required: v.required === true,
+    validation: v.invalid ? { text: "This field is required" } : undefined,
+    value,
+    onChange: (event: React.ChangeEvent<HTMLInputElement>) => setValue(event.target.value),
+  };
   return (
     <div className="ds-stack">
-      {(["outlined", "filled", "surface-borderless", "dashed"] as const).map((variant) => (
-        <Input
-          key={variant}
-          variant={variant}
-          size={s(v, "size") as Size}
-          border={{ radius: s(v, "radius") as Radius }}
-          placeholder={s(v, "placeholder")}
-          disabled={v.disabled === true}
-          validation={v.invalid ? { text: "This field is required" } : undefined}
-          value={value}
-          onChange={(event) => setValue(event.target.value)}
-        />
-      ))}
+      <Input {...common} label={s(v, "label")} placeholder={s(v, "placeholder")} />
+      <Input {...common} placeholder={s(v, "label")} />
+      <Input.Textarea
+        label="Message"
+        placeholder="Write a short note"
+        disabled={common.disabled}
+        required={common.required}
+        validation={common.validation}
+        value={text}
+        onChange={(event) => setText(event.target.value)}
+      />
     </div>
   );
 }
@@ -148,14 +199,27 @@ const input: PlaygroundDefinition = {
   fields: [
     { name: "size", label: "Size", type: "select", options: SIZES },
     { name: "radius", label: "Radius", type: "select", options: RADII },
+    { name: "label", label: "Label", type: "text" },
     { name: "placeholder", label: "Placeholder", type: "text" },
+    { name: "required", label: "Required", type: "checkbox" },
     { name: "disabled", label: "Disabled", type: "checkbox" },
     { name: "invalid", label: "Show Validation", type: "checkbox" },
   ],
-  defaults: { size: "md", radius: "4", placeholder: "Email address", disabled: false, invalid: false },
+  defaults: {
+    size: "md",
+    radius: "4",
+    label: "Email",
+    placeholder: "name@example.com",
+    required: false,
+    disabled: false,
+    invalid: false,
+  },
   render: (v) => <InputPreview v={v} />,
   code: (v) =>
-    `<Input${attr("size", s(v, "size"), "md")}${radiusAttr(s(v, "radius"))} placeholder="${s(v, "placeholder")}"${flag(
+    `<Input label="${s(v, "label")}"${attr("size", s(v, "size"), "md")}${radiusAttr(s(v, "radius"))} placeholder="${s(v, "placeholder")}"${flag(
+      "required",
+      v.required,
+    )}${flag(
       "disabled",
       v.disabled,
     )}${v.invalid ? ` validation={{ text: "This field is required" }}` : ""} value={value} onChange={(e) => setValue(e.target.value)} />`,
@@ -169,21 +233,32 @@ const FRAMEWORKS: Option[] = [
   { value: "angular", text: "Angular" },
 ];
 
+// Standard (sabit etiket), Floating ve Multiple Select birlikte gösterilir.
 function SelectPreview({ v }: { v: Values }) {
   const [single, setSingle] = useState<Option | undefined>(undefined);
+  const [floating, setFloating] = useState<Option | undefined>(undefined);
   const [many, setMany] = useState<Option[]>([]);
   const common = {
     options: FRAMEWORKS,
-    placeholder: s(v, "placeholder"),
     size: s(v, "size") as Size,
     border: { radius: s(v, "radius") as Radius },
     disabled: v.disabled === true,
+    required: v.required === true,
     validation: v.invalid ? { text: "Choose a framework" } : undefined,
   };
-  return v.multiple ? (
-    <Select {...common} multiple value={many} onChange={setMany} />
-  ) : (
-    <Select {...common} value={single} onChange={setSingle} />
+  return (
+    <div className="ds-stack">
+      <Select {...common} label={s(v, "label")} placeholder={s(v, "placeholder")} value={single} onChange={setSingle} />
+      <Select {...common} placeholder={s(v, "label")} value={floating} onChange={setFloating} />
+      <Select
+        {...common}
+        label={`${s(v, "label")} (multiple)`}
+        placeholder={s(v, "placeholder")}
+        multiple
+        value={many}
+        onChange={setMany}
+      />
+    </div>
   );
 }
 
@@ -192,82 +267,127 @@ const select: PlaygroundDefinition = {
   fields: [
     { name: "size", label: "Size", type: "select", options: SIZES },
     { name: "radius", label: "Radius", type: "select", options: RADII },
+    { name: "label", label: "Label", type: "text" },
     { name: "placeholder", label: "Placeholder", type: "text" },
-    { name: "multiple", label: "Multiple", type: "checkbox" },
+    { name: "required", label: "Required", type: "checkbox" },
     { name: "disabled", label: "Disabled", type: "checkbox" },
     { name: "invalid", label: "Show Validation", type: "checkbox" },
   ],
-  defaults: { size: "md", radius: "4", placeholder: "Framework", multiple: false, disabled: false, invalid: false },
+  defaults: {
+    size: "md",
+    radius: "4",
+    label: "Framework",
+    placeholder: "Choose a framework",
+    required: false,
+    disabled: false,
+    invalid: false,
+  },
   render: (v) => (
     <div className="ds-narrow">
-      <SelectPreview key={String(v.multiple)} v={v} />
+      <SelectPreview v={v} />
     </div>
   ),
   code: (v) =>
-    `<Select\n  options={options}\n  placeholder="${s(v, "placeholder")}"${v.multiple ? "\n  multiple" : ""}${
+    `<Select\n  options={options}\n  label="${s(v, "label")}"\n  placeholder="${s(v, "placeholder")}"${v.required ? "\n  required" : ""}${
       s(v, "size") !== "md" ? `\n  size="${s(v, "size")}"` : ""
     }${v.disabled ? "\n  disabled" : ""}${v.invalid ? `\n  validation={{ text: "Choose a framework" }}` : ""}\n  value={value}\n  onChange={setValue}\n/>`,
 };
 
+// Tasarım sistemi: tek bir title + description örneği; Selection, Error ve Disabled ayrı seçenekler.
 function ToggleRow({ v, kind }: { v: Values; kind: "checkbox" | "radio" | "switch" }) {
-  const [checked, setChecked] = useState<Record<string, boolean>>({ primary: true });
-  const colors: Color[] = ["primary", "gray", "red", "green"];
+  const selection = s(v, "selection");
+  const [checked, setChecked] = useState(selection === "checked");
+  // Selection değişince önizleme key ile yeniden kurulur ve o durumdan başlar
+
+  const props = {
+    label: s(v, "label") || undefined,
+    description: v.showDescription ? s(v, "description") || undefined : undefined,
+    disabled: v.disabled === true,
+    validation: v.error ? { text: s(v, "errorText") || "This field is required" } : undefined,
+    checked,
+    onChange: (event: React.ChangeEvent<HTMLInputElement>) => setChecked(event.target.checked),
+  };
+
   return (
-    <div className="ds-row">
-      {colors.map((color) => {
-        const props = {
-          color,
-          label: s(v, "label") || undefined,
-          disabled: v.disabled === true,
-          checked: checked[color] ?? false,
-          onChange: (event: React.ChangeEvent<HTMLInputElement>) =>
-            setChecked((c) => ({ ...c, [color]: event.target.checked })),
-        };
-        const variant = s(v, "variant") as "filled" | "surface" | "surface-borderless";
-        if (kind === "switch") return <Switch key={color} {...props} variant={variant} />;
-        if (kind === "radio") return <Radio key={color} {...props} variant={variant} size={s(v, "size") as Size} />;
-        return <Checkbox key={color} {...props} variant={variant} size={s(v, "size") as Size} />;
-      })}
+    <div className="ds-narrow">
+      {kind === "switch" ? (
+        <Switch {...props} />
+      ) : kind === "radio" ? (
+        <Radio {...props} size={s(v, "size") as Size} onClick={() => checked && setChecked(false)} />
+      ) : (
+        <Checkbox {...props} size={s(v, "size") as Size} indeterminate={selection === "indeterminate" && !checked} />
+      )}
     </div>
   );
 }
 
-const toggleFields = (withSize: boolean): Field[] => [
-  ...(withSize ? [{ name: "size", label: "Size", type: "select", options: ["xs", "sm", "md"] } as Field] : []),
-  { name: "variant", label: "Variant", type: "select", options: ["filled", "surface", "surface-borderless"] },
-  { name: "label", label: "Label", type: "text" },
+const toggleFields = (withSize: boolean, selections: string[]): Field[] => [
+  ...(withSize
+    ? [
+        {
+          name: "size",
+          label: "Size",
+          type: "select",
+          options: ["xs", "sm", "md"],
+        } as Field,
+      ]
+    : []),
+  {
+    name: "selection",
+    label: "Selection",
+    type: "select",
+    options: selections,
+  },
+  { name: "label", label: "Title", type: "text" },
+  { name: "description", label: "Description", type: "text" },
+  { name: "showDescription", label: "Show Description", type: "checkbox" },
+  { name: "error", label: "Error", type: "checkbox" },
   { name: "disabled", label: "Disabled", type: "checkbox" },
 ];
 
 const toggleCode = (tag: string, v: Values, withSize: boolean) =>
-  `<${tag} color="primary" label="${s(v, "label")}"${withSize ? attr("size", s(v, "size"), "sm") : ""}${attr(
-    "variant",
-    s(v, "variant"),
-    "filled",
-  )}${flag("disabled", v.disabled)} checked={checked} onChange={(e) => setChecked(e.target.checked)} />`;
+  `<${tag}\n  label="${s(v, "label")}"${
+    v.showDescription && s(v, "description") ? `\n  description="${s(v, "description")}"` : ""
+  }${withSize && s(v, "size") !== "sm" ? `\n  size="${s(v, "size")}"` : ""}${
+    tag === "Checkbox" && s(v, "selection") === "indeterminate" ? "\n  indeterminate" : ""
+  }${v.error ? `\n  validation={{ text: "This field is required" }}` : ""}${
+    v.disabled ? "\n  disabled" : ""
+  }\n  checked={checked}\n  onChange={(e) => setChecked(e.target.checked)}\n/>`;
+
+const toggleDefaults = (label: string, description: string, selection: string) => ({
+  size: "sm",
+  selection,
+  label,
+  description,
+  showDescription: true,
+  error: false,
+  disabled: false,
+});
 
 const checkbox: PlaygroundDefinition = {
   title: "Checkbox",
-  note: "Click a checkbox to toggle it.",
-  fields: toggleFields(true),
-  defaults: { size: "sm", variant: "filled", label: "Accept terms", disabled: false },
-  render: (v) => <ToggleRow v={v} kind="checkbox" />,
+  note: "Click the checkbox to toggle it.",
+  fields: toggleFields(true, ["checked", "unchecked", "indeterminate"]),
+  defaults: toggleDefaults("Include weekly summary", "Receive a short overview of recent activity.", "checked"),
+  render: (v) => <ToggleRow key={s(v, "selection")} v={v} kind="checkbox" />,
   code: (v) => toggleCode("Checkbox", v, true),
 };
 
 const radio: PlaygroundDefinition = {
   title: "Radio",
-  fields: toggleFields(true),
-  defaults: { size: "sm", variant: "filled", label: "Notify me", disabled: false },
-  render: (v) => <ToggleRow v={v} kind="radio" />,
+  fields: toggleFields(true, ["checked", "unchecked"]),
+  defaults: toggleDefaults("Email notifications", "Send updates to your inbox.", "checked"),
+  render: (v) => <ToggleRow key={s(v, "selection")} v={v} kind="radio" />,
   code: (v) => toggleCode("Radio", v, true),
 };
 
 const switchDef: PlaygroundDefinition = {
   title: "Switch",
-  fields: toggleFields(false),
-  defaults: { variant: "filled", label: "Notifications", disabled: false },
-  render: (v) => <ToggleRow v={v} kind="switch" />,
+  fields: toggleFields(false, ["checked", "unchecked"]).map((field) =>
+    field.name === "selection" ? { ...field, label: "State" } : field,
+  ),
+  defaults: toggleDefaults("Notifications", "Get notified about new activity.", "checked"),
+  render: (v) => <ToggleRow key={s(v, "selection")} v={v} kind="switch" />,
   code: (v) => toggleCode("Switch", v, false),
 };
 // #endregion
@@ -282,7 +402,12 @@ const alert: PlaygroundDefinition = {
     { name: "message", label: "Message", type: "text" },
     { name: "bar", label: "Show Side Bar", type: "checkbox" },
   ],
-  defaults: { variant: "surface", radius: "8", message: "Your changes were saved.", bar: false },
+  defaults: {
+    variant: "surface",
+    radius: "8",
+    message: "Your changes were saved.",
+    bar: false,
+  },
   render: (v) => (
     <div className="ds-stack">
       {(["success", "information", "warning", "danger"] as const).map((status) => (
@@ -345,7 +470,13 @@ const badge: PlaygroundDefinition = {
   render: (v) => (
     <div className="ds-row">
       {(["danger", "primary", "success", "warning"] as Status[]).map((status) => (
-        <Badge key={status} status={status} count={Number(s(v, "count")) || 0} dot={v.dot === true} config={{ showZero: v.showZero === true }}>
+        <Badge
+          key={status}
+          status={status}
+          count={Number(s(v, "count")) || 0}
+          dot={v.dot === true}
+          config={{ showZero: v.showZero === true }}
+        >
           <span className="ds-badge-host" />
         </Badge>
       ))}
@@ -358,9 +489,19 @@ const badge: PlaygroundDefinition = {
 const progress: PlaygroundDefinition = {
   title: "Progress",
   fields: [
-    { name: "type", label: "Type", type: "select", options: ["line", "circle"] },
+    {
+      name: "type",
+      label: "Type",
+      type: "select",
+      options: ["line", "circle"],
+    },
     { name: "size", label: "Size", type: "select", options: SIZES },
-    { name: "value", label: "Value", type: "select", options: ["0", "25", "50", "75", "100"] },
+    {
+      name: "value",
+      label: "Value",
+      type: "select",
+      options: ["0", "25", "50", "75", "100"],
+    },
     { name: "visible", label: "Show Value", type: "checkbox" },
   ],
   defaults: { type: "line", size: "md", value: "50", visible: true },
@@ -404,7 +545,14 @@ const spinner: PlaygroundDefinition = {
 
 const tabs: PlaygroundDefinition = {
   title: "Tabs",
-  fields: [{ name: "variant", label: "Variant", type: "select", options: ["underline", "pill", "segmented", "folder", "minimal"] }],
+  fields: [
+    {
+      name: "variant",
+      label: "Variant",
+      type: "select",
+      options: ["underline", "pill", "segmented", "folder", "minimal"],
+    },
+  ],
   defaults: { variant: "underline" },
   render: (v) => (
     <Tabs
@@ -422,7 +570,8 @@ const tabs: PlaygroundDefinition = {
 };
 // #endregion
 
-export const playgrounds: Record<string, PlaygroundDefinition> = {
+export const playgrounds: Record<PlaygroundSlug, PlaygroundDefinition> &
+  Record<string, PlaygroundDefinition | undefined> = {
   "form/button": button,
   "form/input": input,
   "form/select": select,

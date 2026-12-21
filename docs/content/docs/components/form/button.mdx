@@ -26,20 +26,12 @@ import { Button } from '@harjs/react-ui'
 
 ## Examples
 
-### Variants
+### Styles
 
-`variant` controls emphasis. Use `filled` for the primary action, `outlined` or `dashed` for secondary, and `borderless` / `surface` for quieter controls.
+Four styles follow the design system: `filled` for the primary action, `outlined` for secondary actions, `borderless` (Ghost) and `surface-borderless` (Subtle) for quiet controls. Each is shown in the three semantic colors: Brand (`color="primary"`), Neutral (`gray`) and Danger (`red`).
 
 <Example>
   <ButtonVariants />
-</Example>
-
-### Colors
-
-`color` is independent of `variant`. Each row below is a color token; columns are variants.
-
-<Example>
-  <ButtonColors />
 </Example>
 
 ### Sizes
@@ -58,7 +50,7 @@ Set `border.radius` to any radius token.
 
 ### Icons
 
-Pass `icon.element` with `position: 'start'` or `'end'`. Omit the label and set `shape` for an icon-only control.
+Pass a Phosphor `Icon` as `icon.element` with `position: 'start'` or `'end'`. Omit the label and set `shape` for an icon-only control.
 
 <Example>
   <ButtonIcons />
@@ -70,14 +62,6 @@ Pass `icon.element` with `position: 'start'` or `'end'`. Omit the label and set 
 
 <Example>
   <ButtonShapes />
-</Example>
-
-### Uppercase
-
-`upperCase` uppercases string children.
-
-<Example>
-  <ButtonUpperCase />
 </Example>
 
 ### Full width
@@ -167,15 +151,15 @@ Use `Button.Action` when the whole control should open a menu. Use `Button.Split
 | Prop | Type | Default |
 | --- | --- | --- |
 | `children` | `ReactNode` | — |
-| `variant` | `"filled" \| "surface" \| "surface-borderless" \| "outlined" \| "dashed" \| "borderless"` | `"filled"` |
-| `color` | `"primary" \| "blue" \| "purple" \| "pink" \| "red" \| "orange" \| "yellow" \| "green" \| "teal" \| "cyan" \| "gray" \| "white"` | `"primary"` |
+| `variant` | `"filled" \| "outlined" \| "borderless"` (Ghost) `\| "surface-borderless"` (Subtle). `surface` and `dashed` remain for compatibility. | `"filled"` |
+| `color` | `"primary"` (Brand) `\| "gray"` (Neutral) `\| "red"` (Danger). Other palette colors remain for compatibility. | `"primary"` |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"md"` |
 | `border.radius` | `"0" \| "2" \| "4" \| "6" \| "8" \| "12" \| "16" \| "20" \| "40" \| "full"` | `"4"` |
 | `shape` | `"circle" \| "square"` | — |
 | `icon` | `{ element: JSX.Element; position?: "start" \| "end" }` | — |
 | `align` | `"left" \| "center" \| "right"` | `"center"` |
 | `fullWidth` | `boolean` | — |
-| `upperCase` | `boolean` | — |
+| `upperCase` | `boolean`. Prefer writing the text in capitals instead. | — |
 | `position` | `{ type: "fixed" \| "absolute"; inset: ("top" \| "right" \| "bottom" \| "left")[] }` | — |
 | `disabled` | `boolean` | — |
 | `loading` | `boolean` | — |

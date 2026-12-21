@@ -12,8 +12,8 @@ const CheckboxCard: React.FC<IProps> = ({
   title,
   description,
   icon,
-  variant = "surface",
-  color = "blue",
+  variant = "outlined",
+  color = "white",
   border = { radius: "6" },
   size = "sm",
   orientation = "vertical",
@@ -33,7 +33,7 @@ const CheckboxCard: React.FC<IProps> = ({
 
   const _checkboxVariant = attributes.disabled
     ? "surface-borderless"
-    : variant === "filled" || variant === "surface" || variant === "surface-borderless"
+    : color === "white" || variant === "filled" || variant === "surface" || variant === "surface-borderless"
       ? "filled"
       : variant;
 
@@ -41,6 +41,8 @@ const CheckboxCard: React.FC<IProps> = ({
   if (validation?.text) _checkboxColor = "red";
   else if (attributes.disabled) _checkboxColor = "gray";
   else if (variant === "filled" && color !== "white") _checkboxColor = "white";
+  // Nötr (white) kart tasarım sistemindeki gibi standart Brand kontrolü kullanır
+  else if (color === "white") _checkboxColor = "primary";
 
   _contentClassName.push(orientation === "horizontal" ? "horizontal" : "vertical");
   _cardClassName.push(isChecked ? "checked" : "unchecked");

@@ -59,7 +59,7 @@ const Buttons = ({ selectedFile, locale, actions = ["download", "preview", "remo
           size="sm"
           shape="square"
           aria-label={t("Upload.Action.Preview", selectedFile.name)}
-          icon={{ element: <Icon icon="Eye-Fill" size={16} /> }}
+          icon={{ element: <Icon icon="Eye" size={16} /> }}
           onClick={(event) => {
             event.stopPropagation();
             openFilePreview(selectedFile);
@@ -75,7 +75,7 @@ const Buttons = ({ selectedFile, locale, actions = ["download", "preview", "remo
           size="sm"
           shape="square"
           aria-label={t("Upload.Action.Remove", selectedFile.name)}
-          icon={{ element: <Icon icon="Trash-Fill" size={16} /> }}
+          icon={{ element: <Icon icon="Trash" size={16} /> }}
           onClick={(event) => {
             event.stopPropagation();
             handleFileRemove(selectedFile);

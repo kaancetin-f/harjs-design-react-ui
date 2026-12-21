@@ -3,7 +3,7 @@
 import "../../../assets/css/components/data-display/table/styles.css";
 import Button from "../../form/button";
 import Checkbox from "../../form/checkbox";
-import IProps, { FilterValue, SearchedParam, Sort } from "./IProps";
+import IProps, { FilterValue, NumberRangeValue, SearchedParam, Sort } from "./IProps";
 import Pagination from "../../navigation/pagination";
 import React, {
   forwardRef,
@@ -24,6 +24,7 @@ import {
   TableColumnProps,
 } from "../../../libs/infrastructure/types";
 import Input from "../../form/input";
+import SearchField from "../../form/search-field";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import { DATE } from "../../../libs/infrastructure/shared";
 import FilterPopup from "./FilterPopup";
@@ -267,9 +268,13 @@ const Table = forwardRef(
 
     // methods
     const handleSearch = useCallback(
-      (name: string, value: string | DateRangeValue, dataType?: FilterDataType) => {
-        const operator =
-          filterPopupOption?.key === name
+      (name: string, value: string | DateRangeValue | NumberRangeValue, dataType?: FilterDataType) => {
+        const isNumberRange = typeof value === "object" && value !== null && ("min" in value || "max" in value);
+        const isEmptyNumberRange =
+          isNumberRange && (value as NumberRangeValue).min === undefined && (value as NumberRangeValue).max === undefined;
+        const operator = isNumberRange
+          ? FilterOperator.Between
+          : filterPopupOption?.key === name
             ? (filterPopupOption.option?.value as FilterOperator)
             : FilterOperator.Contains;
 
@@ -293,7 +298,7 @@ const Table = forwardRef(
         } else {
           setSearchedText((prev) => {
             const _state = { ...prev };
-            if (value === "") {
+            if (value === "" || isEmptyNumberRange) {
               delete _state[name];
             } else {
               _state[name] = { value: value, operator: operator };
@@ -335,20 +340,59 @@ const Table = forwardRef(
       const value = Array.isArray(searchedText?.[key]) ? "" : ((searchedText?.[key] as FilterValue)?.value as string);
 
       const handleChange = (val: string) => {
+        // Kolon arama satırı açıksa oradaki input da aynı değeri göstersin
         const input = _searchTextInputs.current[index ?? 0];
+        if (input) input.value = val;
 
-        if (input) {
-          input.value = val;
-          handleSearch(key as string, val, dataType);
-        }
+        handleSearch(key as string, val, dataType);
       };
+
+      const name = typeof c.key !== "object" ? String(c.key) : String(c.key.field);
+      const filterState = config.isServerSide ? _searchedParams?.[name] : searchedText?.[name];
+      const filterValue = Array.isArray(filterState) ? undefined : (filterState as FilterValue | undefined)?.value;
+      const checkedFilters = Array.isArray(checkboxSelectedParams?.[name])
+        ? (checkboxSelectedParams?.[name] as FilterValue[])
+        : [];
+
+      // Panel başlığındaki Clear, yalnız bu kolonun filtresini sıfırlar
+      const handleClear = () => {
+        if (dataType === "object" || dataType === "boolean") {
+          setCheckboxSelectedParams((prev) => ({ ...prev, [name]: [] }));
+          setFilterPopupOptionSearchText(null);
+          return;
+        }
+
+        if (dataType === "string") {
+          handleChange("");
+          return;
+        }
+
+        if (config.isServerSide) {
+          setSearchedParams((prev) => {
+            const _state = { ...prev };
+            delete _state[name];
+            return _state;
+          });
+        } else {
+          setSearchedText((prev) => {
+            const _state = { ...prev };
+            delete _state[name];
+            return _state;
+          });
+        }
+        setCurrentPage(1);
+      };
+
+      const hasValue =
+        dataType === "object" || dataType === "boolean"
+          ? checkedFilters.length > 0
+          : filterValue !== undefined && filterValue !== "";
 
       setFilterPopupContent(() => {
         let render: React.ReactNode = null;
 
         switch (dataType) {
           case "string":
-          case "number":
             render = (
               <Flex flexDirection="column" gap="var(--space-8)">
                 <Select
@@ -372,21 +416,53 @@ const Table = forwardRef(
               </Flex>
             );
             break;
+          case "number": {
+            const range = (
+              typeof filterValue === "object" && filterValue !== null && !("start" in filterValue) ? filterValue : {}
+            ) as NumberRangeValue;
+
+            const handleRange = (edge: "min" | "max", text: string) => {
+              const number = text.trim() === "" ? undefined : Number(text);
+              const next: NumberRangeValue = { ...range, [edge]: Number.isNaN(number) ? undefined : number };
+              handleSearch(name, next, dataType);
+            };
+
+            render = (
+              <Flex gap="var(--space-8)" alignItems="center" className="number-range">
+                <Input
+                  type="number"
+                  inputMode="decimal"
+                  value={range.min ?? ""}
+                  onChange={(event) => handleRange("min", event.target.value)}
+                  placeholder={t("Table.Filters.Number.Min.Placeholder")}
+                  aria-label={t("Table.Filters.Number.Min.Placeholder")}
+                />
+                <span className="range-separator" aria-hidden="true">
+                  –
+                </span>
+                <Input
+                  type="number"
+                  inputMode="decimal"
+                  value={range.max ?? ""}
+                  onChange={(event) => handleRange("max", event.target.value)}
+                  placeholder={t("Table.Filters.Number.Max.Placeholder")}
+                  aria-label={t("Table.Filters.Number.Max.Placeholder")}
+                />
+              </Flex>
+            );
+            break;
+          }
           case "date-multiple":
           case "datetime-local-multiple": {
-            const key = String(c.key);
             const filterDataType = c.filterDataType as FilterDataType;
             const isClock = ["datetime-local", "datetime-local-multiple"].includes(filterDataType);
-
-            const filterState = config.isServerSide ? _searchedParams?.[key] : searchedText?.[key];
-            const filterValue = Array.isArray(filterState) ? "" : (filterState as FilterValue)?.value;
 
             render = (
               <DatePicker
                 variant="filled"
                 color="white"
                 value={filterValue as unknown as DateRangeValue}
-                onChange={(value) => handleSearch(key, value, c.filterDataType)}
+                onChange={(value) => handleSearch(name, value, c.filterDataType)}
                 direction="row"
                 multiple
                 config={{
@@ -401,70 +477,42 @@ const Table = forwardRef(
           }
           case "object":
           case "boolean": {
-            const name = typeof c.key !== "object" ? String(c.key) : String(c.key.field);
-            const selectedFilters = Array.isArray(checkboxSelectedParams?.[name])
-              ? (checkboxSelectedParams?.[name] as FilterValue[])
-              : [];
-            const allSelected = (c.filters?.length ?? 0) > 0 && selectedFilters.length === (c.filters?.length ?? 0);
+            const searchText = filterPopupOptionSearchText?.toLocaleLowerCase(config.locale as string) ?? "";
+            const visibleFilters =
+              c.filters?.filter((filter) =>
+                filter.text.toLocaleLowerCase(config.locale as string).includes(searchText),
+              ) ?? [];
 
             render = (
               <Flex key="filter-check" flexDirection="column" gap="var(--space-8)">
-                <Input
+                <SearchField
+                  size="sm"
                   value={filterPopupOptionSearchText ?? ""}
-                  onChange={(event) => setFilterPopupOptionSearchText(event.target.value)}
+                  onChange={(text) => setFilterPopupOptionSearchText(text)}
                   placeholder={t("Table.Filters.Search.Input.Placeholder")}
+                  aria-label={t("Table.Filters.Search.Input.Placeholder")}
+                  config={{ locale: config.locale }}
                 />
 
-                {dataType === "boolean" && (
-                  <Button
-                    variant="surface"
-                    color={allSelected ? "red" : "blue"}
-                    size="xs"
-                    onClick={(event) => {
-                      event.preventDefault();
-                      event.stopPropagation();
-
-                      setCheckboxSelectedParams((prev) => ({
-                        ...prev,
-                        [name]: allSelected
-                          ? []
-                          : (c.filters ?? []).map((filter) => ({
-                              value: filter.value as string,
-                              operator: FilterOperator.Equals,
-                            })),
-                      }));
-                    }}
-                  >
-                    {allSelected ? t("Table.Filters.Clear.Text") : t("Table.Filters.SelectAll.Text")}
-                  </Button>
-                )}
-
-                <div className="checkboxes-field">
+                <div className="checkboxes-field" role="group" aria-label={c.title}>
                   <Flex flexDirection="column" gap="var(--space-8)">
-                    {c.filters
-                      ?.filter((filter) =>
-                        filter.text
-                          .toLocaleLowerCase()
-                          .includes(filterPopupOptionSearchText?.toLocaleLowerCase() ?? ""),
-                      )
-                      ?.map((filter, fIndex) => {
-                        return (
-                          <Checkbox
-                            key={`filter-check-${fIndex}`}
-                            ref={(element) => {
-                              if (element) _filterCheckboxItems.current[fIndex] = element;
-                            }}
-                            variant="filled"
-                            color="primary"
-                            size="xs"
-                            label={filter.text}
-                            name={name}
-                            value={filter.value as string}
-                            checked={selectedFilters.some((f) => String(f.value) === String(filter.value))}
-                            onChange={async (event) => await handleCheckboxChange(event)}
-                          />
-                        );
-                      })}
+                    {visibleFilters.map((filter, fIndex) => (
+                      <Checkbox
+                        key={`filter-check-${String(filter.value)}`}
+                        ref={(element) => {
+                          if (element) _filterCheckboxItems.current[fIndex] = element;
+                        }}
+                        variant="filled"
+                        color="primary"
+                        size="xs"
+                        label={filter.text}
+                        name={name}
+                        value={filter.value as string}
+                        checked={checkedFilters.some((f) => String(f.value) === String(filter.value))}
+                        onChange={async (event) => await handleCheckboxChange(event)}
+                      />
+                    ))}
+                    {visibleFilters.length === 0 && <span className="empty">{t("Table.Filters.Empty.Text")}</span>}
                   </Flex>
                 </div>
               </Flex>
@@ -475,7 +523,27 @@ const Table = forwardRef(
             break;
         }
 
-        return <div className="content">{render}</div>;
+        return (
+          <div className="content">
+            <div className="filter-header">
+              <span className="title">{c.title}</span>
+              <Button
+                variant="borderless"
+                color="primary"
+                size="xs"
+                disabled={!hasValue}
+                onClick={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  handleClear();
+                }}
+              >
+                {t("Table.Filters.Clear.Text")}
+              </Button>
+            </div>
+            {render}
+          </div>
+        );
       });
     };
 

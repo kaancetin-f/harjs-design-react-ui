@@ -5,7 +5,7 @@
 [data-theme="light"] {
   color-scheme: light;
   --color-text-primary: #09090b; /* gray-950 */
-  --color-text-secondary: #3f3f46; /* gray-700 */
+  --color-text-secondary: #52525b; /* gray-600 */
   --color-text-tertiary: #71717a; /* gray-500 */
   --color-text-disabled: #a1a1aa; /* gray-400 */
   --color-text-inverse: #ffffff; /* white */
@@ -17,7 +17,7 @@
   --color-text-brand: #4f46e5; /* primary-600 */
   --color-text-on-dark: #ffffff; /* white */
   --color-icon-primary: #18181b; /* gray-900 */
-  --color-icon-secondary: #3f3f46; /* gray-700 */
+  --color-icon-secondary: #52525b; /* gray-600 */
   --color-icon-tertiary: #a1a1aa; /* gray-400 */
   --color-icon-disabled: #d4d4d8; /* gray-300 */
   --color-icon-inverse: #ffffff; /* white */
@@ -27,7 +27,7 @@
   --color-icon-success: #166534; /* green-800 */
   --color-icon-warning: #9a3412; /* orange-800 */
   --color-icon-on-dark: #ffffff; /* white */
-  --color-background-canvas: #fafafa; /* gray-50 */
+  --color-background-default: #fafafa; /* gray-50 */
   --color-background-surface: #e4e4e7; /* gray-200 */
   --color-background-elevated: #d4d4d8; /* gray-300 */
   --color-background-subtle: #f4f4f5; /* gray-100 */
@@ -93,7 +93,7 @@
 [data-theme="dark"] {
   color-scheme: dark;
   --color-text-primary: #fafafa; /* gray-50 */
-  --color-text-secondary: #d4d4d8; /* gray-300 */
+  --color-text-secondary: #a1a1aa; /* gray-400 */
   --color-text-disabled: #52525b; /* gray-600 */
   --color-text-inverse: #09090b; /* gray-950 */
   --color-text-link: #93c5fd; /* blue-300 */
@@ -103,7 +103,7 @@
   --color-text-warning: #fdba74; /* orange-300 */
   --color-text-brand: #818cf8; /* primary-400 */
   --color-icon-primary: #f4f4f5; /* gray-100 */
-  --color-icon-secondary: #d4d4d8; /* gray-300 */
+  --color-icon-secondary: #a1a1aa; /* gray-400 */
   --color-icon-tertiary: #52525b; /* gray-600 */
   --color-icon-disabled: #3f3f46; /* gray-700 */
   --color-icon-inverse: #09090b; /* gray-950 */
@@ -112,7 +112,7 @@
   --color-icon-info: #93c5fd; /* blue-300 */
   --color-icon-success: #86efac; /* green-300 */
   --color-icon-warning: #fdba74; /* orange-300 */
-  --color-background-canvas: #09090b; /* gray-950 */
+  --color-background-default: #09090b; /* gray-950 */
   --color-background-surface: #27272a; /* gray-800 */
   --color-background-elevated: #3f3f46; /* gray-700 */
   --color-background-subtle: #18181b; /* gray-900 */
@@ -160,7 +160,7 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --color-text-primary: #fafafa; /* gray-50 */
-    --color-text-secondary: #d4d4d8; /* gray-300 */
+    --color-text-secondary: #a1a1aa; /* gray-400 */
     --color-text-disabled: #52525b; /* gray-600 */
     --color-text-inverse: #09090b; /* gray-950 */
     --color-text-link: #93c5fd; /* blue-300 */
@@ -170,7 +170,7 @@
     --color-text-warning: #fdba74; /* orange-300 */
     --color-text-brand: #818cf8; /* primary-400 */
     --color-icon-primary: #f4f4f5; /* gray-100 */
-    --color-icon-secondary: #d4d4d8; /* gray-300 */
+    --color-icon-secondary: #a1a1aa; /* gray-400 */
     --color-icon-tertiary: #52525b; /* gray-600 */
     --color-icon-disabled: #3f3f46; /* gray-700 */
     --color-icon-inverse: #09090b; /* gray-950 */
@@ -179,7 +179,7 @@
     --color-icon-info: #93c5fd; /* blue-300 */
     --color-icon-success: #86efac; /* green-300 */
     --color-icon-warning: #fdba74; /* orange-300 */
-    --color-background-canvas: #09090b; /* gray-950 */
+    --color-background-default: #09090b; /* gray-950 */
     --color-background-surface: #27272a; /* gray-800 */
     --color-background-elevated: #3f3f46; /* gray-700 */
     --color-background-subtle: #18181b; /* gray-900 */

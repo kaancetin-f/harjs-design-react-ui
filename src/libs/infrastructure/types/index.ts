@@ -405,4 +405,14 @@ export type Icons =
   | "Warning-Fill"
   | "X"
   | "XCircle"
-  | "XCircle-Fill";
+  | "XCircle-Fill"
+  | "Eye"
+  | "EyeSlash"
+  | "Lock"
+  | "Trash"
+  | "UserPlus"
+  | "UserMinus"
+  | "LinkSimple"
+  | "Copy"
+  | "ShieldWarning"
+  | "UsersThree";

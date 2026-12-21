@@ -350,20 +350,20 @@
     > .bar::after,
     > .value,
     > .value > span:not(.shine) {
-      background-color: var(--color-background-canvas);
+      background-color: var(--color-background-default);
     }
 
     > .value > span:not(.shine) {
       color: var(--color-text-primary);
 
       &::before {
-        border-top-color: var(--color-background-canvas);
+        border-top-color: var(--color-background-default);
       }
     }
 
     > svg > .value,
     &.is-idle > svg > .shine {
-      stroke: var(--color-background-canvas);
+      stroke: var(--color-background-default);
     }
 
     &.type-circle > .percent {

@@ -16,8 +16,8 @@ export function DnDRow({ title, hint }: { title: string; hint: string }) {
         minWidth: 0,
       }}
     >
-      <span style={{ fontSize: '0.875rem', fontWeight: 600 }}>{title}</span>
-      <span style={{ fontSize: '0.75rem', opacity: 0.62 }}>{hint}</span>
+      <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-text-primary)' }}>{title}</span>
+      <span style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)' }}>{hint}</span>
     </span>
   );
 }

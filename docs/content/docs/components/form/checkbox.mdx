@@ -25,22 +25,6 @@ import { Checkbox } from "@harjs/react-ui";
 
 ## Examples
 
-### Variants
-
-`variant` controls the control surface. `borderless` is not available on Checkbox.
-
-<Example>
-  <CheckboxVariants />
-</Example>
-
-### Colors
-
-`color` is independent of `variant`. Each row below is a color token; columns are variants.
-
-<Example>
-  <CheckboxColors />
-</Example>
-
 ### Sizes
 
 <Example>
@@ -69,7 +53,7 @@ On `Checkbox.Group`, the same prop paints every child red and shows one message 
 
 ## Checkbox.Card
 
-`Checkbox.Card` is a selectable surface. Click anywhere on the card to toggle. Pass `title`, `description`, and optional `icon`. `filled` uses a white checkbox on the saturated surface; other variants use the card color.
+`Checkbox.Card` is a selectable surface. Click anywhere on the card to toggle. Pass `title`, `description`, and optional `icon`. By default the card is neutral (`variant="outlined"`, `color="white"`) with the checkbox on the left, as in the design system; the selected card gets a light neutral background.
 
 <Example>
   <CheckboxCardBasic />
@@ -77,7 +61,7 @@ On `Checkbox.Group`, the same prop paints every child red and shows one message 
 
 ### Variants
 
-`variant` uses the same tokens as Checkbox. `filled` uses a white checkbox so it stays visible on the saturated surface.
+Like the Button examples, each card names its style. The neutral outlined card is the default; colored styles are available when a choice needs emphasis.
 
 <Example>
   <CheckboxCardVariants />
@@ -85,7 +69,7 @@ On `Checkbox.Group`, the same prop paints every child red and shows one message 
 
 ### Orientation
 
-`orientation` lays out title and description in a column or a row.
+`orientation` lays out title and description in a column or a row. Both cards use the same neutral style so only the layout differs.
 
 <Example>
   <CheckboxCardOrientation />
@@ -115,9 +99,7 @@ On `Checkbox.Group`, the same prop paints every child red and shows one message 
   <CheckboxGroupOrientation />
 </Example>
 
-### Cards
-
-`Checkbox.Group` also accepts `Checkbox.Card` children. `orientation="horizontal"` places the cards in a row.
+The same layout works with `Checkbox.Card` children; cards keep one neutral color so only the layout changes.
 
 <Example>
   <CheckboxGroupCards />
@@ -130,6 +112,8 @@ On `Checkbox.Group`, the same prop paints every child red and shows one message 
 | Prop             | Type                                                                                                                | Default      |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------- | ------------ |
 | `label`          | `string`                                                                                                            | —            |
+| `description` | `string` (shown under the label, aligned with it) | — |
+| `indeterminate` | `boolean` (partial selection, ignored while `checked`) | — |
 | `variant`        | `"filled" \| "surface" \| "surface-borderless" \| "outlined" \| "dashed"`                                           | `"outlined"` |
 | `color`          | `"blue" \| "purple" \| "pink" \| "red" \| "orange" \| "yellow" \| "green" \| "teal" \| "cyan" \| "gray" \| "white"` | `"blue"`     |
 | `size`           | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"`                                                                     | `"sm"`       |
@@ -150,8 +134,8 @@ Also accepts standard checkbox `input` attributes (except `children`, `size`, `c
 | `description`    | `string`                                | —            |
 | `icon`           | `ReactNode`                             | —            |
 | `orientation`    | `"horizontal" \| "vertical"`            | `"vertical"` |
-| `variant`        | Checkbox `variant`                      | `"surface"`  |
-| `color`          | Checkbox `color`                        | `"blue"`     |
+| `variant`        | Checkbox `variant`                      | `"outlined"`  |
+| `color`          | Checkbox `color`                        | `"white"` (neutral)     |
 | `border.radius`  | border radius tokens                    | `"6"`        |
 | `checked`        | `boolean`                               | —            |
 | `defaultChecked` | `boolean`                               | —            |

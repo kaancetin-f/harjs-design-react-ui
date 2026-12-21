@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 
 type Theme = "light" | "dark";
 
@@ -33,8 +34,17 @@ export function ThemeToggle() {
   // methods
   function toggle() {
     const next: Theme = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    applyTheme(next);
+    const commit = () => {
+      setTheme(next);
+      applyTheme(next);
+    };
+
+    // Yeni tema yukarıdan aşağı açılarak gelir (Caner'in sitesindeki gibi); hareket azaltma tercihinde anında değişir.
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (doc.startViewTransition && !reduceMotion) doc.startViewTransition(() => flushSync(commit));
+    else commit();
+
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {

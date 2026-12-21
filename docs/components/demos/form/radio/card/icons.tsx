@@ -12,7 +12,6 @@ export function RadioCardIcons() {
       orientation="horizontal"
       columns={3}
       variant="outlined"
-      color="gray"
       onChange={(e) => setRole(e.target.value)}
     >
       <Radio.Card

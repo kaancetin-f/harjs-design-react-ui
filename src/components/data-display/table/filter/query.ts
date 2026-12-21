@@ -2,13 +2,17 @@ import { FilterOperator } from "../../../../libs/infrastructure/shared/Enums";
 import { TableColumnProps } from "../../../../libs/infrastructure/types";
 import { DateRangeValue } from "../../../form/date-picker/Props";
 import { ExtractKey, GetColumnValue } from "../Helpers";
-import { FilterValue, SearchedParam, Sort } from "../IProps";
+import { InNumberRange } from "../search";
+import { FilterValue, NumberRangeValue, SearchedParam, Sort } from "../IProps";
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value) && !(value instanceof Date);
 
 const isDateRangeValue = (value: unknown): value is DateRangeValue =>
   isRecord(value) && "start" in value && "end" in value;
+
+const isNumberRangeValue = (value: unknown): value is NumberRangeValue =>
+  isRecord(value) && ("min" in value || "max" in value);
 
 const toTime = (value: unknown): number | null => {
   if (value == null || value === "") return null;
@@ -50,6 +54,12 @@ const ApplyOperator = (value: unknown, filter: FilterValue): boolean => {
   if (isDateRangeValue(filter.value)) {
     if (Array.isArray(value)) return value.some((entry) => inDateRange(entry, filter.value as DateRangeValue));
     return inDateRange(value, filter.value);
+  }
+
+  if (isNumberRangeValue(filter.value)) {
+    const range = filter.value;
+    if (Array.isArray(value)) return value.some((entry) => InNumberRange(entry, range));
+    return InNumberRange(value, range);
   }
 
   if (Array.isArray(value)) {

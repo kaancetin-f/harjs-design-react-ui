@@ -5,7 +5,7 @@
 .har-table {
   display: flex;
   flex-direction: column;
-  background-color: var(--color-background-canvas);
+  background-color: var(--color-background-default);
   max-width: 100%;
   min-width: 100%;
   width: var(--stroke-1);
@@ -26,7 +26,7 @@
   /* Caner Table: alternatif satırlar Neutral %8 */
   &.is-striped > .content > table > tbody > tr:nth-child(even):not(:hover, :has(> td.sticky-left .har-checkbox input:checked)) > td {
     background: linear-gradient(var(--color-transparent-neutral-8), var(--color-transparent-neutral-8)),
-      var(--color-background-canvas);
+      var(--color-background-default);
   }
 
   &:not(:has(> .header)) {
@@ -140,7 +140,7 @@
       border: var(--stroke-1) solid var(--color-border-default);
       border-radius: var(--radius-4);
       color: var(--color-icon-secondary);
-      background-color: var(--color-background-canvas);
+      background-color: var(--color-background-default);
 
       &:focus-within {
         outline: var(--stroke-2) solid var(--color-border-focus);
@@ -258,6 +258,10 @@
   }
 
   > .content {
+    /* İnce, nötr kaydırma çubuğu */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-default) transparent;
+
     > table {
       display: table;
       border-collapse: collapse;
@@ -557,7 +561,7 @@
                 padding: 0 var(--space-32) 0 var(--space-8);
                 border: var(--stroke-1) solid var(--color-border-default);
                 border-radius: var(--radius-4);
-                background-color: var(--color-background-canvas);
+                background-color: var(--color-background-default);
                 color: var(--color-text-primary);
                 font: inherit;
                 font-size: var(--font-size-14);
@@ -616,7 +620,7 @@
                 padding: 0 var(--space-8);
                 border: var(--stroke-1) solid var(--color-border-default);
                 border-radius: var(--radius-4);
-                background-color: var(--color-background-canvas);
+                background-color: var(--color-background-default);
                 color: var(--color-text-tertiary);
                 font: inherit;
                 font-size: var(--font-size-14);
@@ -687,7 +691,7 @@
           /* Figma Table Row: hover Neutral %12, seçili Brand/Weakest */
           &:hover > td {
             background: linear-gradient(var(--color-transparent-neutral-12), var(--color-transparent-neutral-12)),
-              var(--color-background-canvas);
+              var(--color-background-default);
           }
 
           &:has(> td.sticky-left .har-checkbox input:checked) > td {
@@ -700,7 +704,7 @@
 
           &.is-clickable:focus-visible > td {
             background: linear-gradient(var(--color-transparent-brand-8), var(--color-transparent-brand-8)),
-              var(--color-background-canvas);
+              var(--color-background-default);
           }
 
           &:last-child {
@@ -743,7 +747,7 @@
             z-index: 1;
             text-wrap: nowrap;
             border-right: var(--stroke-1) solid var(--color-border-subtle);
-            background-color: var(--color-background-canvas);
+            background-color: var(--color-background-default);
 
             &:last-child {
               border-right: none;

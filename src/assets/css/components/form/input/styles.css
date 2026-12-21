@@ -41,7 +41,7 @@
         left: var(--space-12);
         padding: 0 var(--space-4);
         /* Figma Floating Input: etiket çerçeveyi Canvas zeminiyle keser; zeminsiz kalınca çizgi ve odak halkası yazının içinden geçiyordu */
-        background-color: var(--color-background-canvas);
+        background-color: var(--color-background-default);
         font-size: var(--font-size-12);
         line-height: var(--line-height-16);
         letter-spacing: var(--letter-spacing-minus-1);
@@ -77,7 +77,7 @@
         height: var(--space-52);
         padding: 0 var(--space-16);
         border: var(--stroke-1) solid var(--color-border-default);
-        background-color: var(--color-background-canvas);
+        background-color: var(--color-background-default);
         color: var(--color-text-primary);
         font-family: var(--font-family-interface);
         font-size: var(--font-size-14);
@@ -203,8 +203,34 @@
       > .input {
         > input {
           text-align: center;
+
+          /* Kutuya odaklanınca yer tutucu çekilir; imleç boş kutuda görünür. */
+          &:focus::placeholder {
+            color: transparent;
+          }
         }
       }
+    }
+  }
+}
+
+/* Standard Input: etiket alanın üstünde sabit durur (Figma Standard Input). */
+.har-input-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  min-width: 0;
+
+  > .har-input-label {
+    color: var(--color-text-primary);
+    font-family: var(--font-family-interface);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+    letter-spacing: var(--letter-spacing-minus-1);
+
+    > .required {
+      color: var(--color-text-danger);
     }
   }
 }

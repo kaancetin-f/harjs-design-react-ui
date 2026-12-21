@@ -10,7 +10,7 @@
   padding: 0 var(--space-16);
   border: var(--stroke-1) solid var(--color-border-default);
   border-radius: var(--radius-12);
-  background-color: var(--color-background-canvas);
+  background-color: var(--color-background-default);
   font-family: var(--font-family-interface);
 
   /* Boşken büyüteç Icon/tertiary, doluyken Icon/secondary */

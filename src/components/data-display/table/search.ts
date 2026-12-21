@@ -34,4 +34,21 @@ const CountActiveSearches = (params: Record<string, unknown> | null | undefined)
   }).length;
 };
 
-export { CountActiveSearches, MatchesGlobalSearch, NextSortDirection };
+
+/** Sayısal filtre aralığı: tanımsız min/max uygulanmaz, sayıya çevrilemeyen değer elenir. */
+const InNumberRange = (value: unknown, range: { min?: number; max?: number }): boolean => {
+  const hasMin = typeof range.min === "number" && Number.isFinite(range.min);
+  const hasMax = typeof range.max === "number" && Number.isFinite(range.max);
+  if (!hasMin && !hasMax) return true;
+  if (value == null || value === "") return false;
+
+  const number = typeof value === "number" ? value : Number(value);
+  if (Number.isNaN(number)) return false;
+
+  if (hasMin && number < (range.min as number)) return false;
+  if (hasMax && number > (range.max as number)) return false;
+
+  return true;
+};
+
+export { CountActiveSearches, InNumberRange, MatchesGlobalSearch, NextSortDirection };

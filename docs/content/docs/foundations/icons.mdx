@@ -1,0 +1,29 @@
+---
+title: Icons
+description: The Phosphor icon set used by every HARJS component.
+---
+
+HARJS uses [Phosphor](https://phosphoricons.com) icons in the **regular** weight, the same set as the Figma library. Components draw their own icons from this set, so buttons, inputs, uploads and notifications stay in one family.
+
+## Usage
+
+Render an icon by name with `Icon`. It inherits `currentColor`, so it takes the text or icon color of its parent.
+
+```tsx
+import { Icon } from "@harjs/react-ui";
+
+<Icon icon="MagnifyingGlass" size={16} />
+<Button icon={{ element: <Icon icon="ArrowLeft" /> }}>
+  Back
+</Button>
+```
+
+- Use `16` inside controls (buttons, inputs, menus) and `20`–`24` for standalone icons.
+- Give icon-only buttons an `aria-label`; decorative icons need nothing else.
+- Use the semantic icon colors (`--color-icon-primary`, `--color-icon-secondary`) rather than palette colors.
+
+## Library
+
+Search the set and click an icon to copy its code.
+
+<IconGallery />

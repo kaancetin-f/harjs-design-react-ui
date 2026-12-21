@@ -62,8 +62,16 @@
       cursor: grabbing;
     }
 
+    /* Sürüklenen öğenin yeri kesikli çerçeveli boş bir yuva olur: bırakılınca nereye yerleşeceği görünür */
     &.drag-item {
-      opacity: 0.28;
+      border-radius: var(--radius-8);
+      outline: var(--stroke-1) dashed currentColor;
+      outline-offset: calc(var(--stroke-1) * -1);
+      background: color-mix(in srgb, currentColor 8%, transparent);
+
+      > * {
+        visibility: hidden;
+      }
     }
 
     &.end-item {
@@ -89,6 +97,7 @@
       flex: 1 1 auto;
       min-width: 0;
       max-width: 100%;
+      color: var(--color-text-primary);
     }
   }
 
@@ -118,8 +127,9 @@
 
   > .placeholder {
     position: relative;
-    height: var(--space-6);
-    border-radius: var(--radius-full);
-    background: color-mix(in srgb, currentColor 42%, transparent);
+    min-height: var(--space-40);
+    border: var(--stroke-1) dashed currentColor;
+    border-radius: var(--radius-8);
+    background: color-mix(in srgb, currentColor 8%, transparent);
   }
 }

@@ -218,7 +218,7 @@ export default Button;
   | Katman | Dosya | Örnek |
   | --- | --- | --- |
   | Primitive (Figma) | `tokens/primitives.css` | `--space-12`, `--radius-4`, `--stroke-1`, `--gray-500`, `--primary-600`, `--font-weight-strong` |
-  | Semantic (Figma, Light/Dark) | `tokens/semantic.css` | `--color-text-primary`, `--color-background-canvas`, `--color-border-subtle`, `--color-background-brand-default` |
+  | Semantic (Figma, Light/Dark) | `tokens/semantic.css` | `--color-text-primary`, `--color-background-default`, `--color-border-subtle`, `--color-background-brand-default` |
   | Tipografi (Figma text style) | `tokens/typography.css` | `--font-size-14`, `--line-height-20`, `--letter-spacing-minus-1`, `.har-type-body-md` |
   | Efekt (Figma) | `tokens/effects.css` | `--shadow-subtle`, `--shadow-default` |
   | Ölçek (Figma dışı kararlar) | `scale.css` | `--size-control-md`, `--size-icon-sm`, `--size-360`, `--z-index-popup`, `--motion-duration-220` |
