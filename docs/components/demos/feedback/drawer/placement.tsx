@@ -18,7 +18,7 @@ export function DrawerPlacement() {
         <Button
           key={value}
           variant={placement === value ? 'filled' : 'outlined'}
-          color="teal"
+          color="primary"
           onClick={() => {
             setPlacement(value);
             setOpen(true);

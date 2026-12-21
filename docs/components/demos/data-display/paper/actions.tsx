@@ -10,7 +10,7 @@ export function PaperActions() {
     <Paper
       title="Workspace access"
       action={
-        <Button color="blue" size="sm">
+        <Button color="primary" size="sm">
           Invite
         </Button>
       }

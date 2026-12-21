@@ -64,7 +64,7 @@ export function CardTeam() {
               </Flex>
               <Flex alignItems="center" justifyContent="space-between" gap="var(--space-8)">
                 <Chip text={person.chip.text} color={person.chip.color} variant="surface" size="sm" />
-                <Button variant="borderless" color="blue" size="sm">
+                <Button variant="borderless" color="primary" size="sm">
                   Message
                 </Button>
               </Flex>

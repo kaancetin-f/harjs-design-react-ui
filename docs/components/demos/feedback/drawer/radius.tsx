@@ -18,7 +18,7 @@ export function DrawerRadius() {
         <Button
           key={value}
           variant={radius === value ? 'filled' : 'outlined'}
-          color="pink"
+          color="primary"
           onClick={() => {
             setRadius(value);
             setOpen(true);

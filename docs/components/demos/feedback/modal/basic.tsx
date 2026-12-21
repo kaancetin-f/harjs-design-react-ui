@@ -11,7 +11,7 @@ export function ModalBasic() {
 
   return (
     <>
-      <Button variant="outlined" color="teal" onClick={() => setOpen(true)}>
+      <Button variant="outlined" color="primary" onClick={() => setOpen(true)}>
         Open modal
       </Button>
       <Modal

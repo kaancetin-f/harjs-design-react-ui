@@ -27,7 +27,7 @@ export function PopoverLongContent() {
         </Flex>
       }
     >
-      <Button variant="outlined" color="orange">
+      <Button variant="outlined" color="primary">
         Open notes
       </Button>
     </Popover>

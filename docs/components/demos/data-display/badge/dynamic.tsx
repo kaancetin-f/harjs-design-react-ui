@@ -34,10 +34,10 @@ export function BadgeDynamic() {
         </Badge>
       </Flex>
       <Flex alignItems="center" gap="var(--space-12)">
-        <Button size="sm" color="blue" onClick={() => setCount((value) => value + 1)}>
+        <Button size="sm" color="primary" onClick={() => setCount((value) => value + 1)}>
           +
         </Button>
-        <Button size="sm" variant="outlined" color="blue" onClick={() => setCount((value) => Math.max(0, value - 1))}>
+        <Button size="sm" variant="outlined" color="primary" onClick={() => setCount((value) => Math.max(0, value - 1))}>
           −
         </Button>
         <Switch checked={show} onChange={(event) => setShow(event.target.checked)} />

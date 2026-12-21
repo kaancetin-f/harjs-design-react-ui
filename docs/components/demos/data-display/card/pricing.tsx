@@ -59,7 +59,7 @@ export function CardPricing() {
                 </Paragraph>
               ))}
             </Flex>
-            <Button color="blue" fullWidth>
+            <Button color="primary" fullWidth>
               Start trial
             </Button>
           </Flex>

@@ -56,7 +56,7 @@ export function ProgressUpload() {
         <Flex gap="var(--space-8)">
           <Button
             variant="filled"
-            color="blue"
+            color="primary"
             disabled={running}
             onClick={() => {
               setPercent(0);

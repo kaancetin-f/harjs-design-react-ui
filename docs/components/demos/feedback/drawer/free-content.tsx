@@ -11,7 +11,7 @@ export function DrawerFreeContent() {
 
   return (
     <>
-      <Button variant="outlined" color="cyan" onClick={() => setOpen(true)}>
+      <Button variant="outlined" color="primary" onClick={() => setOpen(true)}>
         Open flush panel
       </Button>
       <Drawer

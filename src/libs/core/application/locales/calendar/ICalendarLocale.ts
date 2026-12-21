@@ -3,6 +3,7 @@ interface ICalendarLocale {
   "Calendar.Previous": string;
   "Calendar.Next": string;
   "Calendar.Label": string;
+  "Calendar.View": string;
   "Calendar.View.Day": string;
   "Calendar.View.Week": string;
   "Calendar.View.Month": string;

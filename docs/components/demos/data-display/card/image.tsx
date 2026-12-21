@@ -29,7 +29,7 @@ export function CardImage() {
               <Paragraph>Open workspace in Şişli. 18 desks, north light, and a shared materials library.</Paragraph>
               <Flex alignItems="center" justifyContent="space-between" gap="var(--space-8)">
                 <span style={{ fontWeight: 700, color: 'var(--color-gray-800)' }}>$2,480 / mo</span>
-                <Button variant="outlined" color="blue" size="sm">
+                <Button variant="outlined" color="primary" size="sm">
                   Tour
                 </Button>
               </Flex>
@@ -46,7 +46,7 @@ export function CardImage() {
               <Paragraph>Four-bed house with a planted roof and a ground-floor studio for the design team.</Paragraph>
               <Flex alignItems="center" justifyContent="space-between" gap="var(--space-8)">
                 <span style={{ fontWeight: 700, color: 'var(--color-gray-800)' }}>$6,900 / mo</span>
-                <Button variant="outlined" color="blue" size="sm">
+                <Button variant="outlined" color="primary" size="sm">
                   Tour
                 </Button>
               </Flex>
@@ -91,7 +91,7 @@ export function CardImage() {
               </Paragraph>
               <Flex flexWrap="wrap" gap="var(--space-8)">
                 <Chip text="Online" color="green" variant="surface" size="sm" />
-                <Button variant="borderless" color="blue" size="sm">
+                <Button variant="borderless" color="primary" size="sm">
                   Message
                 </Button>
               </Flex>
@@ -114,7 +114,7 @@ export function CardImage() {
               </Paragraph>
               <Flex flexWrap="wrap" gap="var(--space-8)">
                 <Chip text="Away" color="gray" variant="surface" size="sm" />
-                <Button variant="borderless" color="blue" size="sm">
+                <Button variant="borderless" color="primary" size="sm">
                   Message
                 </Button>
               </Flex>

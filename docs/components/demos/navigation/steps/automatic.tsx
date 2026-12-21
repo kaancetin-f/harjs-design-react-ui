@@ -46,7 +46,7 @@ export function StepsAutomatic() {
         </Button>
         <Button
           type="button"
-          color="blue"
+          color="primary"
           disabled={step === 2}
           onClick={() => setStep((current) => current + 1)}
         >

@@ -25,7 +25,7 @@ export function DrawerClose() {
           <Paragraph>
             Backdrop click and Escape are off. Use the close control in the header.
           </Paragraph>
-          <Button color="green" onClick={() => setOpen(false)}>
+          <Button color="primary" onClick={() => setOpen(false)}>
             Done
           </Button>
         </Flex>

@@ -13,7 +13,7 @@ export function NotificationDuration() {
     <Flex flexWrap="wrap" alignItems="center" gap="var(--space-8)">
       <Button
         variant={duration === 3000 ? 'filled' : 'outlined'}
-        color="blue"
+        color="primary"
         onClick={() => {
           setDuration(3000);
           setTrigger((value) => !value);
@@ -23,7 +23,7 @@ export function NotificationDuration() {
       </Button>
       <Button
         variant={duration === 8000 ? 'filled' : 'outlined'}
-        color="blue"
+        color="primary"
         onClick={() => {
           setDuration(8000);
           setTrigger((value) => !value);

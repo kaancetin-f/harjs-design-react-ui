@@ -44,7 +44,7 @@ export function TourOnce() {
   return (
     <Flex flexDirection="column" gap="var(--space-16)" width="100%">
       <Flex flexWrap="wrap" alignItems="center" gap="var(--space-8)">
-        <Button color="blue" onClick={start}>
+        <Button color="primary" onClick={start}>
           Start once
         </Button>
         <Button variant="outlined" color="gray" onClick={reset}>
@@ -58,7 +58,7 @@ export function TourOnce() {
           <Chip text="Menu" color="orange" variant="surface" size="sm" />
         </span>
         <span id="tour-docs-once-save">
-          <Button color="teal" size="sm">
+          <Button color="primary" size="sm">
             Save
           </Button>
         </span>

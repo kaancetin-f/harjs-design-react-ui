@@ -11,7 +11,7 @@ export function AlertChildren() {
         <div>
           <strong>Review the API contract.</strong> Two endpoints drifted from the spec.
         </div>
-        <Button variant="outlined" color="orange" size="sm">
+        <Button variant="outlined" color="primary" size="sm">
           Open diff
         </Button>
       </Flex>

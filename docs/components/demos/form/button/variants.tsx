@@ -17,7 +17,7 @@ export function ButtonVariants() {
   return (
     <Flex flexWrap="wrap" alignItems="center" gap="var(--space-12)">
       {variants.map((variant) => (
-        <Button key={variant} variant={variant} color="blue">
+        <Button key={variant} variant={variant} color="primary">
           {variant}
         </Button>
       ))}

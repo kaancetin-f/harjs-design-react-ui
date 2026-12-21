@@ -149,7 +149,7 @@ function HeaderProfile() {
         </Flex>
       }
     >
-      <Button size="sm" shape="circle" color="blue" aria-label="Open account menu">
+      <Button size="sm" shape="circle" color="primary" aria-label="Open account menu">
         KA
       </Button>
     </Popover>

@@ -8,7 +8,7 @@ export function PopupConfirmLongMessage() {
 
   return (
     <>
-      <Button variant="outlined" color="orange" onClick={() => setOpen(true)}>
+      <Button variant="outlined" color="primary" onClick={() => setOpen(true)}>
         Review notes
       </Button>
       <PopupConfirm

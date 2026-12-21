@@ -5,7 +5,7 @@ import IProps from "./IProps";
 const Divider: React.FC<IProps> = ({
   children,
   orientation = "horizontal",
-  variant = "fade",
+  variant = "solid",
   align = "center",
   color = "gray",
   config,

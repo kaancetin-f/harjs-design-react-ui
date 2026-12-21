@@ -26,7 +26,7 @@ function PromiseButtons() {
     <Flex flexWrap="wrap" alignItems="center" gap="var(--space-8)">
       <Button
         variant="outlined"
-        color="teal"
+        color="primary"
         onClick={() => {
           void notification.promise(saveAurora(), {
             loading: { title: "Publishing…", message: "Deploying Sprint 24." },

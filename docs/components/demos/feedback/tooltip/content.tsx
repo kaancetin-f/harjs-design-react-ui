@@ -5,7 +5,7 @@ import { Button, Tooltip } from "@/lib/ui";
 export function TooltipLongText() {
   return (
     <Tooltip text="The token is scoped to this workspace. Rotate it from Settings if a client is lost or a leak is suspected.">
-      <Button variant="outlined" color="blue">
+      <Button variant="outlined" color="primary">
         Long hint
       </Button>
     </Tooltip>
@@ -21,7 +21,7 @@ export function TooltipMultiple() {
         "Third information",
       ]}
     >
-      <Button variant="outlined" color="blue">
+      <Button variant="outlined" color="primary">
         Multiple lines
       </Button>
     </Tooltip>

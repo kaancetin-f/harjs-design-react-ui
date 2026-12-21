@@ -10,7 +10,7 @@ export function ButtonRadius() {
   return (
     <Flex flexWrap="wrap" alignItems="center" gap="var(--space-12)">
       {radii.map((radius) => (
-        <Button key={radius} color="blue" border={{ radius }}>
+        <Button key={radius} color="primary" border={{ radius }}>
           {radius}
         </Button>
       ))}

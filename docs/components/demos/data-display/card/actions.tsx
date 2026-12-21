@@ -16,7 +16,7 @@ export function CardActions() {
               <Button variant="borderless" color="gray" size="sm">
                 Remind
               </Button>
-              <Button color="blue" size="sm">
+              <Button color="primary" size="sm">
                 Pay
               </Button>
             </>
@@ -37,7 +37,7 @@ export function CardActions() {
         <Card
           title="Workspace access"
           actions={
-            <Button color="blue" size="sm">
+            <Button color="primary" size="sm">
               Invite
             </Button>
           }
