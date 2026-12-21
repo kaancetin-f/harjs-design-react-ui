@@ -96,7 +96,7 @@ export function SemanticColors() {
 }
 // #endregion
 
-// #region Spacing & geometry
+// #region Spacing & Geometry
 export function SpaceScale() {
   const entries = Object.entries(tokens.primitive.space).sort((a, b) => a[1] - b[1]);
   const max = Math.max(...entries.map(([, v]) => v));
