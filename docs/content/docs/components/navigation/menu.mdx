@@ -67,7 +67,7 @@ The selected leaf gets a quiet accent fill, a 2px left indicator, and `aria-curr
 
 ### Custom theme
 
-`theme.textColor` sets the idle label color. `theme.iconColor` sets idle icons and arrows (falls back to `textColor`). `theme.hover` and `theme.selected` map to CSS variables on the `nav`. Palette tokens flip under `html[data-theme="dark"]`, so `var(--color-cyan-700)` stays readable in both modes.
+`theme.textColor` sets the idle label color. `theme.iconColor` sets idle icons and arrows (falls back to `textColor`). `theme.hover` and `theme.selected` map to CSS variables on the `nav`. Palette tokens flip under `html[data-theme="dark"]`, so `var(--cyan-700)` stays readable in both modes.
 
 <Example>
   <MenuTheme />
@@ -119,7 +119,7 @@ There is no `href` on `NavigationMenuProps`. Items are actions that select a key
 - Use groups for hierarchy, not for the current page trail.
 - Put Menu in Layout.Sider when you need lock/unlock.
 - Set `theme.textColor` / `theme.hover` / `theme.selected` when the sider is not the default gray/blue.
-- Prefer palette CSS variables (`var(--color-cyan-700)`) over fixed hex so dark mode stays readable.
+- Prefer palette CSS variables (`var(--cyan-700)`) over fixed hex so dark mode stays readable.
 - Give each item a stable `key`. Do not reuse labels as keys.
 - Do not store primary actions only inside a collapsed unlocked Menu.
 

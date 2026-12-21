@@ -9,7 +9,7 @@
   );
   --gantt-row-hover: rgba(37, 99, 235, 0.06);
   --gantt-row-selected: rgba(37, 99, 235, 0.1);
-  --gantt-weekend: var(--color-red-500);
+  --gantt-weekend: var(--red-500);
   --gantt-non-working: color-mix(
     in srgb,
     var(--color-text-primary) 4%,
@@ -351,8 +351,8 @@
     background: var(--color-background-surface);
   }
   .ar-gantt-status--released {
-    color: var(--color-cyan-700);
-    background: var(--color-cyan-100);
+    color: var(--cyan-700);
+    background: var(--cyan-100);
   }
   .ar-gantt-status--in-progress {
     color: var(--color-text-info);

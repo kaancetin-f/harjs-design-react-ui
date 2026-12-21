@@ -68,9 +68,9 @@ test("orientation: variant wins over direction", () => {
 });
 
 test("theme color: tokens become CSS vars, raw values pass through", () => {
-  assert.equal(resolveStepThemeColor("purple"), "var(--color-purple-500)");
-  assert.equal(resolveStepThemeColor("teal"), "var(--color-teal-500)");
-  assert.equal(resolveStepThemeColor("var(--color-cyan-500)"), "var(--color-cyan-500)");
+  assert.equal(resolveStepThemeColor("purple"), "var(--purple-500)");
+  assert.equal(resolveStepThemeColor("teal"), "var(--teal-500)");
+  assert.equal(resolveStepThemeColor("var(--cyan-500)"), "var(--cyan-500)");
   assert.equal(resolveStepThemeColor("#7c3aed"), "#7c3aed");
   assert.equal(resolveStepThemeColor(undefined), undefined);
 });
@@ -78,7 +78,7 @@ test("theme color: tokens become CSS vars, raw values pass through", () => {
 test("theme style only sets provided keys", () => {
   assert.deepEqual(getStepsThemeStyle(), {});
   assert.deepEqual(getStepsThemeStyle({ current: "purple", completed: "teal" }), {
-    "--steps-current": "var(--color-purple-500)",
-    "--steps-completed": "var(--color-teal-500)",
+    "--steps-current": "var(--purple-500)",
+    "--steps-completed": "var(--teal-500)",
   });
 });

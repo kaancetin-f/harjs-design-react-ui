@@ -14,7 +14,7 @@ export function CardPricing() {
         <Card title="Starter" color="gray-500">
           <Flex flexDirection="column" gap="var(--space-16)">
             <Flex alignItems="baseline" gap="var(--space-8)">
-              <span style={{ fontSize: '1.75rem', fontWeight: 700, letterSpacing: '-0.04em', color: 'var(--color-gray-800)' }}>
+              <span style={{ fontSize: '1.75rem', fontWeight: 700, letterSpacing: '-0.04em', color: 'var(--gray-800)' }}>
                 $12
               </span>
               <Paragraph size="sm" color="gray-500">
@@ -44,7 +44,7 @@ export function CardPricing() {
         >
           <Flex flexDirection="column" gap="var(--space-16)">
             <Flex alignItems="baseline" gap="var(--space-8)">
-              <span style={{ fontSize: '1.75rem', fontWeight: 700, letterSpacing: '-0.04em', color: 'var(--color-gray-800)' }}>
+              <span style={{ fontSize: '1.75rem', fontWeight: 700, letterSpacing: '-0.04em', color: 'var(--gray-800)' }}>
                 $48
               </span>
               <Paragraph size="sm" color="gray-500">

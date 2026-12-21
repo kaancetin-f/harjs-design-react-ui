@@ -1167,7 +1167,7 @@ html[data-theme="dark"] .docs-grid-cell {
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
-  background: var(--color-blue-500);
+  background: var(--blue-500);
   box-shadow: 0 0 0 2px var(--color-border-focus-contrast);
   pointer-events: none;
 }
@@ -1915,11 +1915,11 @@ html[data-theme="dark"] .landing-grain {
   white-space: nowrap;
 
   &.verified {
-    color: var(--color-teal-700);
+    color: var(--teal-700);
   }
 
   &.unsupported {
-    color: var(--color-red-700);
+    color: var(--red-700);
   }
 }
 

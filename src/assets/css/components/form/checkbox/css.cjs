@@ -16,7 +16,7 @@ const resolveSharedScript = () => {
   throw new Error("css-cjs-shared.cjs bulunamadı");
 };
 
-const { finalizeGeneratedCss } = require(resolveSharedScript());
+const { finalizeGeneratedCss, PALETTE_HUES, paletteRole } = require(resolveSharedScript());
 
 // Figma Checkbox / Radio: seçili kontrol Brand/Default, Strong, Stronger; çerçeve Border - Stroke/brand.
 // color prop'u aynı rol zincirini kendi rengiyle izler (Brand = primary, Neutral = gray, Danger = red).
@@ -41,7 +41,7 @@ const colors = {
   },
   red: role("danger"),
   ...Object.fromEntries(
-    ["blue", "purple", "pink", "orange", "yellow", "green", "teal", "cyan"].map((hue) => [hue, role(hue)]),
+    PALETTE_HUES.map((hue) => [hue, paletteRole(hue)]),
   ),
   white: {
     ...role("neutral"),

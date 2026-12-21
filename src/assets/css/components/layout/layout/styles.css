@@ -117,7 +117,7 @@
 
     > .har-sider-toggle:focus-visible,
     > .har-sider-close:focus-visible {
-      outline: var(--stroke-2) solid var(--color-blue-500);
+      outline: var(--stroke-2) solid var(--blue-500);
       outline-offset: var(--stroke-2);
     }
 
@@ -235,7 +235,7 @@
     }
 
     > .har-header-menu-toggle:focus-visible {
-      outline: var(--stroke-2) solid var(--color-blue-500);
+      outline: var(--stroke-2) solid var(--blue-500);
       outline-offset: var(--stroke-2);
     }
 

@@ -22,7 +22,7 @@ export function DiagramBasic() {
           config={{ locale: "en", color: accent }}
         />
       </DiagramFrame>
-      <span style={{ fontSize: "0.8rem", color: "var(--color-gray-500)" }}>
+      <span style={{ fontSize: "0.8rem", color: "var(--gray-500)" }}>
         {selected
           ? `Clicked ${selected}`
           : "Drag ports to connect. Drop on empty canvas to add a node. Grab a wire to reconnect or disconnect."}

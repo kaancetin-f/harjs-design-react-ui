@@ -25,7 +25,7 @@
     }
 
     &:is(.surface, .surface-borderless) {
-      border-color: var(--color-primary-300);
+      border-color: var(--primary-300);
     }
 
     &.surface-borderless,
@@ -117,22 +117,22 @@
   }
 
   &.blue {
-    background-color: var(--color-background-blue-weakest);
-    border-color: var(--color-border-blue);
-    color: var(--color-text-blue);
+    background-color: var(--blue-50);
+    border-color: var(--blue-700);
+    color: var(--blue-700);
 
     > .icon,
     > .har-chip-delete {
-      color: var(--color-icon-blue);
+      color: var(--blue-700);
     }
 
     > .har-chip-delete:hover {
-      background-color: var(--color-transparent-blue-8);
+      background-color: color-mix(in srgb, var(--blue-500) 8%, transparent);
     }
 
     &.filled {
-      background-color: var(--color-background-blue-default);
-      border-color: var(--color-background-blue-default);
+      background-color: var(--blue-600);
+      border-color: var(--blue-600);
       color: var(--color-text-on-dark);
 
       > .icon,
@@ -142,7 +142,7 @@
     }
 
     &:is(.surface, .surface-borderless) {
-      border-color: var(--color-blue-300);
+      border-color: var(--blue-300);
     }
 
     &.surface-borderless,
@@ -156,22 +156,22 @@
   }
 
   &.purple {
-    background-color: var(--color-background-purple-weakest);
-    border-color: var(--color-border-purple);
-    color: var(--color-text-purple);
+    background-color: var(--purple-50);
+    border-color: var(--purple-700);
+    color: var(--purple-700);
 
     > .icon,
     > .har-chip-delete {
-      color: var(--color-icon-purple);
+      color: var(--purple-700);
     }
 
     > .har-chip-delete:hover {
-      background-color: var(--color-transparent-purple-8);
+      background-color: color-mix(in srgb, var(--purple-500) 8%, transparent);
     }
 
     &.filled {
-      background-color: var(--color-background-purple-default);
-      border-color: var(--color-background-purple-default);
+      background-color: var(--purple-600);
+      border-color: var(--purple-600);
       color: var(--color-text-on-dark);
 
       > .icon,
@@ -181,7 +181,7 @@
     }
 
     &:is(.surface, .surface-borderless) {
-      border-color: var(--color-purple-300);
+      border-color: var(--purple-300);
     }
 
     &.surface-borderless,
@@ -195,22 +195,22 @@
   }
 
   &.pink {
-    background-color: var(--color-background-pink-weakest);
-    border-color: var(--color-border-pink);
-    color: var(--color-text-pink);
+    background-color: var(--pink-50);
+    border-color: var(--pink-700);
+    color: var(--pink-700);
 
     > .icon,
     > .har-chip-delete {
-      color: var(--color-icon-pink);
+      color: var(--pink-700);
     }
 
     > .har-chip-delete:hover {
-      background-color: var(--color-transparent-pink-8);
+      background-color: color-mix(in srgb, var(--pink-500) 8%, transparent);
     }
 
     &.filled {
-      background-color: var(--color-background-pink-default);
-      border-color: var(--color-background-pink-default);
+      background-color: var(--pink-600);
+      border-color: var(--pink-600);
       color: var(--color-text-on-dark);
 
       > .icon,
@@ -220,7 +220,7 @@
     }
 
     &:is(.surface, .surface-borderless) {
-      border-color: var(--color-pink-300);
+      border-color: var(--pink-300);
     }
 
     &.surface-borderless,
@@ -234,22 +234,22 @@
   }
 
   &.orange {
-    background-color: var(--color-background-orange-weakest);
-    border-color: var(--color-border-orange);
-    color: var(--color-text-orange);
+    background-color: var(--orange-50);
+    border-color: var(--orange-700);
+    color: var(--orange-700);
 
     > .icon,
     > .har-chip-delete {
-      color: var(--color-icon-orange);
+      color: var(--orange-700);
     }
 
     > .har-chip-delete:hover {
-      background-color: var(--color-transparent-orange-8);
+      background-color: color-mix(in srgb, var(--orange-500) 8%, transparent);
     }
 
     &.filled {
-      background-color: var(--color-background-orange-default);
-      border-color: var(--color-background-orange-default);
+      background-color: var(--orange-600);
+      border-color: var(--orange-600);
       color: var(--color-text-on-dark);
 
       > .icon,
@@ -259,7 +259,7 @@
     }
 
     &:is(.surface, .surface-borderless) {
-      border-color: var(--color-orange-300);
+      border-color: var(--orange-300);
     }
 
     &.surface-borderless,
@@ -273,22 +273,22 @@
   }
 
   &.yellow {
-    background-color: var(--color-background-yellow-weakest);
-    border-color: var(--color-border-yellow);
-    color: var(--color-text-yellow);
+    background-color: var(--yellow-50);
+    border-color: var(--yellow-700);
+    color: var(--yellow-700);
 
     > .icon,
     > .har-chip-delete {
-      color: var(--color-icon-yellow);
+      color: var(--yellow-700);
     }
 
     > .har-chip-delete:hover {
-      background-color: var(--color-transparent-yellow-8);
+      background-color: color-mix(in srgb, var(--yellow-500) 8%, transparent);
     }
 
     &.filled {
-      background-color: var(--color-background-yellow-default);
-      border-color: var(--color-background-yellow-default);
+      background-color: var(--yellow-600);
+      border-color: var(--yellow-600);
       color: var(--color-text-on-dark);
 
       > .icon,
@@ -298,7 +298,7 @@
     }
 
     &:is(.surface, .surface-borderless) {
-      border-color: var(--color-yellow-300);
+      border-color: var(--yellow-300);
     }
 
     &.surface-borderless,
@@ -312,22 +312,22 @@
   }
 
   &.green {
-    background-color: var(--color-background-green-weakest);
-    border-color: var(--color-border-green);
-    color: var(--color-text-green);
+    background-color: var(--green-50);
+    border-color: var(--green-700);
+    color: var(--green-700);
 
     > .icon,
     > .har-chip-delete {
-      color: var(--color-icon-green);
+      color: var(--green-700);
     }
 
     > .har-chip-delete:hover {
-      background-color: var(--color-transparent-green-8);
+      background-color: color-mix(in srgb, var(--green-500) 8%, transparent);
     }
 
     &.filled {
-      background-color: var(--color-background-green-default);
-      border-color: var(--color-background-green-default);
+      background-color: var(--green-600);
+      border-color: var(--green-600);
       color: var(--color-text-on-dark);
 
       > .icon,
@@ -337,7 +337,7 @@
     }
 
     &:is(.surface, .surface-borderless) {
-      border-color: var(--color-green-300);
+      border-color: var(--green-300);
     }
 
     &.surface-borderless,
@@ -351,22 +351,22 @@
   }
 
   &.teal {
-    background-color: var(--color-background-teal-weakest);
-    border-color: var(--color-border-teal);
-    color: var(--color-text-teal);
+    background-color: var(--teal-50);
+    border-color: var(--teal-700);
+    color: var(--teal-700);
 
     > .icon,
     > .har-chip-delete {
-      color: var(--color-icon-teal);
+      color: var(--teal-700);
     }
 
     > .har-chip-delete:hover {
-      background-color: var(--color-transparent-teal-8);
+      background-color: color-mix(in srgb, var(--teal-500) 8%, transparent);
     }
 
     &.filled {
-      background-color: var(--color-background-teal-default);
-      border-color: var(--color-background-teal-default);
+      background-color: var(--teal-600);
+      border-color: var(--teal-600);
       color: var(--color-text-on-dark);
 
       > .icon,
@@ -376,7 +376,7 @@
     }
 
     &:is(.surface, .surface-borderless) {
-      border-color: var(--color-teal-300);
+      border-color: var(--teal-300);
     }
 
     &.surface-borderless,
@@ -390,22 +390,22 @@
   }
 
   &.cyan {
-    background-color: var(--color-background-cyan-weakest);
-    border-color: var(--color-border-cyan);
-    color: var(--color-text-cyan);
+    background-color: var(--cyan-50);
+    border-color: var(--cyan-700);
+    color: var(--cyan-700);
 
     > .icon,
     > .har-chip-delete {
-      color: var(--color-icon-cyan);
+      color: var(--cyan-700);
     }
 
     > .har-chip-delete:hover {
-      background-color: var(--color-transparent-cyan-8);
+      background-color: color-mix(in srgb, var(--cyan-500) 8%, transparent);
     }
 
     &.filled {
-      background-color: var(--color-background-cyan-default);
-      border-color: var(--color-background-cyan-default);
+      background-color: var(--cyan-600);
+      border-color: var(--cyan-600);
       color: var(--color-text-on-dark);
 
       > .icon,
@@ -415,7 +415,7 @@
     }
 
     &:is(.surface, .surface-borderless) {
-      border-color: var(--color-cyan-300);
+      border-color: var(--cyan-300);
     }
 
     &.surface-borderless,

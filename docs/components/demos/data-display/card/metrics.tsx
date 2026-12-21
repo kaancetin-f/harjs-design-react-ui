@@ -45,7 +45,7 @@ export function CardMetrics() {
                   fontWeight: 700,
                   letterSpacing: '-0.04em',
                   lineHeight: 1.15,
-                  color: 'var(--color-gray-800)',
+                  color: 'var(--gray-800)',
                 }}
               >
                 {metric.value}

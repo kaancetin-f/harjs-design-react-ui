@@ -17,7 +17,7 @@ export function LayoutFixedHeader() {
               Sticky header stays visible while the section scrolls.
             </p>
             {paragraphs.map((item) => (
-              <p key={item} style={{ margin: "0 0 12px", fontSize: 14, lineHeight: 1.6, color: "var(--color-gray-600)" }}>
+              <p key={item} style={{ margin: "0 0 12px", fontSize: 14, lineHeight: 1.6, color: "var(--gray-600)" }}>
                 Block {item}. Long content to demonstrate a fixed header over a scrolling workspace.
               </p>
             ))}

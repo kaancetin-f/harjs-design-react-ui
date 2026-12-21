@@ -217,57 +217,57 @@
               }
 
               &.color-blue {
-                color: var(--color-text-blue);
-                background-color: var(--color-background-blue-weakest);
-                border-color: var(--color-blue-300);
+                color: var(--blue-700);
+                background-color: var(--blue-50);
+                border-color: var(--blue-300);
               }
 
               &.color-purple {
-                color: var(--color-text-purple);
-                background-color: var(--color-background-purple-weakest);
-                border-color: var(--color-purple-300);
+                color: var(--purple-700);
+                background-color: var(--purple-50);
+                border-color: var(--purple-300);
               }
 
               &.color-pink {
-                color: var(--color-text-pink);
-                background-color: var(--color-background-pink-weakest);
-                border-color: var(--color-pink-300);
+                color: var(--pink-700);
+                background-color: var(--pink-50);
+                border-color: var(--pink-300);
               }
 
               &.color-red {
                 color: var(--color-text-danger);
                 background-color: var(--color-background-danger-weakest);
-                border-color: var(--color-red-300);
+                border-color: var(--red-300);
               }
 
               &.color-orange {
-                color: var(--color-text-orange);
-                background-color: var(--color-background-orange-weakest);
-                border-color: var(--color-orange-300);
+                color: var(--orange-700);
+                background-color: var(--orange-50);
+                border-color: var(--orange-300);
               }
 
               &.color-yellow {
-                color: var(--color-text-yellow);
-                background-color: var(--color-background-yellow-weakest);
-                border-color: var(--color-yellow-300);
+                color: var(--yellow-700);
+                background-color: var(--yellow-50);
+                border-color: var(--yellow-300);
               }
 
               &.color-green {
-                color: var(--color-text-green);
-                background-color: var(--color-background-green-weakest);
-                border-color: var(--color-green-300);
+                color: var(--green-700);
+                background-color: var(--green-50);
+                border-color: var(--green-300);
               }
 
               &.color-teal {
-                color: var(--color-text-teal);
-                background-color: var(--color-background-teal-weakest);
-                border-color: var(--color-teal-300);
+                color: var(--teal-700);
+                background-color: var(--teal-50);
+                border-color: var(--teal-300);
               }
 
               &.color-cyan {
-                color: var(--color-text-cyan);
-                background-color: var(--color-background-cyan-weakest);
-                border-color: var(--color-cyan-300);
+                color: var(--cyan-700);
+                background-color: var(--cyan-50);
+                border-color: var(--cyan-300);
               }
 
               &.color-gray {
@@ -354,7 +354,7 @@
                   width: var(--space-10);
                   height: var(--space-10);
                   border-radius: var(--radius-full);
-                  background-color: var(--color-red-500);
+                  background-color: var(--red-500);
                   z-index: 1;
                   pointer-events: none;
                 }

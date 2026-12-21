@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import { type EdgeData, type NodeData } from "@/lib/ui";
 
-export const accent = "var(--color-pink-500)";
+export const accent = "var(--pink-500)";
 
 function NodeIcon() {
   return (
@@ -69,7 +69,7 @@ export function createPipeline(): { nodes: NodeData[]; edges: EdgeData[] } {
       {
         id: "bridge",
         position: { x: 336, y: 268 },
-        data: <NodeShape color="var(--color-green-500)" />,
+        data: <NodeShape color="var(--green-500)" />,
       },
       {
         id: "client",
@@ -79,27 +79,27 @@ export function createPipeline(): { nodes: NodeData[]; edges: EdgeData[] } {
       {
         id: "out-1",
         position: { x: 180, y: 500 },
-        data: <NodeShape color="var(--color-orange-500)" />,
+        data: <NodeShape color="var(--orange-500)" />,
       },
       {
         id: "out-2",
         position: { x: 260, y: 520 },
-        data: <NodeShape color="var(--color-orange-500)" />,
+        data: <NodeShape color="var(--orange-500)" />,
       },
       {
         id: "out-3",
         position: { x: 340, y: 528 },
-        data: <NodeShape color="var(--color-orange-500)" />,
+        data: <NodeShape color="var(--orange-500)" />,
       },
       {
         id: "out-4",
         position: { x: 420, y: 520 },
-        data: <NodeShape color="var(--color-orange-500)" />,
+        data: <NodeShape color="var(--orange-500)" />,
       },
       {
         id: "out-5",
         position: { x: 500, y: 500 },
-        data: <NodeShape color="var(--color-orange-500)" />,
+        data: <NodeShape color="var(--orange-500)" />,
       },
     ],
     edges: [

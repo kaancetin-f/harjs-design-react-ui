@@ -268,38 +268,38 @@
     line-height: var(--line-height-12);
 
     &.is-blue {
-      background-color: var(--color-background-blue-weaker);
-      color: var(--color-text-blue);
+      background-color: var(--blue-100);
+      color: var(--blue-700);
     }
 
     &.is-purple {
-      background-color: var(--color-background-purple-weaker);
-      color: var(--color-text-purple);
+      background-color: var(--purple-100);
+      color: var(--purple-700);
     }
 
     &.is-pink {
-      background-color: var(--color-background-pink-weaker);
-      color: var(--color-text-pink);
+      background-color: var(--pink-100);
+      color: var(--pink-700);
     }
 
     &.is-teal {
-      background-color: var(--color-background-teal-weaker);
-      color: var(--color-text-teal);
+      background-color: var(--teal-100);
+      color: var(--teal-700);
     }
 
     &.is-cyan {
-      background-color: var(--color-background-cyan-weaker);
-      color: var(--color-text-cyan);
+      background-color: var(--cyan-100);
+      color: var(--cyan-700);
     }
 
     &.is-green {
-      background-color: var(--color-background-green-weaker);
-      color: var(--color-text-green);
+      background-color: var(--green-100);
+      color: var(--green-700);
     }
 
     &.is-orange {
-      background-color: var(--color-background-orange-weaker);
-      color: var(--color-text-orange);
+      background-color: var(--orange-100);
+      color: var(--orange-700);
     }
   }
 
