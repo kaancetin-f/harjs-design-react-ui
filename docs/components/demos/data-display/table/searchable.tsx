@@ -1,43 +1,74 @@
 "use client";
 
+import { useState } from "react";
 import { Chip, Table } from "@/lib/ui";
 
-type Status = "Active" | "Away" | "On leave";
+type Status = "Active" | "In review" | "Pending" | "Inactive" | "Failed";
 
-type Person = {
+type Project = {
   id: string;
   name: string;
-  role: string;
+  owner: string;
   team: string;
+  priority: "High" | "Medium" | "Low";
+  due: string;
+  budget: string;
   status: Status;
 };
 
-const people: Person[] = [
-  { id: "1", name: "Ada Lovelace", role: "Engineer", team: "Platform", status: "Active" },
-  { id: "2", name: "Alan Turing", role: "Research", team: "Crypto", status: "Active" },
-  { id: "3", name: "Grace Hopper", role: "Lead", team: "Compiler", status: "Away" },
-  { id: "4", name: "Katherine Johnson", role: "Analyst", team: "Flight", status: "Active" },
-  { id: "5", name: "Margaret Hamilton", role: "Engineer", team: "Apollo", status: "On leave" },
-  { id: "6", name: "Donald Knuth", role: "Research", team: "Typesetting", status: "Active" },
+const rows: [string, string, string, Status][] = [
+  ["Northstar", "Maya Chen", "Design", "Active"],
+  ["Atlas", "Eren Kaya", "Engineering", "In review"],
+  ["Horizon", "Leah Kim", "Research", "Pending"],
+  ["Relay", "Noah Brown", "Operations", "Inactive"],
+  ["Harbor", "Zeynep Aydın", "Content", "Active"],
+  ["Meridian", "Alex Morgan", "Engineering", "Failed"],
+  ["Summit", "Deniz Arslan", "Design", "In review"],
+  ["Fieldnote", "Taylor Reed", "Research", "Active"],
+  ["Lumen", "Selin Demir", "Product", "Pending"],
+  ["Orchard", "Sam Patel", "Operations", "Inactive"],
+  ["Canvas", "Jamie Park", "Design", "Active"],
+  ["Bridge", "Emre Yılmaz", "Product", "In review"],
 ];
 
-const statusColor: Record<Status, "green" | "orange" | "gray"> = {
+const dues = ["Dec 08, 2026", "Dec 15, 2026", "Jan 12, 2027", "Jan 22, 2027", "Feb 05, 2027", "Feb 18, 2027"];
+const budgets = ["$12,000", "$24,500", "$8,000", "$16,000", "$32,000", "$9,500"];
+
+const projects: Project[] = rows.map(([name, owner, team, status], index) => ({
+  id: String(index + 1),
+  name,
+  owner,
+  team,
+  status,
+  priority: (["High", "Medium", "Low"] as const)[index % 3],
+  due: dues[index % 6],
+  budget: budgets[index % 6],
+}));
+
+const statusColor: Record<Status, "green" | "blue" | "orange" | "gray" | "red"> = {
   Active: "green",
-  Away: "orange",
-  "On leave": "gray",
+  "In review": "blue",
+  Pending: "orange",
+  Inactive: "gray",
+  Failed: "red",
 };
 
 export function TableSearchable() {
+  const [, setSelected] = useState<Project[]>([]);
+
   return (
     <Table
-      title="Team"
-      description="Type in a column to filter. Operators live in the filter menu."
       trackBy={(item) => item.id}
-      data={people}
+      data={projects}
+      selections={setSelected}
+      pagination={{ totalRecords: projects.length, perPage: 5 }}
       columns={[
-        { title: "Name", key: "name", filterDataType: "string" },
-        { title: "Role", key: "role", filterDataType: "string" },
+        { title: "Project", key: "name", filterDataType: "string" },
+        { title: "Owner", key: "owner", filterDataType: "string" },
         { title: "Team", key: "team", filterDataType: "string" },
+        { title: "Priority", key: "priority", filterDataType: "string" },
+        { title: "Due date", key: "due", filterDataType: "string" },
+        { title: "Budget", key: "budget", filterDataType: "string" },
         {
           title: "Status",
           key: "status",
@@ -45,7 +76,14 @@ export function TableSearchable() {
           render: (item) => <Chip text={item.status} color={statusColor[item.status]} variant="surface" size="sm" />,
         },
       ]}
-      config={{ locale: "en", isSearchable: true, columnManagement: { enabled: false } }}
+      config={{
+        locale: "en",
+        isSearchable: true,
+        isProperties: true,
+        isStriped: true,
+        globalSearch: { placeholder: "Search projects, owners, teams..." },
+        columnManagement: { storageKey: "docs-table-search" },
+      }}
     />
   );
 }

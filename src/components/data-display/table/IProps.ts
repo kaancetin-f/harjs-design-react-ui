@@ -29,7 +29,12 @@ export type Config<T extends object> = {
   locale?: Intl.LocalesArgument;
   isServerSide?: boolean;
   isProperties?: boolean;
+  /** Başlıktaki arama ikonuyla açılan sütun arama satırını ve sütun filtrelerini etkinleştirir. */
   isSearchable?: boolean;
+  /** Araç çubuğunda tüm görünen sütunlarda arayan genel arama alanı. Sunucu modunda yalnız onChange çağrılır. */
+  globalSearch?: boolean | { placeholder?: string; onChange?: (text: string) => void };
+  /** Satırları dönüşümlü zeminle gösterir. */
+  isStriped?: boolean;
   scroll?: {
     maxHeight: string | number;
   };

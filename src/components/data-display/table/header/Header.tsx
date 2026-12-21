@@ -13,12 +13,13 @@ interface IProps {
   actions?: Actions;
   extra?: ReactNode;
   tools?: ReactNode;
+  search?: ReactNode;
   locale?: Intl.LocalesArgument;
 }
 
-const Header = ({ states, title, titleId, description, actions, extra, tools, locale }: IProps) => {
+const Header = ({ states, title, titleId, description, actions, extra, tools, search, locale }: IProps) => {
   const hasTitle = Boolean(title || description);
-  const hasToolbar = Boolean(extra || tools || actions);
+  const hasToolbar = Boolean(extra || tools || actions || search);
 
   return (
     <div className="header">
@@ -31,6 +32,7 @@ const Header = ({ states, title, titleId, description, actions, extra, tools, lo
 
       {hasToolbar && (
         <Flex className="toolbar" flexWrap="wrap" alignItems="center" gap="var(--space-8)">
+          {search}
           {extra ? (
             <Flex className="toolbar-start" flexWrap="wrap" alignItems="center" gap="var(--space-8)">
               {extra}

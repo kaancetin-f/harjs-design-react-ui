@@ -1,8 +1,12 @@
 interface ITableLocale {
-  // Properties
-  "Table.Properties.Asc.Text": string;
-  "Table.Properties.Desc.Text": string;
-  "Table.Properties.ClearSort.Text": string;
+
+  // Search
+  "Table.Search.Global.Placeholder": string;
+  "Table.Search.Column.Toggle": string;
+  "Table.Search.Column.Placeholder": string;
+  "Table.Search.Clear": string;
+  "Table.Sort.Label": string;
+  "Table.Filter.Label": string;
 
   // Filters
   "Table.Filters.Where.Input.Placeholder": string;
@@ -26,13 +30,13 @@ interface ITableLocale {
   "Table.Header.Extra.ColumnManager.Button.Text": string;
   "Table.Columns.Title.Text": string;
   "Table.Columns.ShowAll.Text": string;
+  "Table.Columns.Hint.Text": string;
   "Table.Columns.Visibility.Text": string;
   "Table.Columns.Pdf.Text": string;
   "Table.Columns.Pdf.SelectAll.Text": string;
   "Table.Columns.Pdf.Clear.Text": string;
 
   "Table.Filters.Popup.Label": string;
-  "Table.Properties.Popup.Label": string;
 
   // Actions
   "Table.Actions.Create.Button.Text": string;
