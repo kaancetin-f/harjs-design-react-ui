@@ -204,19 +204,19 @@ const PopupConfirm = ({
 
   // variables
   const shellClass = [
-    "ar-notification-popup-wrapper",
+    "har-notification-popup-wrapper",
     entered ? "open" : undefined,
   ]
     .filter(Boolean)
     .join(" ");
-  const panelClass = ["ar-notification-popup", entered ? "open" : undefined]
+  const panelClass = ["har-notification-popup", entered ? "open" : undefined]
     .filter(Boolean)
     .join(" ");
 
   return createPortal(
     <div className={shellClass}>
       <div
-        className="ar-notification-popup-bg"
+        className="har-notification-popup-bg"
         onMouseDown={() => finish(false)}
       />
 

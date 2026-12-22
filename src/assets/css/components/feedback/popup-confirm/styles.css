@@ -1,5 +1,5 @@
 /* Figma Dialog (onay): Canvas/floating, Border subtle, Radius/8, Shadow/default; başlık Subtitle/md, açıklama Body/md Text/secondary, ikon 20 durum rengi */
-.ar-notification-popup-wrapper {
+.har-notification-popup-wrapper {
   position: fixed;
   inset: 0;
   z-index: var(--z-index-overlay);
@@ -7,7 +7,7 @@
   place-items: center;
   padding: var(--space-16);
 
-  > .ar-notification-popup-bg {
+  > .har-notification-popup-bg {
     position: fixed;
     inset: 0;
     background-color: var(--color-transparent-overlay);
@@ -15,18 +15,18 @@
     transition: opacity var(--motion-duration-200) ease;
   }
 
-  &.open > .ar-notification-popup-bg {
+  &.open > .har-notification-popup-bg {
     opacity: 1;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    > .ar-notification-popup-bg {
+    > .har-notification-popup-bg {
       transition: none;
     }
   }
 }
 
-.ar-notification-popup {
+.har-notification-popup {
   visibility: hidden;
   opacity: 0;
   position: relative;

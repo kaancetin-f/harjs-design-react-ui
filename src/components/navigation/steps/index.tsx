@@ -157,7 +157,7 @@ const Steps = function <TData extends object = Record<string, never>>({
 
   return (
     <div
-      className={`ar-steps ${showHeader ? "is-header" : isVertical ? "is-vertical" : "is-horizontal"}`}
+      className={`har-steps ${showHeader ? "is-header" : isVertical ? "is-vertical" : "is-horizontal"}`}
       style={themeStyle as React.CSSProperties}
     >
       <div className="sr-only" aria-live="polite">

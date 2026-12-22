@@ -65,7 +65,7 @@ const Pagination: React.FC<IProps> = ({
   onChange,
 }) => {
   // refs
-  const _navClassName: string[] = ["ar-pagination", loading ? "is-loading" : undefined].filter(
+  const _navClassName: string[] = ["har-pagination", loading ? "is-loading" : undefined].filter(
     Boolean,
   ) as string[];
 

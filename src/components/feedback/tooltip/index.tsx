@@ -229,7 +229,7 @@ const Tooltip: React.FC<IProps> = ({ children, text, direction = "top" }) => {
   const lines = Array.isArray(text) ? text : null;
 
   return (
-    <div className="ar-tooltip-wrapper">
+    <div className="har-tooltip-wrapper">
       <div
         ref={_triggerRef}
         onMouseEnter={show}
@@ -250,7 +250,7 @@ const Tooltip: React.FC<IProps> = ({ children, text, direction = "top" }) => {
             id={tooltipId}
             role="tooltip"
             className={[
-              "ar-tooltip",
+              "har-tooltip",
               resolvedDirection,
               ready ? "is-ready" : undefined,
             ]

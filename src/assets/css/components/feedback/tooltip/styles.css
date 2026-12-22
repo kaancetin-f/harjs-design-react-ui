@@ -1,9 +1,9 @@
-.ar-tooltip-wrapper {
+.har-tooltip-wrapper {
   width: max-content;
 }
 
 /* Figma Tooltip: Canvas/inverse yüzey, Text/inverse, Caption/lg 12/16, 4/8 boşluk, Radius/4, Shadow/default; ok aynı yüzey renginde */
-.ar-tooltip {
+.har-tooltip {
   position: fixed;
   display: flex;
   flex-direction: column;
