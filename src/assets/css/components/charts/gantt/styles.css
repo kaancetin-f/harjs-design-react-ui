@@ -1,4 +1,4 @@
-.ar-gantt-chart {
+.har-gantt-chart {
   --gantt-grid-line: var(--color-border-subtle);
   --gantt-row-line: var(--color-border-subtle);
   --gantt-header-bg: var(--color-background-neutral-weaker);
@@ -51,7 +51,7 @@
   }
 
   /* ── Toolbar ─────────────────────────────────────────────── */
-  .ar-gantt-toolbar {
+  .har-gantt-toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -66,14 +66,14 @@
     );
   }
 
-  .ar-gantt-toolbar-titles {
+  .har-gantt-toolbar-titles {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
     min-width: 0;
   }
 
-  .ar-gantt-title {
+  .har-gantt-title {
     color: var(--color-text-primary);
     font-size: var(--font-size-14);
     font-weight: var(--font-weight-strong);
@@ -81,24 +81,24 @@
     line-height: var(--line-height-20);
   }
 
-  .ar-gantt-description {
+  .har-gantt-description {
     color: var(--color-text-tertiary);
     font-size: var(--font-size-12);
     line-height: var(--line-height-16);
   }
 
-  .ar-gantt-toolbar-actions {
+  .har-gantt-toolbar-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-6);
   }
 
-  .ar-gantt-toolbar-field {
+  .har-gantt-toolbar-field {
     min-width: var(--space-120);
   }
 
-  .ar-gantt-toolbar-search {
+  .har-gantt-toolbar-search {
     width: min(var(--size-220), 40vw);
 
     > .har-input-wrapper {
@@ -106,7 +106,7 @@
     }
   }
 
-  .ar-gantt-filters {
+  .har-gantt-filters {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -121,7 +121,7 @@
   }
 
   /* ── Main split ──────────────────────────────────────────── */
-  .ar-gantt-main {
+  .har-gantt-main {
     display: flex;
     flex: 0 0 auto;
     overflow: hidden;
@@ -129,7 +129,7 @@
   }
 
   /* ── Left panel (table) ──────────────────────────────────── */
-  .ar-gantt-panel {
+  .har-gantt-panel {
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
@@ -139,7 +139,7 @@
     box-shadow: var(--shadow-subtle);
   }
 
-  .ar-gantt-panel-header {
+  .har-gantt-panel-header {
     display: flex;
     align-items: stretch;
     flex: 0 0 auto;
@@ -149,7 +149,7 @@
     box-sizing: border-box;
   }
 
-  .ar-gantt-panel-header-cell {
+  .har-gantt-panel-header-cell {
     font-size: var(--font-size-12);
     font-weight: var(--font-weight-strong);
     color: var(--color-text-tertiary);
@@ -157,7 +157,7 @@
     letter-spacing: var(--letter-spacing-2);
   }
 
-  .ar-gantt-panel-body {
+  .har-gantt-panel-body {
     flex: 1;
     overflow: auto;
     overflow-x: hidden;
@@ -185,12 +185,12 @@
     }
   }
 
-  .ar-gantt-panel-rows {
+  .har-gantt-panel-rows {
     position: relative;
     width: 100%;
   }
 
-  .ar-gantt-panel-row {
+  .har-gantt-panel-row {
     position: absolute;
     left: 0;
     right: 0;
@@ -229,7 +229,7 @@
     &.is-resource {
       background: var(--color-background-neutral-weaker);
 
-      .ar-gantt-panel-text {
+      .har-gantt-panel-text {
         font-weight: var(--font-weight-strong);
         color: var(--color-text-primary);
       }
@@ -241,7 +241,7 @@
     }
   }
 
-  .ar-gantt-panel-cell {
+  .har-gantt-panel-cell {
     display: flex;
     align-items: center;
     gap: var(--space-6);
@@ -259,7 +259,7 @@
     }
   }
 
-  .ar-gantt-panel-name {
+  .har-gantt-panel-name {
     display: flex;
     align-items: center;
     gap: var(--space-8);
@@ -267,7 +267,7 @@
     flex: 1;
   }
 
-  .ar-gantt-code {
+  .har-gantt-code {
     flex: 0 0 auto;
     font-family: var(--font-family-code);
     font-size: var(--font-size-10);
@@ -280,7 +280,7 @@
     line-height: var(--line-height-14);
   }
 
-  .ar-gantt-panel-text {
+  .har-gantt-panel-text {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -289,12 +289,12 @@
     line-height: var(--line-height-16);
   }
 
-  .ar-gantt-muted {
+  .har-gantt-muted {
     color: var(--color-text-disabled);
     font-size: var(--font-size-12);
   }
 
-  .ar-gantt-collapse {
+  .har-gantt-collapse {
     width: var(--space-16);
     height: var(--space-16);
     border: 0;
@@ -314,7 +314,7 @@
     }
   }
 
-  .ar-gantt-collapse-icon {
+  .har-gantt-collapse-icon {
     width: 0;
     height: 0;
     border-style: solid;
@@ -324,16 +324,16 @@
     transition: transform var(--motion-duration-120) ease;
   }
 
-  .ar-gantt-collapse.is-collapsed .ar-gantt-collapse-icon {
+  .har-gantt-collapse.is-collapsed .har-gantt-collapse-icon {
     transform: rotate(0deg);
   }
 
-  .ar-gantt-collapse-spacer {
+  .har-gantt-collapse-spacer {
     width: var(--space-16);
     flex: 0 0 auto;
   }
 
-  .ar-gantt-status {
+  .har-gantt-status {
     display: inline-flex;
     align-items: center;
     height: var(--space-20);
@@ -346,37 +346,37 @@
     white-space: nowrap;
   }
 
-  .ar-gantt-status--planned {
+  .har-gantt-status--planned {
     color: var(--color-text-secondary);
     background: var(--color-background-surface);
   }
-  .ar-gantt-status--released {
+  .har-gantt-status--released {
     color: var(--cyan-700);
     background: var(--cyan-100);
   }
-  .ar-gantt-status--in-progress {
+  .har-gantt-status--in-progress {
     color: var(--color-text-info);
     background: var(--color-background-info-weaker);
   }
-  .ar-gantt-status--completed {
+  .har-gantt-status--completed {
     color: var(--color-text-success);
     background: var(--color-background-success-weaker);
   }
-  .ar-gantt-status--paused {
+  .har-gantt-status--paused {
     color: var(--color-text-warning);
     background: var(--color-background-warning-weaker);
   }
-  .ar-gantt-status--cancelled {
+  .har-gantt-status--cancelled {
     color: var(--color-text-tertiary);
     background: var(--color-background-neutral-weaker);
   }
-  .ar-gantt-status--delayed {
+  .har-gantt-status--delayed {
     color: var(--color-text-danger);
     background: var(--color-background-danger-weaker);
   }
 
   /* ── Timeline ────────────────────────────────────────────── */
-  .ar-gantt-timeline {
+  .har-gantt-timeline {
     flex: 1;
     min-width: 0;
     overflow: hidden;
@@ -389,22 +389,22 @@
     }
   }
 
-  .ar-gantt-chart-svg {
+  .har-gantt-chart-svg {
     display: block;
     width: 100%;
     user-select: none;
   }
 
-  .ar-gantt-unit-primary {
+  .har-gantt-unit-primary {
     font-size: var(--font-size-12);
     font-weight: var(--font-weight-strong);
   }
 
-  .ar-gantt-unit-secondary {
+  .har-gantt-unit-secondary {
     font-size: var(--font-size-10);
   }
 
-  .ar-gantt-task {
+  .har-gantt-task {
     outline: none;
 
     &:focus-visible rect {
@@ -413,7 +413,7 @@
     }
   }
 
-  .ar-gantt-empty {
+  .har-gantt-empty {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -423,7 +423,7 @@
     font-size: var(--font-size-13);
   }
 
-  .ar-gantt-tooltip {
+  .har-gantt-tooltip {
     position: fixed;
     z-index: 40;
     max-width: var(--size-280);
@@ -437,7 +437,7 @@
     color: var(--color-text-secondary);
   }
 
-  .ar-gantt-tooltip-type {
+  .har-gantt-tooltip-type {
     color: var(--color-text-tertiary);
     font-size: var(--font-size-10);
     text-transform: uppercase;
@@ -445,13 +445,13 @@
     margin-bottom: var(--space-2);
   }
 
-  .ar-gantt-tooltip-title {
+  .har-gantt-tooltip-title {
     font-weight: var(--font-weight-strong);
     color: var(--color-text-primary);
     margin-bottom: var(--space-6);
   }
 
-  .ar-gantt-tooltip-content > div + div {
+  .har-gantt-tooltip-content > div + div {
     margin-top: var(--space-2);
   }
 
@@ -477,21 +477,21 @@
 }
 
 @media (max-width: 768px) {
-  .ar-gantt-chart {
-    .ar-gantt-panel {
+  .har-gantt-chart {
+    .har-gantt-panel {
       width: var(--size-168) !important;
       box-shadow: none;
     }
 
-    .ar-gantt-toolbar-actions {
+    .har-gantt-toolbar-actions {
       width: 100%;
     }
 
-    .ar-gantt-toolbar-search {
+    .har-gantt-toolbar-search {
       width: 100%;
     }
 
-    .ar-gantt-code {
+    .har-gantt-code {
       display: none;
     }
   }

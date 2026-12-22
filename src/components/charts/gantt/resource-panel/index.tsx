@@ -74,8 +74,8 @@ const cellValue = (row: FlatRow, column: GanttColumn, locale?: Intl.LocalesArgum
 };
 
 const StatusChip = ({ status, label }: { status?: GanttTaskStatus; label?: string }) => {
-  if (!status || !label) return <span className="ar-gantt-muted">—</span>;
-  return <span className={`ar-gantt-status ar-gantt-status--${status}`}>{label}</span>;
+  if (!status || !label) return <span className="har-gantt-muted">—</span>;
+  return <span className={`har-gantt-status har-gantt-status--${status}`}>{label}</span>;
 };
 
 const ResourcePanel: React.FC<ResourcePanelProps> = ({
@@ -113,14 +113,14 @@ const ResourcePanel: React.FC<ResourcePanelProps> = ({
   }, [scrollTop]);
 
   return (
-    <div className="ar-gantt-panel" style={{ width: panelWidth }} role="treegrid" aria-label={t("Gantt.Panel.Label")}>
-      <div className="ar-gantt-panel-header" style={{ height: resolvedHeaderHeight }}>
+    <div className="har-gantt-panel" style={{ width: panelWidth }} role="treegrid" aria-label={t("Gantt.Panel.Label")}>
+      <div className="har-gantt-panel-header" style={{ height: resolvedHeaderHeight }}>
         {cols.map((col) => (
           <div
             key={col.key}
             className={[
-              "ar-gantt-panel-cell",
-              "ar-gantt-panel-header-cell",
+              "har-gantt-panel-cell",
+              "har-gantt-panel-header-cell",
               col.align ? `is-${col.align}` : "",
             ]
               .filter(Boolean)
@@ -134,16 +134,16 @@ const ResourcePanel: React.FC<ResourcePanelProps> = ({
 
       <div
         ref={bodyRef}
-        className="ar-gantt-panel-body"
+        className="har-gantt-panel-body"
         onScroll={(e) => onScroll(e.currentTarget.scrollTop)}
       >
-        <div className="ar-gantt-panel-rows" style={{ height: rows.length * rowHeight }}>
+        <div className="har-gantt-panel-rows" style={{ height: rows.length * rowHeight }}>
           {rows.map((row, index) => {
             if (renderResourceRow) {
               return (
                 <div
                   key={row.id}
-                  className={`ar-gantt-panel-row${index % 2 ? " is-alt" : ""}`}
+                  className={`har-gantt-panel-row${index % 2 ? " is-alt" : ""}`}
                   style={{ top: index * rowHeight, height: rowHeight }}
                 >
                   {renderResourceRow(row)}
@@ -159,7 +159,7 @@ const ResourcePanel: React.FC<ResourcePanelProps> = ({
               <div
                 key={row.id}
                 className={[
-                  "ar-gantt-panel-row",
+                  "har-gantt-panel-row",
                   index % 2 ? "is-alt" : "",
                   selected ? "is-selected" : "",
                   isGroup ? "is-group" : "",
@@ -182,7 +182,7 @@ const ResourcePanel: React.FC<ResourcePanelProps> = ({
                     <div
                       key={col.key}
                       className={[
-                        "ar-gantt-panel-cell",
+                        "har-gantt-panel-cell",
                         col.align ? `is-${col.align}` : "",
                       ]
                         .filter(Boolean)
@@ -198,7 +198,7 @@ const ResourcePanel: React.FC<ResourcePanelProps> = ({
                           {row.expandable ? (
                             <button
                               type="button"
-                              className={`ar-gantt-collapse${row.collapsed ? " is-collapsed" : ""}`}
+                              className={`har-gantt-collapse${row.collapsed ? " is-collapsed" : ""}`}
                               aria-label={row.collapsed ? t("Gantt.Expand") : t("Gantt.Collapse")}
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -207,14 +207,14 @@ const ResourcePanel: React.FC<ResourcePanelProps> = ({
                                 );
                               }}
                             >
-                              <span className="ar-gantt-collapse-icon" aria-hidden />
+                              <span className="har-gantt-collapse-icon" aria-hidden />
                             </button>
                           ) : (
-                            <span className="ar-gantt-collapse-spacer" />
+                            <span className="har-gantt-collapse-spacer" />
                           )}
-                          <span className="ar-gantt-panel-name">
-                            {code ? <span className="ar-gantt-code">{code}</span> : null}
-                            <span className="ar-gantt-panel-text">
+                          <span className="har-gantt-panel-name">
+                            {code ? <span className="har-gantt-code">{code}</span> : null}
+                            <span className="har-gantt-panel-text">
                               {row.task?.name ?? row.resource?.name ?? row.label}
                             </span>
                           </span>
@@ -222,7 +222,7 @@ const ResourcePanel: React.FC<ResourcePanelProps> = ({
                       ) : isStatus ? (
                         <StatusChip status={row.task?.status} label={row.task?.status ? t(STATUS_KEY[row.task.status]) : undefined} />
                       ) : (
-                        <span className="ar-gantt-panel-text">{cellValue(row, col, locale)}</span>
+                        <span className="har-gantt-panel-text">{cellValue(row, col, locale)}</span>
                       )}
                     </div>
                   );
