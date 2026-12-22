@@ -81,6 +81,8 @@ function useTableDnd<T>({ enabled, tBodyRef, data, onDnD, renderItem }: UseTable
       }
 
       event.dataTransfer.effectAllowed = "move";
+      // WebKit, veri taşımayan sürüklemeyi başlar başlamaz iptal eder
+      event.dataTransfer.setData("text/plain", String(Array.from(tbody.children).indexOf(row)));
       event.dataTransfer.setDragImage(shadowContainer, 20, 20);
 
       requestAnimationFrame(() => {
@@ -114,6 +116,11 @@ function useTableDnd<T>({ enabled, tBodyRef, data, onDnD, renderItem }: UseTable
       orderRef.current = next;
     };
 
+    // Taşınan metin bırakıldığında tarayıcının onu açmaya çalışmasını engeller
+    const handleDrop = (event: DragEvent) => {
+      event.preventDefault();
+    };
+
     const handleDragEnd = (event: DragEvent) => {
       const row = getRow(event.target) ?? dragItemRef.current;
       if (row) {
@@ -137,11 +144,13 @@ function useTableDnd<T>({ enabled, tBodyRef, data, onDnD, renderItem }: UseTable
 
     tbody.addEventListener("dragstart", handleDragStart);
     tbody.addEventListener("dragover", handleDragOver);
+    tbody.addEventListener("drop", handleDrop);
     tbody.addEventListener("dragend", handleDragEnd);
 
     return () => {
       tbody.removeEventListener("dragstart", handleDragStart);
       tbody.removeEventListener("dragover", handleDragOver);
+      tbody.removeEventListener("drop", handleDrop);
       tbody.removeEventListener("dragend", handleDragEnd);
       cleanupShadow();
       dragItemRef.current = null;
