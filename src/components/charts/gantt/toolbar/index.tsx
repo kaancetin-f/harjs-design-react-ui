@@ -73,18 +73,18 @@ const GanttToolbar: React.FC<GanttToolbarProps> = ({
   const zoomValue = zoomOptions.find((option) => option.value === zoom);
 
   return (
-    <div className="ar-gantt-toolbar" role="toolbar" aria-label={t("Gantt.Toolbar.Label")}>
-      <div className="ar-gantt-toolbar-leading">
+    <div className="har-gantt-toolbar" role="toolbar" aria-label={t("Gantt.Toolbar.Label")}>
+      <div className="har-gantt-toolbar-leading">
         {(title || description) && (
-          <div className="ar-gantt-toolbar-titles">
-            {title ? <span className="ar-gantt-title">{title}</span> : null}
-            {description ? <span className="ar-gantt-description">{description}</span> : null}
+          <div className="har-gantt-toolbar-titles">
+            {title ? <span className="har-gantt-title">{title}</span> : null}
+            {description ? <span className="har-gantt-description">{description}</span> : null}
           </div>
         )}
       </div>
 
-      <div className="ar-gantt-toolbar-actions">
-        <div className="ar-gantt-toolbar-field">
+      <div className="har-gantt-toolbar-actions">
+        <div className="har-gantt-toolbar-field">
           <Select
             size="sm"
             variant="outlined"
@@ -122,7 +122,7 @@ const GanttToolbar: React.FC<GanttToolbarProps> = ({
           {t("Gantt.Toolbar.Filters")}
         </Button>
 
-        <div className="ar-gantt-toolbar-search">
+        <div className="har-gantt-toolbar-search">
           <Input
             size="sm"
             variant="outlined"

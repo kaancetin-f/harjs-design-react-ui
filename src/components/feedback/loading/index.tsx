@@ -7,7 +7,7 @@ import Spinner from "../spinner";
 // Figma Loading Overlay: Background/Transparent/Overlay üzerinde Lg Spinner (Icon/on-dark).
 const Loading = () => {
   return (
-    <div className="ar-loading">
+    <div className="har-loading">
       <Spinner size="lg" />
     </div>
   );

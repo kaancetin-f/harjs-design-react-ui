@@ -51,12 +51,12 @@
         > .har-flex {
           width: 100%;
 
-          .ar-tooltip-wrapper {
+          .har-tooltip-wrapper {
             flex: 0 0 auto;
           }
 
           > button,
-          .ar-tooltip-wrapper > div > button {
+          .har-tooltip-wrapper > div > button {
             width: auto;
           }
         }

@@ -1,6 +1,6 @@
 /* Figma Step Item: 40px marker, Completed ve Current Brand ilerleme dili (Success kullanılmaz), Upcoming nötr;
    connector 2px, tamamlanan Border/brand, kalan Border/subtle. config.theme verilirse --steps-* değerleri renkleri ezer. */
-.ar-steps {
+.har-steps {
   color: var(--color-text-secondary);
   font-family: var(--font-family-interface);
   letter-spacing: var(--letter-spacing-minus-1);

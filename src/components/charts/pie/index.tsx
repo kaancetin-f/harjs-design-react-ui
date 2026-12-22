@@ -49,7 +49,7 @@ const Pie: React.FC<IProps> = ({ title, data, size }) => {
   }, [data]);
 
   return (
-    <div className="ar-pie-chart-wrapper">
+    <div className="har-pie-chart-wrapper">
       <div className="title">
         <span>{title}</span>
       </div>
@@ -57,7 +57,7 @@ const Pie: React.FC<IProps> = ({ title, data, size }) => {
       <div>
         <div
           ref={_arPieChart}
-          className="ar-pie-chart"
+          className="har-pie-chart"
           style={{ background: `conic-gradient(${conic.join(", ")})`, width: size, height: size }}
         >
           <article>{/* Grafik yüzdesi burada olabilir */}</article>

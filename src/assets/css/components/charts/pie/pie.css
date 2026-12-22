@@ -1,4 +1,4 @@
-.ar-pie-chart-wrapper {
+.har-pie-chart-wrapper {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -11,7 +11,7 @@
     align-items: center;
     gap: 0 var(--space-32);
 
-    > .ar-pie-chart {
+    > .har-pie-chart {
       position: relative;
       width: var(--size-200);
       height: var(--size-200);

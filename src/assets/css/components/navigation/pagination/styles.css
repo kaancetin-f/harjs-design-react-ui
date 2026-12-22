@@ -1,5 +1,5 @@
 /* Figma Pagination Item: 28×28, Radius/4, Body/md; seçili Brand/Default + Text/on-dark, Strong; diğerleri Neutral Ghost */
-.ar-pagination {
+.har-pagination {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -144,33 +144,33 @@
 }
 
 @media (max-width: 768px) {
-  .ar-pagination > .meta > .page-size > .page-size-label {
+  .har-pagination > .meta > .page-size > .page-size-label {
     display: none;
   }
 }
 
 @media (max-width: 576px) {
-  .ar-pagination {
+  .har-pagination {
     gap: var(--space-8);
   }
 
-  .ar-pagination > .meta > .total,
-  .ar-pagination > .quick-jumper,
-  .ar-pagination > ul > li.first,
-  .ar-pagination > ul > li.last,
-  .ar-pagination > ul > li.page-number,
-  .ar-pagination > ul > li.start-ellipsis,
-  .ar-pagination > ul > li.end-ellipsis {
+  .har-pagination > .meta > .total,
+  .har-pagination > .quick-jumper,
+  .har-pagination > ul > li.first,
+  .har-pagination > ul > li.last,
+  .har-pagination > ul > li.page-number,
+  .har-pagination > ul > li.start-ellipsis,
+  .har-pagination > ul > li.end-ellipsis {
     display: none;
   }
 
-  .ar-pagination > ul > li.page-status {
+  .har-pagination > ul > li.page-status {
     display: flex;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ar-pagination > ul > li > .har-button {
+  .har-pagination > ul > li > .har-button {
     transition: none;
   }
 }

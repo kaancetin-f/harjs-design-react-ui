@@ -540,7 +540,7 @@ const Gantt: React.FC<IProps> = ({
 
   const handleTimelineMouseDown = useCallback((event: React.MouseEvent) => {
     if (event.button !== 0) return;
-    if ((event.target as Element).closest?.(".ar-gantt-task")) return;
+    if ((event.target as Element).closest?.(".har-gantt-task")) return;
     _drag.current = {
       mode: "pan",
       startClientX: event.clientX,
@@ -758,9 +758,9 @@ const Gantt: React.FC<IProps> = ({
   };
 
   const defaultTooltip = (task: Task) => (
-    <div className="ar-gantt-tooltip-content">
-      {task.type ? <div className="ar-gantt-tooltip-type">{task.type}</div> : null}
-      <div className="ar-gantt-tooltip-title">
+    <div className="har-gantt-tooltip-content">
+      {task.type ? <div className="har-gantt-tooltip-type">{task.type}</div> : null}
+      <div className="har-gantt-tooltip-title">
         {task.code ? `${task.code} · ` : ""}
         {task.name}
       </div>
@@ -798,7 +798,7 @@ const Gantt: React.FC<IProps> = ({
 
   return (
     <div
-      className={`ar-gantt-chart${loading ? " is-loading" : ""}`}
+      className={`har-gantt-chart${loading ? " is-loading" : ""}`}
       style={themeStyle}
       role="application"
       aria-label={title ?? t("Gantt.Label")}
@@ -828,7 +828,7 @@ const Gantt: React.FC<IProps> = ({
       )}
 
       {showFilters && (
-        <div className="ar-gantt-filters" role="region" aria-label={t("Gantt.Filters.Label")}>
+        <div className="har-gantt-filters" role="region" aria-label={t("Gantt.Filters.Label")}>
           {FILTER_STATUSES.map((status) => {
             const active = filters.statuses?.includes(status);
             return (
@@ -864,7 +864,7 @@ const Gantt: React.FC<IProps> = ({
         </div>
       )}
 
-      <div className="ar-gantt-main" style={{ height: mainHeight }}>
+      <div className="har-gantt-main" style={{ height: mainHeight }}>
         <ResourcePanel
           rows={rows}
           columns={columns ?? []}
@@ -899,15 +899,15 @@ const Gantt: React.FC<IProps> = ({
 
         <div
           ref={_timelineRef}
-          className="ar-gantt-timeline"
+          className="har-gantt-timeline"
           onWheel={handleWheel}
         >
           {!geometry || rows.length === 0 ? (
-            <div className="ar-gantt-empty">{loading ? t("Gantt.Loading") : (emptyText ?? t("Gantt.Empty"))}</div>
+            <div className="har-gantt-empty">{loading ? t("Gantt.Loading") : (emptyText ?? t("Gantt.Empty"))}</div>
           ) : (
             <svg
               ref={_svgRef}
-              className="ar-gantt-chart-svg"
+              className="har-gantt-chart-svg"
               width="100%"
               height={HEADER_BAND + bodyViewport}
               role="img"
@@ -935,7 +935,7 @@ const Gantt: React.FC<IProps> = ({
                   <path d="M0 6 L6 0" stroke="color-mix(in srgb, var(--color-border-strong) 35%, transparent)" strokeWidth={0.75} />
                 </pattern>
               </defs>
-              <g className="ar-gantt-time-header">
+              <g className="har-gantt-time-header">
                 <rect x={0} y={0} width="100%" height={HEADER_BAND} fill="var(--gantt-header-bg, var(--color-background-neutral-weaker))" />
                 <g ref={_timeGroupRef} transform={`translate(${-scrollX}, 0)`}>
                   {units.slice(visibleUnits.start, visibleUnits.end + 1).map((unit, i) => {
@@ -948,7 +948,7 @@ const Gantt: React.FC<IProps> = ({
                           x={x + w / 2}
                           y={22}
                           textAnchor="middle"
-                          className="ar-gantt-unit-primary"
+                          className="har-gantt-unit-primary"
                           fill={unit.isWorking === false ? "var(--red-500)" : "light-dark(var(--gray-700), var(--gray-300))"}
                         >
                           {unit.label}
@@ -958,7 +958,7 @@ const Gantt: React.FC<IProps> = ({
                             x={x + w / 2}
                             y={38}
                             textAnchor="middle"
-                            className="ar-gantt-unit-secondary"
+                            className="har-gantt-unit-secondary"
                             fill="var(--gray-500)"
                           >
                             {unit.secondaryLabel}
@@ -1128,7 +1128,7 @@ const Gantt: React.FC<IProps> = ({
                             return (
                               <g
                                 key={String(bar.id)}
-                                className="ar-gantt-task ar-gantt-milestone"
+                                className="har-gantt-task har-gantt-milestone"
                                 transform={`translate(${cx}, ${cy})`}
                                 onMouseDown={(e) => beginTaskDrag(bar.task, "move", e)}
                                 onClick={(e) => {
@@ -1155,7 +1155,7 @@ const Gantt: React.FC<IProps> = ({
                           return (
                             <g
                               key={String(bar.id)}
-                              className={`ar-gantt-task${selected ? " is-selected" : ""}${isCritical ? " is-critical" : ""}${searchHit ? " is-search-hit" : ""}`}
+                              className={`har-gantt-task${selected ? " is-selected" : ""}${isCritical ? " is-critical" : ""}${searchHit ? " is-search-hit" : ""}`}
                               onMouseEnter={(e) => {
                                 setHoverTaskId(String(bar.id));
                                 setTooltip({ x: e.clientX, y: e.clientY, task: bar.task });
@@ -1264,7 +1264,7 @@ const Gantt: React.FC<IProps> = ({
                                   </text>
                                 ))}
                               <rect
-                                className="ar-gantt-resize-handle"
+                                className="har-gantt-resize-handle"
                                 x={bar.x - 2}
                                 y={bar.y}
                                 width={6}
@@ -1274,7 +1274,7 @@ const Gantt: React.FC<IProps> = ({
                                 onMouseDown={(e) => beginTaskDrag(bar.task, "resize-start", e)}
                               />
                               <rect
-                                className="ar-gantt-resize-handle"
+                                className="har-gantt-resize-handle"
                                 x={bar.x + bar.width - 4}
                                 y={bar.y}
                                 width={6}
@@ -1297,7 +1297,7 @@ const Gantt: React.FC<IProps> = ({
 
       {tooltip && (
         <div
-          className="ar-gantt-tooltip"
+          className="har-gantt-tooltip"
           style={{ left: tooltip.x + 12, top: tooltip.y + 12 }}
           role="tooltip"
         >
