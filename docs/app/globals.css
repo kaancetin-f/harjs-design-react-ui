@@ -228,6 +228,15 @@ html[data-theme="dark"] .docs-logo-mark {
     logo-glow 2.2s ease-in-out infinite;
 }
 
+.docs-logo-mark.is-static,
+.docs-logo-mark.is-static * {
+  animation: none;
+}
+
+html[data-theme="dark"] .docs-logo-mark.is-static {
+  animation: none;
+}
+
 @keyframes logo-breathe {
   0%,
   100% {

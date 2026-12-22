@@ -33,7 +33,7 @@ export function LayoutDemoFrame({ children, height = 320 }: { children: ReactNod
 }
 
 export function DemoLogo({ mini = false }: { mini?: boolean }) {
-  return <LogoMark size={mini ? 22 : 28} />;
+  return <LogoMark size={mini ? 22 : 28} animated={false} />;
 }
 
 export function LayoutShell({

@@ -57,7 +57,8 @@ function dotKind(c: number, r: number) {
   return "core";
 }
 
-export function LogoMark({ size = 28 }: { size?: number }) {
+// Her nokta ayrı bir sonsuz animasyon taşır; sayfada çok sayıda logo varsa animated={false} verilir.
+export function LogoMark({ size = 28, animated = true }: { size?: number; animated?: boolean }) {
   // hooks
   const uid = useId().replace(/:/g, "");
 
@@ -67,7 +68,7 @@ export function LogoMark({ size = 28 }: { size?: number }) {
 
   return (
     <svg
-      className="docs-logo-mark"
+      className={animated ? "docs-logo-mark" : "docs-logo-mark is-static"}
       width={width}
       height={size}
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -94,7 +95,7 @@ export function LogoMark({ size = 28 }: { size?: number }) {
               cy={PAD + r * GAP}
               r={RADIUS}
               fill={`url(#${gradientId})`}
-              style={{ animationDelay: `${delay}s` }}
+              style={animated ? { animationDelay: `${delay}s` } : undefined}
             />,
           ];
         }),
