@@ -76,18 +76,6 @@ async function save() {
 }
 ```
 
-## When to use Loading
-
-Use it when the rest of the UI must not accept input until the work finishes — a login handshake, a destructive save, a route bootstrap.
-
-Do not use it for:
-
-- A button that is still clickable — use Button `loading` or an inline [Spinner](/docs/components/feedback/spinner)
-- A known remaining amount — use [Progress](/docs/components/feedback/progress)
-- A background job the user can ignore — use [Notification](/docs/components/feedback/notification) `promise`
-
-One provider per app is enough. Nested `LoadingProvider`s each keep their own `isLoading`. The overlay from an inner provider still covers the viewport.
-
 ## Accessibility
 
 Loading has no `role`, `aria-busy`, or live region. It is a visual lock. Assistive tech does not hear it appear.

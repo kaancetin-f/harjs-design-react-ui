@@ -146,6 +146,8 @@ const button: PlaygroundDefinition = {
               ? { element: <Icon icon="ArrowRight" />, position: "end" }
               : undefined
         }
+        // İkisi birden seçiliyse trailing ikon config.endIcon ile metnin sağına eklenir
+        config={v.leading && v.trailing ? { endIcon: <Icon icon="ArrowRight" /> } : undefined}
       >
         {s(v, "text") || "Button"}
       </Button>
@@ -155,11 +157,13 @@ const button: PlaygroundDefinition = {
       "disabled",
       v.state === "disabled",
     )}${flag("loading", v.state === "loading")}${
-      v.leading
-        ? ` icon={{ element: <Icon icon="ArrowLeft" />, position: "start" }}`
-        : v.trailing
-          ? ` icon={{ element: <Icon icon="ArrowRight" />, position: "end" }}`
-          : ""
+      v.leading && v.trailing
+        ? ` icon={{ element: <Icon icon="ArrowLeft" /> }} config={{ endIcon: <Icon icon="ArrowRight" /> }}`
+        : v.leading
+          ? ` icon={{ element: <Icon icon="ArrowLeft" />, position: "start" }}`
+          : v.trailing
+            ? ` icon={{ element: <Icon icon="ArrowRight" />, position: "end" }}`
+            : ""
     }>\n  ${s(v, "text") || "Button"}\n</Button>`,
 };
 

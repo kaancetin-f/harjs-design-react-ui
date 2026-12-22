@@ -57,6 +57,16 @@
         translate: none;
       }
     }
+
+    /* Yığında yalnız öndeki kartın zaman çizgisi görünür; yığın açılınca hepsi görünür. */
+    &:not(:hover, :focus-within) > .is-behind > .timeline {
+      visibility: hidden;
+    }
+  }
+
+  /* Kullanıcı okurken (hover ya da odak) süreler durur; zaman çizgisi de aynı anda durur. */
+  &:is(:hover, :focus-within) .timeline > .fill {
+    animation-play-state: paused;
   }
 }
 
@@ -78,6 +88,8 @@
   line-height: var(--line-height-20);
   letter-spacing: var(--letter-spacing-minus-1);
   overflow-wrap: anywhere;
+  position: relative;
+  overflow: hidden;
   pointer-events: auto;
   animation: har-notification-enter var(--motion-duration-280) var(--motion-ease-emphasized) both;
 
@@ -87,8 +99,42 @@
     flex-shrink: 0;
     width: var(--size-icon-lg);
     height: var(--size-icon-lg);
-    animation: har-notification-icon-draw var(--motion-duration-360) var(--motion-ease-emphasized)
-      var(--motion-duration-100) both;
+
+    > :is(.ring, .glyph) {
+      grid-area: 1 / 1;
+      display: grid;
+    }
+
+    /* Aynı ikon iki katmanda: dış halka sabit, iç işaret soldan sağa (uyarı ve bilgide yukarıdan aşağı) çizilir. */
+    > .ring {
+      mask: radial-gradient(circle closest-side, transparent 52%, black 54%);
+    }
+
+    > .glyph {
+      mask: radial-gradient(circle closest-side, black 52%, transparent 54%);
+      animation: har-notification-icon-draw var(--motion-duration-360) var(--motion-ease-emphasized)
+        var(--motion-duration-100) both;
+    }
+  }
+
+  &:is(.warning, .information) > .status-icon > .glyph {
+    animation-name: har-notification-icon-drop;
+  }
+
+  > .timeline {
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--stroke-3);
+    background-color: var(--color-background-neutral-weaker);
+    pointer-events: none;
+
+    > .fill {
+      display: block;
+      height: 100%;
+      background-color: var(--color-border-subtle);
+      transform-origin: left center;
+      animation: har-notification-timeline var(--_notification-duration) linear both;
+    }
   }
 
   &.information > .status-icon {
@@ -176,9 +222,33 @@
   }
 }
 
+@keyframes har-notification-icon-drop {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes har-notification-timeline {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .har-notification-item,
-  .har-notification-item > .status-icon {
+  .har-notification-item > .status-icon > .glyph {
     animation: none;
+  }
+
+  .har-notification.is-stacked > .har-notification-item {
+    transition: none;
   }
 }

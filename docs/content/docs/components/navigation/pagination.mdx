@@ -27,7 +27,7 @@ import { Pagination } from "@harjs/react-ui";
 />
 ```
 
-## Basic
+## Usage
 
 `currentPage` and `totalRecords` are required. `perPage` falls back to `ConfigContext` (`5` without a provider). Size changes call `onChange(1, perPage)`.
 
@@ -110,22 +110,6 @@ The root is `<nav>` with a translated label. First, previous, next, last, and pa
 <Example>
   <PaginationKeyboard />
 </Example>
-
-## When to use Pagination
-
-Use it for:
-
-- Large datasets
-- Tables
-- Search results
-- Server-side pages
-
-Do not use it for:
-
-- One or two screens of content
-- A wizard or step flow
-- App or site navigation
-- A breadcrumb trail
 
 ## Best practices
 

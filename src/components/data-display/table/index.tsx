@@ -268,15 +268,24 @@ const Table = forwardRef(
 
     // methods
     const handleSearch = useCallback(
-      (name: string, value: string | DateRangeValue | NumberRangeValue, dataType?: FilterDataType) => {
+      (
+        name: string,
+        value: string | DateRangeValue | NumberRangeValue,
+        dataType?: FilterDataType,
+        operatorOverride?: FilterOperator,
+      ) => {
         const isNumberRange = typeof value === "object" && value !== null && ("min" in value || "max" in value);
         const isEmptyNumberRange =
-          isNumberRange && (value as NumberRangeValue).min === undefined && (value as NumberRangeValue).max === undefined;
+          isNumberRange &&
+          (value as NumberRangeValue).min === undefined &&
+          (value as NumberRangeValue).max === undefined;
         const operator = isNumberRange
           ? FilterOperator.Between
-          : filterPopupOption?.key === name
-            ? (filterPopupOption.option?.value as FilterOperator)
-            : FilterOperator.Contains;
+          : operatorOverride !== undefined
+            ? operatorOverride
+            : filterPopupOption?.key === name
+              ? (filterPopupOption.option?.value as FilterOperator)
+              : FilterOperator.Contains;
 
         if (config.isServerSide) {
           if (_searchTimeOut.current) clearTimeout(_searchTimeOut.current);
@@ -388,6 +397,10 @@ const Table = forwardRef(
           ? checkedFilters.length > 0
           : filterValue !== undefined && filterValue !== "";
 
+      const selectedOperator =
+        filterOption.find((x) => x.value === filterPopupOption?.option?.value && filterPopupOption.key === c.key) ??
+        filterOption[0];
+
       setFilterPopupContent(() => {
         let render: React.ReactNode = null;
 
@@ -396,16 +409,18 @@ const Table = forwardRef(
             render = (
               <Flex flexDirection="column" gap="var(--space-8)">
                 <Select
-                  value={
-                    filterOption.find(
-                      (x) => x.value === filterPopupOption?.option?.value && filterPopupOption.key === c.key,
-                    ) ?? filterOption[0]
-                  }
+                  value={selectedOperator}
                   options={filterOption}
                   onChange={(option) => {
-                    setFilterPopupOption({ key: c.key as string, option: option });
+                    // Çarpı operatörü temizler: varsayılana (İçerir) döner
+                    const next = option ?? filterOption[0];
+                    setFilterPopupOption({ key: c.key as string, option: next });
+                    // Yazılı bir arama varsa yeni operatörle hemen yeniden uygula
+                    if (value) handleSearch(name, value, dataType, next.value as FilterOperator);
                   }}
                   placeholder={t("Table.Filters.Where.Input.Placeholder")}
+                  // Varsayılan operatör seçiliyken temizlenecek bir şey yok, çarpı gösterilmez
+                  config={{ clear: selectedOperator.value !== filterOption[0].value }}
                 />
 
                 <Input
@@ -793,8 +808,7 @@ const Table = forwardRef(
 
     const isColumnFilterable = useCallback(
       (c: TableColumnProps<T>) =>
-        Boolean(config.isSearchable && c.key) &&
-        !["date", "datetime-local"].includes(String(c.filterDataType ?? "")),
+        Boolean(config.isSearchable && c.key) && !["date", "datetime-local"].includes(String(c.filterDataType ?? "")),
       [config.isSearchable],
     );
 
@@ -1202,7 +1216,9 @@ const Table = forwardRef(
                                     autoComplete="off"
                                     readOnly={isReadOnlySearch}
                                     onClick={() => handleScroll()}
-                                    onChange={(event) => handleSearch(event.currentTarget.name, event.currentTarget.value)}
+                                    onChange={(event) =>
+                                      handleSearch(event.currentTarget.name, event.currentTarget.value)
+                                    }
                                   />
                                   {inputDisplayValue && !isReadOnlySearch && (
                                     <button
@@ -1268,7 +1284,6 @@ const Table = forwardRef(
           {filterPopupContent}
         </FilterPopup>
 
-
         {config.columnManagement?.enabled !== false && (
           <ColumnsPopup
             refs={{ tableContent: _tableContent, button: _columnsButton }}
@@ -1300,12 +1315,7 @@ const Table = forwardRef(
             />
           ) : (
             <span>
-              {t(
-                "Table.Pagination.Information.Text",
-                totalRecords === 0 ? 0 : 1,
-                totalRecords,
-                totalRecords,
-              )}
+              {t("Table.Pagination.Information.Text", totalRecords === 0 ? 0 : 1, totalRecords, totalRecords)}
             </span>
           )}
         </div>

@@ -33,6 +33,13 @@ interface IProps
   fullWidth?: boolean;
   loading?: boolean;
   spinner?: React.ReactNode;
+  config?: {
+    /**
+     * Metnin sağında ikinci bir ikon. `icon` (başta) ile birlikte kullanılınca
+     * leading ve trailing ikon aynı anda görünür.
+     */
+    endIcon?: React.ReactNode;
+  };
 }
 
 export default IProps;

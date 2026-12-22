@@ -31,5 +31,5 @@ export function SelectBasic() {
 export function SelectFloating() {
   const [value, setValue] = useState<Option | undefined>(undefined);
 
-  return <Select placeholder="Framework" options={options} value={value} onChange={setValue} />;
+  return <Select placeholder="Framework" required options={options} value={value} onChange={setValue} />;
 }

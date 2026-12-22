@@ -27,7 +27,7 @@ import { Wizard } from "@harjs/react-ui";
 />
 ```
 
-## Basic
+## Usage
 
 `onChange` is required. Drive `currentStep` from parent state when the flow should stay in sync with the URL or a form store. The sidebar heading uses `title`, then the `Wizard.Title` locale string. The panel heading uses the current step title.
 
@@ -80,21 +80,6 @@ The sidebar is an ordered list of native buttons. The current item is `aria-curr
 <Example>
   <WizardKeyboard />
 </Example>
-
-## When to use Wizard
-
-Use it for:
-
-- Full-page or drawer setup flows
-- Onboarding that needs a complete action
-- Multi-step forms with a persistent sidebar
-
-Do not use it for:
-
-- An in-page stepper without chrome (Steps)
-- App or site navigation (Menu)
-- A page trail (Breadcrumb)
-- Paging a table (Pagination)
 
 ## Best practices
 

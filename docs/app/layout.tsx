@@ -5,6 +5,7 @@ import "../../src/assets/css/core/har-core.css";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 import "./ds.css";
+import "./brand.css";
 
 const display = Plus_Jakarta_Sans({
   subsets: ["latin"],

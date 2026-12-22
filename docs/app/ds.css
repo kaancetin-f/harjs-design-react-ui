@@ -154,10 +154,38 @@
     }
   }
 
-  .example-code-panel {
+  /* Code sekmesi önizlemenin seçili temasını izler: site light, önizleme dark olsa bile
+     zemin, çizgi ve kod renkleri aynı temadan gelir (sözdizimi renkleri zaten light-dark()). */
+  > .example-code-panel {
+    --surface: light-dark(#fffdfb, #1a1512);
+    --line: light-dark(#eadfd6, #3a322c);
+    --ink: light-dark(#1c1410, #f4eee8);
+    --hover: light-dark(rgba(28, 20, 16, 0.04), rgba(255, 244, 235, 0.06));
+    --code-bg: light-dark(#f7f3ef, #0e0b0a);
+    --code-ink: light-dark(#1c1410, #f4eee8);
     border: 0;
     border-radius: 0;
     margin: 0;
+    background: var(--code-bg);
+    color: var(--ink);
+
+    /* Uzun satırlar yatay kaydırma yerine alan içinde alt satıra geçer */
+    .example-editor > .example-editor-highlight,
+    .example-editor > .example-editor-input {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
+
+    .example-editor > .example-editor-highlight code {
+      white-space: pre-wrap;
+    }
+
+    .example-editor > .example-editor-input {
+      caret-color: var(--code-ink);
+    }
   }
 }
 
@@ -884,47 +912,43 @@
   }
 }
 
-/* Notification örneği: bağlam kartı + iki sütunlu nötr aksiyonlar (dar alanda tek sütun) */
+/* Notification örneği (DS): bağlam kartı + iki sütunlu nötr Subtle aksiyonlar (dar alanda tek sütun) */
 .demo-notification-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-16);
-  width: min(100%, var(--size-480));
-  padding: var(--space-20);
+  width: min(100%, var(--size-360));
+  padding: var(--space-16);
   border: var(--stroke-1) solid var(--color-border-subtle);
-  border-radius: var(--radius-12);
+  border-radius: var(--radius-8);
   background: var(--color-background-floating);
+  box-shadow: var(--shadow-subtle);
   color: var(--color-text-primary);
 
   > .demo-notification-card-head {
     display: flex;
     gap: var(--space-12);
-    align-items: flex-start;
+    align-items: center;
+    margin-bottom: var(--space-16);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
 
     strong {
-      display: block;
-      font-size: var(--font-size-16);
-      line-height: var(--line-height-24);
+      font-weight: var(--font-weight-strong);
     }
 
     p {
-      margin: 0;
+      margin: var(--space-2) 0 0;
       color: var(--color-text-secondary);
-      font-size: var(--font-size-14);
-      line-height: var(--line-height-20);
     }
   }
 
   .demo-notification-card-icon {
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    flex: none;
+    place-items: center;
     width: var(--space-40);
     height: var(--space-40);
+    border: var(--stroke-1) solid var(--color-border-subtle);
     border-radius: var(--radius-8);
-    background: var(--color-transparent-neutral-8);
-    color: var(--color-icon-primary);
+    color: var(--color-icon-secondary);
   }
 
   > .demo-notification-card-actions {
@@ -932,13 +956,18 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-8);
 
+    > .har-button {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
     .har-button .text > span:last-child {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 420px) {
       grid-template-columns: 1fr;
     }
   }

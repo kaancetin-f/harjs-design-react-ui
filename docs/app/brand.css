@@ -1,0 +1,60 @@
+/*
+ * Docs sitesinin marka modu (Kaan, 22 Aralık): kütüphanenin varsayılan Brand'i Figma'daki mavi kalır,
+ * bu site ise Brand'i turuncu palete bağlar. Bir projenin kendi marka rengini nasıl seçeceğinin örneğidir:
+ * --primary-* paletini ve semantic Brand token'larını aynı seçicilerle yeniden tanımlamak yeterlidir.
+ * Liste src/assets/css/core/tokens/semantic.css içindeki "primary-N" yorumlu token'lardan üretildi.
+ */
+:root,
+[data-theme="light"] {
+  --primary-50: var(--orange-50);
+  --primary-100: var(--orange-100);
+  --primary-200: var(--orange-200);
+  --primary-300: var(--orange-300);
+  --primary-400: var(--orange-400);
+  --primary-500: var(--orange-500);
+  --primary-600: var(--orange-600);
+  --primary-700: var(--orange-700);
+  --primary-800: var(--orange-800);
+  --primary-900: var(--orange-900);
+  --primary-950: var(--orange-950);
+  --color-text-brand: var(--orange-600);
+  --color-icon-brand: var(--orange-600);
+  --color-background-brand-weakest: var(--orange-50);
+  --color-background-brand-default: var(--orange-600);
+  --color-background-brand-strong: var(--orange-700);
+  --color-background-brand-stronger: var(--orange-800);
+  --color-transparent-brand-0: color-mix(in srgb, var(--orange-500) 0%, transparent);
+  --color-transparent-brand-8: color-mix(in srgb, var(--orange-500) 8%, transparent);
+  --color-transparent-brand-12: color-mix(in srgb, var(--orange-500) 12%, transparent);
+  --color-border-focus: var(--orange-500);
+  --color-border-brand: var(--orange-600);
+}
+
+[data-theme="dark"] {
+  --primary-50: var(--orange-50);
+  --primary-100: var(--orange-100);
+  --primary-200: var(--orange-200);
+  --primary-300: var(--orange-300);
+  --primary-400: var(--orange-400);
+  --primary-500: var(--orange-500);
+  --primary-600: var(--orange-600);
+  --primary-700: var(--orange-700);
+  --primary-800: var(--orange-800);
+  --primary-900: var(--orange-900);
+  --primary-950: var(--orange-950);
+  --color-text-brand: var(--orange-400);
+  --color-icon-brand: var(--orange-400);
+  --color-background-brand-weakest: var(--orange-950);
+  --color-border-focus: var(--orange-400);
+  --color-border-brand: var(--orange-400);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-text-brand: var(--orange-400);
+    --color-icon-brand: var(--orange-400);
+    --color-background-brand-weakest: var(--orange-950);
+    --color-border-focus: var(--orange-400);
+    --color-border-brand: var(--orange-400);
+  }
+}

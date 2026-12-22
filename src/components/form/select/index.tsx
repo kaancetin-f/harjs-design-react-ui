@@ -40,8 +40,12 @@ const Select: React.FC<Props> = (props) => {
     disabled,
     readOnly,
     label,
+    required,
     config = { clear: true, validation: { text: "visible" } },
   } = props;
+  // Floating alanda zorunluluk işareti boşken placeholder'ın, seçimden sonra etiketin yanında durur
+  const isRequired = Boolean(required) || Boolean(validation);
+  const placeholderText = `${placeholder ?? ""}${isRequired && placeholder ? " *" : ""}`;
   // refs
   const _mWrapperClassName: string[] = ["wrapper"];
   const _selectionClassName: string[] = ["selections"];
@@ -181,7 +185,7 @@ const Select: React.FC<Props> = (props) => {
     } else {
       if (_singleInput.current) {
         setSingleInputText("");
-        _singleInput.current.placeholder = `${validation ? "* " : ""}${placeholder ?? ""}`;
+        _singleInput.current.placeholder = placeholderText;
       }
       onChange(undefined);
     }
@@ -255,7 +259,7 @@ const Select: React.FC<Props> = (props) => {
 
       if (!multiple && _singleInput.current) {
         setSingleInputText("");
-        _singleInput.current.placeholder = value?.text || `${validation ? "* " : ""}${placeholder ?? ""}` || "";
+        _singleInput.current.placeholder = value?.text || placeholderText || "";
       }
 
       _otoFocus = setTimeout(() => {
@@ -273,7 +277,7 @@ const Select: React.FC<Props> = (props) => {
       } else {
         if (_singleInput.current) {
           setSingleInputText(value?.text ?? "");
-          _singleInput.current.placeholder = `${validation ? "* " : ""}${placeholder ?? ""}`;
+          _singleInput.current.placeholder = placeholderText;
         }
       }
     }
@@ -346,7 +350,7 @@ const Select: React.FC<Props> = (props) => {
       {multiple && label ? (
         <span className="har-input-label">
           {label}
-          {validation ? (
+          {isRequired ? (
             <span className="required" aria-hidden="true">
               {" *"}
             </span>
@@ -431,8 +435,12 @@ const Select: React.FC<Props> = (props) => {
                 setOptionsOpen((prev) => !prev);
               }}
             >
-              {validation ? "* " : ""}
               {placeholder}
+              {isRequired ? (
+                <span className="required" aria-hidden="true">
+                  {" *"}
+                </span>
+              ) : null}
             </span>
           </div>
         ) : (
@@ -461,10 +469,15 @@ const Select: React.FC<Props> = (props) => {
               }}
               placeholder={placeholder}
               label={label}
-              validation={{
-                ...validation,
-                text: config.validation?.text === "visible" ? validation?.text : "",
-              }}
+              required={isRequired}
+              validation={
+                validation
+                  ? {
+                      ...validation,
+                      text: config.validation?.text === "visible" ? validation?.text : "",
+                    }
+                  : undefined
+              }
               disabled={disabled}
               readOnly={readOnly}
             ></Input>

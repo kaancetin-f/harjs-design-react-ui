@@ -57,11 +57,9 @@ export default async function DocsPage({ params }: PageProps) {
   const isComponent = href.startsWith("/docs/components/");
   const hasPlayground = isComponent && (PLAYGROUND_SLUGS as readonly string[]).includes(componentSlug);
 
-  // Playground'u olmayan sayfalarda önce Usage örneği görünür; When to use ve diğer yönergeler ondan sonra gelir.
-  const usageAt = doc.content.search(/^## Usage\b/m);
-  const nextAt = usageAt === -1 ? -1 : doc.content.slice(usageAt + 1).search(/^## /m);
-  const splitAt = isComponent && !hasPlayground && nextAt !== -1 ? usageAt + 1 + nextAt : -1;
-  const sections = splitAt === -1 ? [doc.content] : [doc.content.slice(0, splitAt), doc.content.slice(splitAt)];
+  // Tüm bileşen sayfaları aynı sırayla başlar: önizleme (Playground ya da Usage örneği),
+  // ardından When to use ve diğer yönergeler, sonra Import ve geri kalan bölümler.
+  const sections = isComponent ? orderComponentSections(doc.content) : { head: doc.content, tail: "" };
   const renderMdx = (source: string) => (
     <MDXRemote
       source={source}
@@ -87,18 +85,30 @@ export default async function DocsPage({ params }: PageProps) {
         ) : null}
       </header>
 
-      {hasPlayground ? (
-        <>
-          <Playground slug={componentSlug} />
-          <DesignGuidelines slug={componentSlug} />
-        </>
-      ) : null}
+      {hasPlayground ? <Playground slug={componentSlug} /> : null}
 
-      <div className="prose">{renderMdx(sections[0])}</div>
+      <div className="prose">{renderMdx(sections.head)}</div>
 
-      {isComponent && !hasPlayground ? <DesignGuidelines slug={componentSlug} /> : null}
+      {isComponent ? <DesignGuidelines slug={componentSlug} /> : null}
 
-      {sections[1] ? <div className="prose">{renderMdx(sections[1])}</div> : null}
+      {sections.tail ? <div className="prose">{renderMdx(sections.tail)}</div> : null}
     </DocsShell>
   );
+}
+
+/** MDX'i "## " başlıklarından böler: giriş + Usage (+ When to use) önde, Import ve diğer bölümler yönergelerden sonra. */
+function orderComponentSections(content: string): { head: string; tail: string } {
+  const starts = [...content.matchAll(/^## .*$/gm)].map((match) => match.index ?? 0);
+  if (starts.length === 0) return { head: content, tail: "" };
+
+  const preamble = content.slice(0, starts[0]);
+  const blocks = starts.map((start, index) => content.slice(start, starts[index + 1] ?? content.length));
+  const isUsage = (block: string) => /^## Usage\b/.test(block);
+  // Sayfanın kendi "When to use" bölümü de yönergeler gibi örnekten hemen sonra gelir
+  const isGuidance = (block: string) => /^## When (not )?to use\b/.test(block);
+  const usage = blocks.filter(isUsage);
+  const guidance = blocks.filter(isGuidance);
+  const rest = blocks.filter((block) => !isUsage(block) && !isGuidance(block));
+
+  return { head: preamble + usage.join("") + guidance.join(""), tail: rest.join("") };
 }

@@ -5,6 +5,20 @@ description: Primitive colors define the base values. Semantic colors describe t
 
 Components only use the colors on this page. Theme-aware surfaces and text read a semantic token (`--color-text-primary`, `--color-background-default`, `--color-background-brand-default`). A color the user picks with `color="blue"` reads the primitive palette directly (`--blue-600`, `--blue-50`). The library does not generate any other color variables.
 
+### Brand mode
+
+The library's default Brand is the blue `--primary-*` palette shown below, as in Figma. A project picks its own brand by redefining `--primary-*` and the semantic Brand tokens (`--color-background-brand-*`, `--color-text-brand`, `--color-border-brand`, `--color-border-focus` …) in its own CSS, after `@harjs/react-ui/styles.css`. This site does exactly that and maps Brand to the orange palette, so the examples here render in orange.
+
+```css
+:root,
+[data-theme="light"] {
+  --primary-600: var(--orange-600);
+  --color-background-brand-default: var(--orange-600);
+  --color-text-brand: var(--orange-600);
+  /* … the other --primary-* steps and Brand tokens */
+}
+```
+
 ## Primitive palette
 
 Each color family has 11 shades, ordered from light to dark. Use them as `--<family>-<step>`; these values never change with the theme.
