@@ -340,7 +340,7 @@
 
         > .content,
         > .content:has(.har-card) {
-          visibility: visible;
+          opacity: 1;
           border: var(--stroke-1) dashed var(--color-border-subtle);
           background: var(--color-background-neutral-weaker);
           box-shadow: none;
