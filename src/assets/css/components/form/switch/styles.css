@@ -65,8 +65,7 @@
         z-index: 2;
         transition:
           left var(--motion-duration-150) ease,
-          transform var(--motion-duration-150) ease,
-          translate var(--motion-duration-150) ease;
+          transform var(--motion-duration-150) ease;
       }
 
       > .icon {
@@ -103,13 +102,14 @@
       transform: translate(-100%, -50%);
     }
 
-    /* Caner: basılıyken başparmak karşı tarafa 2px kayar */
+    /* Caner: basılıyken başparmak karşı tarafa 2px kayar. Kayma da konumla aynı özellikte (left)
+       tutulur; bırakınca geçiş basılı konumdan doğrudan yeni duruma akar, eski konuma uğramaz. */
     &:active > input:not(:checked, :disabled) + .har-switch > .handle {
-      translate: var(--stroke-2) 0;
+      left: calc(var(--stroke-1) + var(--stroke-2));
     }
 
     &:active > input:checked:not(:disabled) + .har-switch > .handle {
-      translate: calc(var(--stroke-2) * -1) 0;
+      left: calc(100% - var(--stroke-1) - var(--stroke-2));
     }
 
     &:hover > input:not(:checked, :disabled) + .har-switch {

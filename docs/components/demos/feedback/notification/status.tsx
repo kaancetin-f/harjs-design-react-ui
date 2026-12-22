@@ -13,11 +13,11 @@ type Action = {
   message: string;
 };
 
-// Tasarım sistemi örneği: tek bir bağlam kartı, altında aynı nötr stilde iki sütunlu aksiyonlar.
+// Tasarım sistemi örneği: tek bir bağlam kartı, altında aynı nötr stilde iki sütunlu Subtle aksiyonlar.
 const actions: Action[] = [
   {
     id: 'invite',
-    label: 'Invite member',
+    label: 'Invite teammate',
     icon: 'UserPlus',
     status: 'success',
     title: 'Invitation sent',
@@ -25,7 +25,7 @@ const actions: Action[] = [
   },
   {
     id: 'revoke',
-    label: 'Remove access',
+    label: 'Revoke access',
     icon: 'UserMinus',
     status: 'error',
     title: 'Access removed',
@@ -49,7 +49,7 @@ const actions: Action[] = [
   },
   {
     id: 'access',
-    label: 'Review permissions',
+    label: 'Check permissions',
     icon: 'ShieldWarning',
     status: 'warning',
     title: 'Permissions need review',
@@ -69,15 +69,16 @@ export function NotificationStatus() {
         </span>
         <div>
           <strong>Team workspace</strong>
-          <p>Manage members and access. Each action shows its notification.</p>
+          <p>Manage members and access</p>
         </div>
       </div>
       <div className="demo-notification-card-actions">
         {actions.map((action) => (
           <Button
             key={action.id}
-            variant="outlined"
+            variant="surface-borderless"
             color="gray"
+            size="sm"
             align="left"
             fullWidth
             icon={{ element: <Icon icon={action.icon} size={16} />, position: 'start' }}

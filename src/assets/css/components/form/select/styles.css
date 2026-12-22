@@ -362,3 +362,8 @@
     }
   }
 }
+
+/* Floating Select (çoklu) etiketindeki zorunluluk işareti */
+.har-select-wrapper .har-select .placeholder > .required {
+  color: var(--color-text-danger);
+}

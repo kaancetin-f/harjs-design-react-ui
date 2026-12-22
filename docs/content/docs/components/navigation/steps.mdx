@@ -25,7 +25,7 @@ import { Steps } from "@harjs/react-ui";
 />
 ```
 
-## Basic
+## Usage
 
 `onChange` is required. Drive `currentStep` from parent state when the flow should stay in sync with the URL or a form store. Completed steps stay clickable. Future steps are clickable when there is no `validation`.
 
@@ -114,21 +114,6 @@ The track is a `<nav>` with an ordered list of native buttons. The current item 
 <Example>
   <StepsKeyboard />
 </Example>
-
-## When to use Steps
-
-Use it for:
-
-- Onboarding
-- Multi-step forms
-- Linear checkout or setup
-
-Do not use it for:
-
-- App or site navigation (Menu)
-- A page trail (Breadcrumb)
-- Paging a table (Pagination)
-- A full-screen wizard chrome with a complete action (Wizard)
 
 ## Best practices
 

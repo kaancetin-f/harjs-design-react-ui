@@ -234,3 +234,8 @@
     }
   }
 }
+
+/* Floating label'daki zorunluluk işareti */
+.har-input-wrapper > .har-input > label > .required {
+  color: var(--color-text-danger);
+}

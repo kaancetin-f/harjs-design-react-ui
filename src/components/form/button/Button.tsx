@@ -19,6 +19,7 @@ const Button: React.FC<IProps> = ({
   upperCase,
   loading,
   spinner,
+  config,
   ...attributes
 }) => {
   // refs
@@ -48,6 +49,7 @@ const Button: React.FC<IProps> = ({
   }
   if (attributes.disabled) _buttonClassName.push("disabled");
   if (loading) _buttonClassName.push("loading", "icon", "icon-start");
+  if (!loading && config?.endIcon) _buttonClassName.push("has-end-icon");
 
   const graphic = loading ? (
     <span className="har-button-spinner">
@@ -99,6 +101,7 @@ const Button: React.FC<IProps> = ({
           <>
             {graphic}
             {label}
+            {!loading && config?.endIcon}
           </>
         )}
       </span>

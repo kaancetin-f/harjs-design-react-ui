@@ -13,6 +13,14 @@ export function ButtonIcons() {
       <Button variant="outlined" color="primary" icon={{ element: <Icon icon="ArrowRight" />, position: "end" }}>
         Next
       </Button>
+      <Button
+        variant="outlined"
+        color="gray"
+        icon={{ element: <Icon icon="ArrowLeft" /> }}
+        config={{ endIcon: <Icon icon="ArrowRight" /> }}
+      >
+        Both
+      </Button>
       <Button color="primary" shape="square" aria-label="Add" icon={{ element: <Icon icon="Add" /> }} />
     </Flex>
   );

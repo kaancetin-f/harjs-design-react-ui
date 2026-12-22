@@ -66,6 +66,8 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
     const inputType = hasPasswordToggle && passwordVisible ? "text" : attributes.type;
     // label verilince etiket alanın üstünde sabit durur; placeholder yalnız yer tutucudur.
     const isFloating = !label;
+    // Zorunluluk işareti: required verilmişse ya da (eski kullanım) validation tanımlıysa görünür
+    const isRequired = Boolean(attributes.required) || Boolean(validation);
     const inputId = attributes.id ?? generatedId;
 
     _wrapperClassName.push(
@@ -243,8 +245,12 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
               className={value ? "visible" : "hidden"}
               {...(value && labelMaxWidth !== undefined ? { style: { maxWidth: labelMaxWidth } } : {})}
             >
-              {validation && "* "}
               {attributes.placeholder}
+              {isRequired ? (
+                <span className="required" aria-hidden="true">
+                  {" *"}
+                </span>
+              ) : null}
             </label>
           )}
 
@@ -254,7 +260,11 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
               {...attributes}
               id={inputId}
               type={inputType === "number" ? "text" : inputType}
-              placeholder={isFloating ? `${validation ? "* " : ""}${attributes.placeholder ?? ""}` : attributes.placeholder}
+              placeholder={
+                isFloating && attributes.placeholder
+                  ? `${attributes.placeholder}${isRequired ? " *" : ""}`
+                  : attributes.placeholder
+              }
               value={value ?? attributes.value} // `value` varsa onu kullan, yoksa `internalValue`'yu kullan
               // size={attributes.size || 20}
               // className={_inputClassName.map((c) => c).join(" ")}
@@ -344,7 +354,7 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
       <div className="har-input-field">
         <label className="har-input-label" htmlFor={inputId}>
           {label}
-          {validation ? (
+          {isRequired ? (
             <span className="required" aria-hidden="true">
               {" *"}
             </span>

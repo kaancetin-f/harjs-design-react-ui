@@ -28,6 +28,9 @@ type NotificationItemData = {
   status: Status;
   direction: Direction;
   pending?: boolean;
+  duration: number;
+  // Süre her yeniden planlandığında değişir; zaman çizgisi animasyonu bu anahtarla baştan başlar.
+  timerKey: number;
 };
 
 // Tek bir bildirim satırını render eder; konum ve yığın düzeni köşe kapsayıcısına aittir.
@@ -48,6 +51,7 @@ const NotificationItem = ({
 
   // variables
   const isAlert = item.status === "error" || item.status === "warning";
+  const hasTimeline = !item.pending && item.duration > 0 && Number.isFinite(item.duration);
   // Yığında her katman kenardan bir adım (--space-10) ilerler; üst köşede aşağı, alt köşede yukarı.
   // Adım sayısı CSS'e sayı olarak verilir; hover veya odakta yığın açılınca CSS bu kaydırmayı kaldırır.
   const stackStyle = layer
@@ -66,7 +70,15 @@ const NotificationItem = ({
         {item.pending ? (
           <Spinner size="sm" status="information" label="" />
         ) : (
-          <Icon icon={STATUS_ICON[item.status]} size={24} />
+          // DS: halka sabit kalır, içindeki işaret çizilerek gelir; iki katman aynı ikonu farklı maskeyle gösterir.
+          <>
+            <span className="ring">
+              <Icon icon={STATUS_ICON[item.status]} size={24} />
+            </span>
+            <span className="glyph">
+              <Icon icon={STATUS_ICON[item.status]} size={24} />
+            </span>
+          </>
         )}
       </span>
 
@@ -86,6 +98,16 @@ const NotificationItem = ({
         icon={{ element: <Icon icon="X" size={20} /> }}
         onClick={() => onClose(item.id)}
       />
+
+      {hasTimeline ? (
+        <span className="timeline" aria-hidden="true">
+          <span
+            key={item.timerKey}
+            className="fill"
+            style={{ "--_notification-duration": `${item.duration}ms` } as React.CSSProperties}
+          />
+        </span>
+      ) : null}
     </div>
   );
 };
@@ -196,6 +218,8 @@ const Notification = ({
         message: snapshot.message,
         status: normalizeStatus(snapshot.status),
         direction: snapshot.direction,
+        duration: snapshot.duration,
+        timerKey: Date.now(),
       },
     ]);
 
@@ -224,6 +248,8 @@ const Notification = ({
         status: command.status !== undefined ? normalizeStatus(command.status) : (existing?.status ?? "information"),
         direction: existing?.direction ?? fallbackDirection,
         pending: "pending" in command ? Boolean(command.pending) : (existing?.pending ?? false),
+        duration: nextDuration,
+        timerKey: Date.now(),
       };
 
       if (!existing) return [...prev, nextItem];

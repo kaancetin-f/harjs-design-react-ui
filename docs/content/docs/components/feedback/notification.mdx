@@ -106,11 +106,16 @@ Loading uses `information` and stays until the promise settles. The toast shows 
 
 ### Stack
 
-Each `trigger` flip — or each hook call — pushes another toast. Toasts list in their corner with a 12px gap and grow with their content. When more than five pile up in one corner, they collapse on top of each other: the newest stays in front and older ones peek out behind it. As toasts close and the count drops to five or fewer, the list opens up again.
+Each `trigger` flip — or each hook call — pushes another toast. Toasts list in their corner with a 12px gap and grow with their content. When more than five pile up in one corner, they collapse on top of each other: the newest stays in front and older ones peek out behind it. As toasts close and the count drops to five or fewer, the list opens up again. Hovering or focusing the stack opens it and pauses every timer.
 
 <Example>
   <NotificationStack />
 </Example>
+
+### Motion
+
+A toast slides in from its edge and fades in. The status ring stays still while its mark draws in: the check and cross from left to right, the warning and info marks from top to bottom. A thin timeline at the bottom shows the time left and pauses together with the timer on hover or focus. With reduced motion, toasts and marks appear without animation.
+
 
 ## Props
 
