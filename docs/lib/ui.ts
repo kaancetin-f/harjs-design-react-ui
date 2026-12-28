@@ -31,6 +31,7 @@ export { default as Paper } from "../../src/components/data-display/paper";
 export { default as Table } from "../../src/components/data-display/table";
 export { default as Tabs } from "../../src/components/data-display/tabs";
 export { default as Tour } from "../../src/components/data-display/tour";
+export { default as TransferList } from "../../src/components/data-display/transfer-list";
 export { default as Typography } from "../../src/components/data-display/typography";
 export { default as Gantt } from "../../src/components/charts/gantt";
 export type { Task as GanttTask } from "../../src/components/charts/gantt/IProps";

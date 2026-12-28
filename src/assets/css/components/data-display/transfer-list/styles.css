@@ -1,0 +1,108 @@
+@import url("./item.css");
+
+/* İki panel ve ortada dikey dizili taşıma düğmeleri; dar kapsayıcıda alt alta dizilir */
+.har-transfer-list {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  letter-spacing: var(--letter-spacing-minus-1);
+
+  > .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: var(--space-24);
+
+    /* Düğmelerin hepsi gizliyse iki panel alanı paylaşır */
+    &:not(:has(> .actions)) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    > .actions {
+      display: flex;
+      flex-direction: column;
+      align-self: start;
+      gap: var(--space-8);
+      /* Başlık ve aramanın altından başlar; ortalanmaz ki grup açılınca düğmeler imlecin altından kaymasın */
+      margin-top: calc(var(--line-height-20) + var(--space-12) + var(--space-44) + var(--space-12));
+    }
+
+    > .panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-12);
+      min-width: 0;
+
+      > .title {
+        font-weight: var(--font-weight-strong);
+      }
+
+      > .har-search-field {
+        flex: none;
+        width: 100%;
+      }
+
+      > .select-all {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-12);
+        padding: 0 var(--space-8) var(--space-12);
+        border-bottom: var(--stroke-1) solid var(--color-border-subtle);
+
+        > .count {
+          flex: none;
+          color: var(--color-text-secondary);
+          font-weight: var(--font-weight-strong);
+          font-variant-numeric: tabular-nums;
+        }
+      }
+
+      > .list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        max-height: var(--size-320);
+        /* Kaydırma alanı odak halkasını kesmesin */
+        padding: var(--space-2);
+        overflow-y: auto;
+      }
+
+      > .empty {
+        padding: var(--space-16);
+        color: var(--color-text-secondary);
+        text-align: center;
+      }
+    }
+  }
+
+  > .sr-only {
+    position: absolute;
+    width: var(--stroke-1);
+    height: var(--stroke-1);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@container (max-width: 480px) {
+  .har-transfer-list > .layout,
+  .har-transfer-list > .layout:not(:has(> .actions)) {
+    grid-template-columns: minmax(0, 1fr);
+
+    > .actions {
+      flex-direction: row;
+      justify-self: center;
+      margin-top: 0;
+
+      /* Paneller alt alta: sağ ok aşağıyı, sol ok yukarıyı gösterir */
+      svg {
+        transform: rotate(90deg);
+      }
+    }
+  }
+}

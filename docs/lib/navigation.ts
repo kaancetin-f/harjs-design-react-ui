@@ -58,6 +58,7 @@ export const navigation: NavItem[] = [
     { title: "Table", slug: "data-display/table" },
     { title: "Tabs", slug: "data-display/tabs" },
     { title: "Tour", slug: "data-display/tour" },
+    { title: "Transfer List", slug: "data-display/transfer-list" },
     { title: "Typography", slug: "data-display/typography" },
   ]),
   componentLinks("Feedback", [
