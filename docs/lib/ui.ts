@@ -16,6 +16,8 @@ export { default as Switch } from "../../src/components/form/switch";
 export { default as TextEditor } from "../../src/components/form/text-editor";
 export { default as Upload } from "../../src/components/form/upload";
 export { default as Layout } from "../../src/components/layout/layout";
+export { default as Splitter, useSplitter } from "../../src/components/layout/splitter";
+export type { SplitterSize } from "../../src/libs/infrastructure/types";
 export { default as Icon } from "../../src/components/icons";
 export { default as Badge } from "../../src/components/data-display/badge";
 export { default as Calendar } from "../../src/components/data-display/calendar";

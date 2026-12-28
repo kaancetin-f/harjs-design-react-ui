@@ -85,6 +85,7 @@ export const navigation: NavItem[] = [
   componentLinks("Layout", [
     { title: "Grid System", slug: "layout/grid-system" },
     { title: "Layout", slug: "layout/layout" },
+    { title: "Splitter", slug: "layout/splitter" },
   ]),
   componentLinks("Charts", [
     { title: "Gantt", slug: "charts/gantt" },
