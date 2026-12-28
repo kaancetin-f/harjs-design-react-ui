@@ -1,0 +1,73 @@
+.har-input-tags {
+  &.size-xs > .field {
+    min-height: var(--space-32);
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-16);
+
+    > .items > .text,
+    > .items > .tags > li > .edit {
+      height: var(--space-20);
+    }
+  }
+
+  &.size-sm > .field {
+    min-height: var(--space-40);
+    padding: var(--space-6) var(--space-12);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+
+    > .items > .text,
+    > .items > .tags > li > .edit {
+      height: var(--space-24);
+    }
+  }
+
+  &.size-md > .field {
+    min-height: var(--space-52);
+    padding: var(--space-8) var(--space-16);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+
+    > .items > .text,
+    > .items > .tags > li > .edit {
+      height: var(--space-32);
+    }
+  }
+
+  &.size-lg > .field {
+    min-height: var(--space-60);
+    padding: var(--space-8) var(--space-16);
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-24);
+
+    > .items > .text,
+    > .items > .tags > li > .edit {
+      height: var(--space-40);
+    }
+  }
+
+  &.size-xl > .field {
+    min-height: var(--space-68);
+    padding: var(--space-8) var(--space-20);
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-24);
+
+    > .items > .text,
+    > .items > .tags > li > .edit {
+      height: var(--space-48);
+    }
+  }
+
+  &.size-2xl > .field {
+    min-height: var(--space-72);
+    padding: var(--space-6) var(--space-20);
+    font-size: var(--font-size-18);
+    line-height: var(--line-height-26);
+
+    > .items > .text,
+    > .items > .tags > li > .edit {
+      height: var(--space-56);
+    }
+  }
+}

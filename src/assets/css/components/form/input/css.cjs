@@ -40,6 +40,16 @@ const sizes = [
   { name: "2xl", height: "--space-72", px: "--space-20", font: "--font-size-18", line: "--line-height-26", icon: "--size-icon-lg" },
 ];
 
+// Input.Tags: etiket (Chip) aynı size'ı kullanır; dikey boşluk tek satırda Input yüksekliğini korur.
+const tagSizes = {
+  xs: { chip: "--space-20", py: "--space-4" },
+  sm: { chip: "--space-24", py: "--space-6" },
+  md: { chip: "--space-32", py: "--space-8" },
+  lg: { chip: "--space-40", py: "--space-8" },
+  xl: { chip: "--space-48", py: "--space-8" },
+  "2xl": { chip: "--space-56", py: "--space-6" },
+};
+
 const read = (file) => fs.readFileSync(`templates/${file}`, "utf-8");
 const each = (template) =>
   Object.entries(colors)
@@ -61,9 +71,35 @@ let sizeOutput = `.har-input-wrapper {${sizes
   )
   .join("\n")}}`;
 
+let colorTagsOutput = `.har-input-tags {${each(read("color.tags.template.css"))}}`;
+let radiusTagsOutput = `.har-input-tags {${radiuses.map((radius) => read("radius.tags.template.css").replace(/__RADIUS__/g, radius)).join("\n")}}`;
+let sizeTagsOutput = `.har-input-tags {${sizes
+  .map((size) =>
+    read("size.tags.template.css")
+      .replace(/__SIZE__/g, `size-${size.name}`)
+      .replace(/__HEIGHT__/g, size.height)
+      .replace(/__PX__/g, size.px)
+      .replace(/__PY__/g, tagSizes[size.name].py)
+      .replace(/__CHIP__/g, tagSizes[size.name].chip)
+      .replace(/__FONT__/g, size.font)
+      .replace(/__LINE__/g, size.line),
+  )
+  .join("\n")}}`;
+
 fs.writeFileSync("color.css", colorOutput);
 fs.writeFileSync("color.addon.css", colorAddonOutput);
 fs.writeFileSync("radius.css", radiusOutput);
 fs.writeFileSync("size.css", sizeOutput);
+fs.writeFileSync("color.tags.css", colorTagsOutput);
+fs.writeFileSync("radius.tags.css", radiusTagsOutput);
+fs.writeFileSync("size.tags.css", sizeTagsOutput);
 
-finalizeGeneratedCss(["color.css", "color.addon.css", "radius.css", "size.css"]);
+finalizeGeneratedCss([
+  "color.css",
+  "color.addon.css",
+  "radius.css",
+  "size.css",
+  "color.tags.css",
+  "radius.tags.css",
+  "size.tags.css",
+]);

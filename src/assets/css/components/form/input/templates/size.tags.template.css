@@ -1,0 +1,11 @@
+&.__SIZE__ > .field {
+  min-height: var(__HEIGHT__);
+  padding: var(__PY__) var(__PX__);
+  font-size: var(__FONT__);
+  line-height: var(__LINE__);
+
+  > .items > .text,
+  > .items > .tags > li > .edit {
+    height: var(__CHIP__);
+  }
+}

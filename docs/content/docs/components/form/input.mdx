@@ -3,7 +3,7 @@ title: Input
 description: Collect text, compose addons, or use specialized decimal, phone, and PIN fields.
 ---
 
-Input is a styled text field. Compose prefixes and suffixes with `Input.AddonBefore` and `Input.AddonAfter`, place icons with `Input.Icon`, or switch to `Input.Pin`, `Input.Decimal`, `Input.FormattedDecimal`, and `Input.Phone`. Import `Input` once — the compounds hang off the same export.
+Input is a styled text field. Compose prefixes and suffixes with `Input.AddonBefore` and `Input.AddonAfter`, place icons with `Input.Icon`, or switch to `Input.Pin`, `Input.Decimal`, `Input.FormattedDecimal`, `Input.Phone`, and `Input.Tags`. Import `Input` once — the compounds hang off the same export.
 
 ## Import
 
@@ -21,6 +21,7 @@ import { Input } from '@harjs/react-ui'
 <Input.Decimal locale="tr-TR" />
 <Input.FormattedDecimal locale="tr-TR" />
 <Input.Phone values={{ value: phone }} />
+<Input.Tags value={tags} onChange={setTags} />
 ```
 
 ## Usage
@@ -145,6 +146,14 @@ Pass a `Select` as an addon child for protocols, currencies, or units. Disable `
   <InputPhone />
 </Example>
 
+## Input.Tags
+
+`Input.Tags` collects a list of short values as a `string[]`. Type and press `Enter` or a comma to add a tag; pasted text is split at the delimiter. The arrow keys select tags, `Backspace` and `Delete` remove them, and with `config.editable` a double-click or `Enter` edits the selected tag. Use `max`, `sanitize` and `validate` to limit what is accepted.
+
+<Example>
+  <InputTags />
+</Example>
+
 ## Props
 
 ### Input
@@ -227,3 +236,36 @@ Accepts the same props as `Input`, except the value is passed through `values`.
 | `values` | `{ option?: string; value: string \| number }` | — |
 | `options` | `{ value: string \| number \| null; text: string }[]` | — |
 | `onSelected` | `(option) => void` | — |
+
+### Input.Tags
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `label` | `string` | — |
+| `value` | `string[]` | — |
+| `defaultValue` | `string[]` | `[]` |
+| `onChange` | `(tags: string[]) => void` | — |
+| `inputValue` | `string` (controls the typed text) | — |
+| `defaultInputValue` | `string` | `""` |
+| `onInputChange` | `(text: string) => void` | — |
+| `max` | `number` | — |
+| `maxLength` | `number` (characters per tag) | — |
+| `sanitize` | `(value: string) => string` | trims the text |
+| `validate` | `(value: string, tags: string[]) => boolean` (`tags` are the other tags) | — |
+| `onReject` | `(rejection: { value: string; reason: "max" \| "duplicate" \| "invalid" }) => void` | — |
+| `onHighlight` | `(tag: { index: number; value: string } \| undefined) => void` | — |
+| `tag` | `{ variant, color, size, border, icon }` or `(value, index) => …` | `outlined`, `primary` |
+| `config.delimiter` | `string \| RegExp` | `","` |
+| `config.paste` | `boolean` | `true` |
+| `config.blur` | `"add" \| "clear"` | — |
+| `config.duplicates` | `boolean` | `false` |
+| `config.overflow` | `boolean` | `false` |
+| `config.editable` | `boolean` | `false` |
+| `config.clear` | `boolean` (clear all button) | `true` |
+| `config.locale` | `Intl.LocalesArgument` (button labels and announcements) | `"tr"` |
+| `name` | `string` (one form value per tag) | — |
+| `required` | `boolean` | — |
+| `disabled` / `readOnly` | `boolean` | — |
+| `validation` | `{ text?: string; scrollTo?: boolean }` | — |
+
+`variant`, `color`, `size`, `border`, `upperCase` and `placeholder` work as in `Input`. Other `input` HTML attributes and `ref` go to the text field, except `type`, `min` and `step`. `className` and `style` go to the root element. Addons and `Input.Icon` are not supported.

@@ -27,6 +27,7 @@ const Chip: React.FC<IProps> = ({
   upperCase,
   fontWeight,
   onDelete,
+  config,
 }) => {
   // refs
   const _chipClassName: string[] = ["har-chip"];
@@ -63,7 +64,8 @@ const Chip: React.FC<IProps> = ({
         <button
           type="button"
           className="har-chip-delete"
-          aria-label="Delete"
+          aria-label={config?.delete?.label ?? "Delete"}
+          tabIndex={config?.delete?.tabIndex}
           onClick={(event) => {
             // Silme, chip'in kendi tıklamasını tetiklemesin.
             event.stopPropagation();
