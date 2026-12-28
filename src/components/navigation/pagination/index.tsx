@@ -161,7 +161,6 @@ const Pagination: React.FC<IProps> = ({
               onChange(1, option.value as number);
             }}
             config={{ clear: false }}
-            readOnly={true}
             disabled={loading}
           />
         </label>
