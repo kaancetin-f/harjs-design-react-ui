@@ -19,6 +19,7 @@ const SearchField: React.FC<IProps> = ({
   onChange,
   onClear,
   shortcut,
+  icon,
   disabled,
   config,
   className,
@@ -62,7 +63,13 @@ const SearchField: React.FC<IProps> = ({
 
   return (
     <div className={_searchFieldClassName.join(" ")} style={style}>
-      <Icon className="search-icon" icon="MagnifyingGlass" size={ICON_SIZE[size]} />
+      {icon ? (
+        <span className="search-icon" aria-hidden>
+          {icon}
+        </span>
+      ) : (
+        <Icon className="search-icon" icon="MagnifyingGlass" size={ICON_SIZE[size]} />
+      )}
       <input
         aria-label={attributes["aria-labelledby"] ? undefined : t("SearchField.Label")}
         {...attributes}

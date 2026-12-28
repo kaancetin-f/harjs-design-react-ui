@@ -179,6 +179,14 @@ import { TourBasic } from '@/components/demos/data-display/tour/basic';
 import { TourOnce } from '@/components/demos/data-display/tour/once';
 import { TourMissing } from '@/components/demos/data-display/tour/missing';
 import { TourScroll } from '@/components/demos/data-display/tour/scroll';
+import { TransferListBasic } from '@/components/demos/data-display/transfer-list/basic';
+import { TransferListTransferMode } from '@/components/demos/data-display/transfer-list/transfer-mode';
+import { TransferListRender } from '@/components/demos/data-display/transfer-list/render';
+import { TransferListActions } from '@/components/demos/data-display/transfer-list/actions';
+import { TransferListIcons } from '@/components/demos/data-display/transfer-list/icons';
+import { TransferListVisibility } from '@/components/demos/data-display/transfer-list/visibility';
+import { TransferListDisabled } from '@/components/demos/data-display/transfer-list/disabled';
+import { TransferListTexts } from '@/components/demos/data-display/transfer-list/texts';
 import { AlertBasic } from '@/components/demos/feedback/alert/basic';
 import { AlertStatus } from '@/components/demos/feedback/alert/status';
 import { AlertHeading } from '@/components/demos/feedback/alert/heading';
@@ -551,6 +559,14 @@ export const mdxComponents = {
   TourOnce,
   TourMissing,
   TourScroll,
+  TransferListBasic,
+  TransferListTransferMode,
+  TransferListRender,
+  TransferListActions,
+  TransferListIcons,
+  TransferListVisibility,
+  TransferListDisabled,
+  TransferListTexts,
   AlertBasic,
   AlertStatus,
   AlertHeading,

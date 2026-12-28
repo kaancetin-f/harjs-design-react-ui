@@ -1,0 +1,90 @@
+.har-transfer-list > .layout > .panel > .list > .item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--size-control-md);
+  box-sizing: border-box;
+  padding: var(--space-6) var(--space-8);
+  padding-inline-start: calc(var(--space-8) + var(--_level) * var(--space-24));
+  border-radius: var(--radius-6);
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    background-color: var(--color-transparent-neutral-8);
+  }
+
+  &:active {
+    background-color: var(--color-transparent-neutral-12);
+  }
+
+  &:focus-visible {
+    outline: var(--stroke-2) solid var(--color-border-focus);
+    outline-offset: 0;
+  }
+
+  /* Checkbox gizliyken seçimi yalnız zemin anlatır */
+  &[aria-selected="true"] {
+    background-color: var(--color-transparent-brand-12);
+  }
+
+  > .expander,
+  > .expander-space {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-24);
+    height: var(--space-24);
+  }
+
+  > .expander {
+    border-radius: var(--radius-4);
+    color: var(--color-icon-secondary);
+
+    &:hover {
+      background-color: var(--color-transparent-neutral-12);
+    }
+
+    > svg {
+      transition: transform var(--motion-duration-220) var(--motion-ease-standard);
+    }
+  }
+
+  &.is-expanded > .expander.is-rotating > svg {
+    transform: rotate(90deg);
+  }
+
+  > .check {
+    display: inline-flex;
+    flex: none;
+    pointer-events: none;
+  }
+
+  > .content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &.is-group > .content {
+    font-weight: var(--font-weight-strong);
+  }
+
+  > .counter {
+    flex: none;
+    font-weight: var(--font-weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &.is-disabled {
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+
+    /* Devre dışı grup da açılıp içine bakılabilir */
+    > .expander {
+      cursor: pointer;
+    }
+  }
+}

@@ -1,5 +1,17 @@
 import React from "react";
 
+export type {
+  ITransferListChange,
+  ITransferListPanel,
+  ITransferListRenderInfo,
+  TransferListAction,
+  TransferListActionName,
+  TransferListDirection,
+  TransferListKey,
+  TransferListMode,
+  TransferListSide,
+} from "../../../components/data-display/transfer-list/IProps";
+
 // ============================================================================
 // 1. GLOBAL DESIGN SYSTEM TOKENS (Shared Types)
 // ============================================================================

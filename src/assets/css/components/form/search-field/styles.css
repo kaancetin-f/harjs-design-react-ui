@@ -15,6 +15,7 @@
 
   /* Boşken büyüteç Icon/tertiary, doluyken Icon/secondary */
   > .search-icon {
+    display: inline-flex;
     flex: none;
     color: var(--color-icon-tertiary);
   }

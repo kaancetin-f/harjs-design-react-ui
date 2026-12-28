@@ -1,4 +1,4 @@
-import type { ChangeEvent, InputHTMLAttributes } from "react";
+import type { ChangeEvent, InputHTMLAttributes, JSX } from "react";
 
 export type SearchFieldSize = "sm" | "md" | "lg";
 
@@ -18,6 +18,8 @@ interface IProps
    * Yalnız gerçekten çalışan bir kısayol varsa verilmelidir.
    */
   shortcut?: string[];
+  /** Büyüteç yerine gösterilecek ikon. */
+  icon?: JSX.Element;
   config?: {
     locale?: Intl.LocalesArgument;
   };

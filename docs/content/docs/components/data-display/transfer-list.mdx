@@ -1,0 +1,137 @@
+---
+title: Transfer List
+description: Move items between two lists, one by one, in groups or all at once.
+---
+
+Pass `data` and `renderItem`, as you would with a React Native `FlatList`. Nested items live under `subitems`. `value` holds the keys of the transferred items and never contains a group key, so you can switch the transfer mode without touching your state.
+
+## Import
+
+```tsx
+import { TransferList } from "@harjs/react-ui";
+```
+
+```tsx
+type Unit = { id: string; title: string; subitems?: Unit[] };
+
+<TransferList
+  data={units}
+  itemKey={(item) => item.id}
+  renderItem={(item) => item.title}
+  value={value}
+  onChange={(value, { items, moved, direction }) => setValue(value)}
+/>
+```
+
+## Usage
+
+Check items and move them with the single arrows. The double arrows move everything, whatever is checked or searched. Leave `value` out and pass `defaultValue` to let the component keep the state.
+
+<Example>
+  <TransferListBasic />
+</Example>
+
+## Examples
+
+### Transfer mode
+
+`config.transferMode` decides how the target list looks. `tree` keeps the groups and lets them expand. `flat` lists only the subitems. The second argument of `onChange` carries `items` in the same shape.
+
+<Example>
+  <TransferListTransferMode />
+</Example>
+
+### Custom render
+
+`renderItem` receives the item and its state: `side`, `level`, `group`, `selectedCount`, `totalCount`, `parents` and more. Buttons and links inside the row keep their own click. Hide the built-in counter with `config.counter` to draw your own.
+
+<Example>
+  <TransferListRender />
+</Example>
+
+### Actions
+
+All four buttons are on by default. In `config.action`, set one to `false` to hide it, or pass an object to change its look and accessible name.
+
+<Example>
+  <TransferListActions />
+</Example>
+
+### Icons
+
+`config.icons` replaces any icon. Without `collapse`, the `expand` icon rotates when a group opens.
+
+<Example>
+  <TransferListIcons />
+</Example>
+
+### Visibility
+
+`config.search`, `config.selectAll` and `config.checkbox` take a boolean for both lists or `{ source, target }` for each. Without checkboxes, click a row to select it.
+
+<Example>
+  <TransferListVisibility />
+</Example>
+
+### Disabled items
+
+`itemDisabled` keeps an item where it is, even when you move everything. A disabled group disables its subitems. `disabled` locks the whole component.
+
+<Example>
+  <TransferListDisabled />
+</Example>
+
+### Texts
+
+`config.source` and `config.target` override the texts of each list. The rest comes from `config.locale`.
+
+<Example>
+  <TransferListTexts />
+</Example>
+
+## Accessibility
+
+Each list is a `tree` with a single tab stop. Rows expose `aria-level`, `aria-expanded` and `aria-checked`, which is `mixed` when a group is partly checked. Without checkboxes, rows use `aria-selected` instead. Moves are announced in a live region, and focus returns to the list when the button you pressed becomes disabled.
+
+| Key | Action |
+| --- | --- |
+| `↑` `↓` `Home` `End` | Move between rows |
+| `→` | Expand a group, then go to its first subitem |
+| `←` | Collapse a group, or go to its parent |
+| `Space` | Check or uncheck |
+| `Enter` | Expand or collapse a group, check an item |
+
+## Best practices
+
+- Search narrows what "select all" and group checkboxes affect. Items checked earlier stay checked when the search changes.
+- A group without subitems left on a side is not listed there. An item with an empty `subitems` array is never listed.
+- Keep `itemKey` unique across the whole tree, not only among siblings.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | `T[]` | — |
+| `itemKey` | `(item: T) => string \| number` | — |
+| `renderItem` | `(item: T, info: ITransferListRenderInfo<T>) => ReactNode` | — |
+| `value` | `(string \| number)[]` | — |
+| `defaultValue` | `(string \| number)[]` | `[]` |
+| `onChange` | `(value, { direction, moved, items }) => void` | — |
+| `searchText` | `(item: T) => string` | text and number fields |
+| `itemDisabled` | `(item: T) => boolean` | — |
+| `disabled` | `boolean` | `false` |
+| `config.source`, `config.target` | `{ title, searchPlaceholder, selectAllLabel, countLabel, empty }` | from locale |
+| `config.action.moveRight` | `boolean \| { label, variant, color, border, size }` | `true` |
+| `config.action.moveAllRight` | `boolean \| { label, variant, color, border, size }` | `true` |
+| `config.action.moveLeft` | `boolean \| { label, variant, color, border, size }` | `true` |
+| `config.action.moveAllLeft` | `boolean \| { label, variant, color, border, size }` | `true` |
+| `config.icons` | `{ moveRight, moveAllRight, moveLeft, moveAllLeft, expand, collapse, search }` | built-in icons |
+| `config.transferMode` | `"tree" \| "flat"` | `"tree"` |
+| `config.search` | `boolean \| { source, target }` | `true` |
+| `config.selectAll` | `boolean \| { source, target }` | `true` |
+| `config.checkbox` | `boolean \| { source, target }` | `true` |
+| `config.counter` | `boolean \| { source, target }` | `true` |
+| `config.defaultExpanded` | `boolean` | `false` |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+
+`data`, `itemKey` and `renderItem` are required.
