@@ -1,0 +1,72 @@
+@import url("./item.css");
+@import url("./subitems.css");
+@import url("./size.css");
+@import url("./radius.css");
+@import url("./color.css");
+
+.har-tree-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: 100%;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
+
+  > .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+
+    > .title {
+      min-width: 0;
+      font-weight: var(--font-weight-strong);
+    }
+
+    > .har-button {
+      flex: none;
+      margin-inline-start: auto;
+    }
+  }
+
+  > .har-search-field {
+    flex: none;
+    width: 100%;
+  }
+
+  > .tree {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  > .empty {
+    padding: var(--space-16);
+    color: var(--color-text-secondary);
+    text-align: center;
+  }
+
+  .message {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8);
+    color: var(--color-text-secondary);
+
+    &.is-error {
+      color: var(--color-text-danger);
+    }
+  }
+
+  > .sr-only {
+    position: absolute;
+    width: var(--stroke-1);
+    height: var(--stroke-1);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,313 @@
+.har-tree-view {
+  &.primary .node > .item[aria-selected="true"] {
+    background-color: var(--color-transparent-brand-12);
+    color: var(--color-text-brand);
+
+    > .expander {
+      color: var(--color-text-brand);
+    }
+  }
+
+  &.primary.filled .node > .item[aria-selected="true"] {
+    background-color: var(--color-background-brand-default);
+    color: var(--color-text-on-dark);
+
+    &:hover {
+      background-color: var(--color-background-brand-strong);
+    }
+
+    &:active {
+      background-color: var(--color-background-brand-stronger);
+    }
+
+    > .expander {
+      color: var(--color-text-on-dark);
+    }
+  }
+
+  &.gray .node > .item[aria-selected="true"] {
+    background-color: var(--color-transparent-neutral-12);
+    color: var(--color-text-primary);
+
+    > .expander {
+      color: var(--color-text-primary);
+    }
+  }
+
+  &.gray.filled .node > .item[aria-selected="true"] {
+    background-color: var(--color-background-neutral-default);
+    color: var(--color-text-on-dark);
+
+    &:hover {
+      background-color: var(--color-background-neutral-strong);
+    }
+
+    &:active {
+      background-color: var(--color-background-neutral-stronger);
+    }
+
+    > .expander {
+      color: var(--color-text-on-dark);
+    }
+  }
+
+  &.red .node > .item[aria-selected="true"] {
+    background-color: var(--color-transparent-danger-12);
+    color: var(--color-text-danger);
+
+    > .expander {
+      color: var(--color-text-danger);
+    }
+  }
+
+  &.red.filled .node > .item[aria-selected="true"] {
+    background-color: var(--color-background-danger-default);
+    color: var(--color-text-on-dark);
+
+    &:hover {
+      background-color: var(--color-background-danger-strong);
+    }
+
+    &:active {
+      background-color: var(--color-background-danger-stronger);
+    }
+
+    > .expander {
+      color: var(--color-text-on-dark);
+    }
+  }
+
+  &.blue .node > .item[aria-selected="true"] {
+    background-color: color-mix(in srgb, var(--blue-500) 12%, transparent);
+    color: light-dark(var(--blue-700), var(--blue-400));
+
+    > .expander {
+      color: light-dark(var(--blue-700), var(--blue-400));
+    }
+  }
+
+  &.blue.filled .node > .item[aria-selected="true"] {
+    background-color: var(--blue-600);
+    color: var(--color-text-on-dark);
+
+    &:hover {
+      background-color: var(--blue-700);
+    }
+
+    &:active {
+      background-color: var(--blue-800);
+    }
+
+    > .expander {
+      color: var(--color-text-on-dark);
+    }
+  }
+
+  &.purple .node > .item[aria-selected="true"] {
+    background-color: color-mix(in srgb, var(--purple-500) 12%, transparent);
+    color: light-dark(var(--purple-700), var(--purple-400));
+
+    > .expander {
+      color: light-dark(var(--purple-700), var(--purple-400));
+    }
+  }
+
+  &.purple.filled .node > .item[aria-selected="true"] {
+    background-color: var(--purple-600);
+    color: var(--color-text-on-dark);
+
+    &:hover {
+      background-color: var(--purple-700);
+    }
+
+    &:active {
+      background-color: var(--purple-800);
+    }
+
+    > .expander {
+      color: var(--color-text-on-dark);
+    }
+  }
+
+  &.pink .node > .item[aria-selected="true"] {
+    background-color: color-mix(in srgb, var(--pink-500) 12%, transparent);
+    color: light-dark(var(--pink-700), var(--pink-400));
+
+    > .expander {
+      color: light-dark(var(--pink-700), var(--pink-400));
+    }
+  }
+
+  &.pink.filled .node > .item[aria-selected="true"] {
+    background-color: var(--pink-600);
+    color: var(--color-text-on-dark);
+
+    &:hover {
+      background-color: var(--pink-700);
+    }
+
+    &:active {
+      background-color: var(--pink-800);
+    }
+
+    > .expander {
+      color: var(--color-text-on-dark);
+    }
+  }
+
+  &.orange .node > .item[aria-selected="true"] {
+    background-color: color-mix(in srgb, var(--orange-500) 12%, transparent);
+    color: light-dark(var(--orange-700), var(--orange-400));
+
+    > .expander {
+      color: light-dark(var(--orange-700), var(--orange-400));
+    }
+  }
+
+  &.orange.filled .node > .item[aria-selected="true"] {
+    background-color: var(--orange-600);
+    color: var(--color-text-on-dark);
+
+    &:hover {
+      background-color: var(--orange-700);
+    }
+
+    &:active {
+      background-color: var(--orange-800);
+    }
+
+    > .expander {
+      color: var(--color-text-on-dark);
+    }
+  }
+
+  &.yellow .node > .item[aria-selected="true"] {
+    background-color: color-mix(in srgb, var(--yellow-500) 12%, transparent);
+    color: light-dark(var(--yellow-700), var(--yellow-400));
+
+    > .expander {
+      color: light-dark(var(--yellow-700), var(--yellow-400));
+    }
+  }
+
+  &.yellow.filled .node > .item[aria-selected="true"] {
+    background-color: var(--yellow-600);
+    color: var(--color-text-on-dark);
+
+    &:hover {
+      background-color: var(--yellow-700);
+    }
+
+    &:active {
+      background-color: var(--yellow-800);
+    }
+
+    > .expander {
+      color: var(--color-text-on-dark);
+    }
+  }
+
+  &.green .node > .item[aria-selected="true"] {
+    background-color: color-mix(in srgb, var(--green-500) 12%, transparent);
+    color: light-dark(var(--green-700), var(--green-400));
+
+    > .expander {
+      color: light-dark(var(--green-700), var(--green-400));
+    }
+  }
+
+  &.green.filled .node > .item[aria-selected="true"] {
+    background-color: var(--green-600);
+    color: var(--color-text-on-dark);
+
+    &:hover {
+      background-color: var(--green-700);
+    }
+
+    &:active {
+      background-color: var(--green-800);
+    }
+
+    > .expander {
+      color: var(--color-text-on-dark);
+    }
+  }
+
+  &.teal .node > .item[aria-selected="true"] {
+    background-color: color-mix(in srgb, var(--teal-500) 12%, transparent);
+    color: light-dark(var(--teal-700), var(--teal-400));
+
+    > .expander {
+      color: light-dark(var(--teal-700), var(--teal-400));
+    }
+  }
+
+  &.teal.filled .node > .item[aria-selected="true"] {
+    background-color: var(--teal-600);
+    color: var(--color-text-on-dark);
+
+    &:hover {
+      background-color: var(--teal-700);
+    }
+
+    &:active {
+      background-color: var(--teal-800);
+    }
+
+    > .expander {
+      color: var(--color-text-on-dark);
+    }
+  }
+
+  &.cyan .node > .item[aria-selected="true"] {
+    background-color: color-mix(in srgb, var(--cyan-500) 12%, transparent);
+    color: light-dark(var(--cyan-700), var(--cyan-400));
+
+    > .expander {
+      color: light-dark(var(--cyan-700), var(--cyan-400));
+    }
+  }
+
+  &.cyan.filled .node > .item[aria-selected="true"] {
+    background-color: var(--cyan-600);
+    color: var(--color-text-on-dark);
+
+    &:hover {
+      background-color: var(--cyan-700);
+    }
+
+    &:active {
+      background-color: var(--cyan-800);
+    }
+
+    > .expander {
+      color: var(--color-text-on-dark);
+    }
+  }
+
+  &.white .node > .item[aria-selected="true"] {
+    background-color: var(--color-background-surface);
+    color: var(--color-text-primary);
+
+    > .expander {
+      color: var(--color-text-primary);
+    }
+  }
+
+  &.white.filled .node > .item[aria-selected="true"] {
+    background-color: var(--color-background-floating);
+    color: var(--color-text-primary);
+
+    &:hover {
+      background-color: var(--color-background-subtle);
+    }
+
+    &:active {
+      background-color: var(--color-background-surface);
+    }
+
+    > .expander {
+      color: var(--color-text-primary);
+    }
+  }
+}
