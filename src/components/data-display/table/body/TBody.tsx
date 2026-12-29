@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Dispatch, Fragment, memo, SetStateAction, useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { Dispatch, Fragment, memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "../../../icons";
 import Checkbox from "../../../form/checkbox";
 import Editable from "./Editable";
@@ -22,12 +22,12 @@ interface IProps<T extends object> {
   };
   states: {
     columnNumber: { get: number };
-    setSelectAll: { get: boolean; set: Dispatch<SetStateAction<boolean>> };
     showSubitems: { get: { [key: string]: boolean }; set: Dispatch<React.SetStateAction<{ [key: string]: boolean }>> };
   };
   methods: {
     trackBy?: (item: T) => string;
     selections?: (selectionItems: T[]) => void;
+    onSelectionChange: () => void;
     selectionDisabled?: (item: T) => boolean;
     onDnD?: (item: T[]) => void;
     onEditable?: (item: T, trackByValue: string, currentKey?: keyof T | null) => void;
@@ -240,7 +240,6 @@ function TBody<T extends object>({ data, columns, refs, methods, states, config 
   const _tHeadTH = useRef<(HTMLTableCellElement | null)[]>([]);
 
   // states
-  const [triggerForRender, setTriggerForRender] = useState<boolean>(false);
   const [rowHeights, setRowHeights] = useState<number[]>([]);
 
   // hooks
@@ -426,8 +425,7 @@ function TBody<T extends object>({ data, columns, refs, methods, states, config 
                       );
                     }
                     methods.selections?.(refs._selectionItems.current);
-                    // Checkbox değişince select-all durumunu yeniden hesapla.
-                    setTriggerForRender((prev) => !prev);
+                    methods.onSelectionChange();
                   }}
                   disabled={methods.selectionDisabled?.(item)}
                 />
@@ -525,13 +523,6 @@ function TBody<T extends object>({ data, columns, refs, methods, states, config 
       return heights;
     });
   }, [data.length, data]);
-
-  useEffect(() => {
-    if (Array.isArray(refs._checkboxItems.current) && refs._checkboxItems.current.length > 0) {
-      const allChecked = refs._checkboxItems.current.every((item) => item?.checked === true);
-      states.setSelectAll.set(allChecked);
-    }
-  }, [triggerForRender]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;

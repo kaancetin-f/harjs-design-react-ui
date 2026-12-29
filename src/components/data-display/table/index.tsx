@@ -31,6 +31,7 @@ import FilterPopup from "./FilterPopup";
 import { FilterOperator } from "../../../libs/infrastructure/shared/Enums";
 import Select from "../../form/select";
 import THeadCell from "./THeadCell";
+import { getTableSelectionState } from "./selection";
 import { CountActiveSearches, MatchesGlobalSearch } from "./search";
 import {
   ExtractKey,
@@ -120,7 +121,8 @@ const Table = forwardRef(
 
     // states
     const [columnNumber, setColumnNumber] = useState<number>(0);
-    const [selectAll, setSelectAll] = useState<boolean>(false);
+    // Seçim ref'te tutulur; değiştiğinde satırların ve tümünü seç kutusunun yenilenmesini sağlar
+    const [, setSelectionVersion] = useState<number>(0);
     const [showSubitems, setShowSubitems] = useState<{ [key: string]: boolean }>({});
     const [createTrigger, setCreateTrigger] = useState<boolean>(false);
     const [searchedText, setSearchedText] = useState<SearchedParam | null>(null);
@@ -251,6 +253,10 @@ const Table = forwardRef(
       pagination,
       currentPage,
       selectedPerPage,
+    });
+    const selectionState = getTableSelectionState(tableRows, _selectionItems.current, {
+      trackBy,
+      isDisabled: selectionDisabled,
     });
 
     const handleScroll = useStickyColumns(
@@ -677,7 +683,10 @@ const Table = forwardRef(
     useEffect(() => {
       if (previousSelections == null) return;
       if (previousSelections.length === 0) {
-        _selectionItems.current = [];
+        if (_selectionItems.current.length > 0) {
+          _selectionItems.current = [];
+          setSelectionVersion((prev) => prev + 1);
+        }
         return;
       }
       const validSelections = data.filter((item) =>
@@ -685,6 +694,7 @@ const Table = forwardRef(
       );
       if (!Utils.DeepEqual(_selectionItems.current, validSelections)) {
         _selectionItems.current = validSelections;
+        setSelectionVersion((prev) => prev + 1);
       }
     }, [previousSelections, data, trackBy]);
 
@@ -1019,14 +1029,12 @@ const Table = forwardRef(
                     <Checkbox
                       variant="filled"
                       color="primary"
-                      checked={selectAll}
+                      checked={selectionState === "all"}
+                      indeterminate={selectionState === "some"}
                       onChange={(event) => {
-                        if (_checkboxItems.current.length > 0) {
-                          setSelectAll(event.target.checked);
-                          _checkboxItems.current.forEach((item) => {
-                            if (item && item.checked !== event.target.checked) item.click();
-                          });
-                        }
+                        _checkboxItems.current.forEach((item) => {
+                          if (item && item.checked !== event.target.checked) item.click();
+                        });
                       }}
                     />
                   </th>
@@ -1257,12 +1265,12 @@ const Table = forwardRef(
                 refs={{ _checkboxItems: _checkboxItems, _selectionItems: _selectionItems }}
                 states={{
                   columnNumber: { get: columnNumber },
-                  setSelectAll: { get: selectAll, set: setSelectAll },
                   showSubitems: { get: showSubitems, set: setShowSubitems },
                 }}
                 methods={{
                   trackBy: trackBy,
                   selections: selections,
+                  onSelectionChange: () => setSelectionVersion((prev) => prev + 1),
                   selectionDisabled: selectionDisabled,
                   onDnD: onDnD,
                   onEditable: onEditable,
