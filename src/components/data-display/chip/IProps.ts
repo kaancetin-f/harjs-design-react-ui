@@ -29,6 +29,7 @@ interface IProps
    */
   onDelete?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   config?: {
+    locale?: Intl.LocalesArgument;
     /** Sil düğmesinin erişilebilir adı ve sekme sırası. */
     delete?: { label?: string; tabIndex?: number };
   };

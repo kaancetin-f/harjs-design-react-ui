@@ -9,11 +9,15 @@ import React, {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import IProps from "./IProps";
 import "../../../assets/css/components/feedback/popover/styles.css";
 import Button from "../../form/button";
 import Typography from "../../data-display/typography";
-import IProps from "./IProps";
 import { calculatePopoverPosition } from "./position";
+import { useTranslation } from "@harjs/translation";
+import IPopoverLocale from "../../../libs/core/application/locales/popover/IPopoverLocale";
+import PopoverTR from "../../../libs/core/application/locales/popover/tr";
+import PopoverEN from "../../../libs/core/application/locales/popover/en";
 
 const { Title, Paragraph } = Typography;
 
@@ -39,21 +43,15 @@ const Popover: React.FC<IProps> = ({
   fullWidth,
   config,
 }) => {
-  // hooks
-  const uid = useId();
-
-  // variables
-  const panelId = `${uid}-panel`;
-  const titleId = `${uid}-title`;
-  const messageId = `${uid}-message`;
-
   // refs
   const _instanceId = useRef(Symbol("har-popover"));
-  const _wrapperRef = useRef<HTMLDivElement>(null);
-  const _panelRef = useRef<HTMLDivElement>(null);
-  const _triggerRef = useRef<HTMLDivElement>(null);
+  const _wrapper = useRef<HTMLDivElement>(null);
+  const _panel = useRef<HTMLDivElement>(null);
+  const _trigger = useRef<HTMLDivElement>(null);
   const _previousFocus = useRef<HTMLElement | null>(null);
   const _positionFrame = useRef(0);
+  const _wrapperClassName: string[] = ["har-popover-wrapper"];
+  if (fullWidth) _wrapperClassName.push("full-width");
 
   // states
   const [open, setOpen] = useState(false);
@@ -61,16 +59,34 @@ const Popover: React.FC<IProps> = ({
   const [entered, setEntered] = useState(false);
   const [exited, setExited] = useState(true);
 
+  // refs -> Class names
+  const _panelClassName: string[] = ["har-popover"];
+  if (onConfirm) _panelClassName.push("is-confirm");
+  if (entered) _panelClassName.push("is-entered");
+
+  // hooks
+  const uid = useId();
+  const { t } = useTranslation<IPopoverLocale>(String(config?.locale ?? "tr"), {
+    tr: { ...PopoverTR },
+    en: { ...PopoverEN },
+  });
+
   // variables
+  const panelId = `${uid}-panel`;
+  const titleId = `${uid}-title`;
+  const messageId = `${uid}-message`;
   // Çıkış animasyonu bitene kadar paneli DOM'da tut.
   const visible = open || !exited;
 
   // methods
-  const close = useCallback(() => setOpen(false), []);
+  const confirm = (value: boolean) => {
+    onConfirm?.(value);
+    setOpen(false);
+  };
 
   const updatePosition = useCallback(() => {
-    const panel = _panelRef.current;
-    const trigger = _triggerRef.current;
+    const panel = _panel.current;
+    const trigger = _trigger.current;
     if (!panel || !trigger) return;
 
     const next = calculatePopoverPosition(
@@ -126,7 +142,7 @@ const Popover: React.FC<IProps> = ({
       inner = window.requestAnimationFrame(() => setEntered(true));
     });
 
-    const panel = _panelRef.current;
+    const panel = _panel.current;
     const observer =
       panel && typeof ResizeObserver !== "undefined"
         ? new ResizeObserver(() => schedulePosition())
@@ -162,15 +178,15 @@ const Popover: React.FC<IProps> = ({
     const handleClickOutside = (event: Event) => {
       const target = event.target as Node | null;
       if (!target) return;
-      if (_panelRef.current?.contains(target)) return;
-      if (_triggerRef.current?.contains(target)) return;
-      if (_wrapperRef.current?.contains(target)) return;
+      if (_panel.current?.contains(target)) return;
+      if (_trigger.current?.contains(target)) return;
+      if (_wrapper.current?.contains(target)) return;
       setOpen(false);
     };
 
     const handleKeys = (event: KeyboardEvent) => {
       if (event.key === "Tab") {
-        const root = _panelRef.current;
+        const root = _panel.current;
         if (!root) return;
         const nodes = visibleFocusable(root);
         if (nodes.length === 0) {
@@ -217,14 +233,8 @@ const Popover: React.FC<IProps> = ({
 
   useEffect(() => {
     if (!open || !entered) return;
-    _panelRef.current?.focus({ preventScroll: true });
+    _panel.current?.focus({ preventScroll: true });
   }, [open, entered]);
-
-  // methods
-  const confirm = (value: boolean) => {
-    onConfirm?.(value);
-    close();
-  };
 
   // variables
   const trigger = React.isValidElement(children)
@@ -238,30 +248,15 @@ const Popover: React.FC<IProps> = ({
       )
     : children;
 
-  const wrapperClass = [
-    "har-popover-wrapper",
-    fullWidth ? "full-width" : undefined,
-  ]
-    .filter(Boolean)
-    .join(" ");
-
-  const panelClass = [
-    "har-popover",
-    onConfirm ? "is-confirm" : undefined,
-    entered ? "is-entered" : undefined,
-  ]
-    .filter(Boolean)
-    .join(" ");
-
   return (
-    <div ref={_wrapperRef} className={wrapperClass}>
+    <div ref={_wrapper} className={_wrapperClassName.join(" ")}>
       {mounted &&
         visible &&
         createPortal(
           <div
-            ref={_panelRef}
+            ref={_panel}
             id={panelId}
-            className={panelClass}
+            className={_panelClassName.join(" ")}
             role="dialog"
             aria-modal="true"
             aria-labelledby={title ? titleId : undefined}
@@ -292,10 +287,10 @@ const Popover: React.FC<IProps> = ({
                   size="sm"
                   onClick={() => confirm(false)}
                 >
-                  {config?.buttons.cancel ?? "Hayır"}
+                  {config?.buttons?.cancel ?? t("Popover.Cancel")}
                 </Button>
                 <Button color="green" size="sm" onClick={() => confirm(true)}>
-                  {config?.buttons.okay ?? "Evet"}
+                  {config?.buttons?.okay ?? t("Popover.Okay")}
                 </Button>
               </div>
             ) : null}
@@ -304,7 +299,7 @@ const Popover: React.FC<IProps> = ({
         )}
 
       <div
-        ref={_triggerRef}
+        ref={_trigger}
         onMouseDown={(event) => event.stopPropagation()}
         onClick={(event) => {
           event.stopPropagation();

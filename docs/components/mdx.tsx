@@ -55,6 +55,9 @@ import { InputDecimal } from '@/components/demos/form/input/decimal';
 import { InputFormattedDecimal } from '@/components/demos/form/input/formatted-decimal';
 import { InputPhone } from '@/components/demos/form/input/phone';
 import { InputTags } from '@/components/demos/form/input/tags';
+import { InputTagsLimit } from '@/components/demos/form/input/tags-limit';
+import { InputTagsValidate } from '@/components/demos/form/input/tags-validate';
+import { InputTagsBlur } from '@/components/demos/form/input/tags-blur';
 import { InputDisabled } from '@/components/demos/form/input/disabled';
 import { RadioBasic } from '@/components/demos/form/radio/basic';
 import { RadioSizes } from '@/components/demos/form/radio/sizes';
@@ -377,6 +380,8 @@ import { GanttResourcePlanning } from '@/components/demos/charts/gantt/resource-
 import { GanttDependencies } from '@/components/demos/charts/gantt/dependencies';
 import { GanttPlannedVsActual } from '@/components/demos/charts/gantt/planned-vs-actual';
 import { GanttLargeDataset } from '@/components/demos/charts/gantt/large-dataset';
+import { PieBasic } from '@/components/demos/charts/pie/basic';
+import { PieSize } from '@/components/demos/charts/pie/size';
 import { LayoutBasic } from '@/components/demos/layout/layout/basic';
 import { LayoutStructureTop, LayoutStructureHeaderSider, LayoutStructureHeaderSiderRight, LayoutStructureSide } from '@/components/demos/layout/layout/structures';
 import { LayoutHeaderContentFooter } from '@/components/demos/layout/layout/header-content-footer';
@@ -466,6 +471,9 @@ export const mdxComponents = {
   InputFormattedDecimal,
   InputPhone,
   InputTags,
+  InputTagsLimit,
+  InputTagsValidate,
+  InputTagsBlur,
   InputDisabled,
   RadioBasic,
   RadioSizes,
@@ -789,6 +797,8 @@ export const mdxComponents = {
   GanttDependencies,
   GanttPlannedVsActual,
   GanttLargeDataset,
+  PieBasic,
+  PieSize,
   LayoutBasic,
   LayoutStructureTop,
   LayoutStructureHeaderSider,

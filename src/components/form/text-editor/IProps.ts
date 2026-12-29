@@ -30,6 +30,9 @@ export interface IProps<T>
   placeholder?: string;
   /** When `false`, hides the formatting toolbar under the editor. Defaults to `true`. */
   toolbar?: boolean;
+  config?: {
+    locale?: Intl.LocalesArgument;
+  };
 }
 
 export default IProps;

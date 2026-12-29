@@ -82,33 +82,19 @@ export const getSideNodes = <T>(
   return side === "target" && mode === "flat" ? collectLeaves(pruned) : pruned;
 };
 
-/** Büyük/küçük harf ve Türkçe i/ı farkını yok sayar: "istanbul" ile "İSTANBUL" eşleşir. */
-export const normalizeText = (text: string, locale?: string): string =>
-  text.toLocaleLowerCase(locale).replace(/\u0307/g, "").replace(/ı/g, "i");
-
-/** `searchText` verilmediğinde öğenin düz metin ve sayı alanları aranır; anahtar ve alt öğeler aranmaz. */
-export const getDefaultSearchText = <T extends object>(item: T, key: TransferListKey): string =>
-  Object.values(item)
-    .filter((value) => (typeof value === "string" || typeof value === "number") && value !== key)
-    .join(" ");
-
 /**
- * Metinle eşleşen öğeleri bırakır. Eşleşen bir grup bütün alt öğeleriyle kalır.
+ * Eşleşen öğeleri bırakır. Eşleşen bir grup bütün alt öğeleriyle kalır.
  * `opened`, alt öğesi eşleştiği için aramada açık gösterilmesi gereken grupların anahtarlarıdır.
  */
 export const searchTree = <T>(
   nodes: TransferListNode<T>[],
-  text: string,
-  getText: (node: TransferListNode<T>) => string,
-  locale?: string,
+  matches: (node: TransferListNode<T>) => boolean,
 ): { nodes: TransferListNode<T>[]; opened: Set<TransferListKey> } => {
   const opened = new Set<TransferListKey>();
-  const needle = normalizeText(text.trim(), locale);
-  if (!needle) return { nodes, opened };
 
   const visit = (list: TransferListNode<T>[]): TransferListNode<T>[] =>
     list.flatMap((node) => {
-      if (normalizeText(getText(node), locale).includes(needle)) return [node];
+      if (matches(node)) return [node];
 
       const children = visit(node.children);
       if (children.length === 0) return [];

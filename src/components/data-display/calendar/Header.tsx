@@ -24,13 +24,17 @@ interface IProps {
 }
 
 const Header = ({ states, config }: IProps) => {
+  // variables
   const locale = config?.locale ?? "tr";
   const view = states.view.get ?? DEFAULT_VIEW;
+
+  // hooks
   const { t } = useTranslation<ICalendarLocale>(String(locale), {
     tr: { ...CalendarTR },
     en: { ...CalendarEN },
   });
 
+  // methods
   const changeDate = (direction: "today" | "prev" | "next") => {
     if (direction === "today") {
       states.currentDate.set(new Date());

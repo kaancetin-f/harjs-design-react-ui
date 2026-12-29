@@ -10,8 +10,8 @@ import React, {
   useId,
   useState,
 } from "react";
-import "../../../assets/css/components/form/input/styles.css";
 import IProps from "./IProps";
+import "../../../assets/css/components/form/input/styles.css";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import { Icon } from "../../icons";
 import { useTranslation } from "@harjs/translation";
@@ -25,6 +25,7 @@ import { IChildrenProps } from "../../../libs/infrastructure/types/IGlobalProps"
 import Pin from "./pin/Pin";
 import Textarea from "./textarea/Textarea";
 import Tags from "./tags/Tags";
+import useValidationScroll from "../../../libs/core/application/hooks/useValidationScroll";
 import { convertToUpperCase } from "./helpers";
 
 const BaseInput = forwardRef<HTMLInputElement, IProps>(
@@ -61,6 +62,7 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
     });
     // Dışarıdan gelen ref'i _innerRef'e bağla.
     useImperativeHandle(ref, () => _innerRef.current as HTMLInputElement);
+    useValidationScroll(_innerRef, validation);
 
     // variables
     const _wrapperClassName: string[] = ["har-input-wrapper"];
@@ -215,7 +217,7 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
 
     const field = (
       <div
-        className={_wrapperClassName.map((c) => c).join(" ")}
+        className={_wrapperClassName.join(" ")}
         {...(validation?.text ? { style: { marginBottom: "var(--space-20)" } } : {})}
       >
         {renderAddon("before")}
@@ -251,7 +253,7 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
               }
               value={value ?? attributes.value} // `value` varsa onu kullan, yoksa `internalValue`'yu kullan
               // size={attributes.size || 20}
-              // className={_inputClassName.map((c) => c).join(" ")}
+              // className={_inputClassName.join(" ")}
               {...(attributes.type === "number"
                 ? {
                     onKeyDown: (event) => {

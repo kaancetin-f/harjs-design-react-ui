@@ -7,6 +7,9 @@ interface IProps {
   isOpen: boolean;
   buttons?: PopupButtonConfig | null;
   onConfirm?: ((confirm: boolean) => void) | null;
+  config?: {
+    locale?: Intl.LocalesArgument;
+  };
 }
 
 export default IProps;

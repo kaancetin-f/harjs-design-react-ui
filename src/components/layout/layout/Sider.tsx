@@ -5,7 +5,7 @@ import { ILayoutSiderProps } from "./IProps";
 import Paragraph from "../../data-display/typography/paragraph/Paragraph";
 import { Icon } from "../../icons";
 import { DispatchEvent, SessionStorage } from "../../../libs/infrastructure/shared/Enums";
-import { useLayoutSider } from "./context";
+import { useLayoutSider, useLayoutTranslation } from "./context";
 import { cssVars, persistSiderPinned, readSiderPinned, toCssSize } from "./helpers";
 
 const Sider: React.FC<ILayoutSiderProps> = ({
@@ -36,6 +36,7 @@ const Sider: React.FC<ILayoutSiderProps> = ({
   // hooks
   const fallbackId = useId();
   const ctx = useLayoutSider();
+  const t = useLayoutTranslation();
 
   // variables
   const siderId = ctx?.siderId ?? fallbackId;
@@ -47,6 +48,17 @@ const Sider: React.FC<ILayoutSiderProps> = ({
   const expanded = ctx?.expanded ?? (pinned || peeking);
   const hydratePinned = ctx?.hydratePinned;
   const setPinnedCtx = ctx?.setPinned;
+
+  // refs -> Class names
+  const _siderClassName: string[] = [
+    "har-sider",
+    position,
+    expanded ? "is-expanded" : "collapsed",
+    overlayOpen ? "is-overlay-open" : "",
+    mode === "overlay" ? "is-mode-overlay" : "",
+    logo ? "has-logo" : "",
+    className,
+  ].filter(Boolean) as string[];
 
   // methods
   const setPinned = (next: boolean) => {
@@ -126,17 +138,6 @@ const Sider: React.FC<ILayoutSiderProps> = ({
     setPinnedCtx(!collapsed);
   }, [collapsed, isControlled, setPinnedCtx]);
 
-  // refs
-  const _siderClassName: string[] = [
-    "har-sider",
-    position,
-    expanded ? "is-expanded" : "collapsed",
-    overlayOpen ? "is-overlay-open" : "",
-    mode === "overlay" ? "is-mode-overlay" : "",
-    logo ? "has-logo" : "",
-    className,
-  ].filter(Boolean) as string[];
-
   // variables
   const siderStyle = {
     ...cssVars({
@@ -162,9 +163,9 @@ const Sider: React.FC<ILayoutSiderProps> = ({
   return (
     <aside
       id={siderId}
-      className={_siderClassName.map((c) => c).join(" ")}
+      className={_siderClassName.join(" ")}
       style={siderStyle}
-      aria-label="Main navigation"
+      aria-label={t("Layout.Navigation")}
       aria-hidden={isMobile && !overlayOpen ? true : undefined}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -176,7 +177,7 @@ const Sider: React.FC<ILayoutSiderProps> = ({
           aria-pressed={pinned}
           aria-expanded={expanded}
           aria-controls={siderId}
-          aria-label={pinned ? "Unpin navigation" : "Pin navigation"}
+          aria-label={t(pinned ? "Layout.Navigation.Unpin" : "Layout.Navigation.Pin")}
           onClick={() => setPinned(!pinned)}
         >
           <Icon size={20} fill="currentColor" icon={pinIcon as "ChevronBarLeft" | "ChevronBarRight"} />
@@ -190,7 +191,7 @@ const Sider: React.FC<ILayoutSiderProps> = ({
           aria-pressed={pinned}
           aria-expanded={expanded}
           aria-controls={siderId}
-          aria-label={pinned ? "Unpin navigation" : "Pin navigation"}
+          aria-label={t(pinned ? "Layout.Navigation.Unpin" : "Layout.Navigation.Pin")}
           onClick={() => setPinned(!pinned)}
         >
           {trigger}
@@ -200,7 +201,7 @@ const Sider: React.FC<ILayoutSiderProps> = ({
       <button
         type="button"
         className="har-sider-close"
-        aria-label="Close navigation"
+        aria-label={t("Layout.Navigation.Close")}
         onClick={() => ctx?.closeOverlay()}
       >
         <Icon icon="X" size={16} fill="currentColor" />

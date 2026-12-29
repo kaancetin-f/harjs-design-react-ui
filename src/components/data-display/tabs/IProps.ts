@@ -28,6 +28,9 @@ interface IProps {
   orientation?: TabsOrientation;
   onChange?: (currentTab: number) => void;
   onClose?: (closeTab: number) => void;
+  config?: {
+    locale?: Intl.LocalesArgument;
+  };
 }
 
 export default IProps;

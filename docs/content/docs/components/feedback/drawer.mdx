@@ -97,7 +97,8 @@ Pass `tabs` with `title` and `content`. Tab chrome goes through `config.tabs` �
 | `disableCloseOnBackdrop` | `boolean` | `false` |
 | `disableCloseOnEsc` | `boolean` | `false` |
 | `config.freeContent` | `boolean` | `false` |
-| `config.tabs` | `Pick<Tabs, "variant" \| "orientation" \| "defaultActiveTab">` | `{ orientation: "vertical" }` |
+| `config.locale` | `Intl.LocalesArgument` (name of the close button: `tr`, `en`) | `"tr"` |
+| `config.tabs` | `Pick<Tabs, "variant" \| "orientation" \| "defaultActiveTab" \| "config">` | `{ orientation: "vertical" }` |
 | `validation` | `{ data: T; rules: ValidationProps<T>[] }` | — |
 
 Also accepts standard `div` HTML attributes (`className`, `style`, `id`, `role`, …). `open` is required. When `tabs` is omitted, `children` is the panel. `role` defaults to `"dialog"` with `aria-modal`.

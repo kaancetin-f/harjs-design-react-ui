@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import ReactDOM from "react-dom";
+import Props from "./Props";
 import "../../../assets/css/components/form/date-picker/styles.css";
 import Input from "../input";
 import { Option } from "../../../libs/infrastructure/types";
 import Button from "../button";
 import Alert from "../../feedback/alert";
-import ReactDOM from "react-dom";
 import DATE from "./DATE";
 import {
   clampCalendarPosition,
@@ -25,11 +26,11 @@ import DatePickerTR from "../../../libs/core/application/locales/date-picker/tr"
 import DatePickerEN from "../../../libs/core/application/locales/date-picker/en";
 import IDatePickerLocale from "../../../libs/core/application/locales/date-picker/IDatePickerLocale";
 import { useTranslation } from "@harjs/translation";
-import Props from "./Props";
 import Flex from "../../layout/grid-system/flex/Flex";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import Tooltip from "../../feedback/tooltip";
 import { Icon } from "../../icons";
+import useValidationScroll from "../../../libs/core/application/hooks/useValidationScroll";
 
 // Açılır panel ile input arasındaki boşluk (px): --space-4.
 const POPUP_GAP = 4;
@@ -49,10 +50,12 @@ const DatePicker: React.FC<Props> = ({
   direction,
   ...attributes
 }) => {
+  // variables
   const isOnlyClock = Boolean(config?.isOnlyClock);
   const isClock = Boolean(config?.isClock) || isOnlyClock;
 
   // refs
+  const _datePicker = useRef<HTMLDivElement>(null);
   const _harCalendar = useRef<HTMLDivElement>(null);
   const _harClock = useRef<HTMLDivElement>(null);
   const _placeholder = useRef<HTMLLabelElement>(null);
@@ -141,7 +144,9 @@ const DatePicker: React.FC<Props> = ({
     tr: { ...DatePickerTR },
     en: { ...DatePickerEN },
   });
+  useValidationScroll(_datePicker, validation);
 
+  // variables
   const weekdays = [
     t("DatePicker.Mon"),
     t("DatePicker.Tue"),
@@ -1146,7 +1151,7 @@ const DatePicker: React.FC<Props> = ({
     const generateList = (
       count: number,
       current: number,
-      setFunc: React.Dispatch<React.SetStateAction<any>>,
+      setFunc: React.Dispatch<React.SetStateAction<React.ReactNode>>,
       kind: "hours" | "minutes",
     ) => {
       const items = Array.from({ length: count }, (_, i) => {
@@ -1324,6 +1329,7 @@ const DatePicker: React.FC<Props> = ({
 
   return (
     <div
+      ref={_datePicker}
       className={[
         "har-date-picker",
         !Utils.IsNullOrEmpty(validation?.text) ? "invalid" : "",
@@ -1355,7 +1361,7 @@ const DatePicker: React.FC<Props> = ({
         }}
       >
         {multiple ? (
-          <div className={_inputsFieldClassNames.map((c) => c).join(" ")} style={attributes.style}>
+          <div className={_inputsFieldClassNames.join(" ")} style={attributes.style}>
             <Flex flexDirection={direction || "row"} alignItems="center" width="100%" gap="var(--space-8)">
               {withNativeDisplay(
                 startRaw,

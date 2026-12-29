@@ -37,6 +37,7 @@ export { default as TransferList } from "../../src/components/data-display/trans
 export { default as TreeView } from "../../src/components/data-display/tree-view";
 export { default as Typography } from "../../src/components/data-display/typography";
 export { default as Gantt } from "../../src/components/charts/gantt";
+export { default as Pie } from "../../src/components/charts/pie";
 export type { Task as GanttTask } from "../../src/components/charts/gantt/IProps";
 export { default as Alert } from "../../src/components/feedback/alert";
 export { default as Drawer } from "../../src/components/feedback/drawer";

@@ -2,9 +2,9 @@
 
 import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useTranslation } from "@harjs/translation";
 import IProps from "./IProps";
 import "../../../assets/css/components/data-display/tour/styles.css";
+import { useTranslation } from "@harjs/translation";
 import Button from "../../form/button";
 import Typography from "../typography";
 import ITourLocale from "../../../libs/core/application/locales/tour/ITourLocale";
@@ -54,6 +54,9 @@ const Tour: React.FC<IProps> = ({
   labels,
   config,
 }) => {
+  // variables
+  const stepCount = steps.length;
+
   // refs
   const _panel = useRef<HTMLDivElement>(null);
   const _spotlight = useRef<HTMLDivElement>(null);
@@ -69,29 +72,6 @@ const Tour: React.FC<IProps> = ({
   _onSkip.current = onSkip;
   _onFinish.current = onFinish;
 
-  // hooks
-  const uid = useId();
-  const { t } = useTranslation<ITourLocale>(String(config?.locale ?? "tr"), {
-    tr: { ...TourTR },
-    en: { ...TourEN },
-  });
-
-  const nextLabel = labels?.next ?? t("Tour.Button.Next");
-  const previousLabel = labels?.previous ?? t("Tour.Button.Previous");
-  const skipLabel = labels?.skip ?? t("Tour.Button.Skip");
-  const finishLabel = labels?.finish ?? t("Tour.Button.Finish");
-  const stepLabel = labels?.step ?? t("Tour.Step");
-
-  // variables
-  const stepCount = steps.length;
-  const isOpenControlled = Boolean(open);
-  const isStepControlled = typeof currentStep === "number";
-  const once = config?.once ?? true;
-  const padding = config?.padding ?? TOUR_SPOTLIGHT_PADDING;
-  const storageKey = name ? getTourStorageKey(name) : "";
-  const titleId = `${uid}-title`;
-  const descriptionId = `${uid}-description`;
-
   // states
   const [internalOpen, setInternalOpen] = useState(() => Boolean(open?.get));
   const [internalStep, setInternalStep] = useState(() => clampTourStep(currentStep ?? 0, stepCount));
@@ -101,7 +81,26 @@ const Tour: React.FC<IProps> = ({
   const [placement, setPlacement] = useState<TourPlacement>("bottom");
   const [hasTarget, setHasTarget] = useState(false);
 
+  // hooks
+  const uid = useId();
+  const { t } = useTranslation<ITourLocale>(String(config?.locale ?? "tr"), {
+    tr: { ...TourTR },
+    en: { ...TourEN },
+  });
+
   // variables
+  const isOpenControlled = Boolean(open);
+  const isStepControlled = typeof currentStep === "number";
+  const once = config?.once ?? true;
+  const padding = config?.padding ?? TOUR_SPOTLIGHT_PADDING;
+  const storageKey = name ? getTourStorageKey(name) : "";
+  const titleId = `${uid}-title`;
+  const descriptionId = `${uid}-description`;
+  const nextLabel = labels?.next ?? t("Tour.Button.Next");
+  const previousLabel = labels?.previous ?? t("Tour.Button.Previous");
+  const skipLabel = labels?.skip ?? t("Tour.Button.Skip");
+  const finishLabel = labels?.finish ?? t("Tour.Button.Finish");
+  const stepLabel = labels?.step ?? t("Tour.Step");
   const isOpen = isOpenControlled ? Boolean(open?.get) : internalOpen;
   const activeStep = clampTourStep(isStepControlled ? (currentStep ?? 0) : internalStep, stepCount);
   const current = steps[activeStep];
@@ -338,13 +337,16 @@ const Tour: React.FC<IProps> = ({
   if (stepCount === 0) return null;
   if (!mounted || !visible) return null;
 
-  const layerClass = ["har-tour", entered ? "is-entered" : undefined].filter(Boolean).join(" ");
-  const panelClass = ["har-tour-panel", hasTarget ? placement : "is-fallback", entered ? "is-entered" : undefined]
-    .filter(Boolean)
-    .join(" ");
+  // refs -> Class names
+  const _tourClassName: string[] = ["har-tour"];
+  const _panelClassName: string[] = ["har-tour-panel", hasTarget ? placement : "is-fallback"];
+  if (entered) {
+    _tourClassName.push("is-entered");
+    _panelClassName.push("is-entered");
+  }
 
   return createPortal(
-    <div className={layerClass} aria-hidden={!isOpen}>
+    <div className={_tourClassName.join(" ")} aria-hidden={!isOpen}>
       <div className={["har-tour-blocker", hasTarget ? undefined : "is-fallback"].filter(Boolean).join(" ")} />
 
       <div
@@ -355,7 +357,7 @@ const Tour: React.FC<IProps> = ({
 
       <div
         ref={_panel}
-        className={panelClass}
+        className={_panelClassName.join(" ")}
         role="dialog"
         aria-modal="true"
         aria-labelledby={current?.title ? titleId : undefined}
@@ -418,5 +420,4 @@ const Tour: React.FC<IProps> = ({
 };
 
 Tour.displayName = "Tour";
-
 export default Tour;

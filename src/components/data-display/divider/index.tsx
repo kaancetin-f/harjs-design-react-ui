@@ -1,6 +1,6 @@
 import React from "react";
-import "../../../assets/css/components/data-display/divider/styles.css";
 import IProps from "./IProps";
+import "../../../assets/css/components/data-display/divider/styles.css";
 
 const Divider: React.FC<IProps> = ({
   children,

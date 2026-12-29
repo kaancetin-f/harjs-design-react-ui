@@ -40,7 +40,7 @@ const Title: React.FC<IProps> = ({
   ].filter(Boolean) as string[];
 
   return (
-    <Tag {...attributes} className={_titleClassName.map((c) => c).join(" ")} style={color && !token ? { color, ...style } : style}>
+    <Tag {...attributes} className={_titleClassName.join(" ")} style={color && !token ? { color, ...style } : style}>
       {typeof children === "string" && upperCase ? children.toLocaleUpperCase() : children}
     </Tag>
   );

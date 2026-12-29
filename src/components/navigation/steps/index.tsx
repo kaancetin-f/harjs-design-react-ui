@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useCallback, useMemo, useRef, useState } from "react";
-import { useTranslation } from "@harjs/translation";
 import IProps from "./IProps";
 import "../../../assets/css/components/navigation/steps/styles.css";
+import { useTranslation } from "@harjs/translation";
 import Button from "../../form/button";
 import { Icon } from "../../icons";
 import { useValidation } from "../../../libs/core/application/hooks";
@@ -277,4 +277,5 @@ const Steps = function <TData extends object = Record<string, never>>({
   );
 };
 
+Steps.displayName = "Steps";
 export default Steps;

@@ -8,7 +8,7 @@ const Footer: React.FC<ILayoutFooterProps> = ({ children, className, style }) =>
   const _footerClassName: string[] = ["har-footer", className].filter(Boolean) as string[];
 
   return (
-    <footer className={_footerClassName.map((c) => c).join(" ")} style={style}>
+    <footer className={_footerClassName.join(" ")} style={style}>
       {children}
     </footer>
   );
