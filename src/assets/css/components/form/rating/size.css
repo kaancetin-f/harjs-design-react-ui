@@ -1,0 +1,45 @@
+.har-rating {
+  &.size-xs {
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-16);
+
+    > .control > .item {
+      width: var(--size-icon-sm);
+      height: var(--size-icon-sm);
+      font-size: var(--size-icon-sm);
+    }
+  }
+
+  &.size-sm {
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+
+    > .control > .item {
+      width: var(--size-icon-md);
+      height: var(--size-icon-md);
+      font-size: var(--size-icon-md);
+    }
+  }
+
+  &.size-md {
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+
+    > .control > .item {
+      width: var(--size-icon-lg);
+      height: var(--size-icon-lg);
+      font-size: var(--size-icon-lg);
+    }
+  }
+
+  &.size-lg {
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-24);
+
+    > .control > .item {
+      width: var(--size-icon-xl);
+      height: var(--size-icon-xl);
+      font-size: var(--size-icon-xl);
+    }
+  }
+}

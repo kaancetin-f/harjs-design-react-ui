@@ -1,0 +1,176 @@
+---
+title: Rating
+description: Let users give a score with stars, or show an existing one.
+---
+
+`Rating` works with plain numbers: `value` and `onChange` carry the score, and `0` means not rated yet. The number of items, half steps, the icon and the texts are set under `config`.
+
+## Import
+
+```tsx
+import { Rating } from "@harjs/react-ui";
+```
+
+```tsx
+const [value, setValue] = useState(0);
+
+<Rating value={value} onChange={setValue} />
+```
+
+## Usage
+
+`defaultValue` sets the starting score when you don't control the value.
+
+<Example>
+  <RatingBasic />
+</Example>
+
+## Examples
+
+### Sizes
+
+<Example>
+  <RatingSizes />
+</Example>
+
+### Controlled
+
+Use `value` with `onChange`. Set the value to `0` to reset it.
+
+<Example>
+  <RatingControlled />
+</Example>
+
+### Read-only
+
+`readOnly` shows a score without letting users change it. Averages such as `4.3` fill the last item partially.
+
+<Example>
+  <RatingReadOnly />
+</Example>
+
+### Half
+
+With `config.half`, each item has two halves to choose from.
+
+<Example>
+  <RatingHalf />
+</Example>
+
+### Number of items
+
+`config.count` sets how many items there are, and so the highest score.
+
+<Example>
+  <RatingCount />
+</Example>
+
+### Clear
+
+With `config.clear`, clicking the selected score again returns it to `0`.
+
+<Example>
+  <RatingClear />
+</Example>
+
+### Label
+
+`label` names the rating and `description` adds a line under it.
+
+<Example>
+  <RatingLabel />
+</Example>
+
+### Hover text
+
+`onHoverChange` gives the score under the pointer, and `null` when the pointer leaves.
+
+<Example>
+  <RatingHover />
+</Example>
+
+### Custom icon
+
+`config.icon` replaces the star. An `Icon` takes its color from `color`.
+
+<Example>
+  <RatingIcon />
+</Example>
+
+### Emoji
+
+Pass a function to `config.icon` to give each item its own icon. `config.highlight: "single"` colors only the selected one.
+
+<Example>
+  <RatingEmoji />
+</Example>
+
+### Colors
+
+<Example>
+  <RatingColors />
+</Example>
+
+### Disabled
+
+<Example>
+  <RatingDisabled />
+</Example>
+
+### Form
+
+`name` submits the score with the form. Nothing is submitted while the score is `0`, so `required` works as it does on a native field.
+
+<Example>
+  <RatingForm />
+</Example>
+
+### Testimonial
+
+A read-only rating with `Card` and `Avatar`.
+
+<Example>
+  <RatingTestimonial />
+</Example>
+
+## Accessibility
+
+Each score is a native radio button named "3 out of 5" in the language of `config.locale`; change the names with `config.texts.value`. Without a `label`, give the group a name with `aria-label`. A read-only rating is announced as a single image with its score.
+
+| Key | Action |
+| --- | --- |
+| `→` `↓` | Raise the score by one step |
+| `←` `↑` | Lower the score by one step, down to `0` with `config.clear` |
+| `Home` `End` | Go to the lowest or highest score |
+
+`←` and `→` swap in right-to-left layouts.
+
+## Best practices
+
+- Turn on `config.clear` when the rating is optional. Otherwise a score can be changed but not removed.
+- Give emojis and custom icons names with `config.texts.value`, since "3 out of 5" says little about a face.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `number` | — |
+| `defaultValue` | `number` | `0` |
+| `onChange` | `(value: number) => void` | — |
+| `onHoverChange` | `(value: number \| null) => void` | — |
+| `label` | `string` | — |
+| `description` | `string` | — |
+| `size` | `"xs" \| "sm" \| "md" \| "lg"` | `"md"` |
+| `color` | `Color` | `"primary"` |
+| `disabled` | `boolean` | `false` |
+| `readOnly` | `boolean` | `false` |
+| `name` | `string` | — |
+| `required` | `boolean` | `false` |
+| `validation` | `{ text }` | — |
+| `config.count` | `number` | `5` |
+| `config.half` | `boolean` | `false` |
+| `config.clear` | `boolean` | `false` |
+| `config.icon` | `ReactNode \| ((item: number) => ReactNode)` | star |
+| `config.highlight` | `"fill" \| "single"` | `"fill"` |
+| `config.texts.value` | `(value: number, count: number) => string` | from locale |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
