@@ -8,6 +8,15 @@ export type {
 } from "../../../components/form/rating/IProps";
 
 export type {
+  ITimelineConfig,
+  ITimelineItemConfig,
+  ITimelineItemProps,
+  TimelineConnectorType,
+  TimelineSide,
+  TimelineSize,
+} from "../../../components/data-display/timeline/IProps";
+
+export type {
   ITransferListChange,
   ITransferListPanel,
   ITransferListRenderInfo,

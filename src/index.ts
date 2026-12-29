@@ -40,6 +40,7 @@ import KanbanBoard from "./components/data-display/kanban-board";
 import Paper from "./components/data-display/paper";
 import Table from "./components/data-display/table";
 import Tabs from "./components/data-display/tabs";
+import Timeline from "./components/data-display/timeline";
 import Tour from "./components/data-display/tour";
 import TransferList from "./components/data-display/transfer-list";
 import TreeView from "./components/data-display/tree-view";
@@ -121,6 +122,7 @@ export {
   Paper,
   Table,
   Tabs,
+  Timeline,
   Tour,
   TransferList,
   TreeView,

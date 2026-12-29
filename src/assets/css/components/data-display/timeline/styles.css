@@ -1,0 +1,93 @@
+@import url("./indicator.css");
+@import url("./size.css");
+@import url("./radius.css");
+@import url("./color.css");
+
+/* Sütunlar kökte tanımlanır, öğeler subgrid ile paylaşır; böylece çizgi en uzun karşı içeriğe göre hizalanır */
+.har-timeline {
+  display: grid;
+  grid-template-columns: fit-content(40%) auto minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
+  list-style: none;
+
+  &.side-start {
+    grid-template-columns: minmax(0, 1fr) auto fit-content(40%);
+  }
+
+  &.side-alternate {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  > .item {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    margin: 0;
+    padding: 0;
+
+    > .opposite,
+    > .axis,
+    > .content {
+      grid-row: 1;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    > .opposite {
+      grid-column: 1;
+      padding-inline-end: 1em;
+      color: var(--color-text-secondary);
+      text-align: end;
+    }
+
+    > .axis {
+      display: flex;
+      grid-column: 2;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    > .content {
+      display: flex;
+      grid-column: 3;
+      flex-direction: column;
+      gap: var(--space-4);
+      padding-inline-start: 1em;
+
+      > .title {
+        font-weight: var(--font-weight-medium);
+      }
+
+      > .description {
+        color: var(--color-text-secondary);
+      }
+
+      > :is(.title, .description) + :not(.description) {
+        margin-block-start: var(--space-4);
+      }
+    }
+  }
+
+  &.side-start > .item,
+  &.side-alternate > .item:nth-child(even):not(.side-end),
+  &.side-alternate > .item.side-start {
+    > .opposite {
+      grid-column: 3;
+      padding-inline: 1em 0;
+      text-align: start;
+    }
+
+    > .content {
+      grid-column: 1;
+      align-items: flex-end;
+      padding-inline: 0 1em;
+      text-align: end;
+    }
+  }
+}

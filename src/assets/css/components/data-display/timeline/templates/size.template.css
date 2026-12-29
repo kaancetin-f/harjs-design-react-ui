@@ -1,0 +1,50 @@
+&.size-__SIZE__ {
+  font-size: var(__FONT_SIZE__);
+  line-height: var(__LINE_HEIGHT__);
+
+  > .item {
+    > .axis > .indicator {
+      width: __INDICATOR__;
+      height: __INDICATOR__;
+      font-size: var(__INDICATOR_FONT__);
+      line-height: var(__INDICATOR_LINE__);
+
+      > svg {
+        width: __ICON__;
+        height: __ICON__;
+      }
+
+      /* Nokta, işaretin kapladığı alanın ortasında kalır */
+      &.is-dot {
+        width: __DOT__;
+        height: __DOT__;
+        margin-block: calc((__INDICATOR__ - __DOT__) / 2);
+      }
+    }
+
+    /* Noktanın çevresindeki boşluğu iki yandan da kapatıp çizgiyi kesintisiz gösterir */
+    > .axis > .indicator.is-dot + .connector {
+      margin-block-start: calc((__DOT__ - __INDICATOR__) / 2);
+    }
+
+    &:has(+ .item > .axis > .indicator.is-dot) > .axis > .connector {
+      margin-block-end: calc((__DOT__ - __INDICATOR__) / 2);
+    }
+
+    /* İlk satır işaretin ortasına hizalanır */
+    > .opposite,
+    > .content {
+      padding-block-start: calc((__INDICATOR__ - var(__LINE_HEIGHT__)) / 2);
+    }
+
+    > .content > .description {
+      font-size: var(__DESCRIPTION_FONT__);
+      line-height: var(__DESCRIPTION_LINE__);
+    }
+  }
+
+  > .item:not(:last-child) > .content,
+  &.has-last-connector > .item > .content {
+    padding-block-end: __GAP__;
+  }
+}

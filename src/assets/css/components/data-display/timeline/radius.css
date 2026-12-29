@@ -1,0 +1,41 @@
+.har-timeline {
+  &.radius-0 > .item > .axis > .indicator {
+    border-radius: var(--radius-0);
+  }
+
+  &.radius-2 > .item > .axis > .indicator {
+    border-radius: var(--radius-2);
+  }
+
+  &.radius-4 > .item > .axis > .indicator {
+    border-radius: var(--radius-4);
+  }
+
+  &.radius-6 > .item > .axis > .indicator {
+    border-radius: var(--radius-6);
+  }
+
+  &.radius-8 > .item > .axis > .indicator {
+    border-radius: var(--radius-8);
+  }
+
+  &.radius-12 > .item > .axis > .indicator {
+    border-radius: var(--radius-12);
+  }
+
+  &.radius-16 > .item > .axis > .indicator {
+    border-radius: var(--radius-16);
+  }
+
+  &.radius-20 > .item > .axis > .indicator {
+    border-radius: var(--radius-20);
+  }
+
+  &.radius-40 > .item > .axis > .indicator {
+    border-radius: var(--radius-40);
+  }
+
+  &.radius-full > .item > .axis > .indicator {
+    border-radius: var(--radius-full);
+  }
+}
