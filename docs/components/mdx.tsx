@@ -390,6 +390,22 @@ import { LayoutResponsive } from '@/components/demos/layout/layout/responsive';
 import { LayoutFixedHeader } from '@/components/demos/layout/layout/fixed-header';
 import { LayoutFixedSider } from '@/components/demos/layout/layout/fixed-sider';
 import { LayoutFullWidth } from '@/components/demos/layout/layout/full-width';
+import { SplitterBasic } from '@/components/demos/layout/splitter/basic';
+import { SplitterVertical } from '@/components/demos/layout/splitter/vertical';
+import { SplitterMultiple } from '@/components/demos/layout/splitter/multiple';
+import { SplitterLimits } from '@/components/demos/layout/splitter/limits';
+import { SplitterUnits } from '@/components/demos/layout/splitter/units';
+import { SplitterCollapsible } from '@/components/demos/layout/splitter/collapsible';
+import { SplitterControlled } from '@/components/demos/layout/splitter/controlled';
+import { SplitterNested } from '@/components/demos/layout/splitter/nested';
+import { SplitterHandle } from '@/components/demos/layout/splitter/handle';
+import { SplitterColors } from '@/components/demos/layout/splitter/colors';
+import { SplitterDisabled } from '@/components/demos/layout/splitter/disabled';
+import { SplitterReset } from '@/components/demos/layout/splitter/reset';
+import { SplitterStorage } from '@/components/demos/layout/splitter/storage';
+import { SplitterConditional } from '@/components/demos/layout/splitter/conditional';
+import { SplitterDynamic } from '@/components/demos/layout/splitter/dynamic';
+import { SplitterWorkspace } from '@/components/demos/layout/splitter/workspace';
 
 export const mdxComponents = {
   pre: CodeBlock,
@@ -788,4 +804,20 @@ export const mdxComponents = {
   LayoutFixedHeader,
   LayoutFixedSider,
   LayoutFullWidth,
+  SplitterBasic,
+  SplitterVertical,
+  SplitterMultiple,
+  SplitterLimits,
+  SplitterUnits,
+  SplitterCollapsible,
+  SplitterControlled,
+  SplitterNested,
+  SplitterHandle,
+  SplitterColors,
+  SplitterDisabled,
+  SplitterReset,
+  SplitterStorage,
+  SplitterConditional,
+  SplitterDynamic,
+  SplitterWorkspace,
 };

@@ -20,6 +20,7 @@ type ExcludedVariantsMap = {
   card: "dashed" | "borderless";
   checkbox: "borderless";
   input: "surface";
+  splitter: "filled" | "surface" | "surface-borderless" | "dashed";
   switch: "outlined" | "dashed" | "borderless";
   "text-editor": "surface";
   "tree-view": "surface-borderless" | "outlined" | "dashed" | "borderless";
