@@ -1,0 +1,44 @@
+/* Alt öğeler 220ms içinde açılır; kapalı içerik odak sırasından ve ekran okuyucudan çıkar */
+.har-tree-view .node > .subitems {
+  position: relative;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--motion-duration-220) var(--motion-ease-standard),
+    visibility 0ms linear var(--motion-duration-220);
+
+  /* visible yerine inherit: kapanan bir grubun içindeki açık grup da onunla birlikte gizlenir */
+  &.is-open {
+    grid-template-rows: 1fr;
+    visibility: inherit;
+    transition: grid-template-rows var(--motion-duration-220) var(--motion-ease-standard);
+  }
+
+  /* İçerik DOM'a ilk açılışta eklendiği için başlangıç değeri burada verilir */
+  &.is-entering.is-open {
+    @starting-style {
+      grid-template-rows: 0fr;
+    }
+  }
+
+  > .subitems-body {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+
+    > .node {
+      margin-top: var(--space-2);
+    }
+  }
+}
+
+.har-tree-view.has-guide .node > .subitems::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-block: var(--space-2) 0;
+  width: var(--stroke-1);
+  background-color: var(--color-border-default);
+  pointer-events: none;
+}

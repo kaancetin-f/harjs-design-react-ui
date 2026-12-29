@@ -9,6 +9,10 @@ import Spinner from "../spinner";
 import Button from "../../form/button";
 import { Icon } from "../../icons";
 import { Icons } from "../../../libs/infrastructure/types";
+import { useTranslation } from "@harjs/translation";
+import INotificationLocale from "../../../libs/core/application/locales/notification/INotificationLocale";
+import NotificationTR from "../../../libs/core/application/locales/notification/tr";
+import NotificationEN from "../../../libs/core/application/locales/notification/en";
 
 const NOTIFICATION_TIMEOUT = 3000;
 const DIRECTIONS: Direction[] = ["top-left", "top-right", "bottom-left", "bottom-right"];
@@ -38,11 +42,13 @@ const NotificationItem = ({
   item,
   layer,
   edge = "top",
+  closeLabel,
   onClose,
 }: {
   item: NotificationItemData;
   layer?: StackLayer;
   edge?: "top" | "bottom";
+  closeLabel: string;
   onClose: (id: string) => void;
 }) => {
   // refs
@@ -94,7 +100,7 @@ const NotificationItem = ({
         size="sm"
         shape="square"
         className="close"
-        aria-label="Close"
+        aria-label={closeLabel}
         icon={{ element: <Icon icon="X" size={20} /> }}
         onClick={() => onClose(item.id)}
       />
@@ -120,52 +126,58 @@ const Notification = ({
   trigger = false,
   duration = NOTIFICATION_TIMEOUT,
   command,
+  config,
 }: IProps) => {
   // refs
-  const _lastTriggerRef = useRef(trigger);
-  const _lastCommandRevRef = useRef(0);
-  const _latestPropsRef = useRef({
+  const _lastTrigger = useRef(trigger);
+  const _lastCommandRev = useRef(0);
+  const _latestProps = useRef({
     title,
     message,
     status,
     direction,
     duration,
   });
-  const _timeoutsRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
+  _latestProps.current = { title, message, status, direction, duration };
+  const _timeouts = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
   // Kapanma zamanı (deadline) ve hover/odakta duraklatılan kalan süreler.
-  const _deadlinesRef = useRef<Map<string, number>>(new Map());
-  const _pausedRef = useRef<Map<string, number>>(new Map());
+  const _deadlines = useRef<Map<string, number>>(new Map());
+  const _paused = useRef<Map<string, number>>(new Map());
 
   // states
   const [items, setItems] = useState<NotificationItemData[]>([]);
 
-  _latestPropsRef.current = { title, message, status, direction, duration };
+  // hooks
+  const { t } = useTranslation<INotificationLocale>(String(config?.locale ?? "tr"), {
+    tr: { ...NotificationTR },
+    en: { ...NotificationEN },
+  });
 
   // methods
   const removeNotification = useCallback((id: string) => {
-    const timeoutId = _timeoutsRef.current.get(id);
+    const timeoutId = _timeouts.current.get(id);
     if (timeoutId !== undefined) {
       clearTimeout(timeoutId);
-      _timeoutsRef.current.delete(id);
+      _timeouts.current.delete(id);
     }
-    _deadlinesRef.current.delete(id);
-    _pausedRef.current.delete(id);
+    _deadlines.current.delete(id);
+    _paused.current.delete(id);
     setItems((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
   const scheduleTimeout = useCallback(
     (id: string, nextDuration: number) => {
-      const existing = _timeoutsRef.current.get(id);
+      const existing = _timeouts.current.get(id);
       if (existing !== undefined) {
         clearTimeout(existing);
-        _timeoutsRef.current.delete(id);
+        _timeouts.current.delete(id);
       }
 
       if (nextDuration === 0 || !Number.isFinite(nextDuration)) return;
 
       const timeoutId = setTimeout(() => removeNotification(id), nextDuration);
-      _timeoutsRef.current.set(id, timeoutId);
-      _deadlinesRef.current.set(id, Date.now() + nextDuration);
+      _timeouts.current.set(id, timeoutId);
+      _deadlines.current.set(id, Date.now() + nextDuration);
     },
     [removeNotification],
   );
@@ -173,21 +185,21 @@ const Notification = ({
   // Kullanıcı bir köşedeki bildirimleri okurken (hover ya da klavye odağı) süreleri durur.
   const pauseTimers = useCallback((ids: string[]) => {
     ids.forEach((id) => {
-      const timeoutId = _timeoutsRef.current.get(id);
-      const deadline = _deadlinesRef.current.get(id);
+      const timeoutId = _timeouts.current.get(id);
+      const deadline = _deadlines.current.get(id);
       if (timeoutId === undefined || deadline === undefined) return;
       clearTimeout(timeoutId);
-      _timeoutsRef.current.delete(id);
-      _pausedRef.current.set(id, Math.max(0, deadline - Date.now()));
+      _timeouts.current.delete(id);
+      _paused.current.set(id, Math.max(0, deadline - Date.now()));
     });
   }, []);
 
   const resumeTimers = useCallback(
     (ids: string[]) => {
       ids.forEach((id) => {
-        const remaining = _pausedRef.current.get(id);
+        const remaining = _paused.current.get(id);
         if (remaining === undefined) return;
-        _pausedRef.current.delete(id);
+        _paused.current.delete(id);
         scheduleTimeout(id, Math.max(remaining, 1));
       });
     },
@@ -196,7 +208,7 @@ const Notification = ({
 
   // useEffects
   useEffect(() => {
-    const timeouts = _timeoutsRef.current;
+    const timeouts = _timeouts.current;
     return () => {
       timeouts.forEach((timeoutId) => clearTimeout(timeoutId));
       timeouts.clear();
@@ -204,10 +216,10 @@ const Notification = ({
   }, []);
 
   useEffect(() => {
-    if (_lastTriggerRef.current === trigger) return;
-    _lastTriggerRef.current = trigger;
+    if (_lastTrigger.current === trigger) return;
+    _lastTrigger.current = trigger;
 
-    const snapshot = _latestPropsRef.current;
+    const snapshot = _latestProps.current;
     const id = createNotificationId();
 
     setItems((prev) => [
@@ -228,8 +240,8 @@ const Notification = ({
 
   useEffect(() => {
     if (!command) return;
-    if (_lastCommandRevRef.current === command.rev) return;
-    _lastCommandRevRef.current = command.rev;
+    if (_lastCommandRev.current === command.rev) return;
+    _lastCommandRev.current = command.rev;
 
     if (command.op === "dismiss") {
       removeNotification(command.id);
@@ -237,7 +249,7 @@ const Notification = ({
     }
 
     const nextDuration = command.duration ?? NOTIFICATION_TIMEOUT;
-    const fallbackDirection = _latestPropsRef.current.direction;
+    const fallbackDirection = _latestProps.current.direction;
 
     setItems((prev) => {
       const existing = prev.find((item) => item.id === command.id);
@@ -290,6 +302,7 @@ const Notification = ({
                 item={item}
                 layer={stacked ? getStackLayer(index, cornerItems.length) : undefined}
                 edge={corner.startsWith("top") ? "top" : "bottom"}
+                closeLabel={t("Notification.Close")}
                 onClose={removeNotification}
               />
             ))}
@@ -299,6 +312,9 @@ const Notification = ({
     </>
   );
 };
+
+NotificationItem.displayName = "NotificationItem";
+Notification.displayName = "Notification";
 
 export { normalizeStatus };
 export default Notification;

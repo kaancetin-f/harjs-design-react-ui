@@ -1,11 +1,11 @@
 "use client";
 
 import React, { SetStateAction, useState } from "react";
-import { useTranslation } from "@harjs/translation";
 import IProps from "./IProps";
+import "../../../assets/css/components/data-display/calendar/styles.css";
+import { useTranslation } from "@harjs/translation";
 import Body from "./Body";
 import Header from "./Header";
-import "../../../assets/css/components/data-display/calendar/styles.css";
 import { View } from "../../../libs/infrastructure/types";
 import { DEFAULT_VIEW } from "./helpers";
 import ICalendarLocale from "../../../libs/core/application/locales/calendar/ICalendarLocale";
@@ -26,17 +26,25 @@ const Calendar = function <T>({
   height,
   config,
 }: IProps<T>) {
+  // variables
   const isDateControlled = currentDate !== undefined;
   const isViewControlled = view !== undefined;
+
+  // states
   const [internalDate, setInternalDate] = useState(defaultDate ?? new Date());
   const [internalView, setInternalView] = useState<View>(defaultView);
-  const resolvedDate = isDateControlled ? currentDate : internalDate;
-  const resolvedView = isViewControlled ? view : internalView;
+
+  // hooks
   const { t } = useTranslation<ICalendarLocale>(String(config?.locale ?? "tr"), {
     tr: { ...CalendarTR },
     en: { ...CalendarEN },
   });
 
+  // variables
+  const resolvedDate = isDateControlled ? currentDate : internalDate;
+  const resolvedView = isViewControlled ? view : internalView;
+
+  // methods
   const setDate = (updater: SetStateAction<Date>) => {
     const next = typeof updater === "function" ? updater(resolvedDate) : updater;
     if (!isDateControlled) setInternalDate(next);
@@ -49,6 +57,7 @@ const Calendar = function <T>({
     onViewChange?.(next);
   };
 
+  // variables
   const states = {
     currentDate: { get: resolvedDate, set: setDate },
     view: { get: resolvedView, set: setView },

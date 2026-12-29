@@ -13,8 +13,9 @@ interface IProps extends IChildrenProps {
   windowBlur?: boolean;
   fullWidth?: boolean;
   config?: {
-    buttons: {
-      okay: string;
+    locale?: Intl.LocalesArgument;
+    buttons?: {
+      okay?: string;
       cancel?: string;
     };
   };

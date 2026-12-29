@@ -11,14 +11,15 @@ const Decimal: React.FC<IProps> = ({ variant, color, validation, locale = "tr-TR
   const _lastEmitted = useRef<string | null>(null);
 
   // states
-  const [_value, setValue] = useState<string>("");
+  const [innerValue, setInnerValue] = useState<string>("");
 
-  // methods
+  // hooks
   const decimalSeparator = useMemo(() => {
     const parts = new Intl.NumberFormat(locale).formatToParts(1.1);
     return parts.find((p) => p.type === "decimal")?.value ?? ".";
   }, [locale]);
 
+  // methods
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     let inputValue = event.target.value;
 
@@ -34,10 +35,10 @@ const Decimal: React.FC<IProps> = ({ variant, color, validation, locale = "tr-TR
       inputValue = parts[0] + decimalSeparator + parts.slice(1).join("");
     }
 
-    setValue(inputValue);
+    setInnerValue(inputValue);
 
     const normalized = inputValue.replace(decimalSeparator, ".");
-    _lastEmitted.current = normalized; // <-- ekle
+    _lastEmitted.current = normalized;
 
     attributes.onChange?.({
       ...event,
@@ -48,7 +49,7 @@ const Decimal: React.FC<IProps> = ({ variant, color, validation, locale = "tr-TR
   // useEffects
   useEffect(() => {
     if (Utils.IsNullOrEmpty(attributes.value)) {
-      setValue("");
+      setInnerValue("");
       return;
     }
 
@@ -65,7 +66,7 @@ const Decimal: React.FC<IProps> = ({ variant, color, validation, locale = "tr-TR
     }
 
     const localized = stringValue.replace(".", decimalSeparator);
-    setValue(localized);
+    setInnerValue(localized);
   }, [attributes.value, decimalSeparator]);
 
   return (
@@ -76,7 +77,7 @@ const Decimal: React.FC<IProps> = ({ variant, color, validation, locale = "tr-TR
       type="text"
       inputMode="decimal"
       {...attributes}
-      value={_value}
+      value={innerValue}
       onChange={(e) => {
         if (attributes.disabled) return;
         handleChange(e);
@@ -86,4 +87,5 @@ const Decimal: React.FC<IProps> = ({ variant, color, validation, locale = "tr-TR
   );
 };
 
+Decimal.displayName = "Input.Decimal";
 export default Decimal;

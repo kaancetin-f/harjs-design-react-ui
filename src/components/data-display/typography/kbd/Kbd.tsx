@@ -26,7 +26,7 @@ const Kbd: React.FC<IProps> = ({
   ].filter(Boolean) as string[];
 
   return (
-    <kbd {...attributes} className={_kbdClassName.map((c) => c).join(" ")} style={token ? style : { borderColor: color, ...style }}>
+    <kbd {...attributes} className={_kbdClassName.join(" ")} style={token ? style : { borderColor: color, ...style }}>
       {children}
     </kbd>
   );

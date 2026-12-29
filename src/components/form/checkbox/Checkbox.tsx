@@ -1,9 +1,10 @@
 "use client";
 
-import Utils from "../../../libs/infrastructure/shared/Utils";
 import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef } from "react";
-import "../../../assets/css/components/form/checkbox/styles.css";
 import Props from "./Props";
+import "../../../assets/css/components/form/checkbox/styles.css";
+import Utils from "../../../libs/infrastructure/shared/Utils";
+import useValidationScroll from "../../../libs/core/application/hooks/useValidationScroll";
 
 const Checkbox = forwardRef<HTMLInputElement, Props>(
   (
@@ -23,10 +24,9 @@ const Checkbox = forwardRef<HTMLInputElement, Props>(
   ) => {
     // refs
     const _checkbox = useRef<HTMLInputElement>(null);
-    const _checkboxClassName: string[] = ["har-checkbox"];
     const _innerRef = useRef<HTMLInputElement>(null);
-
-    // variables
+    const _wrapper = useRef<HTMLDivElement>(null);
+    const _checkboxClassName: string[] = ["har-checkbox"];
     _checkboxClassName.push(
       ...Utils.GetClassName(
         variant,
@@ -44,6 +44,7 @@ const Checkbox = forwardRef<HTMLInputElement, Props>(
     const descriptionId = useId();
     // Dışarıdan gelen ref'i _innerRef'e bağla.
     useImperativeHandle(ref, () => _innerRef.current as HTMLInputElement);
+    useValidationScroll(_wrapper, validation);
 
     // variables
     const describedBy =
@@ -57,7 +58,7 @@ const Checkbox = forwardRef<HTMLInputElement, Props>(
     }, [indeterminate, attributes.checked]);
 
     return (
-      <div className="har-checkbox-wrapper">
+      <div ref={_wrapper} className="har-checkbox-wrapper">
         <label>
           <input
             ref={_innerRef}
@@ -65,9 +66,6 @@ const Checkbox = forwardRef<HTMLInputElement, Props>(
             {...attributes}
             aria-describedby={describedBy}
             size={0}
-            onChange={(event) => {
-              (() => attributes.onChange && attributes.onChange(event))();
-            }}
           />
 
           <span>

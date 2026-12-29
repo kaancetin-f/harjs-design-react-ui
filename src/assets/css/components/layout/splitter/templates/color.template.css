@@ -1,0 +1,10 @@
+&.__COLOR__ > .handle:not(.is-disabled):is(:hover, :focus-visible, .is-active) {
+  &::before {
+    background-color: var(__LINE__);
+  }
+
+  > .grip {
+    border-color: var(__LINE__);
+    color: var(__LINE__);
+  }
+}

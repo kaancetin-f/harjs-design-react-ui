@@ -1,6 +1,6 @@
 import React from "react";
-import "../../../assets/css/components/data-display/card/styles.css";
 import IProps from "./IProps";
+import "../../../assets/css/components/data-display/card/styles.css";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 
 const toCssSize = (value?: string | number) => (typeof value === "number" ? `${value}px` : value);

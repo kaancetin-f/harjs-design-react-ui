@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import "../../../assets/css/components/feedback/alert/styles.css";
 import IProps, { AlertMessage } from "./IProps";
+import "../../../assets/css/components/feedback/alert/styles.css";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import { Icon } from "../../icons";
 import { Icons } from "../../../libs/infrastructure/types";
@@ -36,7 +36,7 @@ const emphasizeText = (text: string, terms?: string[]): React.ReactNode => {
     if (!matched || part === "") return part;
 
     return (
-      <span key={index} className="har-alert-tag">
+      <span key={`${part}-${index}`} className="har-alert-tag">
         {part}
       </span>
     );
@@ -55,11 +55,11 @@ const MessageList = ({
   <ul>
     {items.map((item, index) =>
       Array.isArray(item) ? (
-        <li key={index} className="group">
+        <li key={`group-${index}`} className="group">
           <MessageList items={item} nested emphasize={emphasize} />
         </li>
       ) : (
-        <li key={index} className={nested ? "message nested" : "message"}>
+        <li key={`${item}-${index}`} className={nested ? "message nested" : "message"}>
           {emphasizeText(item, emphasize)}
         </li>
       ),

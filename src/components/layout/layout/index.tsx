@@ -1,7 +1,6 @@
 "use client";
 
-import "../../../assets/css/components/layout/layout/styles.css";
-import React from "react";
+import React, { useContext } from "react";
 import {
   ILayoutContentProps,
   ILayoutFooterProps,
@@ -10,12 +9,13 @@ import {
   ILayoutSectionProps,
   ILayoutSiderProps,
 } from "./IProps";
+import "../../../assets/css/components/layout/layout/styles.css";
 import Header from "./Header";
 import Sider from "./Sider";
 import Content from "./Content";
 import Section from "./Section";
 import Footer from "./Footer";
-import { LayoutSiderProvider, useLayoutSider } from "./context";
+import { LayoutLocaleContext, LayoutSiderProvider, useLayoutSider } from "./context";
 import {
   cssVars,
   hasDescendantSider,
@@ -89,9 +89,10 @@ type LayoutCompound = React.FC<ILayoutProps> & {
   Footer: React.FC<ILayoutFooterProps>;
 };
 
-const Layout: LayoutCompound = ({ children, className, name, hasSider, ...rest }) => {
+const Layout: LayoutCompound = ({ children, className, name, hasSider, config, ...rest }) => {
   // hooks
   const parentSider = useLayoutSider();
+  const parentLocale = useContext(LayoutLocaleContext);
 
   // variables
   const siderDirect = hasSider ?? hasDirectSider(children);
@@ -142,24 +143,23 @@ const Layout: LayoutCompound = ({ children, className, name, hasSider, ...rest }
     });
   };
 
-  // variables
-  const layoutClassName = [
-    "har-layout",
-    siderDirect ? "has-sider" : "",
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  // refs
+  const _layoutClassName: string[] = ["har-layout"];
+  if (siderDirect) _layoutClassName.push("has-sider");
+  if (className) _layoutClassName.push(className);
 
+  // variables
   const shell = (
-    <div className={layoutClassName} style={buildThemeVars(rest)}>
+    <div className={_layoutClassName.join(" ")} style={buildThemeVars(rest)}>
       {enhanceChildren(children)}
     </div>
   );
 
-  if (!provideSider) return shell;
-
-  return <LayoutSiderProvider name={name}>{shell}</LayoutSiderProvider>;
+  return (
+    <LayoutLocaleContext.Provider value={config?.locale ?? parentLocale}>
+      {provideSider ? <LayoutSiderProvider name={name}>{shell}</LayoutSiderProvider> : shell}
+    </LayoutLocaleContext.Provider>
+  );
 };
 
 Layout.Header = Header;

@@ -10,20 +10,15 @@ import React, {
 } from "react";
 import { createPortal } from "react-dom";
 import IProps from "./IProps";
-import { calculateTooltipPosition, type TooltipDirection } from "./position";
 import "../../../assets/css/components/feedback/tooltip/styles.css";
+import { calculateTooltipPosition, type TooltipDirection } from "./position";
 
 const Tooltip: React.FC<IProps> = ({ children, text, direction = "top", open: controlledOpen }) => {
-  // hooks
-  const reactId = useId();
-
-  // variables
-  const tooltipId = `har-tooltip${reactId.replace(/:/g, "")}`;
-
   // refs
-  const _triggerRef = useRef<HTMLDivElement>(null);
-  const _tooltipRef = useRef<HTMLDivElement>(null);
+  const _trigger = useRef<HTMLDivElement>(null);
+  const _tooltip = useRef<HTMLDivElement>(null);
   const _preferredDirection = useRef<TooltipDirection>(direction);
+  _preferredDirection.current = direction;
   const _positionFrame = useRef(0);
   // Hover ve focus ayrı tutulur; ikisinden biri varken açık kalır.
   const _hovered = useRef(false);
@@ -36,10 +31,12 @@ const Tooltip: React.FC<IProps> = ({ children, text, direction = "top", open: co
   const [resolvedDirection, setResolvedDirection] =
     useState<TooltipDirection>(direction);
 
-  // variables
-  const open = controlledOpen ?? internalOpen;
+  // hooks
+  const reactId = useId();
 
-  _preferredDirection.current = direction;
+  // variables
+  const tooltipId = `har-tooltip${reactId.replace(/:/g, "")}`;
+  const open = controlledOpen ?? internalOpen;
 
   // methods
   const syncOpen = useCallback(() => {
@@ -92,8 +89,8 @@ const Tooltip: React.FC<IProps> = ({ children, text, direction = "top", open: co
   const updatePosition = useCallback(() => {
     if (typeof window === "undefined") return;
 
-    const trigger = _triggerRef.current;
-    const tooltip = _tooltipRef.current;
+    const trigger = _trigger.current;
+    const tooltip = _tooltip.current;
     if (!trigger || !tooltip) return;
 
     const next = calculateTooltipPosition({
@@ -120,6 +117,12 @@ const Tooltip: React.FC<IProps> = ({ children, text, direction = "top", open: co
       updatePosition();
     });
   }, [updatePosition]);
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Escape" || !internalOpen || controlledOpen !== undefined) return;
+    event.stopPropagation();
+    dismiss();
+  };
 
   // useEffects
   useEffect(() => {
@@ -164,7 +167,7 @@ const Tooltip: React.FC<IProps> = ({ children, text, direction = "top", open: co
       return;
     }
 
-    const tooltipNode = _tooltipRef.current;
+    const tooltipNode = _tooltip.current;
 
     window.addEventListener("resize", schedulePosition);
     window.addEventListener("scroll", schedulePosition, {
@@ -179,7 +182,7 @@ const Tooltip: React.FC<IProps> = ({ children, text, direction = "top", open: co
     if (tooltipNode && resizeObserver) resizeObserver.observe(tooltipNode);
 
     const mutationObserver = new MutationObserver((records) => {
-      const self = _tooltipRef.current;
+      const self = _tooltip.current;
       if (
         self &&
         records.every(
@@ -209,13 +212,6 @@ const Tooltip: React.FC<IProps> = ({ children, text, direction = "top", open: co
     };
   }, [open, mounted, schedulePosition]);
 
-  // methods
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== "Escape" || !internalOpen || controlledOpen !== undefined) return;
-    event.stopPropagation();
-    dismiss();
-  };
-
   // variables
   const describedBy = open ? tooltipId : undefined;
   const trigger = React.isValidElement<{ "aria-describedby"?: string }>(
@@ -234,7 +230,7 @@ const Tooltip: React.FC<IProps> = ({ children, text, direction = "top", open: co
   return (
     <div className="har-tooltip-wrapper">
       <div
-        ref={_triggerRef}
+        ref={_trigger}
         onMouseEnter={show}
         onMouseLeave={hideFromPointer}
         onFocus={showFromFocus}
@@ -249,7 +245,7 @@ const Tooltip: React.FC<IProps> = ({ children, text, direction = "top", open: co
         open &&
         createPortal(
           <div
-            ref={_tooltipRef}
+            ref={_tooltip}
             id={tooltipId}
             role="tooltip"
             className={[
@@ -280,5 +276,4 @@ const Tooltip: React.FC<IProps> = ({ children, text, direction = "top", open: co
 };
 
 Tooltip.displayName = "Tooltip";
-
 export default Tooltip;

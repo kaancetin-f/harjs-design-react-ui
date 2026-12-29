@@ -29,7 +29,7 @@ const Paragraph: React.FC<IProps> = ({
   ].filter(Boolean) as string[];
 
   return (
-    <p {...attributes} className={_paragraphClassName.map((c) => c).join(" ")} style={color && !token ? { color, ...style } : style}>
+    <p {...attributes} className={_paragraphClassName.join(" ")} style={color && !token ? { color, ...style } : style}>
       {typeof children === "string" && upperCase ? children.toLocaleUpperCase() : children}
     </p>
   );

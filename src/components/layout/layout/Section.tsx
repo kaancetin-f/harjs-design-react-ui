@@ -17,7 +17,7 @@ const Section: React.FC<ILayoutSectionProps> = ({ children, fullWidth, maxWidth,
   };
 
   return (
-    <section className={_sectionClassName.map((c) => c).join(" ")} style={sectionStyle}>
+    <section className={_sectionClassName.join(" ")} style={sectionStyle}>
       {children}
     </section>
   );

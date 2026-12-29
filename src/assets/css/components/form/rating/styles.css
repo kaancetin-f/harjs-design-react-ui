@@ -1,0 +1,110 @@
+@import url("./color.css");
+@import url("./size.css");
+
+.har-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
+
+  > .label {
+    user-select: none;
+  }
+
+  > .control {
+    display: inline-flex;
+
+    > .item {
+      position: relative;
+      flex-shrink: 0;
+      border-radius: var(--radius-4);
+      transition: transform var(--motion-duration-160) var(--motion-ease-emphasized);
+
+      > .shape {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* Emoji glifi yazı boyutundan geniştir; ikonla aynı alana sığsın */
+        font-size: 0.8em;
+        line-height: 1;
+        letter-spacing: normal;
+        color: var(--color-icon-disabled);
+        user-select: none;
+
+        > svg {
+          width: 100%;
+          height: 100%;
+        }
+
+        &.is-partial {
+          clip-path: inset(0 calc(100% - var(--_rating-fill)) 0 0);
+        }
+
+        &.is-partial:dir(rtl) {
+          clip-path: inset(0 0 0 calc(100% - var(--_rating-fill)));
+        }
+      }
+
+      /* Native radio erişilebilir kalır; öğenin tıklama alanını kaplar, görünümü .shape çizer. */
+      > input[type="radio"] {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+
+      &.is-half > input[type="radio"] {
+        width: 50%;
+
+        &:last-child {
+          inset-inline-start: 50%;
+        }
+      }
+
+      &:has(> input:not(:disabled):hover) {
+        transform: scale(1.1);
+      }
+
+      &:has(> input:not(:disabled):active) {
+        transform: scale(0.9);
+      }
+
+      &:has(> input:focus-visible) {
+        outline: var(--stroke-2) solid var(--color-border-focus);
+        outline-offset: var(--stroke-1);
+      }
+    }
+  }
+
+  /* Emoji ve görseller currentColor almaz; boş halleri renksiz gösterilir. */
+  &.has-custom-icon > .control > .item > .shape:not(.is-filled) {
+    filter: grayscale(1);
+  }
+
+  > .description {
+    color: var(--color-text-secondary);
+  }
+
+  &.is-disabled {
+    > :is(.label, .description) {
+      color: var(--color-text-disabled);
+    }
+
+    > .control {
+      opacity: var(--opacity-disabled);
+
+      > .item > input[type="radio"] {
+        cursor: not-allowed;
+      }
+    }
+  }
+}

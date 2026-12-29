@@ -13,6 +13,7 @@ import Input from "./components/form/input";
 import Radio from "./components/form/radio";
 import RadioCard from "./components/form/radio/card";
 import RadioGroup from "./components/form/radio/group";
+import Rating from "./components/form/rating";
 import SearchField from "./components/form/search-field";
 import SegmentedControl from "./components/form/segmented-control";
 import Select from "./components/form/select";
@@ -23,6 +24,7 @@ import Upload from "./components/form/upload";
 
 // Charts
 import Gantt from "./components/charts/gantt";
+import Pie from "./components/charts/pie";
 
 // Data Display
 import Accordion from "./components/data-display/accordion";
@@ -41,6 +43,7 @@ import Table from "./components/data-display/table";
 import Tabs from "./components/data-display/tabs";
 import Tour from "./components/data-display/tour";
 import TransferList from "./components/data-display/transfer-list";
+import TreeView from "./components/data-display/tree-view";
 import Typography from "./components/data-display/typography";
 
 // Feedback
@@ -66,6 +69,7 @@ import Steps from "./components/navigation/steps";
 // Layout
 import GridSystem from "./components/layout/grid-system";
 import Layout from "./components/layout/layout";
+import Splitter, { useSplitter } from "./components/layout/splitter";
 
 import Icon from "./components/icons";
 
@@ -91,6 +95,7 @@ export {
   Radio,
   RadioCard,
   RadioGroup,
+  Rating,
   SearchField,
   SegmentedControl,
   Select,
@@ -101,6 +106,7 @@ export {
 
   // Charts
   Gantt,
+  Pie,
 
   // Data Display
   Accordion,
@@ -119,6 +125,7 @@ export {
   Tabs,
   Tour,
   TransferList,
+  TreeView,
   Typography,
 
   // Feedback
@@ -144,6 +151,7 @@ export {
   // Layout
   GridSystem,
   Layout,
+  Splitter,
 
   // Icons
   Icon,
@@ -156,4 +164,5 @@ export {
   useNotification,
   useConfirm,
   useLoading,
+  useSplitter,
 };

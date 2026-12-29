@@ -27,6 +27,7 @@ interface IProps<T extends object>
   disableCloseOnBackdrop?: boolean;
   disableCloseOnEsc?: boolean;
   config?: {
+    locale?: Intl.LocalesArgument;
     freeContent?: boolean;
     tabs?: DrawerTabsConfig;
   };

@@ -106,5 +106,8 @@ Toggle `variant` between `outlined` and `filled` to treat chips as a multi-selec
 | `upperCase` | `boolean` | — |
 | `fontWeight` | `"100" \| … \| "900"` | — |
 | `onDelete` | `(event) => void` | — |
+| `config.delete.label` | `string` (accessible name of the delete button) | `"Sil"` (`"Delete"` in `en`) |
+| `config.delete.tabIndex` | `number` | — |
+| `config.locale` | `Intl.LocalesArgument` (default delete label: `tr`, `en`) | `"tr"` |
 
 `text` is required. `customColor` overrides the background and sets the label to black. `image` accepts one photo or an array for both sides. The photo radius tracks `border.radius`.

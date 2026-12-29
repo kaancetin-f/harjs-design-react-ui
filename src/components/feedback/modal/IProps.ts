@@ -19,6 +19,7 @@ interface IProps extends IChildrenProps, IBorderProps, Omit<HTMLAttributes<HTMLD
   disableCloseOnBackdrop?: boolean;
   disableCloseOnEsc?: boolean;
   config?: {
+    locale?: Intl.LocalesArgument;
     freeContent?: boolean;
     keepMounted?: boolean;
   };

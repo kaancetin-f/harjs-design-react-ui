@@ -111,8 +111,9 @@ The panel is `role="alertdialog"` with `aria-modal="true"`. The title labels it.
 | `message` | `string` | — |
 | `status` | `"success" \| "warning" \| "information" \| "error" \| "save" \| "delete" \| number` | — |
 | `isOpen` | `boolean` | — |
-| `buttons.okay` | `Button` props | `{ children: "Tamam" }` |
+| `buttons.okay` | `Button` props | `{ children: "Tamam" }` (`"OK"` in `en`) |
 | `buttons.cancel` | `Button` props | — |
 | `onConfirm` | `(confirm: boolean) => void` | — |
+| `config.locale` | `Intl.LocalesArgument` (default button texts: `tr`, `en`) | `"tr"` |
 
-`title`, `status`, and `isOpen` are required. Cancel renders only when `buttons.cancel` is set. `useConfirm().ask` takes `{ title, message?, status, confirmText?, cancelText?, buttons? }` and returns `Promise<boolean>`. It throws outside `NotificationProvider`.
+`title`, `status`, and `isOpen` are required. Cancel renders only when `buttons.cancel` is set. With `useConfirm`, set the language once with `locale` on `NotificationProvider`. `useConfirm().ask` takes `{ title, message?, status, confirmText?, cancelText?, buttons? }` and returns `Promise<boolean>`. It throws outside `NotificationProvider`.

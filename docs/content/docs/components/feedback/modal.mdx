@@ -75,10 +75,11 @@ The default size is `lg` (640px). The example below uses `md` so the preview sta
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl" \| "full"` | `"lg"` |
 | `border.radius` | `"0" \| "2" \| "4" \| "6" \| "8" \| "12" \| "16" \| "20" \| "40" \| "full"` | `"4"` |
 | `onClose` | `() => void` | — |
-| `closePopover` | `{ title?: string; message?: string; content?: JSX.Element; onConfirm?: (confirm: boolean) => void; config?: { buttons: { okay: string; cancel?: string } }; windowBlur?: boolean; fullWidth?: boolean }` | — |
+| `closePopover` | `{ title?: string; message?: string; content?: JSX.Element; onConfirm?: (confirm: boolean) => void; config?: { buttons?: { okay?: string; cancel?: string }; locale?: Intl.LocalesArgument }; windowBlur?: boolean; fullWidth?: boolean }` | — |
 | `disableCloseOnBackdrop` | `boolean` | `false` |
 | `disableCloseOnEsc` | `boolean` | `false` |
 | `config.freeContent` | `boolean` | `false` |
 | `config.keepMounted` | `boolean` | `false` |
+| `config.locale` | `Intl.LocalesArgument` (name of the close button: `tr`, `en`) | `"tr"` |
 
 Also accepts standard `div` HTML attributes (`className`, `style`, `id`, `role`, …). `open` is required. `role` defaults to `"dialog"` with `aria-modal`. The dialog unmounts after the close animation unless `config.keepMounted` is set.

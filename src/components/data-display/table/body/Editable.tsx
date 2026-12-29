@@ -28,11 +28,11 @@ const Editable = function <T extends object>({ c, item, trackByValue, onEditable
   const validation = config.validation;
   // Hata metni kolon + satır kimliğiyle tutuluyor.
   const validationKey = `${String(ExtractKey(c.key) ?? "")}_${trackByValue}`;
-  const _vText = validation?.errors?.[validationKey as keyof typeof validation.errors];
+  const errorText = validation?.errors?.[validationKey as keyof typeof validation.errors];
   const isDisabled = Boolean(c.editable?.(item)?.where);
 
   // states
-  const [_value, setValue] = useState<string | number | boolean | readonly string[] | undefined>(
+  const [cellValue, setCellValue] = useState<string | number | boolean | readonly string[] | undefined>(
     itemValue as string | number | boolean | readonly string[] | undefined,
   );
 
@@ -40,7 +40,7 @@ const Editable = function <T extends object>({ c, item, trackByValue, onEditable
   const handleChange = useCallback(
     (value: unknown, set = true) => {
       // Select'te local state'i güncelleme; option.value doğrudan satıra yazılır.
-      if (set) setValue(value as string | number | boolean | readonly string[] | undefined);
+      if (set) setCellValue(value as string | number | boolean | readonly string[] | undefined);
       onEditable(PatchColumnValue(item, c.key, value), trackByValue, ExtractKey(c.key));
     },
     [c.key, item, onEditable, trackByValue],
@@ -48,7 +48,7 @@ const Editable = function <T extends object>({ c, item, trackByValue, onEditable
 
   // useEffects
   useEffect(() => {
-    setValue(itemValue as string | number | boolean | readonly string[] | undefined);
+    setCellValue(itemValue as string | number | boolean | readonly string[] | undefined);
   }, [itemValue]);
 
   switch (c.editable?.(item)?.type) {
@@ -57,11 +57,11 @@ const Editable = function <T extends object>({ c, item, trackByValue, onEditable
       return (
         <Input
           variant="borderless"
-          value={String(_value ?? "")}
+          value={String(cellValue ?? "")}
           onChange={(event) => {
             handleChange(c.editable?.(item)?.type === "number" ? Number(event.target.value) : event.target.value);
           }}
-          validation={{ text: _vText }}
+          validation={{ text: errorText }}
           disabled={isDisabled}
         />
       );
@@ -70,11 +70,11 @@ const Editable = function <T extends object>({ c, item, trackByValue, onEditable
         <Checkbox
           variant="outlined"
           color="blue"
-          checked={Boolean(_value)}
+          checked={Boolean(cellValue)}
           onChange={(event) => {
             handleChange(event.target.checked);
           }}
-          validation={{ text: _vText }}
+          validation={{ text: errorText }}
           disabled={isDisabled}
         />
       );
@@ -83,9 +83,9 @@ const Editable = function <T extends object>({ c, item, trackByValue, onEditable
         <Input.Decimal
           variant="borderless"
           name={String(ExtractKey(c.key) ?? "")}
-          value={String(_value ?? "")}
+          value={String(cellValue ?? "")}
           onChange={(event) => handleChange(Number(event.target.value))}
-          validation={{ text: _vText }}
+          validation={{ text: errorText }}
           locale={config.locale}
           disabled={isDisabled}
         />
@@ -95,9 +95,9 @@ const Editable = function <T extends object>({ c, item, trackByValue, onEditable
         <Input.FormattedDecimal
           variant="borderless"
           name={String(ExtractKey(c.key) ?? "")}
-          value={String(_value ?? "")}
+          value={String(cellValue ?? "")}
           onChange={(event) => handleChange(Number(event.target.value))}
-          validation={{ text: _vText }}
+          validation={{ text: errorText }}
           locale={config.locale}
           disabled={isDisabled}
         />
@@ -106,9 +106,9 @@ const Editable = function <T extends object>({ c, item, trackByValue, onEditable
       return (
         <DatePicker
           variant="borderless"
-          value={String(_value ?? "")}
+          value={String(cellValue ?? "")}
           onChange={(value) => handleChange(value)}
-          validation={{ text: _vText }}
+          validation={{ text: errorText }}
           disabled={isDisabled}
         />
       );
@@ -120,7 +120,7 @@ const Editable = function <T extends object>({ c, item, trackByValue, onEditable
           options={c.editable?.(item).options as Option[]}
           onClick={async () => await c.editable?.(item)?.method?.()}
           onChange={(option) => handleChange(option?.value, false)}
-          validation={{ text: _vText }}
+          validation={{ text: errorText }}
           disabled={isDisabled}
         />
       );
@@ -137,7 +137,7 @@ const Editable = function <T extends object>({ c, item, trackByValue, onEditable
               false,
             )
           }
-          validation={{ text: _vText }}
+          validation={{ text: errorText }}
           multiple
           disabled={isDisabled}
         />
@@ -147,4 +147,5 @@ const Editable = function <T extends object>({ c, item, trackByValue, onEditable
   }
 };
 
+Editable.displayName = "Table.Editable";
 export default Editable;

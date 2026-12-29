@@ -1,0 +1,85 @@
+/* Tutamak yerleşimde yalnız çizgi kadar yer kaplar; tıklama alanı ::after ile iki yana taşar */
+.har-splitter > .handle {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+  }
+
+  &::before {
+    transition: background-color var(--motion-duration-160) ease;
+  }
+
+  &.has-line {
+    background-color: var(--color-border-subtle);
+  }
+
+  &.is-disabled::after {
+    content: none;
+  }
+
+  > .grip {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: var(--space-12);
+    min-height: var(--space-20);
+    border: var(--stroke-1) solid var(--color-border-default);
+    border-radius: var(--radius-4);
+    background-color: var(--color-background-floating);
+    color: var(--color-icon-secondary);
+    transition:
+      border-color var(--motion-duration-160) ease,
+      color var(--motion-duration-160) ease;
+  }
+}
+
+.har-splitter.is-horizontal > .handle {
+  width: var(--stroke-1);
+
+  &:not(.is-disabled) {
+    cursor: col-resize;
+  }
+
+  &::before {
+    inset: 0 calc(var(--stroke-1) * -1);
+  }
+
+  &::after {
+    inset: 0 calc(var(--space-6) * -1);
+  }
+}
+
+.har-splitter.is-vertical > .handle {
+  height: var(--stroke-1);
+
+  &:not(.is-disabled) {
+    cursor: row-resize;
+  }
+
+  &::before {
+    inset: calc(var(--stroke-1) * -1) 0;
+  }
+
+  &::after {
+    inset: calc(var(--space-6) * -1) 0;
+  }
+
+  > .grip {
+    rotate: 90deg;
+  }
+}

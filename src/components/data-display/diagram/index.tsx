@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import IProps, { Config } from "./IProps";
 import "../../../assets/css/components/data-display/diagram/styles.css";
 import GridSystem from "../../layout/grid-system";
 import Button from "../../form/button";
 import Tooltip from "../../feedback/tooltip";
 import { Icon } from "../../icons";
-import IProps, { Config } from "./IProps";
 import { EdgeData, NodeData } from "../../../libs/infrastructure/types";
 import { Interaction, LinkDrag, PortSide, Position } from "./types";
 import { useTranslation } from "@harjs/translation";
@@ -119,8 +119,8 @@ const Diagram: React.FC<IProps> = ({ nodes, edges, onNodeClick, onNodesChange, o
   const _interaction = useRef(resolveInteraction(config));
 
   // states
-  const [_nodes, setNodes] = useState<NodeData[]>(nodes);
-  const [_edges, setEdges] = useState<EdgeData[]>(edges);
+  const [innerNodes, setNodes] = useState<NodeData[]>(nodes);
+  const [innerEdges, setEdges] = useState<EdgeData[]>(edges);
   // states -> Zoom
   const [scaleLabel, setScaleLabel] = useState(100);
   // states -> Drawing
@@ -133,8 +133,8 @@ const Diagram: React.FC<IProps> = ({ nodes, edges, onNodeClick, onNodesChange, o
     en: { ...DiagramEN },
   });
 
-  _nodesLive.current = _nodes;
-  _edgesLive.current = _edges;
+  _nodesLive.current = innerNodes;
+  _edgesLive.current = innerEdges;
   _onNodesChange.current = onNodesChange;
   _onEdgesChange.current = onEdgesChange;
   _onNodeClick.current = onNodeClick;
@@ -628,9 +628,9 @@ const Diagram: React.FC<IProps> = ({ nodes, edges, onNodeClick, onNodesChange, o
   }, []);
 
   useLayoutEffect(() => {
-    if (!_draggedNode.current) syncPositions(_nodes);
+    if (!_draggedNode.current) syncPositions(innerNodes);
     paintEdges();
-  }, [_nodes, _edges, reconnectId]);
+  }, [innerNodes, innerEdges, reconnectId]);
 
   useEffect(() => {
     return () => {
@@ -666,7 +666,7 @@ const Diagram: React.FC<IProps> = ({ nodes, edges, onNodeClick, onNodesChange, o
           {/* Edges */}
           <div className="edges">
             <svg className="edge-layer" width="8000" height="8000">
-              {_edges.map((edge) => (
+              {innerEdges.map((edge) => (
                 <g
                   key={edge.id}
                   ref={(el) => {
@@ -691,7 +691,7 @@ const Diagram: React.FC<IProps> = ({ nodes, edges, onNodeClick, onNodesChange, o
 
           {/* Nodes */}
           <div className="nodes">
-            {_nodes.map((node) => (
+            {innerNodes.map((node) => (
               <div
                 key={node.id}
                 ref={(el) => {

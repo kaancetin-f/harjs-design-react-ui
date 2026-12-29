@@ -58,6 +58,7 @@ const GanttToolbar: React.FC<GanttToolbarProps> = ({
   renderHeader,
   locale,
 }) => {
+  // hooks
   const language = resolveGanttLanguage(locale);
   const { t } = useTranslation<IGanttLocale>(language, {
     tr: { ...GanttTR },
@@ -66,6 +67,7 @@ const GanttToolbar: React.FC<GanttToolbarProps> = ({
 
   if (renderHeader) return <>{renderHeader()}</>;
 
+  // variables
   const zoomOptions: Option[] = ZOOM_ORDER.map((level) => ({
     value: level,
     text: t(ZOOM_KEY[level]),
@@ -138,4 +140,5 @@ const GanttToolbar: React.FC<GanttToolbarProps> = ({
   );
 };
 
+GanttToolbar.displayName = "Gantt.Toolbar";
 export default React.memo(GanttToolbar);

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { useTranslation } from "@harjs/translation";
 import type { FlatRow, GanttColumn, GanttTaskStatus } from "../IProps";
 import { formatGanttDateTime, parseGanttDate, resolveGanttLanguage } from "../helpers";
@@ -78,6 +78,8 @@ const StatusChip = ({ status, label }: { status?: GanttTaskStatus; label?: strin
   return <span className={`har-gantt-status har-gantt-status--${status}`}>{label}</span>;
 };
 
+StatusChip.displayName = "Gantt.StatusChip";
+
 const ResourcePanel: React.FC<ResourcePanelProps> = ({
   rows,
   columns,
@@ -92,23 +94,30 @@ const ResourcePanel: React.FC<ResourcePanelProps> = ({
   onRowClick,
   renderResourceRow,
 }) => {
+  // refs
+  const _body = useRef<HTMLDivElement>(null);
+
+  // hooks
   const language = resolveGanttLanguage(locale);
   const { t } = useTranslation<IGanttLocale>(language, {
     tr: { ...GanttTR },
     en: { ...GanttEN },
   });
+
+  // variables
   const cols = (columns.length ? columns : DEFAULT_COLUMNS).map((col) => {
     if (columns.length) return col;
     if (col.key === "name") return { ...col, title: t("Gantt.Column.Name") };
     if (col.key === "status") return { ...col, title: t("Gantt.Column.Status") };
     return col;
   });
-  const bodyRef = React.useRef<HTMLDivElement>(null);
   const resolvedHeaderHeight = headerHeight ?? rowHeight;
 
-  React.useEffect(() => {
-    if (bodyRef.current && Math.abs(bodyRef.current.scrollTop - scrollTop) > 1) {
-      bodyRef.current.scrollTop = scrollTop;
+  // useEffects
+  // Panel, zaman çizelgesiyle birlikte dikeyde kayar
+  useEffect(() => {
+    if (_body.current && Math.abs(_body.current.scrollTop - scrollTop) > 1) {
+      _body.current.scrollTop = scrollTop;
     }
   }, [scrollTop]);
 
@@ -133,7 +142,7 @@ const ResourcePanel: React.FC<ResourcePanelProps> = ({
       </div>
 
       <div
-        ref={bodyRef}
+        ref={_body}
         className="har-gantt-panel-body"
         onScroll={(e) => onScroll(e.currentTarget.scrollTop)}
       >
@@ -236,4 +245,5 @@ const ResourcePanel: React.FC<ResourcePanelProps> = ({
   );
 };
 
+ResourcePanel.displayName = "Gantt.ResourcePanel";
 export default React.memo(ResourcePanel);

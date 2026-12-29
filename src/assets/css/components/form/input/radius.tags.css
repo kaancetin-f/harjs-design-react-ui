@@ -1,0 +1,41 @@
+.har-input-tags {
+  &.radius-0 > .field {
+    border-radius: var(--radius-0);
+  }
+
+  &.radius-2 > .field {
+    border-radius: var(--radius-2);
+  }
+
+  &.radius-4 > .field {
+    border-radius: var(--radius-4);
+  }
+
+  &.radius-6 > .field {
+    border-radius: var(--radius-6);
+  }
+
+  &.radius-8 > .field {
+    border-radius: var(--radius-8);
+  }
+
+  &.radius-12 > .field {
+    border-radius: var(--radius-12);
+  }
+
+  &.radius-16 > .field {
+    border-radius: var(--radius-16);
+  }
+
+  &.radius-20 > .field {
+    border-radius: var(--radius-20);
+  }
+
+  &.radius-40 > .field {
+    border-radius: var(--radius-40);
+  }
+
+  &.radius-full > .field {
+    border-radius: var(--radius-full);
+  }
+}

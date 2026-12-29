@@ -118,3 +118,38 @@ Pass `icon` when you need a compact labeled token instead of a count. Chip still
 <Example>
   <BadgeIcons />
 </Example>
+
+## Props
+
+### Badge
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode` (host element the mark sits on) | — |
+| `text` | `string` (status label) | — |
+| `count` | `number \| string` | — |
+| `dot` | `boolean` | `false` |
+| `status` | `"secondary" \| "information" \| "success" \| "warning" \| "danger"` | `"danger"` for counts, `"secondary"` for text |
+| `variant` | `"filled" \| "surface" \| "surface-borderless" \| "outlined" \| "dashed" \| "borderless"` | — |
+| `color` | palette color, overrides `status` | — |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` |
+| `border.radius` | radius tokens | `"full"` |
+| `icon` | `{ element: JSX.Element; position?: "start" \| "end" }` | — |
+| `upperCase` | `boolean` | — |
+| `disabled` | `boolean` | — |
+| `config.overflowCount` | `number` | `99` |
+| `config.offset` | `[number, number]` (pixels from the top-end corner) | — |
+| `config.showZero` | `boolean` | `false` |
+
+Other HTML attributes, `onClick`, `className` and `style` go to the root element.
+
+### Badge.Ribbon
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode` (host card) | — |
+| `text` | `string` | — |
+| `placement` | `"start" \| "end"` | `"end"` |
+| `status` / `color` | same as `Badge` | — |
+| `disabled` | `boolean` | — |
+| `className` | `string` | — |

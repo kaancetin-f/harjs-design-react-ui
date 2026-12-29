@@ -145,7 +145,8 @@ The root is `<nav aria-label="Breadcrumb">` with an `<ol>`. The current crumb is
 | `items` | `BreadcrumbItem[]` | — | Trail. Last item is the current page. |
 | `separator` | `ReactNode` | `"/"` | Decorative divider between crumbs. |
 | `maxItems` | `number` | — | Collapse the middle when the trail is longer. The ellipsis opens a menu. Minimum useful value is `2`. |
-| `aria-label` | `string` | `"Breadcrumb"` | Accessible name of the landmark. |
+| `aria-label` | `string` | `"Sayfa yolu"` | Accessible name of the landmark (`"Breadcrumb"` in `en`). |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` | Language of the landmark and menu button names: `tr`, `en`. |
 | `className` | `string` | — | Extra class on the `<nav>`. |
 
 Native `nav` attributes are forwarded.

@@ -1,0 +1,4 @@
+&.__COLOR__ > .field:has(> .items input:focus) {
+  border-color: var(__FOCUS__);
+  outline-color: var(__FOCUS__);
+}

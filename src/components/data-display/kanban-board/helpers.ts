@@ -1,4 +1,4 @@
-import { KanbanBoardColumnProps } from "../../../libs/infrastructure/types";
+import type { KanbanBoardColumnProps } from "../../../libs/infrastructure/types";
 
 const HEX = /^#([\da-f]{3}|[\da-f]{6})$/i;
 

@@ -1,0 +1,41 @@
+.har-splitter {
+  &.outlined.radius-0 {
+    border-radius: var(--radius-0);
+  }
+
+  &.outlined.radius-2 {
+    border-radius: var(--radius-2);
+  }
+
+  &.outlined.radius-4 {
+    border-radius: var(--radius-4);
+  }
+
+  &.outlined.radius-6 {
+    border-radius: var(--radius-6);
+  }
+
+  &.outlined.radius-8 {
+    border-radius: var(--radius-8);
+  }
+
+  &.outlined.radius-12 {
+    border-radius: var(--radius-12);
+  }
+
+  &.outlined.radius-16 {
+    border-radius: var(--radius-16);
+  }
+
+  &.outlined.radius-20 {
+    border-radius: var(--radius-20);
+  }
+
+  &.outlined.radius-40 {
+    border-radius: var(--radius-40);
+  }
+
+  &.outlined.radius-full {
+    border-radius: var(--radius-full);
+  }
+}
