@@ -27,7 +27,7 @@
     display: flex;
     flex: 0 0 auto;
     align-items: center;
-    gap: var(--space-8);
+    gap: var(--space-4);
     min-width: 0;
 
     > .page-size-label {
@@ -35,11 +35,28 @@
       white-space: nowrap;
     }
 
-    > .har-select-wrapper {
-      flex: 0 0 var(--size-96);
-      width: var(--size-96);
-      min-width: var(--size-96);
-      max-width: var(--size-96);
+    /* Sayfa düğmeleriyle aynı yükseklikte, çerçevesiz seçim */
+    > .page-size-trigger > .har-button {
+      height: var(--space-28);
+      padding: 0 var(--space-4) 0 var(--space-8);
+      border-radius: var(--radius-4);
+      color: var(--color-text-primary);
+      font-size: var(--font-size-14);
+      font-weight: var(--font-weight-strong);
+      line-height: var(--line-height-20);
+      font-variant-numeric: tabular-nums;
+
+      > .text {
+        gap: var(--space-4);
+      }
+
+      svg {
+        color: var(--color-icon-secondary);
+      }
+
+      &[aria-expanded="true"] {
+        background-color: var(--color-transparent-neutral-8);
+      }
     }
   }
 
@@ -140,6 +157,58 @@
   &.is-loading {
     pointer-events: none;
     opacity: var(--opacity-disabled);
+  }
+}
+
+.har-pagination-sizes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  min-width: var(--size-96);
+  max-height: calc(100vh - var(--space-32));
+  margin: 0;
+  padding: var(--space-4);
+  overflow-y: auto;
+  border: var(--stroke-1) solid var(--color-border-subtle);
+  border-radius: var(--radius-8);
+  background-color: var(--color-background-floating);
+  box-shadow: var(--shadow-default);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  letter-spacing: var(--letter-spacing-minus-1);
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+  visibility: hidden;
+  z-index: var(--z-index-popup);
+
+  > li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+    min-height: var(--space-32);
+    padding: 0 var(--space-8);
+    border-radius: var(--radius-4);
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+
+    &:hover,
+    &:focus {
+      background-color: var(--color-transparent-neutral-8);
+    }
+
+    &[aria-selected="true"] {
+      font-weight: var(--font-weight-strong);
+    }
+
+    > svg {
+      flex-shrink: 0;
+      color: var(--color-icon-secondary);
+    }
   }
 }
 

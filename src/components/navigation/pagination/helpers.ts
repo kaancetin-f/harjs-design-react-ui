@@ -21,6 +21,27 @@ export const optionFor = (
   return { value, text: String(value) };
 };
 
+/** Listedeki değerler tekildir: hazır listede olmayan geçerli boyut sıraya, Tümü sona eklenir. */
+export const getPageSizeOptions = (
+  perPage: number,
+  allLabel: string,
+  totalRecords: number,
+): Option[] => {
+  const isPreset = (value: number) =>
+    PER_PAGE_OPTIONS.some((entry) => entry.value === value);
+  const options = [...PER_PAGE_OPTIONS];
+
+  if (perPage > 0 && perPage !== totalRecords && !isPreset(perPage)) {
+    options.push({ value: perPage, text: String(perPage) });
+    options.sort((a, b) => Number(a.value) - Number(b.value));
+  }
+  if (totalRecords > 0 && !isPreset(totalRecords)) {
+    options.push({ value: totalRecords, text: allLabel });
+  }
+
+  return options;
+};
+
 export const clampPage = (page: number, totalPageCount: number) => {
   if (totalPageCount <= 0) return 1;
   if (!Number.isFinite(page)) return 1;

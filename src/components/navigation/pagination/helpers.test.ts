@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   clampPage,
+  getPageSizeOptions,
   getPaginationRange,
   getRecordRange,
   optionFor,
@@ -92,4 +93,15 @@ test("optionFor keeps presets and All", () => {
   assert.equal(optionFor(10, "All", 250).text, "10");
   assert.equal(optionFor(250, "All", 250).text, "All");
   assert.equal(optionFor(12, "All", 250).text, "12");
+});
+
+test("page size options stay unique and keep the current size", () => {
+  const texts = (...args: Parameters<typeof getPageSizeOptions>) =>
+    getPageSizeOptions(...args).map((option) => option.text);
+
+  assert.deepEqual(texts(10, "All", 250), ["5", "10", "15", "50", "75", "100", "All"]);
+  assert.deepEqual(texts(20, "All", 250), ["5", "10", "15", "20", "50", "75", "100", "All"]);
+  assert.deepEqual(texts(250, "All", 250), ["5", "10", "15", "50", "75", "100", "All"]);
+  assert.deepEqual(texts(10, "All", 50), ["5", "10", "15", "50", "75", "100"]);
+  assert.deepEqual(texts(10, "All", 0), ["5", "10", "15", "50", "75", "100"]);
 });
