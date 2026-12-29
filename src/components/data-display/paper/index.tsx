@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useId } from "react";
-import "../../../assets/css/components/data-display/paper/styles.css";
 import IProps, { PAPER_ELEVATIONS, PaperElevation } from "./IProps";
+import "../../../assets/css/components/data-display/paper/styles.css";
 
 const isElevation = (value: number): value is PaperElevation =>
   (PAPER_ELEVATIONS as readonly number[]).includes(value);

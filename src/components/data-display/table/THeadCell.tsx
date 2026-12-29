@@ -110,6 +110,8 @@ const MemoizedTHeadCell = function <T extends object>({
   );
 };
 
+MemoizedTHeadCell.displayName = "Table.HeadCell";
+
 // React.memo kullanımı sırasında generic tipi koruyoruz.
 const THeadCell = memo(MemoizedTHeadCell) as typeof MemoizedTHeadCell;
 

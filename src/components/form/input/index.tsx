@@ -10,8 +10,8 @@ import React, {
   useId,
   useState,
 } from "react";
-import "../../../assets/css/components/form/input/styles.css";
 import IProps from "./IProps";
+import "../../../assets/css/components/form/input/styles.css";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import { Icon } from "../../icons";
 import { useTranslation } from "@harjs/translation";
@@ -24,6 +24,9 @@ import Decimal from "./decimal/Decimal";
 import { IChildrenProps } from "../../../libs/infrastructure/types/IGlobalProps";
 import Pin from "./pin/Pin";
 import Textarea from "./textarea/Textarea";
+import Tags from "./tags/Tags";
+import useValidationScroll from "../../../libs/core/application/hooks/useValidationScroll";
+import { convertToUpperCase } from "./helpers";
 
 const BaseInput = forwardRef<HTMLInputElement, IProps>(
   (
@@ -59,6 +62,7 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
     });
     // Dışarıdan gelen ref'i _innerRef'e bağla.
     useImperativeHandle(ref, () => _innerRef.current as HTMLInputElement);
+    useValidationScroll(_innerRef, validation);
 
     // variables
     const _wrapperClassName: string[] = ["har-input-wrapper"];
@@ -171,24 +175,6 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
       });
     };
 
-    // Özel büyük harfe dönüştürme işlevi.
-    const convertToUpperCase = (str: string) => {
-      return str
-        .replace(/ş/g, "S")
-        .replace(/Ş/g, "S")
-        .replace(/ı/g, "I")
-        .replace(/I/g, "I")
-        .replace(/ç/g, "C")
-        .replace(/Ç/g, "C")
-        .replace(/ğ/g, "G")
-        .replace(/Ğ/g, "G")
-        .replace(/ö/g, "O")
-        .replace(/Ö/g, "O")
-        .replace(/ü/g, "U")
-        .replace(/Ü/g, "U")
-        .replace(/[a-z]/g, (match) => match.toUpperCase());
-    };
-
     // useEffects
     useEffect(() => {
       if (attributes.value !== undefined) setValue(attributes.value ?? "");
@@ -231,7 +217,7 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
 
     const field = (
       <div
-        className={_wrapperClassName.map((c) => c).join(" ")}
+        className={_wrapperClassName.join(" ")}
         {...(validation?.text ? { style: { marginBottom: "var(--space-20)" } } : {})}
       >
         {renderAddon("before")}
@@ -267,7 +253,7 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
               }
               value={value ?? attributes.value} // `value` varsa onu kullan, yoksa `internalValue`'yu kullan
               // size={attributes.size || 20}
-              // className={_inputClassName.map((c) => c).join(" ")}
+              // className={_inputClassName.join(" ")}
               {...(attributes.type === "number"
                 ? {
                     onKeyDown: (event) => {
@@ -377,6 +363,7 @@ type InputComponent = typeof BaseInput & {
   Pin: typeof Pin;
   Phone: typeof Phone;
   Textarea: typeof Textarea;
+  Tags: typeof Tags;
 };
 
 const Input = BaseInput as InputComponent;
@@ -398,6 +385,7 @@ Input.FormattedDecimal = FormattedDecimal;
 Input.Phone = Phone;
 Input.Pin = Pin;
 Input.Textarea = Textarea;
+Input.Tags = Tags;
 
 BaseInput.displayName = "Input";
 export default Input;

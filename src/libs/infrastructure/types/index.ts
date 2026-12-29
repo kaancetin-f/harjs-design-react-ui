@@ -1,6 +1,13 @@
 import React from "react";
 
 export type {
+  IRatingConfig,
+  IRatingTexts,
+  RatingHighlight,
+  RatingSize,
+} from "../../../components/form/rating/IProps";
+
+export type {
   ITimelineConfig,
   ITimelineItemConfig,
   ITimelineItemProps,
@@ -20,6 +27,24 @@ export type {
   TransferListMode,
   TransferListSide,
 } from "../../../components/data-display/transfer-list/IProps";
+
+export type {
+  ITreeViewConfig,
+  ITreeViewRenderInfo,
+  ITreeViewTexts,
+  TreeViewKey,
+  TreeViewSize,
+} from "../../../components/data-display/tree-view/Props";
+
+export type {
+  ISplitterConfig,
+  ISplitterHandle,
+  ISplitterPanelConfig,
+  ISplitterPanelProps,
+  ISplitterTexts,
+  SplitterOrientation,
+  SplitterSize,
+} from "../../../components/layout/splitter/IProps";
 
 // ============================================================================
 // 1. GLOBAL DESIGN SYSTEM TOKENS (Shared Types)
@@ -223,6 +248,10 @@ export interface ValidationProps<T> {
   /** Optional scrolling strategy configuration to target invalid nodes. */
   scrollTo?: boolean;
 }
+
+/** Reason a tag was not accepted by `Input.Tags`. */
+export type InputTagRejectReason = "max" | "duplicate" | "invalid";
+export type InputTagRejection = { value: string; reason: InputTagRejectReason };
 
 /** Error state feedback tracking mapped dynamically across data schemas. */
 export type Errors<TData> = Partial<{ [key in keyof TData]: string }>;
@@ -436,4 +465,6 @@ export type Icons =
   | "LinkSimple"
   | "Copy"
   | "ShieldWarning"
-  | "UsersThree";
+  | "UsersThree"
+  | "Star-Fill"
+  | "Heart-Fill";

@@ -85,6 +85,10 @@ export interface ILayoutProps extends IChildrenProps {
   stickySider?: boolean;
   theme?: ILayoutTheme;
   slots?: ILayoutSlots;
+  /** `locale`, Header ve Sider içindeki düğmelerin erişilebilir adlarını çevirir. */
+  config?: {
+    locale?: Intl.LocalesArgument;
+  };
 }
 
 export interface ILayoutHeaderProps extends IChildrenProps, ILayoutSlotProps {

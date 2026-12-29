@@ -54,6 +54,10 @@ import { InputPin } from '@/components/demos/form/input/pin';
 import { InputDecimal } from '@/components/demos/form/input/decimal';
 import { InputFormattedDecimal } from '@/components/demos/form/input/formatted-decimal';
 import { InputPhone } from '@/components/demos/form/input/phone';
+import { InputTags } from '@/components/demos/form/input/tags';
+import { InputTagsLimit } from '@/components/demos/form/input/tags-limit';
+import { InputTagsValidate } from '@/components/demos/form/input/tags-validate';
+import { InputTagsBlur } from '@/components/demos/form/input/tags-blur';
 import { InputDisabled } from '@/components/demos/form/input/disabled';
 import { RadioBasic } from '@/components/demos/form/radio/basic';
 import { RadioSizes } from '@/components/demos/form/radio/sizes';
@@ -66,6 +70,21 @@ import { RadioCardIcons } from '@/components/demos/form/radio/card/icons';
 import { RadioGroupBasic } from '@/components/demos/form/radio/group/basic';
 import { RadioGroupOrientation } from '@/components/demos/form/radio/group/orientation';
 import { RadioGroupCards } from '@/components/demos/form/radio/group/cards';
+import { RatingBasic } from '@/components/demos/form/rating/basic';
+import { RatingSizes } from '@/components/demos/form/rating/sizes';
+import { RatingControlled } from '@/components/demos/form/rating/controlled';
+import { RatingHover } from '@/components/demos/form/rating/hover';
+import { RatingHalf } from '@/components/demos/form/rating/half';
+import { RatingReadOnly } from '@/components/demos/form/rating/read-only';
+import { RatingCount } from '@/components/demos/form/rating/count';
+import { RatingClear } from '@/components/demos/form/rating/clear';
+import { RatingIcon } from '@/components/demos/form/rating/icon';
+import { RatingEmoji } from '@/components/demos/form/rating/emoji';
+import { RatingColors } from '@/components/demos/form/rating/colors';
+import { RatingLabel } from '@/components/demos/form/rating/label';
+import { RatingDisabled } from '@/components/demos/form/rating/disabled';
+import { RatingForm } from '@/components/demos/form/rating/form';
+import { RatingTestimonial } from '@/components/demos/form/rating/testimonial';
 import { SelectBasic, SelectFloating } from '@/components/demos/form/select/basic';
 import { SelectSizes } from '@/components/demos/form/select/sizes';
 import { SelectMultiple } from '@/components/demos/form/select/multiple';
@@ -199,6 +218,22 @@ import { TransferListIcons } from '@/components/demos/data-display/transfer-list
 import { TransferListVisibility } from '@/components/demos/data-display/transfer-list/visibility';
 import { TransferListDisabled } from '@/components/demos/data-display/transfer-list/disabled';
 import { TransferListTexts } from '@/components/demos/data-display/transfer-list/texts';
+import { TreeViewBasic } from '@/components/demos/data-display/tree-view/basic';
+import { TreeViewSizes } from '@/components/demos/data-display/tree-view/sizes';
+import { TreeViewVariants } from '@/components/demos/data-display/tree-view/variants';
+import { TreeViewColors } from '@/components/demos/data-display/tree-view/colors';
+import { TreeViewDisabled } from '@/components/demos/data-display/tree-view/disabled';
+import { TreeViewControlled } from '@/components/demos/data-display/tree-view/controlled';
+import { TreeViewExpandOn } from '@/components/demos/data-display/tree-view/expand-on';
+import { TreeViewIcons } from '@/components/demos/data-display/tree-view/icons';
+import { TreeViewIndent } from '@/components/demos/data-display/tree-view/indent';
+import { TreeViewAsync } from '@/components/demos/data-display/tree-view/async';
+import { TreeViewSearch } from '@/components/demos/data-display/tree-view/search';
+import { TreeViewExpandAll } from '@/components/demos/data-display/tree-view/expand-all';
+import { TreeViewLinks } from '@/components/demos/data-display/tree-view/links';
+import { TreeViewMultiple } from '@/components/demos/data-display/tree-view/multiple';
+import { TreeViewCheckbox } from '@/components/demos/data-display/tree-view/checkbox';
+import { TreeViewMutation } from '@/components/demos/data-display/tree-view/mutation';
 import { AlertBasic } from '@/components/demos/feedback/alert/basic';
 import { AlertStatus } from '@/components/demos/feedback/alert/status';
 import { AlertHeading } from '@/components/demos/feedback/alert/heading';
@@ -372,6 +407,8 @@ import { GanttResourcePlanning } from '@/components/demos/charts/gantt/resource-
 import { GanttDependencies } from '@/components/demos/charts/gantt/dependencies';
 import { GanttPlannedVsActual } from '@/components/demos/charts/gantt/planned-vs-actual';
 import { GanttLargeDataset } from '@/components/demos/charts/gantt/large-dataset';
+import { PieBasic } from '@/components/demos/charts/pie/basic';
+import { PieSize } from '@/components/demos/charts/pie/size';
 import { LayoutBasic } from '@/components/demos/layout/layout/basic';
 import { LayoutStructureTop, LayoutStructureHeaderSider, LayoutStructureHeaderSiderRight, LayoutStructureSide } from '@/components/demos/layout/layout/structures';
 import { LayoutHeaderContentFooter } from '@/components/demos/layout/layout/header-content-footer';
@@ -386,6 +423,22 @@ import { LayoutResponsive } from '@/components/demos/layout/layout/responsive';
 import { LayoutFixedHeader } from '@/components/demos/layout/layout/fixed-header';
 import { LayoutFixedSider } from '@/components/demos/layout/layout/fixed-sider';
 import { LayoutFullWidth } from '@/components/demos/layout/layout/full-width';
+import { SplitterBasic } from '@/components/demos/layout/splitter/basic';
+import { SplitterVertical } from '@/components/demos/layout/splitter/vertical';
+import { SplitterMultiple } from '@/components/demos/layout/splitter/multiple';
+import { SplitterLimits } from '@/components/demos/layout/splitter/limits';
+import { SplitterUnits } from '@/components/demos/layout/splitter/units';
+import { SplitterCollapsible } from '@/components/demos/layout/splitter/collapsible';
+import { SplitterControlled } from '@/components/demos/layout/splitter/controlled';
+import { SplitterNested } from '@/components/demos/layout/splitter/nested';
+import { SplitterHandle } from '@/components/demos/layout/splitter/handle';
+import { SplitterColors } from '@/components/demos/layout/splitter/colors';
+import { SplitterDisabled } from '@/components/demos/layout/splitter/disabled';
+import { SplitterReset } from '@/components/demos/layout/splitter/reset';
+import { SplitterStorage } from '@/components/demos/layout/splitter/storage';
+import { SplitterConditional } from '@/components/demos/layout/splitter/conditional';
+import { SplitterDynamic } from '@/components/demos/layout/splitter/dynamic';
+import { SplitterWorkspace } from '@/components/demos/layout/splitter/workspace';
 
 export const mdxComponents = {
   pre: CodeBlock,
@@ -444,6 +497,10 @@ export const mdxComponents = {
   InputDecimal,
   InputFormattedDecimal,
   InputPhone,
+  InputTags,
+  InputTagsLimit,
+  InputTagsValidate,
+  InputTagsBlur,
   InputDisabled,
   RadioBasic,
   RadioSizes,
@@ -457,6 +514,21 @@ export const mdxComponents = {
   RadioGroupBasic,
   RadioGroupOrientation,
   RadioGroupCards,
+  RatingBasic,
+  RatingSizes,
+  RatingControlled,
+  RatingHover,
+  RatingHalf,
+  RatingReadOnly,
+  RatingCount,
+  RatingClear,
+  RatingIcon,
+  RatingEmoji,
+  RatingColors,
+  RatingLabel,
+  RatingDisabled,
+  RatingForm,
+  RatingTestimonial,
   SelectBasic,
   SelectFloating,
   SelectSizes,
@@ -591,6 +663,22 @@ export const mdxComponents = {
   TransferListVisibility,
   TransferListDisabled,
   TransferListTexts,
+  TreeViewBasic,
+  TreeViewSizes,
+  TreeViewVariants,
+  TreeViewColors,
+  TreeViewDisabled,
+  TreeViewControlled,
+  TreeViewExpandOn,
+  TreeViewIcons,
+  TreeViewIndent,
+  TreeViewAsync,
+  TreeViewSearch,
+  TreeViewExpandAll,
+  TreeViewLinks,
+  TreeViewMultiple,
+  TreeViewCheckbox,
+  TreeViewMutation,
   AlertBasic,
   AlertStatus,
   AlertHeading,
@@ -763,6 +851,8 @@ export const mdxComponents = {
   GanttDependencies,
   GanttPlannedVsActual,
   GanttLargeDataset,
+  PieBasic,
+  PieSize,
   LayoutBasic,
   LayoutStructureTop,
   LayoutStructureHeaderSider,
@@ -780,4 +870,20 @@ export const mdxComponents = {
   LayoutFixedHeader,
   LayoutFixedSider,
   LayoutFullWidth,
+  SplitterBasic,
+  SplitterVertical,
+  SplitterMultiple,
+  SplitterLimits,
+  SplitterUnits,
+  SplitterCollapsible,
+  SplitterControlled,
+  SplitterNested,
+  SplitterHandle,
+  SplitterColors,
+  SplitterDisabled,
+  SplitterReset,
+  SplitterStorage,
+  SplitterConditional,
+  SplitterDynamic,
+  SplitterWorkspace,
 };

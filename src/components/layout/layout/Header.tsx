@@ -2,7 +2,7 @@
 
 import React from "react";
 import { ILayoutHeaderProps } from "./IProps";
-import { useLayoutSider } from "./context";
+import { useLayoutSider, useLayoutTranslation } from "./context";
 import { Icon } from "../../icons";
 
 const Header: React.FC<ILayoutHeaderProps> = ({
@@ -17,16 +17,17 @@ const Header: React.FC<ILayoutHeaderProps> = ({
 
   // hooks
   const ctx = useLayoutSider();
+  const t = useLayoutTranslation();
 
   return (
-    <header className={_headerClassName.map((c) => c).join(" ")} style={style}>
+    <header className={_headerClassName.join(" ")} style={style}>
       {ctx && menuButton ? (
         <button
           type="button"
           className="har-header-menu-toggle"
           aria-expanded={ctx.overlayOpen}
           aria-controls={ctx.siderId}
-          aria-label={ctx.overlayOpen ? "Close navigation" : "Open navigation"}
+          aria-label={t(ctx.overlayOpen ? "Layout.Navigation.Close" : "Layout.Navigation.Open")}
           onClick={ctx.toggleOverlay}
         >
           <Icon icon="BulletList" size={20} fill="currentColor" />
@@ -34,7 +35,7 @@ const Header: React.FC<ILayoutHeaderProps> = ({
       ) : null}
       {children}
       {actions != null && (
-        <nav className="har-header-actions" aria-label="Page actions">
+        <nav className="har-header-actions" aria-label={t("Layout.PageActions")}>
           {actions}
         </nav>
       )}

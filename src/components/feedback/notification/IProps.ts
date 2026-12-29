@@ -16,6 +16,9 @@ interface IProps {
    */
   duration?: number;
   command?: NotificationCommand | null;
+  config?: {
+    locale?: Intl.LocalesArgument;
+  };
 }
 
 export default IProps;

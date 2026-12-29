@@ -1,8 +1,10 @@
+"use client";
+
 import React, { useId } from "react";
 import IProps from "./IProps";
+import "../../../assets/css/components/feedback/progress/styles.css";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import { getProgressColor, normalizeProgressValue } from "./helpers";
-import "../../../assets/css/components/feedback/progress/styles.css";
 
 const Progress: React.FC<IProps> = ({
   value,

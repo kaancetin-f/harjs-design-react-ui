@@ -1,0 +1,49 @@
+.har-rating {
+  &.primary > .control > .item > .shape.is-filled {
+    color: var(--color-background-brand-default);
+  }
+
+  &.gray > .control > .item > .shape.is-filled {
+    color: var(--color-icon-primary);
+  }
+
+  &.red > .control > .item > .shape.is-filled {
+    color: var(--color-background-danger-default);
+  }
+
+  &.blue > .control > .item > .shape.is-filled {
+    color: var(--blue-600);
+  }
+
+  &.purple > .control > .item > .shape.is-filled {
+    color: var(--purple-600);
+  }
+
+  &.pink > .control > .item > .shape.is-filled {
+    color: var(--pink-600);
+  }
+
+  &.orange > .control > .item > .shape.is-filled {
+    color: var(--orange-600);
+  }
+
+  &.yellow > .control > .item > .shape.is-filled {
+    color: var(--yellow-600);
+  }
+
+  &.green > .control > .item > .shape.is-filled {
+    color: var(--green-600);
+  }
+
+  &.teal > .control > .item > .shape.is-filled {
+    color: var(--teal-600);
+  }
+
+  &.cyan > .control > .item > .shape.is-filled {
+    color: var(--cyan-600);
+  }
+
+  &.white > .control > .item > .shape.is-filled {
+    color: var(--color-icon-on-dark);
+  }
+}

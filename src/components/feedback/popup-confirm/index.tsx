@@ -15,7 +15,12 @@ import Button from "../../form/button";
 import { NotificationContext } from "../../../libs/core/application/contexts/Notification";
 import Typography from "../../data-display/typography";
 import { getPopupConfirmConfig } from "./helpers";
+import { normalizeStatus } from "../notification/helpers";
 import { Icon } from "../../icons";
+import { useTranslation } from "@harjs/translation";
+import IPopupConfirmLocale from "../../../libs/core/application/locales/popup-confirm/IPopupConfirmLocale";
+import PopupConfirmTR from "../../../libs/core/application/locales/popup-confirm/tr";
+import PopupConfirmEN from "../../../libs/core/application/locales/popup-confirm/en";
 
 const { Title, Paragraph } = Typography;
 
@@ -57,45 +62,43 @@ const PopupConfirm = ({
   isOpen,
   buttons,
   onConfirm,
+  config,
 }: IProps) => {
-  // hooks
-  const context = useContext(NotificationContext);
-
-  // methods
-  const close = useCallback(() => {
-    context?.setIsPopupOpen(false);
-  }, [context]);
-
-  // hooks
-  const uid = useId();
-
-  // variables
-  const titleId = `${uid}-title`;
-  const messageId = `${uid}-message`;
-
   // refs
-  const _dialogRef = useRef<HTMLDivElement>(null);
+  const _dialog = useRef<HTMLDivElement>(null);
   const _previousFocus = useRef<HTMLElement | null>(null);
   const _finish = useRef<(confirm: boolean) => void>(() => {});
+  const _onConfirm = useRef(onConfirm);
+  _onConfirm.current = onConfirm;
 
   // states
   const [mounted, setMounted] = useState(false);
   const [entered, setEntered] = useState(false);
   const [exited, setExited] = useState(!isOpen);
 
+  // hooks
+  const uid = useId();
+  const context = useContext(NotificationContext);
+  const { t } = useTranslation<IPopupConfirmLocale>(String(config?.locale ?? "tr"), {
+    tr: { ...PopupConfirmTR },
+    en: { ...PopupConfirmEN },
+  });
+
   // variables
-  const visual = getPopupConfirmConfig(status);
+  const titleId = `${uid}-title`;
+  const messageId = `${uid}-message`;
+  const visual = getPopupConfirmConfig(typeof status === "number" ? normalizeStatus(status) : status);
   const visible = isOpen || !exited;
   const hasCancel = Boolean(buttons?.cancel);
 
-  // refs
-  const _onConfirmRef = useRef(onConfirm);
-  _onConfirmRef.current = onConfirm;
-
   // methods
+  const close = useCallback(() => {
+    context?.setIsPopupOpen(false);
+  }, [context]);
+
   const finish = useCallback(
     (confirm: boolean) => {
-      _onConfirmRef.current?.(confirm);
+      _onConfirm.current?.(confirm);
       close();
     },
     [close],
@@ -143,7 +146,7 @@ const PopupConfirm = ({
     if (!isOpen) return;
 
     const handleKeys = (event: KeyboardEvent) => {
-      const root = _dialogRef.current;
+      const root = _dialog.current;
       if (!root) return;
 
       if (event.key === "Tab") {
@@ -178,7 +181,7 @@ const PopupConfirm = ({
   // Yıkıcı işlemde iptale, diğerlerinde onaya odaklan.
   useEffect(() => {
     if (!isOpen || !entered) return;
-    const root = _dialogRef.current;
+    const root = _dialog.current;
     if (!root) return;
     const nodes = visibleFocusable(root);
     const focusTarget =
@@ -202,27 +205,24 @@ const PopupConfirm = ({
 
   if (!mounted || !visible) return null;
 
-  // variables
-  const shellClass = [
-    "har-notification-popup-wrapper",
-    entered ? "open" : undefined,
-  ]
-    .filter(Boolean)
-    .join(" ");
-  const panelClass = ["har-notification-popup", entered ? "open" : undefined]
-    .filter(Boolean)
-    .join(" ");
+  // refs
+  const _wrapperClassName: string[] = ["har-notification-popup-wrapper"];
+  const _panelClassName: string[] = ["har-notification-popup"];
+  if (entered) {
+    _wrapperClassName.push("open");
+    _panelClassName.push("open");
+  }
 
   return createPortal(
-    <div className={shellClass}>
+    <div className={_wrapperClassName.join(" ")}>
       <div
         className="har-notification-popup-bg"
         onMouseDown={() => finish(false)}
       />
 
       <div
-        ref={_dialogRef}
-        className={panelClass}
+        ref={_dialog}
+        className={_panelClassName.join(" ")}
         role="alertdialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -266,7 +266,7 @@ const PopupConfirm = ({
                 finish(false);
               }}
             >
-              {buttons?.cancel?.children ?? "Vazgeç"}
+              {buttons?.cancel?.children ?? t("PopupConfirm.Cancel")}
             </Button>
           ) : null}
           <Button
@@ -278,7 +278,7 @@ const PopupConfirm = ({
               finish(true);
             }}
           >
-            {buttons?.okay?.children ?? "Tamam"}
+            {buttons?.okay?.children ?? t("PopupConfirm.Okay")}
           </Button>
         </div>
       </div>

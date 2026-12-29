@@ -1,0 +1,3 @@
+&.__COLOR__ > .control > .item > .shape.is-filled {
+  color: var(__FILL__);
+}

@@ -129,7 +129,8 @@ The panel is `role="dialog"` with `aria-modal="true"`. When the child forwards p
 | `onConfirm` | `(confirm: boolean) => void` | — |
 | `windowBlur` | `boolean` | `false` |
 | `fullWidth` | `boolean` | `false` |
-| `config.buttons.okay` | `string` | `"Evet"` |
-| `config.buttons.cancel` | `string` | `"Hayır"` |
+| `config.buttons.okay` | `string` | `"Evet"` (`"Yes"` in `en`) |
+| `config.buttons.cancel` | `string` | `"Hayır"` (`"No"` in `en`) |
+| `config.locale` | `Intl.LocalesArgument` (default button texts: `tr`, `en`) | `"tr"` |
 
 `onConfirm` is called with `true` for OK and `false` for Cancel. `windowBlur={true}` disables close-on-blur. `fullWidth` applies to the trigger wrapper. The panel is portaled to `document.body`.

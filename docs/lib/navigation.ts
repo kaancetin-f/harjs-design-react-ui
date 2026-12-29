@@ -35,6 +35,7 @@ export const navigation: NavItem[] = [
     { title: "Date Picker", slug: "form/date-picker" },
     { title: "Input", slug: "form/input" },
     { title: "Radio", slug: "form/radio" },
+    { title: "Rating", slug: "form/rating" },
     { title: "Search Field", slug: "form/search-field" },
     { title: "Segmented Control", slug: "form/segmented-control" },
     { title: "Select", slug: "form/select" },
@@ -60,6 +61,7 @@ export const navigation: NavItem[] = [
     { title: "Timeline", slug: "data-display/timeline" },
     { title: "Tour", slug: "data-display/tour" },
     { title: "Transfer List", slug: "data-display/transfer-list" },
+    { title: "Tree View", slug: "data-display/tree-view" },
     { title: "Typography", slug: "data-display/typography" },
   ]),
   componentLinks("Feedback", [
@@ -85,6 +87,7 @@ export const navigation: NavItem[] = [
   componentLinks("Layout", [
     { title: "Grid System", slug: "layout/grid-system" },
     { title: "Layout", slug: "layout/layout" },
+    { title: "Splitter", slug: "layout/splitter" },
   ]),
   componentLinks("Charts", [
     { title: "Gantt", slug: "charts/gantt" },

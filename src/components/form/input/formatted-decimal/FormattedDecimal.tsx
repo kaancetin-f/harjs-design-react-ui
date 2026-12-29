@@ -13,12 +13,15 @@ const FormattedDecimal: React.FC<IProps> = ({
   digits,
   validation,
   ...attributes
-}: IProps) => {
+}) => {
   // refs
   const _input = useRef<HTMLInputElement | null>(null);
 
   // states
-  const [_value, setValue] = useState<string>("");
+  const [innerValue, setInnerValue] = useState<string>("");
+
+  // hooks
+  const formatter = useMemo(() => NUMBER.Decimal(locale, digits), [locale, digits]);
 
   // methods
   const getSeparators = (locale: string) => {
@@ -29,8 +32,6 @@ const FormattedDecimal: React.FC<IProps> = ({
 
     return { group, decimal };
   };
-
-  const getFormatter = useMemo(() => NUMBER.Decimal(locale, digits), [locale, digits]);
 
   const handleClick = () => {
     const input = _input.current;
@@ -70,9 +71,9 @@ const FormattedDecimal: React.FC<IProps> = ({
     const parsed = parseFloat(normalized);
     const numericValue = isNaN(parsed) ? 0 : parsed;
 
-    const formatted = value === "" ? "" : getFormatter.format(numericValue);
+    const formatted = value === "" ? "" : formatter.format(numericValue);
 
-    setValue(formatted);
+    setInnerValue(formatted);
 
     attributes.onChange?.({
       ...event,
@@ -86,12 +87,12 @@ const FormattedDecimal: React.FC<IProps> = ({
   // useEffects
   useEffect(() => {
     if (Utils.IsNullOrEmpty(attributes.value)) {
-      setValue("");
+      setInnerValue("");
       return;
     }
 
-    setValue(getFormatter.format(Number(attributes.value)));
-  }, [attributes.value, getFormatter]);
+    setInnerValue(formatter.format(Number(attributes.value)));
+  }, [attributes.value, formatter]);
 
   return (
     <Input
@@ -99,7 +100,7 @@ const FormattedDecimal: React.FC<IProps> = ({
       variant={variant}
       color={color}
       {...attributes}
-      value={_value}
+      value={innerValue}
       type="text"
       inputMode="decimal"
       onChange={(event) => {
@@ -114,4 +115,5 @@ const FormattedDecimal: React.FC<IProps> = ({
   );
 };
 
+FormattedDecimal.displayName = "Input.FormattedDecimal";
 export default FormattedDecimal;

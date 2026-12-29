@@ -196,4 +196,5 @@ function ColumnsPopup<T extends object>({ refs, states, coordinate, columns, con
   );
 }
 
+ColumnsPopup.displayName = "Table.ColumnsPopup";
 export default ColumnsPopup;

@@ -1,10 +1,5 @@
 "use client";
 
-import "../../../assets/css/components/data-display/table/styles.css";
-import Button from "../../form/button";
-import Checkbox from "../../form/checkbox";
-import IProps, { FilterValue, NumberRangeValue, SearchedParam, Sort } from "./IProps";
-import Pagination from "../../navigation/pagination";
 import React, {
   forwardRef,
   memo,
@@ -17,6 +12,11 @@ import React, {
   useRef,
   useState,
 } from "react";
+import IProps, { FilterValue, NumberRangeValue, SearchedParam, Sort } from "./IProps";
+import "../../../assets/css/components/data-display/table/styles.css";
+import Button from "../../form/button";
+import Checkbox from "../../form/checkbox";
+import Pagination from "../../navigation/pagination";
 import {
   FilterDataType,
   HTMLTableElementWithCustomAttributes,
@@ -31,6 +31,7 @@ import FilterPopup from "./FilterPopup";
 import { FilterOperator } from "../../../libs/infrastructure/shared/Enums";
 import Select from "../../form/select";
 import THeadCell from "./THeadCell";
+import { getTableSelectionState } from "./selection";
 import { CountActiveSearches, MatchesGlobalSearch } from "./search";
 import {
   ExtractKey,
@@ -120,11 +121,12 @@ const Table = forwardRef(
 
     // states
     const [columnNumber, setColumnNumber] = useState<number>(0);
-    const [selectAll, setSelectAll] = useState<boolean>(false);
+    // Seçim ref'te tutulur; değiştiğinde satırların ve tümünü seç kutusunun yenilenmesini sağlar
+    const [, setSelectionVersion] = useState<number>(0);
     const [showSubitems, setShowSubitems] = useState<{ [key: string]: boolean }>({});
     const [createTrigger, setCreateTrigger] = useState<boolean>(false);
     const [searchedText, setSearchedText] = useState<SearchedParam | null>(null);
-    const [_searchedParams, setSearchedParams] = useState<SearchedParam | null>(null);
+    const [appliedSearch, setAppliedSearch] = useState<SearchedParam | null>(null);
     const [checkboxSelectedParams, setCheckboxSelectedParams] = useState<SearchedParam | null>(null);
     const [sortConfig, setSortConfig] = useState<Sort<T>[]>([]);
     const [filterButtonCoordinate, setFilterButtonCoordinate] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -151,7 +153,7 @@ const Table = forwardRef(
     // states -> PDF çıktısına dahil edilecek kolonlar
     const [columnsPdf, setColumnsPdfState] = useState<Record<string, boolean>>({});
     const [pdfHydrated, setPdfHydrated] = useState(false);
-    const prevPdfSignatureRef = useRef<string | null>(null);
+    const _prevPdfSignature = useRef<string | null>(null);
 
     // hooks
     const { t } = useTranslation<ITableLocale>(String(config.locale ?? "tr"), {
@@ -252,6 +254,10 @@ const Table = forwardRef(
       currentPage,
       selectedPerPage,
     });
+    const selectionState = getTableSelectionState(tableRows, _selectionItems.current, {
+      trackBy,
+      isDisabled: selectionDisabled,
+    });
 
     const handleScroll = useStickyColumns(
       _tableContent,
@@ -291,7 +297,7 @@ const Table = forwardRef(
           if (_searchTimeOut.current) clearTimeout(_searchTimeOut.current);
           _searchTimeOut.current = setTimeout(
             () => {
-              setSearchedParams((prev) => ({
+              setAppliedSearch((prev) => ({
                 ...prev,
                 [name]: { value: value, operator: operator },
               }));
@@ -357,7 +363,7 @@ const Table = forwardRef(
       };
 
       const name = typeof c.key !== "object" ? String(c.key) : String(c.key.field);
-      const filterState = config.isServerSide ? _searchedParams?.[name] : searchedText?.[name];
+      const filterState = config.isServerSide ? appliedSearch?.[name] : searchedText?.[name];
       const filterValue = Array.isArray(filterState) ? undefined : (filterState as FilterValue | undefined)?.value;
       const checkedFilters = Array.isArray(checkboxSelectedParams?.[name])
         ? (checkboxSelectedParams?.[name] as FilterValue[])
@@ -377,7 +383,7 @@ const Table = forwardRef(
         }
 
         if (config.isServerSide) {
-          setSearchedParams((prev) => {
+          setAppliedSearch((prev) => {
             const _state = { ...prev };
             delete _state[name];
             return _state;
@@ -659,7 +665,7 @@ const Table = forwardRef(
     }, [columnsOrderStorageKey]);
 
     useEffect(() => {
-      prevPdfSignatureRef.current = null;
+      _prevPdfSignature.current = null;
       setColumnsPdfState(LoadColumnPdf(columnsPdfStorageKey));
       setPdfHydrated(true);
     }, [columnsPdfStorageKey]);
@@ -668,16 +674,19 @@ const Table = forwardRef(
     // Hydrate sonrası ilk değer de parent'a basılır.
     useEffect(() => {
       if (!pdfHydrated || orderedColumns.length === 0) return;
-      if (prevPdfSignatureRef.current === pdfColumnsSignature) return;
+      if (_prevPdfSignature.current === pdfColumnsSignature) return;
 
-      prevPdfSignatureRef.current = pdfColumnsSignature;
+      _prevPdfSignature.current = pdfColumnsSignature;
       onPdfColumnsChange?.(selectedPdfColumns);
     }, [pdfHydrated, pdfColumnsSignature, selectedPdfColumns, orderedColumns.length, onPdfColumnsChange]);
 
     useEffect(() => {
       if (previousSelections == null) return;
       if (previousSelections.length === 0) {
-        _selectionItems.current = [];
+        if (_selectionItems.current.length > 0) {
+          _selectionItems.current = [];
+          setSelectionVersion((prev) => prev + 1);
+        }
         return;
       }
       const validSelections = data.filter((item) =>
@@ -685,6 +694,7 @@ const Table = forwardRef(
       );
       if (!Utils.DeepEqual(_selectionItems.current, validSelections)) {
         _selectionItems.current = validSelections;
+        setSelectionVersion((prev) => prev + 1);
       }
     }, [previousSelections, data, trackBy]);
 
@@ -703,7 +713,7 @@ const Table = forwardRef(
       if (config?.isServerSide && searchedParams) {
         const searchRecord: Record<string, string> = {};
 
-        Object.entries(_searchedParams ?? {}).forEach(([key, value]) => {
+        Object.entries(appliedSearch ?? {}).forEach(([key, value]) => {
           if (Array.isArray(value)) {
             searchRecord[key] = value.map((v) => v.value).join(",");
           } else if (value && typeof value === "object") {
@@ -718,23 +728,23 @@ const Table = forwardRef(
         const query = new URLSearchParams(searchRecord);
 
         columns.forEach((column) => {
-          const key = column.key as keyof typeof _searchedParams;
-          const filterValue = _searchedParams?.[key];
+          const key = column.key as keyof typeof appliedSearch;
+          const filterValue = appliedSearch?.[key];
           const filterArray = Array.isArray(filterValue) ? filterValue : filterValue ? [filterValue] : [];
           if ((column.filters?.length ?? 0) === filterArray.length) {
             query.delete(column.key as string);
           }
         });
 
-        searchedParams(_searchedParams, query.toString(), filterPopupOption?.option?.value as FilterOperator);
+        searchedParams(appliedSearch, query.toString(), filterPopupOption?.option?.value as FilterOperator);
       }
-    }, [_searchedParams]);
+    }, [appliedSearch]);
 
     useEffect(() => {
       if (!checkboxSelectedParams) return;
       if (config.isServerSide) {
         if (_searchTimeOut.current) clearTimeout(_searchTimeOut.current);
-        setSearchedParams((prev) => ({ ...prev, ...checkboxSelectedParams }));
+        setAppliedSearch((prev) => ({ ...prev, ...checkboxSelectedParams }));
       } else {
         setSearchedText((prev) => ({ ...prev, ...checkboxSelectedParams }));
       }
@@ -759,7 +769,7 @@ const Table = forwardRef(
       if (filterCurrentColumn && filterCurrentDataType) {
         handleFilterPopupContent(filterCurrentColumn, filterCurrentDataType, filterCurrentIndex);
       }
-    }, [checkboxSelectedParams, filterPopupOption, filterPopupOptionSearchText, searchedText, _searchedParams]);
+    }, [checkboxSelectedParams, filterPopupOption, filterPopupOptionSearchText, searchedText, appliedSearch]);
 
     useLayoutEffect(() => {
       if (!pagination?.currentPage) return;
@@ -815,7 +825,7 @@ const Table = forwardRef(
     const isColumnFilterActive = useCallback(
       (c: TableColumnProps<T>) => {
         const key = getColumnKey(c);
-        const params = config.isServerSide ? _searchedParams : searchedText;
+        const params = config.isServerSide ? appliedSearch : searchedText;
         const param = params?.[key];
         // Huni yalnız filtre menüsünden gelen bir koşul varken vurgulanır; düz metin araması sayılmaz.
         if (!param || CountActiveSearches({ [key]: param }) === 0) return false;
@@ -828,7 +838,7 @@ const Table = forwardRef(
       },
       // getColumnKey saf bir yardımcı, bağımlılık gerektirmez.
       // eslint-disable-next-line react-hooks/exhaustive-deps
-      [config.isServerSide, _searchedParams, searchedText],
+      [config.isServerSide, appliedSearch, searchedText],
     );
 
     const handleFilterOpen = (c: TableColumnProps<T>, cIndex: number, rect: DOMRect) => {
@@ -861,7 +871,7 @@ const Table = forwardRef(
 
     const handleClearFilters = useCallback(() => {
       setSearchedText(null);
-      setSearchedParams(null);
+      setAppliedSearch(null);
       setCheckboxSelectedParams(null);
       setFilterPopupOption(null);
       setFilterPopupOptionSearchText(null);
@@ -880,13 +890,13 @@ const Table = forwardRef(
       return node as HTMLTableElementWithCustomAttributes;
     }, [handleClearFilters]);
 
-    const activeSearchCount = CountActiveSearches(config.isServerSide ? _searchedParams : searchedText);
+    const activeSearchCount = CountActiveSearches(config.isServerSide ? appliedSearch : searchedText);
     const hasHiddenColumns = Object.values(columnsVisibility).some((visible) => visible === false);
 
     return (
       <div
         ref={_tableWrapper}
-        className={_tableClassName.map((c) => c).join(" ")}
+        className={_tableClassName.join(" ")}
         aria-labelledby={title ? titleId : undefined}
       >
         {(title ||
@@ -1019,14 +1029,12 @@ const Table = forwardRef(
                     <Checkbox
                       variant="filled"
                       color="primary"
-                      checked={selectAll}
+                      checked={selectionState === "all"}
+                      indeterminate={selectionState === "some"}
                       onChange={(event) => {
-                        if (_checkboxItems.current.length > 0) {
-                          setSelectAll(event.target.checked);
-                          _checkboxItems.current.forEach((item) => {
-                            if (item && item.checked !== event.target.checked) item.click();
-                          });
-                        }
+                        _checkboxItems.current.forEach((item) => {
+                          if (item && item.checked !== event.target.checked) item.click();
+                        });
                       }}
                     />
                   </th>
@@ -1076,7 +1084,7 @@ const Table = forwardRef(
 
                     let _className: string[] = [];
 
-                    const filterState = config.isServerSide ? _searchedParams?.[key] : searchedText?.[key];
+                    const filterState = config.isServerSide ? appliedSearch?.[key] : searchedText?.[key];
                     const filterValue = Array.isArray(filterState) ? "" : (filterState as FilterValue)?.value;
                     const hasOptionList = Boolean(c.filters && c.filters.length > 0);
                     const selectedBooleanFilters =
@@ -1257,12 +1265,12 @@ const Table = forwardRef(
                 refs={{ _checkboxItems: _checkboxItems, _selectionItems: _selectionItems }}
                 states={{
                   columnNumber: { get: columnNumber },
-                  setSelectAll: { get: selectAll, set: setSelectAll },
                   showSubitems: { get: showSubitems, set: setShowSubitems },
                 }}
                 methods={{
                   trackBy: trackBy,
                   selections: selections,
+                  onSelectionChange: () => setSelectionVersion((prev) => prev + 1),
                   selectionDisabled: selectionDisabled,
                   onDnD: onDnD,
                   onEditable: onEditable,
@@ -1333,6 +1341,8 @@ const Table = forwardRef(
 
 //   return data && columns && actions && previousSelections && pagination;
 // }) as <T extends object>(props: IProps<T> & { ref?: React.Ref<HTMLTableElement> }) => React.JSX.Element;
+
+Table.displayName = "Table";
 
 export default memo(Table) as <T extends object>(
   props: IProps<T> & { ref?: React.Ref<HTMLTableElement> },

@@ -13,16 +13,16 @@ const BadgeRibbon: React.FC<IRibbonProps> = ({
   disabled,
   className,
 }) => {
-  const classNames: string[] = [
+  // refs
+  const _ribbonClassName: string[] = [
     "har-badge-ribbon-host",
     `placement-${placement}`,
     ...Utils.GetClassName(undefined, color ? undefined : status, color, undefined, undefined, undefined, className),
   ];
-
-  if (disabled) classNames.push("disabled");
+  if (disabled) _ribbonClassName.push("disabled");
 
   return (
-    <div className={classNames.join(" ")}>
+    <div className={_ribbonClassName.join(" ")}>
       {children}
       <span className="har-badge-ribbon">{text}</span>
     </div>

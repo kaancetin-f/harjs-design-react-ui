@@ -59,7 +59,7 @@ const KanbanBoard = function <T extends object, TColumnProperties>({
   const [scrollNav, setScrollNav] = useState({ left: false, right: false });
   const [announcement, setAnnouncement] = useState("");
   // states -> Lazy Load
-  const [query, setQuery] = useState<any>(null);
+  const [query, setQuery] = useState<Record<string, unknown> | null>(null);
   const [perPage] = useState<number>(config?.perPage ?? 10);
   const [currentPage, setCurrentPage] = useState<number>(1);
   // states -> Filters
@@ -406,7 +406,7 @@ const KanbanBoard = function <T extends object, TColumnProperties>({
 
     const keyMap = _filterKeyMap.current;
 
-    const dateQuery = Object.entries(dateFilters).reduce((acc: Record<string, any>, [name, range]) => {
+    const dateQuery = Object.entries(dateFilters).reduce((acc: Record<string, unknown>, [name, range]) => {
       if (range.from || range.to) {
         const technicalKey = keyMap[name] || name;
         acc[technicalKey as string] = {
@@ -417,7 +417,7 @@ const KanbanBoard = function <T extends object, TColumnProperties>({
       return acc;
     }, {});
 
-    const selectQuery = Object.entries(selectedFilters).reduce((acc: Record<string, any>, [name, set]) => {
+    const selectQuery = Object.entries(selectedFilters).reduce((acc: Record<string, unknown>, [name, set]) => {
       if (set.size > 0) {
         const technicalKey = keyMap[name] || name;
         acc[technicalKey as string] = Array.from(set);
@@ -441,7 +441,8 @@ const KanbanBoard = function <T extends object, TColumnProperties>({
 
     _lastRequest.current = key;
 
-    onLazyLoad(query, perPage, currentPage);
+    // Filtre yokken null, tarih filtresinde { from, to } gider; dışa açık tip geriye uyum için değiştirilmedi
+    onLazyLoad(query as Record<string, string>, perPage, currentPage);
   }, [query, currentPage, perPage, onLazyLoad]);
 
   useLayoutEffect(() => {
@@ -648,4 +649,5 @@ const KanbanBoard = function <T extends object, TColumnProperties>({
   );
 };
 
+KanbanBoard.displayName = "KanbanBoard";
 export default KanbanBoard;

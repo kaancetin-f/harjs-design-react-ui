@@ -53,7 +53,7 @@ Standalone Pagination shows `21–30 of 250`. The last page clips to the real en
 
 ## Page size
 
-Options are **5, 10, 15, 50, 75, 100**, plus **All**. The Select stays in sync when `perPage` changes.
+Options are **5, 10, 15, 50, 75, 100**, plus **All**. The compact button next to the label opens the list and stays in sync when `perPage` changes. A size outside the list, such as `20`, is added to it.
 
 <Example>
   <PaginationPageSize />
@@ -105,7 +105,7 @@ Below 768px the page-size label hides. Below 576px the pager collapses to **prev
 
 ## Accessibility
 
-The root is `<nav>` with a translated label. First, previous, next, last, and page buttons have translated `aria-label`s. The current page is `aria-current="page"`. Tab, Enter, and Space use `Button`. Arrow Left/Right on a pager button move one page. Disabled controls use the native `disabled` attribute. `prefers-reduced-motion: reduce` turns off hover transitions.
+The root is `<nav>` with a translated label. First, previous, next, last, and page buttons have translated `aria-label`s. The current page is `aria-current="page"`. Tab, Enter, and Space use `Button`. Arrow Left/Right on a pager button move one page. The page-size button opens a listbox: Arrow keys, Home and End move, Enter or Space selects, Escape closes and returns focus. Disabled controls use the native `disabled` attribute. `prefers-reduced-motion: reduce` turns off hover transitions.
 
 <Example>
   <PaginationKeyboard />
@@ -114,7 +114,7 @@ The root is `<nav>` with a translated label. First, previous, next, last, and pa
 ## Best practices
 
 - Drive `currentPage` and `perPage` from parent state.
-- Pass `perPage` so the Select matches the size you query with.
+- Pass `perPage` so the page-size button matches the size you query with.
 - Reset to page 1 in the parent when filters change. Pagination will follow.
 - Turn `showQuickJumper` on when the page count is large.
 - Prefer **All** only when the full set can render.
@@ -126,7 +126,7 @@ The root is `<nav>` with a translated label. First, previous, next, last, and pa
 | --- | --- | --- | --- |
 | `currentPage` | `number` | — | Active page. 1-based. Controlled. |
 | `totalRecords` | `number` | — | Total rows in the set. |
-| `perPage` | `number` | `ConfigContext.perPage` (`5`) | Page size. Select stays in sync when this changes. |
+| `perPage` | `number` | `ConfigContext.perPage` (`5`) | Page size. The page-size button stays in sync when this changes. |
 | `onChange` | `(currentPage: number, perPage: number) => void` | — | Fires on page or size change. Size change always sends page `1`. |
 | `showTotal` | `boolean` | `true` | Record range (`21–30 of 250`). Table and Gantt set this `false`. |
 | `showQuickJumper` | `boolean` | `false` | Direct page input. |

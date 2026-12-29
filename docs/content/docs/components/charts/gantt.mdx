@@ -95,3 +95,55 @@ Row and timeline virtualization for 1000+ operations. Use pagination or server-s
 ```
 
 Non-working days are striped on the timeline. Drag snap respects `snap` and working time when possible.
+
+## Props
+
+### Data
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | `Task[]` (`id`, `name`, `start` and `end` are required) | — |
+| `defaultTasks` | `Task[]` (uncontrolled initial tasks) | — |
+| `resources` | `GanttResource[]` | — |
+| `dependencies` | `{ fromId; toId; type?: "FS" \| "SS" \| "FF" \| "SF"; lagMs?: number }[]` | — |
+| `columns` | `GanttColumn[]` (left panel) | name and status |
+| `calendar` | `{ workingDays?; shifts?; holidays?; resourceCalendars? }` | Monday to Friday |
+| `pagination` | `{ totalRecords; perPage; currentPage?; onChange? }` | — |
+| `loading` | `boolean` | `false` |
+| `emptyText` | `string` | — |
+
+### View
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` / `description` | `string` | — |
+| `startDate` / `endDate` | `string \| Date \| number` | range of the tasks |
+| `zoom` / `defaultZoom` | `"hour" \| "4hour" \| "day" \| "week" \| "month" \| "quarter"` | `"day"` |
+| `viewMode` | `"task" \| "resource"` | `"task"` |
+| `density` | `"compact" \| "comfortable" \| "spacious"` | `"comfortable"` |
+| `snap` | `"none" \| "15min" \| "30min" \| "1hour" \| "day"` | `"15min"` |
+| `minDurationMs` | `number` | `900000` |
+| `showToolbar` / `showToday` / `showDependencies` | `boolean` | `true` |
+| `showPlanned` / `showActual` / `showProgress` | `boolean` | `true` |
+| `showCriticalPath` | `boolean` | `false` |
+| `theme` | `GanttTheme` (task, dependency, grid and progress colors) | — |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+
+### Selection, filters and events
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `selectedIds` / `defaultSelectedIds` | `(string \| number)[]` | — |
+| `filters` | `{ statuses?; resourceIds?; priorities?; criticalOnly?; query? }` | — |
+| `searchQuery` | `string` | — |
+| `onTaskClick` / `onTaskDoubleClick` | `(task, event) => void` | — |
+| `onTaskChange` / `onTaskMove` / `onTaskResize` | `({ task, previous, reason }) => void` | — |
+| `onSelectionChange` | `({ selectedIds, tasks }) => void` | — |
+| `onResourceChange` | `(task, resourceId) => void` | — |
+| `onContextMenu` | `(task \| null, event) => void` | — |
+| `onZoomChange` | `(zoom) => void` | — |
+| `onFiltersChange` / `onSearchChange` | `(filters) => void` / `(query) => void` | — |
+
+### Render functions
+
+`renderTask`, `renderTaskContent`, `renderResourceRow`, `renderTooltip`, `renderMilestone`, `renderDependency` and `renderHeader` replace the matching part of the chart.

@@ -9,6 +9,10 @@ import React, {
   useState,
 } from "react";
 import { LAYOUT_MOBILE_QUERY, persistSiderPinned } from "./helpers";
+import { useTranslation } from "@harjs/translation";
+import ILayoutLocale from "../../../libs/core/application/locales/layout/ILayoutLocale";
+import LayoutTR from "../../../libs/core/application/locales/layout/tr";
+import LayoutEN from "../../../libs/core/application/locales/layout/en";
 
 export type LayoutSiderContextValue = {
   name?: string;
@@ -29,6 +33,20 @@ export type LayoutSiderContextValue = {
 const LayoutSiderContext = createContext<LayoutSiderContextValue | null>(null);
 
 export const useLayoutSider = () => useContext(LayoutSiderContext);
+
+// Sider olmayan sayfada da Header metinleri doğru dilde kalsın diye dil ayrı bir context'te taşınır.
+export const LayoutLocaleContext = createContext<Intl.LocalesArgument>(undefined);
+
+export const useLayoutTranslation = () => {
+  // hooks
+  const locale = useContext(LayoutLocaleContext);
+  const { t } = useTranslation<ILayoutLocale>(String(locale ?? "tr"), {
+    tr: { ...LayoutTR },
+    en: { ...LayoutEN },
+  });
+
+  return t;
+};
 
 const useIsMobile = () => {
   // states
@@ -64,6 +82,7 @@ export const LayoutSiderProvider = ({
   // hooks
   const siderId = React.useId();
   const isMobile = useIsMobile();
+  const t = useLayoutTranslation();
 
   // methods
   const setPinned = useCallback(
@@ -156,10 +175,12 @@ export const LayoutSiderProvider = ({
         <button
           type="button"
           className="har-sider-backdrop"
-          aria-label="Close navigation"
+          aria-label={t("Layout.Navigation.Close")}
           onClick={closeOverlay}
         />
       ) : null}
     </LayoutSiderContext.Provider>
   );
 };
+
+LayoutSiderProvider.displayName = "Layout.SiderProvider";

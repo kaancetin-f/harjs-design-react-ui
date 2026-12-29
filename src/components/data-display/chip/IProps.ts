@@ -28,6 +28,11 @@ interface IProps
    * Clicking it calls this handler and does not bubble to parent click handlers.
    */
   onDelete?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  config?: {
+    locale?: Intl.LocalesArgument;
+    /** Sil düğmesinin erişilebilir adı ve sekme sırası. */
+    delete?: { label?: string; tabIndex?: number };
+  };
 }
 
 export default IProps;

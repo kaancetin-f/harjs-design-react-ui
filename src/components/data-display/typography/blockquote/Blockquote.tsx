@@ -31,7 +31,7 @@ const Blockquote: React.FC<IProps> = ({
   return (
     <blockquote
       {...attributes}
-      className={_blockquoteClassName.map((c) => c).join(" ")}
+      className={_blockquoteClassName.join(" ")}
       style={token ? style : { borderLeftColor: color, ...style }}
     >
       {children}

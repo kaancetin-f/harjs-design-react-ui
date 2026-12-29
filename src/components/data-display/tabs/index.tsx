@@ -5,6 +5,10 @@ import IProps from "./IProps";
 import "../../../assets/css/components/data-display/tabs/styles.css";
 import Button from "../../form/button";
 import { Icon } from "../../icons";
+import { useTranslation } from "@harjs/translation";
+import ITabsLocale from "../../../libs/core/application/locales/tabs/ITabsLocale";
+import TabsTR from "../../../libs/core/application/locales/tabs/tr";
+import TabsEN from "../../../libs/core/application/locales/tabs/en";
 
 const storageKey = (name: string) => `${window.location.pathname}::${name}`;
 
@@ -31,6 +35,7 @@ const Tabs: React.FC<IProps> = ({
   orientation = "horizontal",
   onChange,
   onClose,
+  config,
 }) => {
   // refs
   const _tabs = useRef<HTMLDivElement>(null);
@@ -50,6 +55,10 @@ const Tabs: React.FC<IProps> = ({
 
   // hooks
   const uid = useId();
+  const { t } = useTranslation<ITabsLocale>(String(config?.locale ?? "tr"), {
+    tr: { ...TabsTR },
+    en: { ...TabsEN },
+  });
 
   // variables
   const isControlled = activeTab !== undefined;
@@ -298,7 +307,7 @@ const Tabs: React.FC<IProps> = ({
             size="sm"
             shape="circle"
             border={{ radius: "full" }}
-            aria-label={isHorizontal ? "Scroll tabs left" : "Scroll tabs up"}
+            aria-label={t(isHorizontal ? "Tabs.Scroll.Left" : "Tabs.Scroll.Up")}
             disabled={!overflow.start}
             icon={{
               element: <Icon icon={isHorizontal ? "CaretLeft" : "ArrowUp"} size={16} />,
@@ -315,7 +324,7 @@ const Tabs: React.FC<IProps> = ({
             size="sm"
             shape="circle"
             border={{ radius: "full" }}
-            aria-label={isHorizontal ? "Scroll tabs right" : "Scroll tabs down"}
+            aria-label={t(isHorizontal ? "Tabs.Scroll.Right" : "Tabs.Scroll.Down")}
             disabled={!overflow.end}
             icon={{
               element: <Icon icon={isHorizontal ? "CaretRight" : "ArrowDown"} size={16} />,
@@ -379,7 +388,7 @@ const Tabs: React.FC<IProps> = ({
                     size="xs"
                     shape="circle"
                     border={{ radius: "full" }}
-                    aria-label={`Close ${tab.title}`}
+                    aria-label={t("Tabs.Close", tab.title)}
                     icon={{ element: <Icon icon="X" size={12} /> }}
                     onClick={(event) => {
                       event.stopPropagation();

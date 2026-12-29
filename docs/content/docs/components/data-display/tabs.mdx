@@ -92,5 +92,6 @@ When the tab list is wider than its container, soft edge fades and circular chev
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
 | `onChange` | `(currentTab: number) => void` | — |
 | `onClose` | `(closeTab: number) => void` | — |
+| `config.locale` | `Intl.LocalesArgument` (names of the scroll and close buttons: `tr`, `en`) | `"tr"` |
 
 `name` is required. When `activeTab` is set, the component is controlled and `sessionStorage` does not override it. Arrow keys move between tabs; `Home` / `End` jump to the ends. Overflow chevrons scroll the list without changing the active tab.

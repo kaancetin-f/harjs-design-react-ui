@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import "../../../assets/css/components/data-display/badge/styles.css";
 import IProps from "./IProps";
+import "../../../assets/css/components/data-display/badge/styles.css";
 import BadgeRibbon from "./Ribbon";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import { DEFAULT_OVERFLOW_COUNT, formatBadgeCount, shouldShowBadgeCount } from "./helpers";
@@ -37,6 +37,7 @@ const BadgeBase: React.FC<IProps> = ({
   style,
   ...attributes
 }) => {
+  // variables
   const iconPosition = icon?.position ?? "start";
   const hasText = !Utils.IsNullOrEmpty(text);
   const hasIcon = Boolean(icon?.element);
@@ -54,7 +55,8 @@ const BadgeBase: React.FC<IProps> = ({
   const pulse = !color && status === "information";
   const offset = config?.offset;
 
-  const markClass = (tone: IProps["status"], extra?: string) =>
+  // methods
+  const getMarkClassName = (tone: IProps["status"], extra?: string) =>
     [
       "har-badge",
       ...Utils.GetClassName("filled", tone, color, border, size, undefined, extra),
@@ -66,13 +68,16 @@ const BadgeBase: React.FC<IProps> = ({
       .join(" ");
 
   if (hasChildren) {
-    const hostClass = ["har-badge-host", disabled ? "disabled" : undefined, className].filter(Boolean).join(" ");
+    const _hostClassName: string[] = ["har-badge-host"];
+    if (disabled) _hostClassName.push("disabled");
+    if (className) _hostClassName.push(className);
+
     return (
-      <span {...attributes} className={hostClass} style={style}>
+      <span {...attributes} className={_hostClassName.join(" ")} style={style}>
         {children}
         {dot || showCount ? (
           <Mark
-            className={markClass(countTone, "overlay")}
+            className={getMarkClassName(countTone, "overlay")}
             style={
               offset ? { transform: `translate(50%, -50%) translate(${offset[0]}px, ${offset[1]}px)` } : undefined
             }
@@ -88,14 +93,14 @@ const BadgeBase: React.FC<IProps> = ({
     if (showCount && !hasText && !dot) {
       return (
         <Mark
-          className={[markClass(countTone), className].filter(Boolean).join(" ")}
+          className={[getMarkClassName(countTone), className].filter(Boolean).join(" ")}
           style={style}
           label={markLabel}
         />
       );
     }
 
-    const statusClass = [
+    const _statusClassName = [
       "har-badge-status",
       ...Utils.GetClassName(undefined, statusTone, undefined, undefined, size, undefined, className),
       disabled ? "disabled" : undefined,
@@ -105,14 +110,14 @@ const BadgeBase: React.FC<IProps> = ({
       .join(" ");
 
     return (
-      <span {...attributes} className={statusClass} style={style} aria-disabled={disabled || undefined}>
-        <Mark className={markClass(statusTone)} dot={dot || !showCount} label={markLabel} />
+      <span {...attributes} className={_statusClassName} style={style} aria-disabled={disabled || undefined}>
+        <Mark className={getMarkClassName(statusTone)} dot={dot || !showCount} label={markLabel} />
         {hasText ? <span className="label">{label}</span> : null}
       </span>
     );
   }
 
-  const tokenClass = [
+  const _tokenClassName = [
     "har-badge",
     "token",
     ...Utils.GetClassName(variant ?? "surface", statusTone, undefined, border, size, undefined, className),
@@ -137,7 +142,7 @@ const BadgeBase: React.FC<IProps> = ({
       <button
         type="button"
         {...(attributes as React.ButtonHTMLAttributes<HTMLButtonElement>)}
-        className={tokenClass}
+        className={_tokenClassName}
         style={style}
         disabled={disabled}
         onClick={onClick as React.MouseEventHandler<HTMLButtonElement>}
@@ -148,7 +153,7 @@ const BadgeBase: React.FC<IProps> = ({
   }
 
   return (
-    <span {...attributes} className={tokenClass} style={style} aria-disabled={disabled || undefined}>
+    <span {...attributes} className={_tokenClassName} style={style} aria-disabled={disabled || undefined}>
       {body}
     </span>
   );

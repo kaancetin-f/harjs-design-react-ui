@@ -1,18 +1,12 @@
 "use client";
 
 import React, { useCallback, useEffect, useId, useState } from "react";
-import "../../../assets/css/components/navigation/menu/styles.css";
 import IProps, { MenuItemProps } from "./IProps";
+import "../../../assets/css/components/navigation/menu/styles.css";
 import { NavigationMenuProps } from "../../../libs/infrastructure/types";
-import {
-  DispatchEvent,
-  findMenuPath,
-  menuKey,
-  readMenuLocked,
-  readSelectedMenuKey,
-  SessionStorage,
-  writeSessionItem,
-} from "./helpers";
+import { DispatchEvent, SessionStorage } from "../../../libs/infrastructure/shared/Enums";
+import { findMenuPath, menuKey } from "./helpers";
+import { readMenuLocked, readSelectedMenuKey, writeSessionItem } from "./storage";
 import { useLayoutSider } from "../../layout/layout/context";
 
 const visibleMenuButtons = (root: HTMLElement) =>
@@ -144,7 +138,7 @@ const Menu: React.FC<IProps> = ({
   }, [inLayout, items]);
 
   return (
-    <nav {...attributes} className={_navClassName.map((c) => c).join(" ")} style={menuStyle}>
+    <nav {...attributes} className={_navClassName.join(" ")} style={menuStyle}>
       <ul>
         {items.map((item, index) => (
           <MenuItem
@@ -249,9 +243,9 @@ const MenuItem: React.FC<MenuItemProps> = ({
   };
 
   return (
-    <li data-menu-id={`har-menu-${key}`} className={_itemClassName.map((c) => c).join(" ") || undefined}>
+    <li data-menu-id={`har-menu-${key}`} className={_itemClassName.join(" ") || undefined}>
       {isDivider ? (
-        <div className={_renderClassName.map((c) => c).join(" ")}>
+        <div className={_renderClassName.join(" ")}>
           {isMenuLocked ? (
             <hr />
           ) : (
@@ -263,7 +257,7 @@ const MenuItem: React.FC<MenuItemProps> = ({
       ) : (
         <button
           type="button"
-          className={_renderClassName.map((c) => c).join(" ")}
+          className={_renderClassName.join(" ")}
           tabIndex={focusable ? 0 : -1}
           aria-current={isSelected ? "page" : undefined}
           aria-expanded={
@@ -310,5 +304,6 @@ const MenuItem: React.FC<MenuItemProps> = ({
   );
 };
 
+MenuItem.displayName = "Menu.Item";
 Menu.displayName = "Menu";
 export default Menu;

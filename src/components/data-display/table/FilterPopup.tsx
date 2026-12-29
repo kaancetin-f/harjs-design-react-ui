@@ -98,4 +98,5 @@ const FilterPopup = ({ children, refs, states, coordinate, label }: IProps) => {
   );
 };
 
+FilterPopup.displayName = "Table.FilterPopup";
 export default FilterPopup;

@@ -54,4 +54,5 @@ const FileProgress = ({ progress, locale }: IProps) => {
   );
 };
 
+FileProgress.displayName = "Upload.FileProgress";
 export default memo(FileProgress);

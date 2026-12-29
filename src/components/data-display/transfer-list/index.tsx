@@ -127,6 +127,7 @@ const TransferList = <T extends object>({
     row?.focus({ preventScroll: true });
   }, [announcement]);
 
+  // variables
   const [sourcePanel, targetPanel] = SIDES.map((side) => (
     <Panel
       key={side}
