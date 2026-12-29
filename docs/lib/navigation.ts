@@ -73,6 +73,7 @@ export const navigation: NavItem[] = [
     { title: "Progress", slug: "feedback/progress" },
     { title: "Skeleton", slug: "feedback/skeleton" },
     { title: "Spinner", slug: "feedback/spinner" },
+    { title: "Toggle Tip", slug: "feedback/toggle-tip" },
     { title: "Tooltip", slug: "feedback/tooltip" },
   ]),
   componentLinks("Navigation", [

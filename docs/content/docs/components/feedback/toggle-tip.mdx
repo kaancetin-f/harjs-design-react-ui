@@ -1,0 +1,172 @@
+---
+title: Toggle Tip
+description: A short explanation that opens on click. Looks like a tooltip, works like a popover.
+---
+
+`ToggleTip` shows a small panel when its trigger is clicked, so it also works on touch screens, where nothing can be hovered. Pass the text to `content`. Without `children` it renders an info button; everything else is set under `config`.
+
+## Import
+
+```tsx
+import { ToggleTip } from "@harjs/react-ui";
+```
+
+```tsx
+<ToggleTip content="Prices include VAT." />
+```
+
+## Usage
+
+The info button opens the panel. Clicking it again, clicking outside or pressing Escape closes it.
+
+<Example>
+  <ToggleTipBasic />
+</Example>
+
+## Examples
+
+### Custom trigger
+
+Pass a button as `children` to use it as the trigger.
+
+<Example>
+  <ToggleTipTrigger />
+</Example>
+
+### Sizes
+
+`size` sets the panel and the default info button. Give your own trigger the same size.
+
+<Example>
+  <ToggleTipSizes />
+</Example>
+
+### Directions
+
+`config.direction` is the preferred side. The panel opens on another side when that one does not fit.
+
+<Example>
+  <ToggleTipDirections />
+</Example>
+
+### Arrow
+
+`config.arrow` adds an arrow that points to the trigger.
+
+<Example>
+  <ToggleTipArrow />
+</Example>
+
+### Gap
+
+`config.gap` sets the distance to the trigger in pixels.
+
+<Example>
+  <ToggleTipGap />
+</Example>
+
+### Rich content
+
+`content` takes any node, including buttons and links.
+
+<Example>
+  <ToggleTipRichContent />
+</Example>
+
+### Controlled
+
+Use `open` to control the panel from outside.
+
+<Example>
+  <ToggleTipControlled />
+</Example>
+
+### Close on Escape
+
+With `config.close.escape: false`, Escape leaves the panel open.
+
+<Example>
+  <ToggleTipCloseOnEscape />
+</Example>
+
+### Close on outside click
+
+With `config.close.outside: false`, the rest of the page can be used while the panel stays open.
+
+<Example>
+  <ToggleTipCloseOnOutside />
+</Example>
+
+### Focus
+
+Focus moves into the panel when it opens. Turn this off with `config.focus.auto`.
+
+<Example>
+  <ToggleTipFocus />
+</Example>
+
+### Icon
+
+`config.icon` replaces the icon of the info button, and `config.texts.trigger` its accessible name.
+
+<Example>
+  <ToggleTipIcon />
+</Example>
+
+### Form field
+
+An `xs` tip next to a field label.
+
+<Example>
+  <ToggleTipForm />
+</Example>
+
+### In a modal
+
+Escape closes only the tip; the modal stays open.
+
+<Example>
+  <ToggleTipModal />
+</Example>
+
+## Accessibility
+
+The panel is a non-modal `role="dialog"`, and the trigger gets `aria-expanded`, `aria-haspopup` and `aria-controls`. Plain text content is read out when the panel opens. Name the panel with `aria-label` or `config.texts.panel`.
+
+| Key | Action |
+| --- | --- |
+| `Enter` `Space` | Open or close the panel from the trigger |
+| `Escape` | Close the panel and return focus to the trigger |
+| `Tab` | Move through the panel, then on to what follows the trigger |
+| `Shift + Tab` | Go back from the panel to the trigger |
+
+## Best practices
+
+- Use a `ToggleTip` for help people need to read on any device, and a `Tooltip` for a hint that only repeats or names a control.
+- Use a `Popover` when the panel needs a title or a confirm action.
+- The trigger must be focusable. Use a `Button`, not plain text.
+- Keep `config.focus.auto` on for important content, so that screen readers announce it.
+
+## Props
+
+Other `div` attributes, such as `className`, `style` and `aria-label`, are passed to the panel.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `content` | `ReactNode` | — |
+| `children` | `ReactNode` | info button |
+| `size` | `"xs" \| "sm" \| "md" \| "lg"` | `"md"` |
+| `open` | `{ get: boolean; set: Dispatch<SetStateAction<boolean>> }` | — |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open: boolean) => void` | — |
+| `config.direction` | `"top" \| "right" \| "bottom" \| "left"` | `"top"` |
+| `config.arrow` | `boolean` | `false` |
+| `config.gap` | `number` | `8` |
+| `config.close.escape` | `boolean` | `true` |
+| `config.close.outside` | `boolean` | `true` |
+| `config.focus.auto` | `boolean` | `true` |
+| `config.focus.restore` | `boolean` | `true` |
+| `config.icon` | `JSX.Element` | info icon |
+| `config.texts.trigger` | `string` | from locale |
+| `config.texts.panel` | `string` | from locale |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |

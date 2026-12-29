@@ -248,6 +248,20 @@ import { NotificationStack } from '@/components/demos/feedback/notification/stac
 import { NotificationPromise } from '@/components/demos/feedback/notification/promise';
 import { NotificationHook } from '@/components/demos/feedback/notification/hook';
 import { SpinnerBasic } from '@/components/demos/feedback/spinner/basic';
+import { ToggleTipBasic } from '@/components/demos/feedback/toggle-tip/basic';
+import { ToggleTipTrigger } from '@/components/demos/feedback/toggle-tip/trigger';
+import { ToggleTipSizes } from '@/components/demos/feedback/toggle-tip/sizes';
+import { ToggleTipDirections } from '@/components/demos/feedback/toggle-tip/directions';
+import { ToggleTipArrow } from '@/components/demos/feedback/toggle-tip/arrow';
+import { ToggleTipGap } from '@/components/demos/feedback/toggle-tip/gap';
+import { ToggleTipRichContent } from '@/components/demos/feedback/toggle-tip/rich-content';
+import { ToggleTipControlled } from '@/components/demos/feedback/toggle-tip/controlled';
+import { ToggleTipCloseOnEscape } from '@/components/demos/feedback/toggle-tip/close-on-escape';
+import { ToggleTipCloseOnOutside } from '@/components/demos/feedback/toggle-tip/close-on-outside';
+import { ToggleTipFocus } from '@/components/demos/feedback/toggle-tip/focus';
+import { ToggleTipIcon } from '@/components/demos/feedback/toggle-tip/icon';
+import { ToggleTipForm } from '@/components/demos/feedback/toggle-tip/form';
+import { ToggleTipModal } from '@/components/demos/feedback/toggle-tip/modal';
 import { TooltipBasic } from '@/components/demos/feedback/tooltip/basic';
 import { TooltipDirections } from '@/components/demos/feedback/tooltip/directions';
 import { TooltipLongText, TooltipMultiple } from '@/components/demos/feedback/tooltip/content';
@@ -649,6 +663,20 @@ export const mdxComponents = {
   LoadingBasic,
   LoadingHook,
   LoadingAsync,
+  ToggleTipBasic,
+  ToggleTipTrigger,
+  ToggleTipSizes,
+  ToggleTipDirections,
+  ToggleTipArrow,
+  ToggleTipGap,
+  ToggleTipRichContent,
+  ToggleTipControlled,
+  ToggleTipCloseOnEscape,
+  ToggleTipCloseOnOutside,
+  ToggleTipFocus,
+  ToggleTipIcon,
+  ToggleTipForm,
+  ToggleTipModal,
   TooltipBasic,
   TooltipDirections,
   TooltipLongText,

@@ -44,6 +44,7 @@ export { default as Popover } from "../../src/components/feedback/popover";
 export { default as Progress } from "../../src/components/feedback/progress";
 export { default as Spinner } from "../../src/components/feedback/spinner";
 export { default as Loading } from "../../src/components/feedback/loading";
+export { default as ToggleTip } from "../../src/components/feedback/toggle-tip";
 export { default as Tooltip } from "../../src/components/feedback/tooltip";
 export { default as PopupConfirm } from "../../src/components/feedback/popup-confirm";
 export { default as Menu } from "../../src/components/navigation/menu";
