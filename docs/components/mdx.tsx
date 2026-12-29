@@ -54,6 +54,7 @@ import { InputPin } from '@/components/demos/form/input/pin';
 import { InputDecimal } from '@/components/demos/form/input/decimal';
 import { InputFormattedDecimal } from '@/components/demos/form/input/formatted-decimal';
 import { InputPhone } from '@/components/demos/form/input/phone';
+import { InputTags } from '@/components/demos/form/input/tags';
 import { InputDisabled } from '@/components/demos/form/input/disabled';
 import { RadioBasic } from '@/components/demos/form/radio/basic';
 import { RadioSizes } from '@/components/demos/form/radio/sizes';
@@ -464,6 +465,7 @@ export const mdxComponents = {
   InputDecimal,
   InputFormattedDecimal,
   InputPhone,
+  InputTags,
   InputDisabled,
   RadioBasic,
   RadioSizes,

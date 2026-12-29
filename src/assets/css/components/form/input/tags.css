@@ -1,0 +1,228 @@
+/* Core Css */
+@import url("./color.tags.css");
+@import url("./radius.tags.css");
+@import url("./size.tags.css");
+
+/* Input.Tags: Standard Input çerçevesi içinde satır kıran etiketler ve metin alanı. */
+.har-input-tags {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
+
+  .required {
+    color: var(--color-text-danger);
+  }
+
+  > .label {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+  }
+
+  > .field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    box-sizing: border-box;
+    width: 100%;
+    border: var(--stroke-1) solid var(--color-border-default);
+    background-color: var(--color-background-default);
+    color: var(--color-text-primary);
+    cursor: text;
+    outline: var(--stroke-2) solid transparent;
+    outline-offset: var(--stroke-1);
+
+    &:hover {
+      border-color: var(--color-border-strong);
+    }
+
+    > .placeholder {
+      position: absolute;
+      top: 0;
+      left: var(--space-12);
+      z-index: 1;
+      box-sizing: border-box;
+      max-width: calc(100% - var(--space-24));
+      padding: 0 var(--space-4);
+      overflow: hidden;
+      transform: translateY(-50%);
+      /* Zemin yalnız çerçeve ve odak halkası hizasını örter; küçük boyutlarda ilk satırdaki etiketi kesmez. */
+      background: linear-gradient(var(--color-background-default), var(--color-background-default)) no-repeat center /
+        100% var(--space-8);
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-12);
+      line-height: var(--line-height-16);
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    > .items {
+      display: flex;
+      flex: 1;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4);
+      min-width: 0;
+
+      /* Liste kutusu kalkar; etiketler ve metin alanı aynı satırlarda akar. */
+      > .tags {
+        display: contents;
+        list-style: none;
+
+        > li {
+          display: inline-flex;
+          min-width: 0;
+          max-width: 100%;
+          margin: 0;
+          padding: 0;
+          border-radius: var(--radius-full);
+          cursor: default;
+
+          &.highlighted > .har-chip {
+            outline: var(--stroke-2) solid var(--color-border-focus);
+            outline-offset: var(--stroke-1);
+          }
+
+          > .edit {
+            box-sizing: border-box;
+            min-width: var(--space-48);
+            max-width: 100%;
+            padding: 0 var(--space-12);
+            border: var(--stroke-1) solid var(--color-border-focus);
+            border-radius: var(--radius-full);
+            background-color: var(--color-background-default);
+            color: var(--color-text-primary);
+            font: inherit;
+            letter-spacing: inherit;
+            outline: none;
+
+            &[aria-invalid="true"] {
+              border-color: var(--color-border-danger);
+            }
+          }
+        }
+      }
+
+      > .text {
+        flex: 1;
+        box-sizing: border-box;
+        min-width: var(--space-80);
+        padding: 0;
+        border: none;
+        background-color: transparent;
+        color: inherit;
+        font: inherit;
+        letter-spacing: inherit;
+        outline: none;
+
+        &::placeholder {
+          color: var(--color-text-tertiary);
+          opacity: 1;
+        }
+      }
+
+      /* Vurgu etiketteyken imleç metin alanında yanıp sönmez. */
+      &:has(> .tags > .highlighted) > .text {
+        caret-color: transparent;
+      }
+    }
+
+    > .clear {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: var(--space-24);
+      height: var(--space-24);
+      /* Küçük boyutlarda düğme alanı büyütmesin. */
+      margin-block: calc(var(--space-4) * -1);
+      padding: 0;
+      border: none;
+      border-radius: var(--radius-4);
+      background: transparent;
+      color: var(--color-icon-secondary);
+      cursor: pointer;
+      outline: var(--stroke-2) solid transparent;
+
+      &:hover {
+        background-color: var(--color-transparent-neutral-8);
+        color: var(--color-icon-primary);
+      }
+
+      &:focus-visible {
+        outline-color: var(--color-border-focus);
+      }
+    }
+  }
+
+  &:is(.filled, .surface-borderless) > .field {
+    border-color: transparent;
+    background-color: var(--color-background-neutral-weaker);
+  }
+
+  &.filled > .field:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  &.dashed > .field {
+    border-style: dashed;
+  }
+
+  &.borderless > .field {
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  /* Hata: çerçeve ve yüzen etiket Danger, değer Text/primary kalır. */
+  &.red > .field {
+    border-color: var(--color-border-danger);
+
+    > .placeholder {
+      color: var(--color-text-danger);
+    }
+  }
+
+  &.disabled > .field {
+    border-color: var(--color-border-disabled);
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+
+    > .items {
+      > .tags > li {
+        cursor: not-allowed;
+        opacity: var(--opacity-disabled);
+      }
+
+      > .text {
+        cursor: not-allowed;
+
+        &::placeholder {
+          color: var(--color-text-disabled);
+        }
+      }
+    }
+  }
+
+  > .har-validation-text {
+    color: var(--color-text-danger);
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-16);
+  }
+
+  > .sr-only {
+    position: absolute;
+    width: var(--stroke-1);
+    height: var(--stroke-1);
+    margin: calc(var(--stroke-1) * -1);
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

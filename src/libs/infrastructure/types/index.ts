@@ -233,6 +233,10 @@ export interface ValidationProps<T> {
   scrollTo?: boolean;
 }
 
+/** Reason a tag was not accepted by `Input.Tags`. */
+export type InputTagRejectReason = "max" | "duplicate" | "invalid";
+export type InputTagRejection = { value: string; reason: InputTagRejectReason };
+
 /** Error state feedback tracking mapped dynamically across data schemas. */
 export type Errors<TData> = Partial<{ [key in keyof TData]: string }>;
 

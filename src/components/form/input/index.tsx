@@ -24,6 +24,8 @@ import Decimal from "./decimal/Decimal";
 import { IChildrenProps } from "../../../libs/infrastructure/types/IGlobalProps";
 import Pin from "./pin/Pin";
 import Textarea from "./textarea/Textarea";
+import Tags from "./tags/Tags";
+import { convertToUpperCase } from "./helpers";
 
 const BaseInput = forwardRef<HTMLInputElement, IProps>(
   (
@@ -169,24 +171,6 @@ const BaseInput = forwardRef<HTMLInputElement, IProps>(
 
         return child;
       });
-    };
-
-    // Özel büyük harfe dönüştürme işlevi.
-    const convertToUpperCase = (str: string) => {
-      return str
-        .replace(/ş/g, "S")
-        .replace(/Ş/g, "S")
-        .replace(/ı/g, "I")
-        .replace(/I/g, "I")
-        .replace(/ç/g, "C")
-        .replace(/Ç/g, "C")
-        .replace(/ğ/g, "G")
-        .replace(/Ğ/g, "G")
-        .replace(/ö/g, "O")
-        .replace(/Ö/g, "O")
-        .replace(/ü/g, "U")
-        .replace(/Ü/g, "U")
-        .replace(/[a-z]/g, (match) => match.toUpperCase());
     };
 
     // useEffects
@@ -377,6 +361,7 @@ type InputComponent = typeof BaseInput & {
   Pin: typeof Pin;
   Phone: typeof Phone;
   Textarea: typeof Textarea;
+  Tags: typeof Tags;
 };
 
 const Input = BaseInput as InputComponent;
@@ -398,6 +383,7 @@ Input.FormattedDecimal = FormattedDecimal;
 Input.Phone = Phone;
 Input.Pin = Pin;
 Input.Textarea = Textarea;
+Input.Tags = Tags;
 
 BaseInput.displayName = "Input";
 export default Input;
