@@ -51,6 +51,13 @@ export const isDayBefore = (day: CalendarDay, minDay: CalendarDay): boolean =>
 export const isSameCalendarDay = (a: CalendarDay, b: CalendarDay): boolean =>
   a.year === b.year && a.month === b.month && a.day === b.day;
 
+/** `yyyy-MM-dd[THH:mm]` değerinde yıl henüz dört haneye ulaşmadıysa true döner (0002, 0020, 0202). */
+export const isIncompleteYear = (value: string): boolean => {
+  if (!value) return false;
+
+  return Number(value.split("-")[0]) < 1000;
+};
+
 export const timeToMinutes = ({ hours, minutes }: ClockTime): number => hours * 60 + minutes;
 
 export const isTimeBefore = (time: ClockTime, minTime: ClockTime): boolean =>
