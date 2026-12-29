@@ -4,6 +4,7 @@ import {
   getEndTimeMinConstraint,
   isDayBefore,
   isEndBeforeStart,
+  isIncompleteYear,
   isSameCalendarDay,
   isTimeBefore,
   shouldDisableEndHour,
@@ -91,4 +92,14 @@ test("isEndBeforeStart: date-only vs with time", () => {
   assert.equal(isEndBeforeStart(sameDayEarlier, start, true), true);
   assert.equal(isEndBeforeStart(laterDay, start, true), false);
   assert.equal(isEndBeforeStart(start, start, true), false);
+});
+
+test("isIncompleteYear: yıl dört haneye ulaşana kadar true", () => {
+  for (const value of ["0002-10-11", "0020-10-11", "0202-10-11", "0020-10-11T09:30"]) {
+    assert.equal(isIncompleteYear(value), true);
+  }
+
+  for (const value of ["2025-10-11", "1925-10-11", "2025-10-11T09:30", ""]) {
+    assert.equal(isIncompleteYear(value), false);
+  }
 });

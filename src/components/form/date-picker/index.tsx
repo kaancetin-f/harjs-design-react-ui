@@ -14,6 +14,7 @@ import {
   getEndTimeMinConstraint,
   isDayBefore,
   isEndBeforeStart,
+  isIncompleteYear,
   isTimeBefore,
   NATIVE_DATE_PICKER_QUERY,
   shouldDisableEndHour,
@@ -116,6 +117,9 @@ const DatePicker: React.FC<Props> = ({
   const [selectedEndDay, setSelectedEndDay] = useState<number | null>(_endDay.current);
   const [selectedEndHours, setSelectedEndHours] = useState<number>(_endHours.current);
   const [selectedEndMinutes, setSelectedEndMinutes] = useState<number>(_endMinutes.current);
+
+  // states => Elle yazılırken yılı henüz tamamlanmamış değer
+  const [draft, setDraft] = useState<{ field: "start" | "end"; value: string } | null>(null);
 
   // states => Aktif alan
   const [activeField, setActiveField] = useState<"start" | "end">("start");
@@ -838,9 +842,19 @@ const DatePicker: React.FC<Props> = ({
     onChange("");
   };
 
+  // Tarayıcı yılın her hanesinde ara değer üretir (0002, 0020, 0202, 2025). Date.UTC 0-99 arasını
+  // 1900'lere kaydırdığından yarım yıl dışarı bildirilmez, taslak olarak input'ta tutulur.
+  const holdIncompleteYear = (val: string, field: "start" | "end"): boolean => {
+    const incomplete = !isOnlyClock && isIncompleteYear(val);
+
+    setDraft(incomplete ? { field, value: val } : null);
+    return incomplete;
+  };
+
   const handleNativeChange = (val: string, field: "start" | "end") => {
     if (!multiple) return;
     if (!val) return;
+    if (holdIncompleteYear(val, field)) return;
 
     if (isOnlyClock) {
       const [hours, minutes] = val.split(":").map(Number);
@@ -1326,6 +1340,8 @@ const DatePicker: React.FC<Props> = ({
 
   const startRaw = String((multiple ? value?.start : value) ?? "");
   const endRaw = String((multiple ? value?.end : "") ?? "");
+  const startInputValue = draft?.field === "start" ? draft.value : DATE.ParseValue(startRaw, isClock, isOnlyClock);
+  const endInputValue = draft?.field === "end" ? draft.value : DATE.ParseValue(endRaw, isClock, isOnlyClock);
 
   return (
     <div
@@ -1371,12 +1387,12 @@ const DatePicker: React.FC<Props> = ({
                   color={color}
                   disabled={attributes.disabled}
                   style={{ padding: 0 }}
-                  value={DATE.ParseValue(startRaw, isClock, isOnlyClock)}
+                  value={startInputValue}
                   type={isOnlyClock ? "time" : isClock ? "datetime-local" : "date"}
                   size={size}
                   onKeyDown={(event) => {
                     if (event.code === "Space") event.preventDefault();
-                    else if (event.code === "Enter") handleOk();
+                    else if (event.code === "Enter" && !draft) handleOk();
                   }}
                   onChange={(event) => {
                     if (attributes.disabled) return;
@@ -1387,6 +1403,7 @@ const DatePicker: React.FC<Props> = ({
                       handleNativeChange(event.target.value, "start");
                     })();
                   }}
+                  onBlur={() => setDraft(null)}
                   onClick={(event) => handleInputClick(event, "start")}
                   autoComplete="off"
                 />,
@@ -1402,13 +1419,13 @@ const DatePicker: React.FC<Props> = ({
                   color={color}
                   disabled={attributes.disabled}
                   style={{ padding: 0 }}
-                  value={DATE.ParseValue(endRaw, isClock, isOnlyClock)}
+                  value={endInputValue}
                   type={isOnlyClock ? "time" : isClock ? "datetime-local" : "date"}
                   size={size}
                   min={startRaw ? DATE.ParseValue(startRaw, isClock, isOnlyClock) : undefined}
                   onKeyDown={(event) => {
                     if (event.code === "Space") event.preventDefault();
-                    else if (event.code === "Enter") handleOk();
+                    else if (event.code === "Enter" && !draft) handleOk();
                   }}
                   onChange={(event) => {
                     if (attributes.disabled) return;
@@ -1419,6 +1436,7 @@ const DatePicker: React.FC<Props> = ({
                       handleNativeChange(event.target.value, "end");
                     })();
                   }}
+                  onBlur={() => setDraft(null)}
                   onClick={(event) => handleInputClick(event, "end")}
                   autoComplete="off"
                 />,
@@ -1434,12 +1452,12 @@ const DatePicker: React.FC<Props> = ({
               color={!Utils.IsNullOrEmpty(validation?.text) ? "red" : color}
               {...attributes}
               min={minRaw ? DATE.ParseValue(minRaw, isClock, isOnlyClock) : undefined}
-              value={DATE.ParseValue(startRaw, isClock, isOnlyClock)}
+              value={startInputValue}
               type={isOnlyClock ? "time" : isClock ? "datetime-local" : "date"}
               size={size}
               onKeyDown={(event) => {
                 if (event.code === "Space") event.preventDefault();
-                else if (event.code === "Enter") handleOk();
+                else if (event.code === "Enter" && !draft) handleOk();
               }}
               onChange={(event) => {
                 if (attributes.disabled) return;
@@ -1447,6 +1465,7 @@ const DatePicker: React.FC<Props> = ({
                   if (!useNativePicker && !calendarIsOpen) setCalendarIsOpen(true);
                   const val = event.target.value;
                   if (!val) return;
+                  if (holdIncompleteYear(val, "start")) return;
 
                   if (isOnlyClock) {
                     const [hours, minutes] = val.split(":").map(Number);
@@ -1497,6 +1516,10 @@ const DatePicker: React.FC<Props> = ({
                     ).toISOString(),
                   );
                 })();
+              }}
+              onBlur={(event) => {
+                setDraft(null);
+                attributes.onBlur?.(event);
               }}
               onClick={(event) => handleInputClick(event)}
               autoComplete="off"

@@ -33,7 +33,8 @@
     position: absolute;
     top: calc(var(--stroke-1) * -1);
     bottom: calc(var(--stroke-1) * -1);
-    right: 100%;
+    /* 100% padding kutusuna göredir; panel kenarlık kadar daha sola alınır ki ayırıcı çizgiyi örtmesin. */
+    right: calc(100% + var(--stroke-1));
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
