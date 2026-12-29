@@ -6,6 +6,9 @@ import {
   IVariantProps,
 } from "../../../libs/infrastructure/types/IGlobalProps";
 import { Color } from "../../../libs/infrastructure/types";
+import type { TextEditorTool } from "./helpers";
+
+export type { TextEditorTool };
 
 export interface IProps<T>
   extends IValidationProps,
@@ -26,11 +29,18 @@ export interface IProps<T>
     onTagged: (tagged: T[]) => void;
   };
   height?: number;
+  /** @deprecated Hiçbir etkisi yoktur, sonraki ana sürümde kaldırılacaktır. */
   multilang?: boolean;
   placeholder?: string;
-  /** When `false`, hides the formatting toolbar under the editor. Defaults to `true`. */
-  toolbar?: boolean;
+  /**
+   * `true` varsayılan araçları gösterir, `false` araç çubuğunu gizler.
+   * Dizi verilirse yalnızca listedeki araçlar, verilen sırayla görünür; `"divider"` ayırıcı ekler.
+   * @default true
+   */
+  toolbar?: boolean | TextEditorTool[];
   config?: {
+    /** Karakter sayacı. `max` aşılınca sayaç kırmızıya döner, yazma engellenmez. */
+    counter?: boolean | { max?: number };
     locale?: Intl.LocalesArgument;
   };
 }

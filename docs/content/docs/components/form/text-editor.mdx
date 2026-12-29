@@ -3,9 +3,7 @@ title: Text Editor
 description: Rich text editing with an HTML value.
 ---
 
-Text Editor is a controlled rich-text field. The value is an HTML string updated through `onChange`.
-
-The incoming `value` is cleaned before it is written into the editor: scripts, event attributes, `javascript:` links and embedded frames are removed. Sanitize the HTML again where you render it outside the editor.
+Text Editor is a controlled rich-text field. The value is an HTML string updated through `onChange`. Changes are reported 500 ms after typing stops, and immediately when the editor loses focus.
 
 ## Import
 
@@ -23,19 +21,48 @@ import { TextEditor } from '@harjs/react-ui'
 
 ### Toolbar
 
-`toolbar` defaults to `true`. Set it to `false` to hide the formatting tools under the editor. The resize handle stays.
+`toolbar` defaults to `true` and shows bold, italic, underline, lists, and alignment. Set it to `false` to hide the formatting tools. The resize handle stays.
 
 <Example>
   <TextEditorToolbar />
 </Example>
 
+### Formatting tools
+
+Pass an array to `toolbar` to choose the tools and their order. `"divider"` separates groups. Headings, quote, strikethrough, link, undo, and redo are available this way.
+
+<Example>
+  <TextEditorFormatting />
+</Example>
+
+### Character counter
+
+`config.counter` shows the number of characters. With `max`, the counter turns red when the limit is exceeded. Typing is not blocked, so validate the length when saving.
+
+<Example>
+  <TextEditorCounter />
+</Example>
+
 ### Mentions
 
-Pass `dynamicList` to open a list when the user types `triggerKey` (default `@`). Filter by typing, move with `↑↓`, select with `Enter`, and close with `Esc`. `onTagged` receives the selected items. `color` paints the inserted mention chip with a design token (`purple` in this example).
+Pass `dynamicList` to open a list when the user types `triggerKey` (default `@`). Filter by typing, move with `↑↓`, select with `Enter`, and close with `Esc`. `onTagged` receives the items mentioned in the content, including those already in the initial value. `color` paints the inserted mention chip with a design token (`purple` in this example).
 
 <Example>
   <TextEditorMentions />
 </Example>
+
+## Pasted and loaded content
+
+- HTML passed to `value` is sanitized before it is shown: scripts, event handlers, embedded frames, and unsafe links are removed.
+- Content pasted from Word, Google Docs, or web pages keeps its structure (headings, lists, links, bold) and loses its fonts, colors, and sizes.
+- Sanitize the HTML again on the server before storing or rendering it elsewhere. Client-side cleaning does not protect other pages.
+
+## Accessibility
+
+- The toolbar is a single Tab stop. Move between tools with `←` `→`, `Home`, and `End`.
+- `Ctrl/⌘ + B`, `I`, `U`, and `Z` work in the editor. `Ctrl/⌘ + K` opens the link field when the `link` tool is shown.
+- The resize handle can be focused and moved with `↑` `↓`.
+- `placeholder` names the editing area for screen readers, and `validation.text` is announced as its description.
 
 ## Props
 
@@ -50,7 +77,8 @@ Pass `dynamicList` to open a list when the user types `triggerKey` (default `@`)
 | `border.radius` | radius tokens | `"4"` | Corner radius |
 | `name` | `string` | — | iframe name |
 | `disabled` | `boolean` | — | Disable editing |
-| `toolbar` | `boolean` | `true` | Show the formatting toolbar under the editor |
-| `config.locale` | `Intl.LocalesArgument` | `"tr"` | Language of the toolbar and mention list texts (`tr`, `en`) |
+| `toolbar` | `boolean \| TextEditorTool[]` | `true` | `true` shows the default tools, `false` hides the toolbar, an array selects tools: `undo`, `redo`, `heading1`, `heading2`, `heading3`, `bold`, `italic`, `underline`, `strikethrough`, `bulletList`, `numberList`, `quote`, `alignLeft`, `alignCenter`, `alignRight`, `link`, `divider` |
+| `config.counter` | `boolean \| { max?: number }` | — | Character counter with an optional limit |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` | Language of the tool names and messages (`tr`, `en`) |
 | `validation` | `{ text?: string; scrollTo?: boolean }` | — | Error message. `scrollTo` scrolls the page to the editor when the message appears |
 | `dynamicList` | `{ render; triggerKey?; color?; onTagged }` | — | Optional mention list. `color` styles the inserted `@` chip |

@@ -126,6 +126,8 @@ import { DatePickerDisabled } from '@/components/demos/form/date-picker/disabled
 import { DatePickerValidation } from '@/components/demos/form/date-picker/validation';
 import { TextEditorBasic } from '@/components/demos/form/text-editor/basic';
 import { TextEditorToolbar } from '@/components/demos/form/text-editor/toolbar';
+import { TextEditorFormatting } from '@/components/demos/form/text-editor/formatting';
+import { TextEditorCounter } from '@/components/demos/form/text-editor/counter';
 import { TextEditorMentions } from '@/components/demos/form/text-editor/mentions';
 import { UploadBasic } from '@/components/demos/form/upload/basic';
 import { UploadFiles } from '@/components/demos/form/upload/files';
@@ -606,6 +608,8 @@ export const mdxComponents = {
   DatePickerValidation,
   TextEditorBasic,
   TextEditorToolbar,
+  TextEditorFormatting,
+  TextEditorCounter,
   TextEditorMentions,
   UploadBasic,
   UploadFiles,

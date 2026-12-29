@@ -3,11 +3,19 @@ import { test } from "node:test";
 import {
   ALIAS_ITEM_HEIGHT,
   calculateAliasPanelPosition,
+  clampEditorHeight,
+  DEFAULT_TOOLS,
+  EDITOR_MIN_HEIGHT,
+  escapeHtml,
   filterAliasItems,
   getAliasWindow,
+  getCharacterCount,
   getInitials,
   getTriggerQuery,
+  isEmptyHtml,
   resolveAliasTokenColors,
+  resolveTaggedItems,
+  resolveTools,
   scrollIndexIntoView,
   splitMatchParts,
   wrapIndex,
@@ -89,4 +97,56 @@ test("resolveAliasTokenColors palet rengini token'dan okur, özel rengi olduğu 
     text: "oku(--purple-700)",
   });
   assert.deepEqual(resolveAliasTokenColors("tomato", read), { accent: "tomato", text: "tomato" });
+});
+
+const people = [
+  { id: 1, name: "Ali Koç" },
+  { id: 2, name: "Elif Kaya" },
+];
+
+test("resolveTools: true ve undefined bugünkü araçları verir, false boş döner", () => {
+  assert.deepEqual(resolveTools(undefined), DEFAULT_TOOLS);
+  assert.deepEqual(resolveTools(true), DEFAULT_TOOLS);
+  assert.deepEqual(resolveTools(false), []);
+  assert.deepEqual(resolveTools([]), []);
+});
+
+test("resolveTools: sıra korunur, yinelenen araç ve boşta kalan ayırıcı atılır", () => {
+  assert.deepEqual(resolveTools(["divider", "link", "divider", "divider", "bold", "link", "divider"]), [
+    "link",
+    "divider",
+    "bold",
+  ]);
+});
+
+test("isEmptyHtml: yalnız boş etiket, boşluk ve sıfır genişlikli karakter boş sayılır", () => {
+  for (const html of [undefined, "", "<br>", "<p><br></p>", "<div>&nbsp;</div>", "<p> \u200B</p>", "<ul><li><br></li></ul>"]) {
+    assert.equal(isEmptyHtml(html), true, String(html));
+  }
+  for (const html of ["a", "<p>0</p>", '<p><img src="a.png"></p>', "<hr>", '<span data-tag="Ali">@Ali</span>']) {
+    assert.equal(isEmptyHtml(html), false, html);
+  }
+});
+
+test("getCharacterCount: görünmeyen karakterler sayılmaz, emoji tek karakterdir", () => {
+  assert.equal(getCharacterCount("abc \u200B\n"), 4);
+  assert.equal(getCharacterCount("👍"), 1);
+  assert.equal(getCharacterCount(null), 0);
+});
+
+test("resolveTaggedItems: adlar öğelere eşlenir, yinelenen ve bilinmeyen ad atılır", () => {
+  assert.deepEqual(resolveTaggedItems(["Elif Kaya", "Elif Kaya", "Yok"], people, "name", []), [people[1]]);
+});
+
+test("resolveTaggedItems: değişmeyen sonuçta aynı dizi döner, listeden düşen öğe korunur", () => {
+  const previous = [people[0]];
+  assert.equal(resolveTaggedItems(["Ali Koç"], people, "name", previous), previous);
+  assert.equal(resolveTaggedItems(["Ali Koç"], [], "name", previous), previous);
+  assert.deepEqual(resolveTaggedItems([], people, "name", previous), []);
+});
+
+test("escapeHtml ve clampEditorHeight", () => {
+  assert.equal(escapeHtml(`<a b="c">'&`), "&lt;a b=&quot;c&quot;&gt;&#39;&amp;");
+  assert.equal(clampEditorHeight(10), EDITOR_MIN_HEIGHT);
+  assert.equal(clampEditorHeight(200.4), 200);
 });

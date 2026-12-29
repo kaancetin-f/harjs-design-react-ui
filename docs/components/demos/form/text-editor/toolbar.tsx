@@ -11,6 +11,7 @@ export function TextEditorToolbar() {
       placeholder="Notes"
       height={160}
       toolbar={false}
+      config={{ locale: 'en' }}
       value={value}
       onChange={(next) => setValue(next ?? '')}
     />
