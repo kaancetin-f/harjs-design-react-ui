@@ -6,8 +6,8 @@ const Panel: React.FC<ISplitterPanelProps> = ({
   className,
   style,
   // Splitter tarafından okunur; burada yalnız DOM'a geçmesi engellenir
-  config: _config,
-  onCollapse: _onCollapse,
+  config: ignoredConfig,
+  onCollapse: ignoredOnCollapse,
   ...attributes
 }) => {
   // refs

@@ -10,10 +10,14 @@ import React, {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import Button from "../../form/button";
-import { Icon } from "../../icons";
 import IProps, { BreadcrumbItem } from "./IProps";
 import "../../../assets/css/components/navigation/breadcrumb/styles.css";
+import Button from "../../form/button";
+import { Icon } from "../../icons";
+import { useTranslation } from "@harjs/translation";
+import IBreadcrumbLocale from "../../../libs/core/application/locales/breadcrumb/IBreadcrumbLocale";
+import BreadcrumbTR from "../../../libs/core/application/locales/breadcrumb/tr";
+import BreadcrumbEN from "../../../libs/core/application/locales/breadcrumb/en";
 
 const DEFAULT_SEPARATOR = "/";
 const MENU_GAP = 4;
@@ -101,6 +105,8 @@ const CrumbControl = ({
     </span>
   );
 };
+
+CrumbControl.displayName = "Breadcrumb.CrumbControl";
 
 const BreadcrumbMenu = ({
   label,
@@ -246,18 +252,25 @@ const BreadcrumbMenu = ({
   );
 };
 
+BreadcrumbMenu.displayName = "Breadcrumb.Menu";
+
 const Breadcrumb: React.FC<IProps> = ({
   items,
   separator = DEFAULT_SEPARATOR,
   maxItems,
   className,
-  "aria-label": ariaLabel = "Breadcrumb",
+  config,
+  "aria-label": ariaLabel,
   ...attributes
 }) => {
   // refs
   const _navClassName: string[] = ["har-breadcrumb", className].filter(Boolean) as string[];
 
-  // variables
+  // hooks
+  const { t } = useTranslation<IBreadcrumbLocale>(String(config?.locale ?? "tr"), {
+    tr: { ...BreadcrumbTR },
+    en: { ...BreadcrumbEN },
+  });
   const trail = useMemo(() => {
     if (!Array.isArray(items) || items.length === 0) return null;
 
@@ -286,6 +299,7 @@ const Breadcrumb: React.FC<IProps> = ({
 
   if (!trail) return null;
 
+  // variables
   const lastIndex = items.length - 1;
   const collapsed = trail.hidden.length > 0;
 
@@ -307,7 +321,7 @@ const Breadcrumb: React.FC<IProps> = ({
     return (
       <li
         key={itemKey(item, index)}
-        className={_itemClassName.map((c) => c).join(" ")}
+        className={_itemClassName.join(" ")}
         aria-current={isCurrent ? "page" : undefined}
       >
         {!isFirst && (
@@ -319,7 +333,7 @@ const Breadcrumb: React.FC<IProps> = ({
           <CrumbControl item={item} current={isCurrent} />
           {menuItems ? (
             <BreadcrumbMenu
-              label="Related pages"
+              label={t("Breadcrumb.RelatedPages")}
               items={menuItems.map((entry, menuIndex) => ({
                 // İç içe menü oluşmasın diye alt öğenin menu'sunu temizle...
                 item: { ...entry, menu: undefined },
@@ -347,7 +361,7 @@ const Breadcrumb: React.FC<IProps> = ({
           {separator}
         </span>
         <BreadcrumbMenu
-          label="Show hidden pages"
+          label={t("Breadcrumb.HiddenPages")}
           items={trail.hidden.map(({ item, index }) => ({
             item: { ...item, menu: undefined },
             key: itemKey(item, index),
@@ -365,7 +379,7 @@ const Breadcrumb: React.FC<IProps> = ({
   });
 
   return (
-    <nav {...attributes} className={_navClassName.map((c) => c).join(" ")} aria-label={ariaLabel}>
+    <nav {...attributes} className={_navClassName.join(" ")} aria-label={ariaLabel ?? t("Breadcrumb.Label")}>
       <ol>{nodes}</ol>
     </nav>
   );

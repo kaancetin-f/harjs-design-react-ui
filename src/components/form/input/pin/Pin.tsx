@@ -13,7 +13,7 @@ const Pin = ({ character, ...attributes }: IProps) => {
   const [otpValues, setOtpValues] = useState<string[]>(() => Array(character).fill(""));
 
   // methods
-  const triggerChange = (newValues: string[], event: any) => {
+  const triggerChange = (newValues: string[], event: React.SyntheticEvent<HTMLInputElement>) => {
     setOtpValues(newValues);
     const combinedValue = newValues.join("");
 

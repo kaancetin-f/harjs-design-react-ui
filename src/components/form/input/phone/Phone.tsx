@@ -15,16 +15,16 @@ const Phone: React.FC<IProps> = ({
   onSelected,
   validation,
   ...attributes
-}: IProps) => {
+}) => {
   // refs
   const _input = useRef<HTMLInputElement | null>(null);
 
   // states
-  const [_value, setValue] = useState<string | number | readonly string[] | undefined>("");
+  const [innerValue, setInnerValue] = useState<string | number | readonly string[] | undefined>("");
   const [selected, setSelected] = useState<Option | undefined>(undefined);
 
+  // hooks
   // options referans kararlılığı için JSON key
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const optionsKey = useMemo(() => JSON.stringify(options), [options]);
 
   // methods
@@ -39,8 +39,9 @@ const Phone: React.FC<IProps> = ({
 
   // useEffects
   useEffect(() => {
-    setValue(values.value);
+    setInnerValue(values.value);
     setSelected(options?.find((option) => option.value === values.option));
+    // options içeriği optionsKey ile izlenir
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [values.value, values.option, optionsKey]);
 
@@ -51,13 +52,13 @@ const Phone: React.FC<IProps> = ({
       {...(!options ? { style: { borderRadius: "var(--radius-4)" } } : {})}
       variant={variant}
       color={color}
-      value={PHONE.FormatByMask(selected?.value as string, _value as string)}
+      value={PHONE.FormatByMask(selected?.value as string, innerValue as string)}
       type="tel"
       inputMode="decimal"
       onChange={(event) => {
         if (attributes.disabled) return;
 
-        setValue(event.target.value);
+        setInnerValue(event.target.value);
         attributes.onChange?.(event);
       }}
       onClick={handleClick}
@@ -82,4 +83,5 @@ const Phone: React.FC<IProps> = ({
   );
 };
 
+Phone.displayName = "Input.Phone";
 export default Phone;

@@ -3,14 +3,18 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import IProps from "./IProps";
+import "../../../assets/css/components/feedback/drawer/styles.css";
 import Typography from "../../data-display/typography";
 import Button from "../../form/button";
 import Tabs from "../../data-display/tabs";
-import "../../../assets/css/components/feedback/drawer/styles.css";
 import { useValidation } from "../../../libs/core/application/hooks";
 import { TabProps, ValidationProps } from "../../../libs/infrastructure/types";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import { Icon } from "../../icons";
+import { useTranslation } from "@harjs/translation";
+import IDrawerLocale from "../../../libs/core/application/locales/drawer/IDrawerLocale";
+import DrawerTR from "../../../libs/core/application/locales/drawer/tr";
+import DrawerEN from "../../../libs/core/application/locales/drawer/en";
 
 const { Title } = Typography;
 
@@ -109,6 +113,10 @@ const Drawer = function <T extends object>({
 
   // hooks
   const uid = useId();
+  const { t } = useTranslation<IDrawerLocale>(String(config?.locale ?? "tr"), {
+    tr: { ...DrawerTR },
+    en: { ...DrawerEN },
+  });
   const { errors, onSubmit, setSubmit } = useValidation(
     validation?.data as T,
     validation?.rules as ValidationProps<T>[],
@@ -226,22 +234,19 @@ const Drawer = function <T extends object>({
     (focusable ?? _drawer.current)?.focus({ preventScroll: true });
   }, [open.get, entered]);
 
-  // variables -> Class names
-  const classNames = [
+  // refs -> Class names
+  const _drawerClassName: string[] = [
     "har-drawer",
     `size-${size}`,
     placement === "left" ? "is-left" : "is-right",
     ...Utils.GetClassName(undefined, undefined, undefined, border, undefined, undefined, className),
-  ]
-    .filter(Boolean)
-    .join(" ");
+  ];
+  const _wrapperClassName: string[] = ["har-drawer-wrapper", open.get ? "opened" : "closed"];
+  if (entered) _wrapperClassName.push("is-entered");
 
-  const wrapperClass = ["har-drawer-wrapper", open.get ? "opened" : "closed", entered ? "is-entered" : undefined]
-    .filter(Boolean)
-    .join(" ");
-
+  // variables
   const node = (
-    <div className={wrapperClass} aria-hidden={!open.get}>
+    <div className={_wrapperClassName.join(" ")} aria-hidden={!open.get}>
       <div
         className="har-drawer-bg"
         onClick={() => {
@@ -253,7 +258,7 @@ const Drawer = function <T extends object>({
       <div
         {...attributes}
         ref={_drawer}
-        className={classNames}
+        className={_drawerClassName.join(" ")}
         style={style}
         role={role ?? "dialog"}
         aria-modal={open.get || undefined}
@@ -272,7 +277,7 @@ const Drawer = function <T extends object>({
             color="gray"
             size="sm"
             shape="square"
-            aria-label="Close"
+            aria-label={t("Drawer.Close")}
             icon={{ element: <Icon icon="X" size={20} /> }}
             onClick={close}
           />

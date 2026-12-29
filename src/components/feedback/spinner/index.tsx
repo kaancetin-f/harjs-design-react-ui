@@ -1,6 +1,6 @@
 import React from "react";
-import "../../../assets/css/components/feedback/spinner/styles.css";
 import IProps from "./IProps";
+import "../../../assets/css/components/feedback/spinner/styles.css";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 
 const Spinner: React.FC<IProps> = ({

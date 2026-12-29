@@ -53,6 +53,8 @@ const PagerButton = ({
   </li>
 );
 
+PagerButton.displayName = "Pagination.Button";
+
 const Pagination: React.FC<IProps> = ({
   currentPage,
   totalRecords,
@@ -85,15 +87,6 @@ const Pagination: React.FC<IProps> = ({
     optionFor(resolvedPerPage, allLabel, totalRecords),
   );
 
-  // useEffects
-  useEffect(() => {
-    const next = perPage ?? config.perPage;
-    setSelectedPerPage((prev) =>
-      // Aynı değerse identity koru, gereksiz render etme...
-      prev?.value === next ? prev : optionFor(next, allLabel, totalRecords),
-    );
-  }, [allLabel, config.perPage, perPage, totalRecords]);
-
   // variables
   const pageSize = Number(selectedPerPage?.value) || resolvedPerPage;
   const totalPageCount =
@@ -110,11 +103,6 @@ const Pagination: React.FC<IProps> = ({
 
   // states
   const [jumpValue, setJumpValue] = useState(String(activePage));
-
-  // useEffects
-  useEffect(() => {
-    setJumpValue(String(activePage));
-  }, [activePage]);
 
   // methods
   const goTo = (page: number) => {
@@ -141,8 +129,21 @@ const Pagination: React.FC<IProps> = ({
     goTo(event.key === "ArrowLeft" ? activePage - 1 : activePage + 1);
   };
 
+  // useEffects
+  useEffect(() => {
+    const next = perPage ?? config.perPage;
+    setSelectedPerPage((prev) =>
+      // Aynı değerse identity koru, gereksiz render etme...
+      prev?.value === next ? prev : optionFor(next, allLabel, totalRecords),
+    );
+  }, [allLabel, config.perPage, perPage, totalRecords]);
+
+  useEffect(() => {
+    setJumpValue(String(activePage));
+  }, [activePage]);
+
   return (
-    <nav className={_navClassName.map((c) => c).join(" ")} aria-label={t("Pagination.Label")} aria-busy={loading}>
+    <nav className={_navClassName.join(" ")} aria-label={t("Pagination.Label")} aria-busy={loading}>
       <div className="meta">
         <label className="page-size">
           <span className="page-size-label">{t("Pagination.PerPage")}</span>

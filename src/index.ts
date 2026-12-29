@@ -22,6 +22,7 @@ import Upload from "./components/form/upload";
 
 // Charts
 import Gantt from "./components/charts/gantt";
+import Pie from "./components/charts/pie";
 
 // Data Display
 import Accordion from "./components/data-display/accordion";
@@ -101,6 +102,7 @@ export {
 
   // Charts
   Gantt,
+  Pie,
 
   // Data Display
   Accordion,

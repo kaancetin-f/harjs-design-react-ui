@@ -21,7 +21,7 @@ import {
   toggleKeys,
 } from "./helpers";
 import type { TreeViewKey, TreeViewNode } from "./helpers";
-import { getDefaultSearchText, normalizeText } from "../transfer-list/helpers";
+import { getDefaultSearchText, normalizeText } from "../../../libs/infrastructure/shared/SEARCH";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import { useTranslation } from "@harjs/translation";
 import ITreeViewLocale from "../../../libs/core/application/locales/tree-view/ITreeViewLocale";
@@ -55,7 +55,7 @@ const TreeView = <T extends object>(props: Props<T>) => {
     value,
     defaultValue,
     // Çağrısı tekli/çoklu ayrımı için props üzerinden yapılır; burada yalnız DOM'a geçmesi engellenir
-    onChange: _onChange,
+    onChange: ignoredOnChange,
     expanded,
     defaultExpanded = false,
     onExpand,

@@ -42,7 +42,7 @@ const SearchField: React.FC<IProps> = ({
   const current = value ?? uncontrolled;
   const filled = current.length > 0;
 
-  // refs
+  // refs -> Class names
   const _searchFieldClassName: string[] = ["har-search-field", `size-${size}`];
   if (filled) _searchFieldClassName.push("is-filled");
   if (disabled) _searchFieldClassName.push("is-disabled");

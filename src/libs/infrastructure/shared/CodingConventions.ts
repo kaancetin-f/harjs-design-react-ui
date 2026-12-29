@@ -42,7 +42,7 @@ export const COMPONENT_SECTION_COMMENTS: Record<ComponentSection, string> = {
  *
  * - refs: `useRef` and className arrays (`_buttonClassName`, `_modal`).
  *   Underscore prefix. Arrays are `string[]`, filled with `Utils.GetClassName`,
- *   joined as `_name.map((c) => c).join(" ")`.
+ *   joined as `_name.join(" ")`.
  * - states: `useState` only.
  * - hooks: `useId`, `useImperativeHandle`, `useTranslation`, `useValidation`,
  *   custom hooks. Not `useState` / `useRef`.

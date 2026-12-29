@@ -1,18 +1,25 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Props from "./Props";
 import RadioProps from "../IProps";
 import { RadioGroupContext } from "./context";
 import Alert from "../../../feedback/alert";
 import Title from "../../../data-display/typography/title/Title";
 import GridSystem from "../../../layout/grid-system";
+import useValidationScroll from "../../../../libs/core/application/hooks/useValidationScroll";
 
 const { Flex } = GridSystem;
 
 const RadioGroup: React.FC<Props> = ({ children, title, columns, orientation, validation, name, ...groupProps }) => {
+  // refs
+  const _validationText = useRef<HTMLDivElement>(null);
+
   // states
   const [error, setError] = useState<string | null>(null);
+
+  // hooks
+  useValidationScroll(_validationText, validation);
 
   // methods
   const renderChildren = () => {
@@ -74,7 +81,11 @@ const RadioGroup: React.FC<Props> = ({ children, title, columns, orientation, va
           {renderChildren()}
         </Flex>
 
-        {validation?.text && <div className="har-validation-text">{validation.text}</div>}
+        {validation?.text && (
+          <div ref={_validationText} className="har-validation-text">
+            {validation.text}
+          </div>
+        )}
       </Flex>
     </RadioGroupContext.Provider>
   );

@@ -11,6 +11,7 @@ import IInputLocale from "../../../../libs/core/application/locales/input/IInput
 import InputTR from "../../../../libs/core/application/locales/input/tr";
 import InputEN from "../../../../libs/core/application/locales/input/en";
 import { InputTagRejection, InputTagRejectReason } from "../../../../libs/infrastructure/types";
+import useValidationScroll from "../../../../libs/core/application/hooks/useValidationScroll";
 import { convertToUpperCase } from "../helpers";
 import {
   addTags,
@@ -66,12 +67,14 @@ const Tags = forwardRef<HTMLInputElement, IProps>(
       onPaste,
       onBlur,
       onMouseDown,
+      // Sınır etiket başınadır; metin alanına verilirse yapıştırılan ya da yazılan ayırıcıyı da engeller.
+      maxLength,
       ...attributes
     },
     ref,
   ) => {
     // variables
-    const { disabled, readOnly, maxLength } = attributes;
+    const { disabled, readOnly } = attributes;
     const delimiter = config?.delimiter ?? DEFAULT_DELIMITER;
     const isLocked = Boolean(disabled || readOnly);
     const isEditable = Boolean(config?.editable) && !isLocked;
@@ -98,6 +101,7 @@ const Tags = forwardRef<HTMLInputElement, IProps>(
       en: { ...InputEN },
     });
     useImperativeHandle(ref, () => _input.current as HTMLInputElement);
+    useValidationScroll(_root, validation);
 
     // variables
     const tags = value ?? innerTags;
@@ -393,6 +397,7 @@ const Tags = forwardRef<HTMLInputElement, IProps>(
       return () => form.removeEventListener("reset", handleReset);
     }, [attributes.form]);
 
+    // variables
     const requiredMark = isRequired ? (
       <span className="required" aria-hidden="true">
         {" *"}

@@ -76,12 +76,14 @@ const Node = <T extends object>({ node, level, index, siblings, shared }: INodeP
   // hooks
   const subitemsId = useId();
 
-  // variables
-  const hasSubitems = open || (shared.animation && mounted);
+  // refs
   const _subitemsClassName: string[] = ["subitems"];
   if (open) _subitemsClassName.push("is-open");
   // İlk render'da zaten açık olan grup animasyonsuz görünür
   if (shared.animation && !openedOnMount) _subitemsClassName.push("is-entering");
+
+  // variables
+  const hasSubitems = open || (shared.animation && mounted);
 
   // methods
   const handleExpand = (event: React.MouseEvent<HTMLSpanElement>) => {

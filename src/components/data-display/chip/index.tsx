@@ -1,10 +1,14 @@
 "use client";
 
 import React from "react";
-import "../../../assets/css/components/data-display/chip/styles.css";
 import IProps, { ChipImage } from "./IProps";
+import "../../../assets/css/components/data-display/chip/styles.css";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import { Icon } from "../../icons";
+import { useTranslation } from "@harjs/translation";
+import IChipLocale from "../../../libs/core/application/locales/chip/IChipLocale";
+import ChipTR from "../../../libs/core/application/locales/chip/tr";
+import ChipEN from "../../../libs/core/application/locales/chip/en";
 
 // Tekil görseli diziye çevir; yoksa boş dizi dön.
 const toImageList = (image?: ChipImage | ChipImage[]) => (image ? (Array.isArray(image) ? image : [image]) : []);
@@ -14,6 +18,8 @@ const ChipAvatar = ({ image }: { image: ChipImage }) => (
     <img src={image.src} alt={image.alt ?? ""} style={{ objectFit: image.fit ?? "cover" }} loading="lazy" />
   </span>
 );
+
+ChipAvatar.displayName = "Chip.Avatar";
 
 const Chip: React.FC<IProps> = ({
   variant = "outlined",
@@ -29,8 +35,11 @@ const Chip: React.FC<IProps> = ({
   onDelete,
   config,
 }) => {
-  // refs
-  const _chipClassName: string[] = ["har-chip"];
+  // hooks
+  const { t } = useTranslation<IChipLocale>(String(config?.locale ?? "tr"), {
+    tr: { ...ChipTR },
+    en: { ...ChipEN },
+  });
 
   // variables
   const images = toImageList(image);
@@ -38,7 +47,11 @@ const Chip: React.FC<IProps> = ({
   const endImage = images.find((item) => item.position === "end");
   const iconPosition = icon?.position ?? "start";
 
-  _chipClassName.push(...Utils.GetClassName(variant, undefined, color, border, size, undefined, undefined));
+  // refs
+  const _chipClassName: string[] = [
+    "har-chip",
+    ...Utils.GetClassName(variant, undefined, color, border, size, undefined, undefined),
+  ];
   if (fontWeight) _chipClassName.push(`font-weight-${fontWeight}`);
   if (onDelete) _chipClassName.push("deletable");
   if (startImage) _chipClassName.push("has-image-start");
@@ -64,7 +77,7 @@ const Chip: React.FC<IProps> = ({
         <button
           type="button"
           className="har-chip-delete"
-          aria-label={config?.delete?.label ?? "Delete"}
+          aria-label={config?.delete?.label ?? t("Chip.Delete")}
           tabIndex={config?.delete?.tabIndex}
           onClick={(event) => {
             // Silme, chip'in kendi tıklamasını tetiklemesin.

@@ -115,17 +115,17 @@ const SubitemList = <T extends object>({
   renderCell,
 }: ISubitemListProps<T>) => {
   // variables
-  const _subrowSelector = config.subrow?.selector ?? "subitems";
-  const _subrowButton = config.subrow?.button ?? false;
+  const subrowSelector = config.subrow?.selector ?? "subitems";
+  const subrowButton = config.subrow?.button ?? false;
 
   if (config.subrow?.render) {
     return (
-      <tr className={`subrow-item ${_subrowButton ? "type-b" : "type-a"}`} data-level={level}>
+      <tr className={`subrow-item ${subrowButton ? "type-b" : "type-a"}`} data-level={level}>
         {typeof methods.onDnD === "function" && (
           <td className="dnd-col sticky sticky-left" data-sticky-position="left" />
         )}
         {methods.selections && <td className="sticky sticky-left" data-sticky-position="left"></td>}
-        {_subrowButton && <td className="sticky sticky-left" data-sticky-position="left"></td>}
+        {subrowButton && <td className="sticky sticky-left" data-sticky-position="left"></td>}
         <td
           colSpan={states.columnNumber.get || columns.length || 1}
           style={{
@@ -145,16 +145,16 @@ const SubitemList = <T extends object>({
       {items.map((subitem: T, subindex: number) => {
         const id = methods.trackBy?.(subitem) ?? `sub-${subindex}`;
         const key = `${parentKey}.${id}`;
-        const _subitem = subitem[_subrowSelector as keyof typeof subitem];
-        const isHasSubitems = _subrowSelector in subitem;
-        const hasExpandedChildren = Boolean(states.showSubitems.get[key] && _subitem);
+        const nestedItems = subitem[subrowSelector as keyof typeof subitem];
+        const isHasSubitems = subrowSelector in subitem;
+        const hasExpandedChildren = Boolean(states.showSubitems.get[key] && nestedItems);
         const isBranchEnd = IsSubrowBranchEnd(subindex, items.length, hasExpandedChildren);
 
         return (
           <Fragment key={`subitem-wrapper-${key}`}>
             <tr
               className={rowClassName(
-                `subrow-item ${_subrowButton ? "type-b" : "type-a"}${isBranchEnd && config.isTreeView ? " branch-end" : ""}`,
+                `subrow-item ${subrowButton ? "type-b" : "type-a"}${isBranchEnd && config.isTreeView ? " branch-end" : ""}`,
                 typeof methods.onRowClick === "function",
               )}
               data-level={level}
@@ -176,7 +176,7 @@ const SubitemList = <T extends object>({
                 ></td>
               )}
 
-              {_subrowButton && (
+              {subrowButton && (
                 <td
                   className="subrow-col sticky sticky-left"
                   data-sticky-position="left"
@@ -187,10 +187,10 @@ const SubitemList = <T extends object>({
                     style={{ display: "flex", justifyContent: "center", alignItems: "center" }}
                   >
                     <span
-                      className={`subitem-open-button ${(states.showSubitems.get[key] && "opened") ?? ""} ${!isHasSubitems || !_subitem ? "passive passive-arrow" : ""}`}
+                      className={`subitem-open-button ${(states.showSubitems.get[key] && "opened") ?? ""} ${!isHasSubitems || !nestedItems ? "passive passive-arrow" : ""}`}
                       onClick={() => {
-                        if (!isHasSubitems || !_subitem) return;
-                        states.showSubitems.set((prev: any) => ({ ...prev, [key]: !prev[key] }));
+                        if (!isHasSubitems || !nestedItems) return;
+                        states.showSubitems.set((prev) => ({ ...prev, [key]: !prev[key] }));
                       }}
                     />
                   </div>
@@ -213,10 +213,10 @@ const SubitemList = <T extends object>({
               )}
             </tr>
 
-            {states.showSubitems.get[key] && _subitem && (
+            {states.showSubitems.get[key] && nestedItems && (
               <SubitemList
                 parentItem={subitem}
-                items={_subitem as T[]}
+                items={nestedItems as T[]}
                 columns={columns}
                 depth={depth + 0.75}
                 level={level + 1}
@@ -247,8 +247,8 @@ function TBody<T extends object>({ data, columns, refs, methods, states, config 
   const { t } = useTranslation<ITableLocale>(String(config.locale ?? "tr"), { tr: { ...TableTR }, en: { ...TableEN } });
 
   // variables
-  const _subrowSelector: string = config.subrow?.selector ?? "subitems";
-  const _subrowButton: boolean = config.subrow?.button ?? false;
+  const subrowSelector: string = config.subrow?.selector ?? "subitems";
+  const subrowButton: boolean = config.subrow?.button ?? false;
   const hasDndColumn = typeof methods.onDnD === "function";
 
   // methods
@@ -357,8 +357,8 @@ function TBody<T extends object>({ data, columns, refs, methods, states, config 
   const renderRow = (item: T, index: number, deph: number, parentKey = "") => {
     const id = methods.trackBy?.(item) ?? index.toString();
     const key = parentKey ? `${parentKey}.${id}` : id;
-    const _subitem = item[_subrowSelector as keyof typeof item];
-    const isHasSubitems = _subrowSelector in item;
+    const nestedItems = item[subrowSelector as keyof typeof item];
+    const isHasSubitems = subrowSelector in item;
     const currentRowHeight = rowHeights[index] ?? 0;
 
     return (
@@ -435,7 +435,7 @@ function TBody<T extends object>({ data, columns, refs, methods, states, config 
             </td>
           )}
 
-          {_subrowButton && (
+          {subrowButton && (
             <td
               className="subrow-col sticky sticky-left"
               data-sticky-position="left"
@@ -449,9 +449,9 @@ function TBody<T extends object>({ data, columns, refs, methods, states, config 
                 style={{ display: "flex", justifyContent: "center", alignItems: "center" }}
               >
                 <span
-                  className={`subitem-open-button ${(states.showSubitems.get[key] && "opened") ?? ""} ${!isHasSubitems || !_subitem ? "passive passive-arrow" : ""}`}
+                  className={`subitem-open-button ${(states.showSubitems.get[key] && "opened") ?? ""} ${!isHasSubitems || !nestedItems ? "passive passive-arrow" : ""}`}
                   onClick={() => {
-                    if (!isHasSubitems || !_subitem) return;
+                    if (!isHasSubitems || !nestedItems) return;
                     states.showSubitems.set((prev) => ({ ...prev, [key]: !prev[key] }));
                   }}
                 />
@@ -472,10 +472,10 @@ function TBody<T extends object>({ data, columns, refs, methods, states, config 
           )}
         </tr>
 
-        {states.showSubitems.get[key] && _subitem && (
+        {states.showSubitems.get[key] && nestedItems && (
           <SubitemList
             parentItem={item}
-            items={_subitem as T[]}
+            items={nestedItems as T[]}
             columns={columns}
             depth={1.5}
             parentKey={key}
@@ -565,5 +565,8 @@ function TBody<T extends object>({ data, columns, refs, methods, states, config 
     </tr>
   );
 }
+
+SubitemList.displayName = "Table.SubitemList";
+TBody.displayName = "Table.Body";
 
 export default memo(TBody) as <T extends object>(props: IProps<T>) => React.JSX.Element;

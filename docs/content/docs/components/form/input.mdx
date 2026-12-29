@@ -108,7 +108,7 @@ Pass a `Select` as an addon child for protocols, currencies, or units. Disable `
 
 ### Validation
 
-`validation.text` shows an error message and paints the field red. Clear it when the value is valid.
+`validation.text` shows an error message and paints the field red. Clear it when the value is valid. With `validation.scrollTo` the page scrolls to the field when the message appears; if several fields fail together, it scrolls to the first one.
 
 <Example>
   <InputValidation />
@@ -152,6 +152,30 @@ Pass a `Select` as an addon child for protocols, currencies, or units. Disable `
 
 <Example>
   <InputTags />
+</Example>
+
+### Limits
+
+`max` is the number of tags and `maxLength` is the number of characters in one tag. Text over a limit is not added. It stays in the field so the user can fix it.
+
+<Example>
+  <InputTagsLimit />
+</Example>
+
+### Validate
+
+`validate` returns `false` for a value that must not be added. `onReject` receives the value with the reason, so you can show a message.
+
+<Example>
+  <InputTagsValidate />
+</Example>
+
+### Add on blur
+
+`config.blur` decides what happens to unfinished text when the field loses focus: `"add"` adds it as a tag, `"clear"` removes it. `config.delimiter` changes the separator, here to a semicolon.
+
+<Example>
+  <InputTagsBlur />
 </Example>
 
 ## Props

@@ -6,6 +6,7 @@ import Year from "./views/Year";
 import { CalendarViewProps } from "./IProps";
 
 const Body = function <T>(props: CalendarViewProps<T>) {
+  // variables
   const view = props.states.view.get;
 
   if (view === "Day") return <Day {...props} />;

@@ -3,14 +3,44 @@ title: Pie
 description: Display proportional data as a pie chart.
 ---
 
+Pie shows how the parts of a whole compare. Pass `data` with raw values: each slice and its label are drawn as a percentage of the total, so the values do not need to add up to 100. Use it for a few categories. For many categories a table is easier to read.
+
 ## Import
 
 ```tsx
-import { Pie } from '@harjs/react-ui'
+import { Pie } from "@harjs/react-ui";
 ```
 
 ## Usage
 
-Display proportional data as a pie chart.
+The legend lists every item with its share next to the chart.
 
-Examples and the full props API for `Pie` are coming next. Use the [Button](/docs/components/form/button) page as the reference template.
+<Example>
+  <PieBasic />
+</Example>
+
+## Examples
+
+### Size
+
+`size` sets the width and height of the chart in pixels. The default is 200.
+
+<Example>
+  <PieSize />
+</Example>
+
+## Accessibility
+
+The chart itself is hidden from screen readers. They read the title and the legend, which holds the same data.
+
+## Best practices
+
+Slice colors follow the order of `data` and start over after ten items. Keep the list short, and group small values under one item.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` | `string` | |
+| `data` | `{ value: number; text: string }[]` | |
+| `size` | `number` | `200` |
