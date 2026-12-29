@@ -11,6 +11,7 @@ export { default as Input } from "../../src/components/form/input";
 export { default as Radio } from "../../src/components/form/radio";
 export { default as RadioCard } from "../../src/components/form/radio/card";
 export { default as RadioGroup } from "../../src/components/form/radio/group";
+export { default as Rating } from "../../src/components/form/rating";
 export { default as Select } from "../../src/components/form/select";
 export { default as Switch } from "../../src/components/form/switch";
 export { default as TextEditor } from "../../src/components/form/text-editor";

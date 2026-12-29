@@ -35,6 +35,7 @@ export const navigation: NavItem[] = [
     { title: "Date Picker", slug: "form/date-picker" },
     { title: "Input", slug: "form/input" },
     { title: "Radio", slug: "form/radio" },
+    { title: "Rating", slug: "form/rating" },
     { title: "Search Field", slug: "form/search-field" },
     { title: "Segmented Control", slug: "form/segmented-control" },
     { title: "Select", slug: "form/select" },

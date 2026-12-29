@@ -1,0 +1,10 @@
+&.size-__SIZE__ {
+  font-size: var(__FONT__);
+  line-height: var(__LINE__);
+
+  > .control > .item {
+    width: var(__BOX__);
+    height: var(__BOX__);
+    font-size: var(__BOX__);
+  }
+}

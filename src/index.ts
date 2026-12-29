@@ -13,6 +13,7 @@ import Input from "./components/form/input";
 import Radio from "./components/form/radio";
 import RadioCard from "./components/form/radio/card";
 import RadioGroup from "./components/form/radio/group";
+import Rating from "./components/form/rating";
 import SearchField from "./components/form/search-field";
 import SegmentedControl from "./components/form/segmented-control";
 import Select from "./components/form/select";
@@ -90,6 +91,7 @@ export {
   Radio,
   RadioCard,
   RadioGroup,
+  Rating,
   SearchField,
   SegmentedControl,
   Select,

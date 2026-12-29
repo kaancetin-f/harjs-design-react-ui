@@ -66,6 +66,21 @@ import { RadioCardIcons } from '@/components/demos/form/radio/card/icons';
 import { RadioGroupBasic } from '@/components/demos/form/radio/group/basic';
 import { RadioGroupOrientation } from '@/components/demos/form/radio/group/orientation';
 import { RadioGroupCards } from '@/components/demos/form/radio/group/cards';
+import { RatingBasic } from '@/components/demos/form/rating/basic';
+import { RatingSizes } from '@/components/demos/form/rating/sizes';
+import { RatingControlled } from '@/components/demos/form/rating/controlled';
+import { RatingHover } from '@/components/demos/form/rating/hover';
+import { RatingHalf } from '@/components/demos/form/rating/half';
+import { RatingReadOnly } from '@/components/demos/form/rating/read-only';
+import { RatingCount } from '@/components/demos/form/rating/count';
+import { RatingClear } from '@/components/demos/form/rating/clear';
+import { RatingIcon } from '@/components/demos/form/rating/icon';
+import { RatingEmoji } from '@/components/demos/form/rating/emoji';
+import { RatingColors } from '@/components/demos/form/rating/colors';
+import { RatingLabel } from '@/components/demos/form/rating/label';
+import { RatingDisabled } from '@/components/demos/form/rating/disabled';
+import { RatingForm } from '@/components/demos/form/rating/form';
+import { RatingTestimonial } from '@/components/demos/form/rating/testimonial';
 import { SelectBasic, SelectFloating } from '@/components/demos/form/select/basic';
 import { SelectSizes } from '@/components/demos/form/select/sizes';
 import { SelectMultiple } from '@/components/demos/form/select/multiple';
@@ -445,6 +460,21 @@ export const mdxComponents = {
   RadioGroupBasic,
   RadioGroupOrientation,
   RadioGroupCards,
+  RatingBasic,
+  RatingSizes,
+  RatingControlled,
+  RatingHover,
+  RatingHalf,
+  RatingReadOnly,
+  RatingCount,
+  RatingClear,
+  RatingIcon,
+  RatingEmoji,
+  RatingColors,
+  RatingLabel,
+  RatingDisabled,
+  RatingForm,
+  RatingTestimonial,
   SelectBasic,
   SelectFloating,
   SelectSizes,

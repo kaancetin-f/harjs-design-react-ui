@@ -1,6 +1,13 @@
 import React from "react";
 
 export type {
+  IRatingConfig,
+  IRatingTexts,
+  RatingHighlight,
+  RatingSize,
+} from "../../../components/form/rating/IProps";
+
+export type {
   ITransferListChange,
   ITransferListPanel,
   ITransferListRenderInfo,
@@ -427,4 +434,6 @@ export type Icons =
   | "LinkSimple"
   | "Copy"
   | "ShieldWarning"
-  | "UsersThree";
+  | "UsersThree"
+  | "Star-Fill"
+  | "Heart-Fill";
