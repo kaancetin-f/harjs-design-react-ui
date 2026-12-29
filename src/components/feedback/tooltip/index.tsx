@@ -13,7 +13,7 @@ import IProps from "./IProps";
 import { calculateTooltipPosition, type TooltipDirection } from "./position";
 import "../../../assets/css/components/feedback/tooltip/styles.css";
 
-const Tooltip: React.FC<IProps> = ({ children, text, direction = "top" }) => {
+const Tooltip: React.FC<IProps> = ({ children, text, direction = "top", open: controlledOpen }) => {
   // hooks
   const reactId = useId();
 
@@ -31,16 +31,19 @@ const Tooltip: React.FC<IProps> = ({ children, text, direction = "top" }) => {
 
   // states
   const [mounted, setMounted] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [resolvedDirection, setResolvedDirection] =
     useState<TooltipDirection>(direction);
+
+  // variables
+  const open = controlledOpen ?? internalOpen;
 
   _preferredDirection.current = direction;
 
   // methods
   const syncOpen = useCallback(() => {
-    setOpen(_hovered.current || _focused.current);
+    setInternalOpen(_hovered.current || _focused.current);
   }, []);
 
   const show = useCallback(() => {
@@ -83,7 +86,7 @@ const Tooltip: React.FC<IProps> = ({ children, text, direction = "top" }) => {
   const dismiss = useCallback(() => {
     _hovered.current = false;
     _focused.current = false;
-    setOpen(false);
+    setInternalOpen(false);
   }, []);
 
   const updatePosition = useCallback(() => {
@@ -208,7 +211,7 @@ const Tooltip: React.FC<IProps> = ({ children, text, direction = "top" }) => {
 
   // methods
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== "Escape" || !open) return;
+    if (event.key !== "Escape" || !internalOpen || controlledOpen !== undefined) return;
     event.stopPropagation();
     dismiss();
   };

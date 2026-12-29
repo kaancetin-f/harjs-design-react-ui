@@ -1,0 +1,83 @@
+&.size-__SIZE__ {
+  font-size: var(__FONT_SIZE__);
+  line-height: var(__LINE_HEIGHT__);
+
+  > .body {
+    > .control {
+      height: var(__THUMB__);
+
+      > .track,
+      > .rail > .range {
+        height: var(__TRACK__);
+      }
+
+      > .rail > .thumb {
+        width: var(__THUMB__);
+        margin-inline-start: calc(var(__THUMB__) / -2);
+      }
+
+      > .rail > .thumb .handle {
+        width: var(__THUMB__);
+        height: var(__THUMB__);
+      }
+    }
+
+    > .marks {
+      font-size: var(__MARK_FONT_SIZE__);
+      line-height: var(__MARK_LINE_HEIGHT__);
+    }
+  }
+
+  &.is-horizontal.is-contain > .body {
+    > .control > .rail {
+      inset-inline: calc(var(__THUMB__) / 2);
+
+      > .range.at-start {
+        margin-inline-start: calc(var(__THUMB__) / -2);
+      }
+
+      > .range.at-end {
+        margin-inline-end: calc(var(__THUMB__) / -2);
+      }
+    }
+
+    > .marks {
+      padding-inline: calc(var(__THUMB__) / 2);
+    }
+  }
+
+  &.is-vertical > .body > .control {
+    width: var(__THUMB__);
+    height: 100%;
+
+    > .track,
+    > .rail > .range {
+      width: var(__TRACK__);
+      height: auto;
+    }
+
+    > .rail > .thumb {
+      height: var(__THUMB__);
+      margin-block-end: calc(var(__THUMB__) / -2);
+      margin-inline-start: 0;
+    }
+  }
+
+  &.is-vertical.is-contain > .body {
+    > .control > .rail {
+      inset-block: calc(var(__THUMB__) / 2);
+
+      > .range.at-start {
+        margin-block-end: calc(var(__THUMB__) / -2);
+      }
+
+      > .range.at-end {
+        margin-block-start: calc(var(__THUMB__) / -2);
+      }
+    }
+
+    > .marks {
+      padding-block: calc(var(__THUMB__) / 2);
+    }
+  }
+}

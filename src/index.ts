@@ -16,6 +16,7 @@ import RadioGroup from "./components/form/radio/group";
 import SearchField from "./components/form/search-field";
 import SegmentedControl from "./components/form/segmented-control";
 import Select from "./components/form/select";
+import Slider from "./components/form/slider";
 import Switch from "./components/form/switch";
 import TextEditor from "./components/form/text-editor";
 import Upload from "./components/form/upload";
@@ -93,6 +94,7 @@ export {
   SearchField,
   SegmentedControl,
   Select,
+  Slider,
   Switch,
   TextEditor,
   Upload,

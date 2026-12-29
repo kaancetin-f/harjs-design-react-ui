@@ -1,0 +1,777 @@
+.har-slider {
+  &.primary {
+    > .body > .control {
+      > .rail {
+        > .range {
+          background-color: var(--color-background-brand-default);
+        }
+
+        > .mark.is-filled {
+          background-color: var(--color-text-on-dark);
+        }
+
+        > .thumb .handle {
+          border-color: var(--color-background-brand-default);
+          color: var(--color-background-brand-default);
+        }
+
+        > .thumb:is(:hover, .is-active):not(:focus-visible) .handle {
+          outline: var(--space-4) solid var(--color-transparent-brand-12);
+        }
+      }
+    }
+
+    &.filled > .body > .control {
+      > .track {
+        background-color: var(--color-transparent-brand-12);
+      }
+
+      > .rail > .thumb {
+        .handle {
+          border-color: transparent;
+          background-color: var(--color-background-brand-default);
+          color: var(--color-text-on-dark);
+        }
+
+        &:hover .handle {
+          background-color: var(--color-background-brand-strong);
+        }
+
+        &.is-active .handle {
+          background-color: var(--color-background-brand-stronger);
+        }
+      }
+    }
+
+    &:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb:not(:focus-visible)
+      .handle {
+      outline: none;
+    }
+
+    &.filled:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb
+      .handle {
+      background-color: var(--color-background-brand-default);
+    }
+  }
+
+  &.gray {
+    > .body > .control {
+      > .rail {
+        > .range {
+          background-color: var(--color-background-neutral-default);
+        }
+
+        > .mark.is-filled {
+          background-color: var(--color-text-on-dark);
+        }
+
+        > .thumb .handle {
+          border-color: var(--color-background-neutral-default);
+          color: var(--color-background-neutral-default);
+        }
+
+        > .thumb:is(:hover, .is-active):not(:focus-visible) .handle {
+          outline: var(--space-4) solid var(--color-transparent-neutral-12);
+        }
+      }
+    }
+
+    &.filled > .body > .control {
+      > .track {
+        background-color: var(--color-transparent-neutral-12);
+      }
+
+      > .rail > .thumb {
+        .handle {
+          border-color: transparent;
+          background-color: var(--color-background-neutral-default);
+          color: var(--color-text-on-dark);
+        }
+
+        &:hover .handle {
+          background-color: var(--color-background-neutral-strong);
+        }
+
+        &.is-active .handle {
+          background-color: var(--color-background-neutral-stronger);
+        }
+      }
+    }
+
+    &:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb:not(:focus-visible)
+      .handle {
+      outline: none;
+    }
+
+    &.filled:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb
+      .handle {
+      background-color: var(--color-background-neutral-default);
+    }
+  }
+
+  &.red {
+    > .body > .control {
+      > .rail {
+        > .range {
+          background-color: var(--color-background-danger-default);
+        }
+
+        > .mark.is-filled {
+          background-color: var(--color-text-on-dark);
+        }
+
+        > .thumb .handle {
+          border-color: var(--color-background-danger-default);
+          color: var(--color-background-danger-default);
+        }
+
+        > .thumb:is(:hover, .is-active):not(:focus-visible) .handle {
+          outline: var(--space-4) solid var(--color-transparent-danger-12);
+        }
+      }
+    }
+
+    &.filled > .body > .control {
+      > .track {
+        background-color: var(--color-transparent-danger-12);
+      }
+
+      > .rail > .thumb {
+        .handle {
+          border-color: transparent;
+          background-color: var(--color-background-danger-default);
+          color: var(--color-text-on-dark);
+        }
+
+        &:hover .handle {
+          background-color: var(--color-background-danger-strong);
+        }
+
+        &.is-active .handle {
+          background-color: var(--color-background-danger-stronger);
+        }
+      }
+    }
+
+    &:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb:not(:focus-visible)
+      .handle {
+      outline: none;
+    }
+
+    &.filled:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb
+      .handle {
+      background-color: var(--color-background-danger-default);
+    }
+  }
+
+  &.blue {
+    > .body > .control {
+      > .rail {
+        > .range {
+          background-color: var(--blue-600);
+        }
+
+        > .mark.is-filled {
+          background-color: var(--color-text-on-dark);
+        }
+
+        > .thumb .handle {
+          border-color: var(--blue-600);
+          color: var(--blue-600);
+        }
+
+        > .thumb:is(:hover, .is-active):not(:focus-visible) .handle {
+          outline: var(--space-4) solid
+            color-mix(in srgb, var(--blue-500) 12%, transparent);
+        }
+      }
+    }
+
+    &.filled > .body > .control {
+      > .track {
+        background-color: color-mix(in srgb, var(--blue-500) 12%, transparent);
+      }
+
+      > .rail > .thumb {
+        .handle {
+          border-color: transparent;
+          background-color: var(--blue-600);
+          color: var(--color-text-on-dark);
+        }
+
+        &:hover .handle {
+          background-color: var(--blue-700);
+        }
+
+        &.is-active .handle {
+          background-color: var(--blue-800);
+        }
+      }
+    }
+
+    &:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb:not(:focus-visible)
+      .handle {
+      outline: none;
+    }
+
+    &.filled:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb
+      .handle {
+      background-color: var(--blue-600);
+    }
+  }
+
+  &.purple {
+    > .body > .control {
+      > .rail {
+        > .range {
+          background-color: var(--purple-600);
+        }
+
+        > .mark.is-filled {
+          background-color: var(--color-text-on-dark);
+        }
+
+        > .thumb .handle {
+          border-color: var(--purple-600);
+          color: var(--purple-600);
+        }
+
+        > .thumb:is(:hover, .is-active):not(:focus-visible) .handle {
+          outline: var(--space-4) solid
+            color-mix(in srgb, var(--purple-500) 12%, transparent);
+        }
+      }
+    }
+
+    &.filled > .body > .control {
+      > .track {
+        background-color: color-mix(
+          in srgb,
+          var(--purple-500) 12%,
+          transparent
+        );
+      }
+
+      > .rail > .thumb {
+        .handle {
+          border-color: transparent;
+          background-color: var(--purple-600);
+          color: var(--color-text-on-dark);
+        }
+
+        &:hover .handle {
+          background-color: var(--purple-700);
+        }
+
+        &.is-active .handle {
+          background-color: var(--purple-800);
+        }
+      }
+    }
+
+    &:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb:not(:focus-visible)
+      .handle {
+      outline: none;
+    }
+
+    &.filled:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb
+      .handle {
+      background-color: var(--purple-600);
+    }
+  }
+
+  &.pink {
+    > .body > .control {
+      > .rail {
+        > .range {
+          background-color: var(--pink-600);
+        }
+
+        > .mark.is-filled {
+          background-color: var(--color-text-on-dark);
+        }
+
+        > .thumb .handle {
+          border-color: var(--pink-600);
+          color: var(--pink-600);
+        }
+
+        > .thumb:is(:hover, .is-active):not(:focus-visible) .handle {
+          outline: var(--space-4) solid
+            color-mix(in srgb, var(--pink-500) 12%, transparent);
+        }
+      }
+    }
+
+    &.filled > .body > .control {
+      > .track {
+        background-color: color-mix(in srgb, var(--pink-500) 12%, transparent);
+      }
+
+      > .rail > .thumb {
+        .handle {
+          border-color: transparent;
+          background-color: var(--pink-600);
+          color: var(--color-text-on-dark);
+        }
+
+        &:hover .handle {
+          background-color: var(--pink-700);
+        }
+
+        &.is-active .handle {
+          background-color: var(--pink-800);
+        }
+      }
+    }
+
+    &:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb:not(:focus-visible)
+      .handle {
+      outline: none;
+    }
+
+    &.filled:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb
+      .handle {
+      background-color: var(--pink-600);
+    }
+  }
+
+  &.orange {
+    > .body > .control {
+      > .rail {
+        > .range {
+          background-color: var(--orange-600);
+        }
+
+        > .mark.is-filled {
+          background-color: var(--color-text-on-dark);
+        }
+
+        > .thumb .handle {
+          border-color: var(--orange-600);
+          color: var(--orange-600);
+        }
+
+        > .thumb:is(:hover, .is-active):not(:focus-visible) .handle {
+          outline: var(--space-4) solid
+            color-mix(in srgb, var(--orange-500) 12%, transparent);
+        }
+      }
+    }
+
+    &.filled > .body > .control {
+      > .track {
+        background-color: color-mix(
+          in srgb,
+          var(--orange-500) 12%,
+          transparent
+        );
+      }
+
+      > .rail > .thumb {
+        .handle {
+          border-color: transparent;
+          background-color: var(--orange-600);
+          color: var(--color-text-on-dark);
+        }
+
+        &:hover .handle {
+          background-color: var(--orange-700);
+        }
+
+        &.is-active .handle {
+          background-color: var(--orange-800);
+        }
+      }
+    }
+
+    &:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb:not(:focus-visible)
+      .handle {
+      outline: none;
+    }
+
+    &.filled:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb
+      .handle {
+      background-color: var(--orange-600);
+    }
+  }
+
+  &.yellow {
+    > .body > .control {
+      > .rail {
+        > .range {
+          background-color: var(--yellow-600);
+        }
+
+        > .mark.is-filled {
+          background-color: var(--color-text-on-dark);
+        }
+
+        > .thumb .handle {
+          border-color: var(--yellow-600);
+          color: var(--yellow-600);
+        }
+
+        > .thumb:is(:hover, .is-active):not(:focus-visible) .handle {
+          outline: var(--space-4) solid
+            color-mix(in srgb, var(--yellow-500) 12%, transparent);
+        }
+      }
+    }
+
+    &.filled > .body > .control {
+      > .track {
+        background-color: color-mix(
+          in srgb,
+          var(--yellow-500) 12%,
+          transparent
+        );
+      }
+
+      > .rail > .thumb {
+        .handle {
+          border-color: transparent;
+          background-color: var(--yellow-600);
+          color: var(--color-text-on-dark);
+        }
+
+        &:hover .handle {
+          background-color: var(--yellow-700);
+        }
+
+        &.is-active .handle {
+          background-color: var(--yellow-800);
+        }
+      }
+    }
+
+    &:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb:not(:focus-visible)
+      .handle {
+      outline: none;
+    }
+
+    &.filled:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb
+      .handle {
+      background-color: var(--yellow-600);
+    }
+  }
+
+  &.green {
+    > .body > .control {
+      > .rail {
+        > .range {
+          background-color: var(--green-600);
+        }
+
+        > .mark.is-filled {
+          background-color: var(--color-text-on-dark);
+        }
+
+        > .thumb .handle {
+          border-color: var(--green-600);
+          color: var(--green-600);
+        }
+
+        > .thumb:is(:hover, .is-active):not(:focus-visible) .handle {
+          outline: var(--space-4) solid
+            color-mix(in srgb, var(--green-500) 12%, transparent);
+        }
+      }
+    }
+
+    &.filled > .body > .control {
+      > .track {
+        background-color: color-mix(in srgb, var(--green-500) 12%, transparent);
+      }
+
+      > .rail > .thumb {
+        .handle {
+          border-color: transparent;
+          background-color: var(--green-600);
+          color: var(--color-text-on-dark);
+        }
+
+        &:hover .handle {
+          background-color: var(--green-700);
+        }
+
+        &.is-active .handle {
+          background-color: var(--green-800);
+        }
+      }
+    }
+
+    &:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb:not(:focus-visible)
+      .handle {
+      outline: none;
+    }
+
+    &.filled:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb
+      .handle {
+      background-color: var(--green-600);
+    }
+  }
+
+  &.teal {
+    > .body > .control {
+      > .rail {
+        > .range {
+          background-color: var(--teal-600);
+        }
+
+        > .mark.is-filled {
+          background-color: var(--color-text-on-dark);
+        }
+
+        > .thumb .handle {
+          border-color: var(--teal-600);
+          color: var(--teal-600);
+        }
+
+        > .thumb:is(:hover, .is-active):not(:focus-visible) .handle {
+          outline: var(--space-4) solid
+            color-mix(in srgb, var(--teal-500) 12%, transparent);
+        }
+      }
+    }
+
+    &.filled > .body > .control {
+      > .track {
+        background-color: color-mix(in srgb, var(--teal-500) 12%, transparent);
+      }
+
+      > .rail > .thumb {
+        .handle {
+          border-color: transparent;
+          background-color: var(--teal-600);
+          color: var(--color-text-on-dark);
+        }
+
+        &:hover .handle {
+          background-color: var(--teal-700);
+        }
+
+        &.is-active .handle {
+          background-color: var(--teal-800);
+        }
+      }
+    }
+
+    &:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb:not(:focus-visible)
+      .handle {
+      outline: none;
+    }
+
+    &.filled:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb
+      .handle {
+      background-color: var(--teal-600);
+    }
+  }
+
+  &.cyan {
+    > .body > .control {
+      > .rail {
+        > .range {
+          background-color: var(--cyan-600);
+        }
+
+        > .mark.is-filled {
+          background-color: var(--color-text-on-dark);
+        }
+
+        > .thumb .handle {
+          border-color: var(--cyan-600);
+          color: var(--cyan-600);
+        }
+
+        > .thumb:is(:hover, .is-active):not(:focus-visible) .handle {
+          outline: var(--space-4) solid
+            color-mix(in srgb, var(--cyan-500) 12%, transparent);
+        }
+      }
+    }
+
+    &.filled > .body > .control {
+      > .track {
+        background-color: color-mix(in srgb, var(--cyan-500) 12%, transparent);
+      }
+
+      > .rail > .thumb {
+        .handle {
+          border-color: transparent;
+          background-color: var(--cyan-600);
+          color: var(--color-text-on-dark);
+        }
+
+        &:hover .handle {
+          background-color: var(--cyan-700);
+        }
+
+        &.is-active .handle {
+          background-color: var(--cyan-800);
+        }
+      }
+    }
+
+    &:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb:not(:focus-visible)
+      .handle {
+      outline: none;
+    }
+
+    &.filled:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb
+      .handle {
+      background-color: var(--cyan-600);
+    }
+  }
+
+  &.white {
+    > .body > .control {
+      > .rail {
+        > .range {
+          background-color: var(--color-background-control-indicator);
+        }
+
+        > .mark.is-filled {
+          background-color: var(--gray-900);
+        }
+
+        > .thumb .handle {
+          border-color: var(--color-border-default);
+          color: var(--gray-900);
+        }
+
+        > .thumb:is(:hover, .is-active):not(:focus-visible) .handle {
+          outline: var(--space-4) solid var(--color-transparent-neutral-12);
+        }
+      }
+    }
+
+    &.filled > .body > .control {
+      > .track {
+        background-color: var(--color-transparent-neutral-12);
+      }
+
+      > .rail > .thumb {
+        .handle {
+          border-color: transparent;
+          background-color: var(--color-background-control-indicator);
+          color: var(--gray-900);
+        }
+
+        &:hover .handle {
+          background-color: var(--color-background-control-indicator);
+        }
+
+        &.is-active .handle {
+          background-color: var(--color-background-control-indicator);
+        }
+      }
+    }
+
+    &:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb:not(:focus-visible)
+      .handle {
+      outline: none;
+    }
+
+    &.filled:is(.is-disabled, .is-readonly)
+      > .body
+      > .control
+      > .rail
+      > .thumb
+      .handle {
+      background-color: var(--color-background-control-indicator);
+    }
+  }
+}

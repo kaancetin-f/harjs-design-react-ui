@@ -1,0 +1,51 @@
+.har-slider > .body {
+  > .control > .rail > .mark {
+    position: absolute;
+    inset-block: 0;
+    width: var(--space-4);
+    height: var(--space-4);
+    margin-block: auto;
+    margin-inline-start: calc(var(--space-2) * -1);
+    border-radius: var(--radius-full);
+    background-color: var(--color-icon-tertiary);
+    pointer-events: none;
+  }
+
+  /* Etiketler üst üste tek hücrede durur: en geniş etiket kadar yer ayrılır, her biri kendi değerine kayar */
+  > .marks {
+    color: var(--color-text-secondary);
+    pointer-events: none;
+
+    > .labels {
+      display: grid;
+      height: 100%;
+
+      > .mark-label {
+        position: relative;
+        display: flex;
+        grid-area: 1 / 1;
+        justify-content: center;
+        justify-self: start;
+        width: 0;
+        white-space: nowrap;
+      }
+    }
+  }
+}
+
+.har-slider.is-vertical > .body {
+  > .control > .rail > .mark {
+    inset-block: auto;
+    inset-inline: 0;
+    margin-block: 0 calc(var(--space-2) * -1);
+    margin-inline: auto;
+  }
+
+  > .marks > .labels > .mark-label {
+    align-items: center;
+    align-self: end;
+    justify-content: flex-start;
+    width: auto;
+    height: 0;
+  }
+}

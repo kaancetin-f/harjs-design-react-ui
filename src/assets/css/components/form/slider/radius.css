@@ -1,0 +1,81 @@
+.har-slider {
+  &.radius-0 > .body > .control {
+    > .track,
+    > .rail > .range,
+    > .rail > .thumb .handle {
+      border-radius: var(--radius-0);
+    }
+  }
+
+  &.radius-2 > .body > .control {
+    > .track,
+    > .rail > .range,
+    > .rail > .thumb .handle {
+      border-radius: var(--radius-2);
+    }
+  }
+
+  &.radius-4 > .body > .control {
+    > .track,
+    > .rail > .range,
+    > .rail > .thumb .handle {
+      border-radius: var(--radius-4);
+    }
+  }
+
+  &.radius-6 > .body > .control {
+    > .track,
+    > .rail > .range,
+    > .rail > .thumb .handle {
+      border-radius: var(--radius-6);
+    }
+  }
+
+  &.radius-8 > .body > .control {
+    > .track,
+    > .rail > .range,
+    > .rail > .thumb .handle {
+      border-radius: var(--radius-8);
+    }
+  }
+
+  &.radius-12 > .body > .control {
+    > .track,
+    > .rail > .range,
+    > .rail > .thumb .handle {
+      border-radius: var(--radius-12);
+    }
+  }
+
+  &.radius-16 > .body > .control {
+    > .track,
+    > .rail > .range,
+    > .rail > .thumb .handle {
+      border-radius: var(--radius-16);
+    }
+  }
+
+  &.radius-20 > .body > .control {
+    > .track,
+    > .rail > .range,
+    > .rail > .thumb .handle {
+      border-radius: var(--radius-20);
+    }
+  }
+
+  &.radius-40 > .body > .control {
+    > .track,
+    > .rail > .range,
+    > .rail > .thumb .handle {
+      border-radius: var(--radius-40);
+    }
+  }
+
+  &.radius-full > .body > .control {
+    > .track,
+    > .rail > .range,
+    > .rail > .thumb .handle {
+      border-radius: var(--radius-full);
+    }
+  }
+}

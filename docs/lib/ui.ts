@@ -12,6 +12,7 @@ export { default as Radio } from "../../src/components/form/radio";
 export { default as RadioCard } from "../../src/components/form/radio/card";
 export { default as RadioGroup } from "../../src/components/form/radio/group";
 export { default as Select } from "../../src/components/form/select";
+export { default as Slider } from "../../src/components/form/slider";
 export { default as Switch } from "../../src/components/form/switch";
 export { default as TextEditor } from "../../src/components/form/text-editor";
 export { default as Upload } from "../../src/components/form/upload";

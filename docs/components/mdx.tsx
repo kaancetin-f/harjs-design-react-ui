@@ -72,6 +72,27 @@ import { SelectMultiple } from '@/components/demos/form/select/multiple';
 import { SelectSelectionCount } from '@/components/demos/form/select/selection-count';
 import { SelectDisabled } from '@/components/demos/form/select/disabled';
 import { SelectValidation } from '@/components/demos/form/select/validation';
+import { SliderBasic } from '@/components/demos/form/slider/basic';
+import { SliderSizes } from '@/components/demos/form/slider/sizes';
+import { SliderVariants } from '@/components/demos/form/slider/variants';
+import { SliderColors } from '@/components/demos/form/slider/colors';
+import { SliderValue } from '@/components/demos/form/slider/value';
+import { SliderRange } from '@/components/demos/form/slider/range';
+import { SliderMinSteps } from '@/components/demos/form/slider/min-steps';
+import { SliderCollisions } from '@/components/demos/form/slider/collision';
+import { SliderThumbIcon } from '@/components/demos/form/slider/thumb-icon';
+import { SliderControlled } from '@/components/demos/form/slider/controlled';
+import { SliderChangeEnd } from '@/components/demos/form/slider/change-end';
+import { SliderDisabled } from '@/components/demos/form/slider/disabled';
+import { SliderValidation } from '@/components/demos/form/slider/validation';
+import { SliderSteps } from '@/components/demos/form/slider/steps';
+import { SliderAlignment } from '@/components/demos/form/slider/alignment';
+import { SliderOrigins } from '@/components/demos/form/slider/origin';
+import { SliderMarks } from '@/components/demos/form/slider/marks';
+import { SliderMarkLabels } from '@/components/demos/form/slider/mark-labels';
+import { SliderVertical } from '@/components/demos/form/slider/vertical';
+import { SliderTooltip } from '@/components/demos/form/slider/tooltip';
+import { SliderForm } from '@/components/demos/form/slider/form';
 import { SwitchBasic } from '@/components/demos/form/switch/basic';
 import { SwitchDisabled } from '@/components/demos/form/switch/disabled';
 import { SwitchLabel } from '@/components/demos/form/switch/label';
@@ -452,6 +473,27 @@ export const mdxComponents = {
   SelectSelectionCount,
   SelectDisabled,
   SelectValidation,
+  SliderBasic,
+  SliderSizes,
+  SliderVariants,
+  SliderColors,
+  SliderValue,
+  SliderRange,
+  SliderMinSteps,
+  SliderCollisions,
+  SliderThumbIcon,
+  SliderControlled,
+  SliderChangeEnd,
+  SliderDisabled,
+  SliderValidation,
+  SliderSteps,
+  SliderAlignment,
+  SliderOrigins,
+  SliderMarks,
+  SliderMarkLabels,
+  SliderVertical,
+  SliderTooltip,
+  SliderForm,
   SwitchBasic,
   SwitchDisabled,
   SwitchLabel,
