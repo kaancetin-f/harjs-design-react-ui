@@ -20,6 +20,13 @@ export type {
 } from "../../../components/form/rating/IProps";
 
 export type {
+  IToggleTipConfig,
+  IToggleTipTexts,
+  ToggleTipDirection,
+  ToggleTipSize,
+} from "../../../components/feedback/toggle-tip/IProps";
+
+export type {
   ITimelineConfig,
   ITimelineItemConfig,
   ITimelineItemProps,

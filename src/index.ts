@@ -58,6 +58,7 @@ import Skeleton from "./components/feedback/skeleton";
 import Spinner from "./components/feedback/spinner";
 import Loading from "./components/feedback/loading";
 import PopupConfirm from "./components/feedback/popup-confirm";
+import ToggleTip from "./components/feedback/toggle-tip";
 import Tooltip from "./components/feedback/tooltip";
 import Wizard from "./components/navigation/wizard";
 
@@ -141,6 +142,7 @@ export {
   Spinner,
   Loading,
   PopupConfirm,
+  ToggleTip,
   Tooltip,
   Wizard,
 

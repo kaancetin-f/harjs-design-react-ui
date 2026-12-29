@@ -1,0 +1,80 @@
+@import url("./size.css");
+@import url("./arrow.css");
+
+.har-toggle-tip-wrapper {
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: middle;
+
+  > .trigger {
+    display: inline-flex;
+    max-width: 100%;
+  }
+}
+
+/* Popover ile aynı yüzey: Canvas/floating, Border subtle, Shadow/default */
+.har-toggle-tip {
+  position: fixed;
+  box-sizing: border-box;
+  display: flex;
+  visibility: hidden;
+  opacity: 0;
+  width: max-content;
+  max-width: min(var(--size-320), calc(100vw - var(--space-20)));
+  max-height: calc(100vh - var(--space-20));
+  border: solid var(--stroke-1) var(--color-border-subtle);
+  background-color: var(--color-background-floating);
+  box-shadow: var(--shadow-default);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
+  text-align: start;
+  outline: none;
+  z-index: var(--z-index-popover);
+  transition:
+    opacity var(--motion-duration-160) var(--motion-ease-emphasized),
+    transform var(--motion-duration-160) var(--motion-ease-emphasized),
+    visibility var(--motion-duration-160) var(--motion-ease-emphasized);
+
+  /* Panel tetikleyiciden dışarı doğru açılır */
+  &.top {
+    transform: translateY(var(--space-4));
+  }
+
+  &.right {
+    transform: translateX(calc(var(--space-4) * -1));
+  }
+
+  &.bottom {
+    transform: translateY(calc(var(--space-4) * -1));
+  }
+
+  &.left {
+    transform: translateX(var(--space-4));
+  }
+
+  &.is-entered {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    /* Görünürlük açılışta geçişsizdir; gizli sayılan panele focus verilemez */
+    transition-property: opacity, transform;
+  }
+
+  &:focus-visible {
+    outline: var(--stroke-2) solid var(--color-border-focus);
+    outline-offset: var(--stroke-1);
+  }
+
+  > .content {
+    flex: 1;
+    min-width: 0;
+    overflow: auto;
+    overflow-wrap: anywhere;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+    transition: none;
+  }
+}

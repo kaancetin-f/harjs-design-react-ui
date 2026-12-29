@@ -1,0 +1,41 @@
+/* Ok, iki kenarı çizgili döndürülmüş bir karedir; --_toggle-tip-arrow tetikleyicinin ortasını verir (index.tsx) */
+.har-toggle-tip.has-arrow {
+  &::before {
+    position: absolute;
+    box-sizing: border-box;
+    content: "";
+    width: var(--space-10);
+    height: var(--space-10);
+    border: solid var(--stroke-1) transparent;
+    background-color: var(--color-background-floating);
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  &.top::before {
+    top: 100%;
+    left: var(--_toggle-tip-arrow, 50%);
+    border-right-color: var(--color-border-subtle);
+    border-bottom-color: var(--color-border-subtle);
+  }
+
+  &.right::before {
+    top: var(--_toggle-tip-arrow, 50%);
+    left: 0;
+    border-bottom-color: var(--color-border-subtle);
+    border-left-color: var(--color-border-subtle);
+  }
+
+  &.bottom::before {
+    top: 0;
+    left: var(--_toggle-tip-arrow, 50%);
+    border-top-color: var(--color-border-subtle);
+    border-left-color: var(--color-border-subtle);
+  }
+
+  &.left::before {
+    top: var(--_toggle-tip-arrow, 50%);
+    left: 100%;
+    border-top-color: var(--color-border-subtle);
+    border-right-color: var(--color-border-subtle);
+  }
+}
