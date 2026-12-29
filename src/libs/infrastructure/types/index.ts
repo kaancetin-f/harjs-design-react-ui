@@ -1,6 +1,15 @@
 import React from "react";
 
 export type {
+  ITimelineConfig,
+  ITimelineItemConfig,
+  ITimelineItemProps,
+  TimelineConnectorType,
+  TimelineSide,
+  TimelineSize,
+} from "../../../components/data-display/timeline/IProps";
+
+export type {
   ITransferListChange,
   ITransferListPanel,
   ITransferListRenderInfo,

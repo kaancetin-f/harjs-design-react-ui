@@ -1,0 +1,155 @@
+---
+title: Timeline
+description: List events in chronological order along a line.
+---
+
+Put `Timeline.Item` elements inside a `Timeline`. Each item takes a `title`, a `description` and an `indicator`, and anything you pass as `children` goes below them. The layout and the line are set under `config`.
+
+## Import
+
+```tsx
+import { Timeline } from "@harjs/react-ui";
+```
+
+```tsx
+<Timeline>
+  <Timeline.Item indicator={<Icon icon="Check" />} title="Order confirmed" description="13 May 2026" />
+  <Timeline.Item title="Order delivered" description="20 May 2026" />
+</Timeline>
+```
+
+## Usage
+
+`indicator` accepts an icon, a number or any element. Leave it out to show a dot.
+
+<Example>
+  <TimelineBasic />
+</Example>
+
+## Examples
+
+### Sizes
+
+`size` scales the indicator, the text and the space between items.
+
+<Example>
+  <TimelineSizes />
+</Example>
+
+### Variants
+
+`variant` changes the look of the indicators.
+
+<Example>
+  <TimelineVariants />
+</Example>
+
+### Colors
+
+`color` on the Timeline applies to every item. An item can override it with its own `color`.
+
+<Example>
+  <TimelineColors />
+</Example>
+
+### Radius
+
+`border.radius` changes the shape of the indicators.
+
+<Example>
+  <TimelineRadius />
+</Example>
+
+### Content before the indicator
+
+`opposite` goes on the other side of the line. The line stays aligned to the widest one.
+
+<Example>
+  <TimelineOpposite />
+</Example>
+
+### Side
+
+`config.side` moves the content to the start or the end of the line, and `opposite` switches with it.
+
+<Example>
+  <TimelineSide />
+</Example>
+
+### Alternating content
+
+`config.side: "alternate"` places items on the two sides in turn.
+
+<Example>
+  <TimelineAlternate />
+</Example>
+
+### Choosing the side per item
+
+In an alternating Timeline, an item's own `config.side` fixes its side.
+
+<Example>
+  <TimelineItemSide />
+</Example>
+
+### Line
+
+`config.connector.type` sets the line for the whole Timeline. On an item, it changes only the line that leads to the next one.
+
+<Example>
+  <TimelineConnector />
+</Example>
+
+### Line after the last item
+
+`config.connector.last` keeps the line going when there is more to load.
+
+<Example>
+  <TimelineLastConnector />
+</Example>
+
+### Composition
+
+Combine it with Avatar, Card, Chip and Button. An Avatar fills the indicator, whatever its own size.
+
+<Example>
+  <TimelineComposition />
+</Example>
+
+## Accessibility
+
+The Timeline is an ordered list, so screen readers announce the number of items and their order. The line and the default dot are hidden from them. Icons are decorative too, so say what happened in the `title` and do not rely on the icon or the color alone.
+
+## Best practices
+
+- Keep one order, oldest first or newest first, in the whole list.
+- Use `alternate` only where there is room for two columns. On narrow screens `end` reads better.
+- For a process the user moves through, use Steps.
+
+## Props
+
+### Timeline
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `Timeline.Item` elements | — |
+| `variant` | `"filled" \| "surface" \| "outlined" \| "borderless"` | `"filled"` |
+| `color` | `Color` | `"primary"` |
+| `size` | `"sm" \| "md" \| "lg" \| "xl"` | `"md"` |
+| `border` | `{ radius }` | `{ radius: "full" }` |
+| `config.side` | `"start" \| "end" \| "alternate"` | `"end"` |
+| `config.connector.type` | `"solid" \| "dashed" \| "dotted"` | `"solid"` |
+| `config.connector.last` | `boolean` | `false` |
+
+### Timeline.Item
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` | `ReactNode` | — |
+| `description` | `ReactNode` | — |
+| `opposite` | `ReactNode` | — |
+| `indicator` | `ReactNode` | dot |
+| `color` | `Color` | Timeline's `color` |
+| `children` | `ReactNode` | — |
+| `config.side` | `"start" \| "end"` | by order |
+| `config.connector.type` | `"solid" \| "dashed" \| "dotted"` | Timeline's `config.connector.type` |

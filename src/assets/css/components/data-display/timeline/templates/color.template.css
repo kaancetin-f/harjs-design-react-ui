@@ -1,0 +1,24 @@
+&.filled > .item.__COLOR__ > .axis > .indicator {
+  border-color: var(__SOLID_LINE__);
+  background-color: var(__SOLID__);
+  color: var(__ON_SOLID__);
+}
+
+&.surface > .item.__COLOR__ > .axis > .indicator {
+  border-color: var(__SOFT__);
+  background-color: var(__WEAK__);
+  color: var(__TEXT__);
+}
+
+&.outlined > .item.__COLOR__ > .axis > .indicator {
+  border-color: var(__LINE__);
+  color: var(__TEXT__);
+}
+
+&.borderless > .item.__COLOR__ > .axis > .indicator {
+  color: var(__TEXT__);
+
+  &.is-dot {
+    background-color: var(__TEXT__);
+  }
+}

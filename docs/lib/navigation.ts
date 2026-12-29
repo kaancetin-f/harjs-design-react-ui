@@ -57,6 +57,7 @@ export const navigation: NavItem[] = [
     { title: "Paper", slug: "data-display/paper" },
     { title: "Table", slug: "data-display/table" },
     { title: "Tabs", slug: "data-display/tabs" },
+    { title: "Timeline", slug: "data-display/timeline" },
     { title: "Tour", slug: "data-display/tour" },
     { title: "Transfer List", slug: "data-display/transfer-list" },
     { title: "Typography", slug: "data-display/typography" },

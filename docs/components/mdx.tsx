@@ -175,6 +175,18 @@ import { TabsVariants } from '@/components/demos/data-display/tabs/variants';
 import { TabsVertical } from '@/components/demos/data-display/tabs/vertical';
 import { TabsDisabled } from '@/components/demos/data-display/tabs/disabled';
 import { TabsResponsive } from '@/components/demos/data-display/tabs/responsive';
+import { TimelineBasic } from '@/components/demos/data-display/timeline/basic';
+import { TimelineSizes } from '@/components/demos/data-display/timeline/sizes';
+import { TimelineVariants } from '@/components/demos/data-display/timeline/variants';
+import { TimelineColors } from '@/components/demos/data-display/timeline/colors';
+import { TimelineRadius } from '@/components/demos/data-display/timeline/radius';
+import { TimelineOpposite } from '@/components/demos/data-display/timeline/opposite';
+import { TimelineSide } from '@/components/demos/data-display/timeline/side';
+import { TimelineAlternate } from '@/components/demos/data-display/timeline/alternate';
+import { TimelineItemSide } from '@/components/demos/data-display/timeline/item-side';
+import { TimelineConnector } from '@/components/demos/data-display/timeline/connector';
+import { TimelineLastConnector } from '@/components/demos/data-display/timeline/last-connector';
+import { TimelineComposition } from '@/components/demos/data-display/timeline/composition';
 import { TourBasic } from '@/components/demos/data-display/tour/basic';
 import { TourOnce } from '@/components/demos/data-display/tour/once';
 import { TourMissing } from '@/components/demos/data-display/tour/missing';
@@ -555,6 +567,18 @@ export const mdxComponents = {
   TabsVertical,
   TabsDisabled,
   TabsResponsive,
+  TimelineBasic,
+  TimelineSizes,
+  TimelineVariants,
+  TimelineColors,
+  TimelineRadius,
+  TimelineOpposite,
+  TimelineSide,
+  TimelineAlternate,
+  TimelineItemSide,
+  TimelineConnector,
+  TimelineLastConnector,
+  TimelineComposition,
   TourBasic,
   TourOnce,
   TourMissing,

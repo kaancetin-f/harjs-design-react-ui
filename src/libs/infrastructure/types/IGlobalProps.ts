@@ -22,6 +22,7 @@ type ExcludedVariantsMap = {
   input: "surface";
   switch: "outlined" | "dashed" | "borderless";
   "text-editor": "surface";
+  timeline: "surface-borderless" | "dashed";
 };
 export interface IVariantProps<T extends { component?: string } = {}> {
   /**
