@@ -25,6 +25,8 @@ export type {
   ToggleTipDirection,
   ToggleTipSize,
 } from "../../../components/feedback/toggle-tip/IProps";
+
+export type {
   ITimelineConfig,
   ITimelineItemConfig,
   ITimelineItemProps,
