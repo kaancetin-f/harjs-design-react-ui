@@ -1,0 +1,144 @@
+@import url("./thumb.css");
+@import url("./marks.css");
+@import url("./size.css");
+@import url("./radius.css");
+@import url("./color.css");
+
+.har-slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
+
+  > .header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-8);
+
+    > .label {
+      font-weight: var(--font-weight-medium);
+      user-select: none;
+    }
+
+    > .value {
+      margin-inline-start: auto;
+      color: var(--color-text-secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+  }
+
+  > .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+
+    > .control {
+      position: relative;
+      flex: none;
+      width: 100%;
+      cursor: pointer;
+      user-select: none;
+      /* Dokunmatikte sayfa, slider'ın yönüne dik olarak kaydırılabilir */
+      touch-action: pan-y;
+
+      > .track {
+        position: absolute;
+        inset-inline: 0;
+        inset-block: 0;
+        box-sizing: border-box;
+        margin-block: auto;
+        background-color: var(--color-background-surface);
+      }
+
+      /* Değerlerin yerleştiği alan; contain hizasında iki uçtan yarım tutamak kısadır (size.css) */
+      > .rail {
+        position: absolute;
+        inset: 0;
+
+        > .range {
+          position: absolute;
+          inset-block: 0;
+          margin-block: auto;
+        }
+      }
+    }
+  }
+
+  &.is-vertical {
+    width: max-content;
+    height: var(--size-200);
+
+    > .header {
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+
+      > .value {
+        margin-inline-start: 0;
+      }
+    }
+
+    > .body {
+      flex: 1;
+      flex-direction: row;
+      align-self: center;
+      gap: var(--space-8);
+      min-height: 0;
+
+      > .control {
+        height: 100%;
+        touch-action: pan-x;
+
+        > .track {
+          margin-block: 0;
+          margin-inline: auto;
+        }
+
+        > .rail > .range {
+          inset-block: auto;
+          inset-inline: 0;
+          margin-block: 0;
+          margin-inline: auto;
+        }
+      }
+    }
+  }
+
+  &.is-dragging > .body > .control {
+    cursor: grabbing;
+  }
+
+  &.is-readonly > .body > .control {
+    cursor: default;
+    touch-action: auto;
+  }
+
+  &.is-disabled {
+    > .header > :is(.label, .value) {
+      color: var(--color-text-disabled);
+    }
+
+    > .body {
+      opacity: var(--opacity-disabled);
+
+      > .control {
+        cursor: not-allowed;
+        touch-action: auto;
+      }
+    }
+  }
+
+  > .har-validation-text {
+    color: var(--color-text-danger);
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-16);
+  }
+}

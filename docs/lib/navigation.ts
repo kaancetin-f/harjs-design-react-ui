@@ -39,6 +39,7 @@ export const navigation: NavItem[] = [
     { title: "Search Field", slug: "form/search-field" },
     { title: "Segmented Control", slug: "form/segmented-control" },
     { title: "Select", slug: "form/select" },
+    { title: "Slider", slug: "form/slider" },
     { title: "Switch", slug: "form/switch" },
     { title: "Text Editor", slug: "form/text-editor" },
     { title: "Upload", slug: "form/upload" },

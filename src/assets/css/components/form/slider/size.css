@@ -1,0 +1,253 @@
+.har-slider {
+  &.size-sm {
+    font-size: var(--font-size-13);
+    line-height: var(--line-height-20);
+
+    > .body {
+      > .control {
+        height: var(--space-16);
+
+        > .track,
+        > .rail > .range {
+          height: var(--space-6);
+        }
+
+        > .rail > .thumb {
+          width: var(--space-16);
+          margin-inline-start: calc(var(--space-16) / -2);
+        }
+
+        > .rail > .thumb .handle {
+          width: var(--space-16);
+          height: var(--space-16);
+        }
+      }
+
+      > .marks {
+        font-size: var(--font-size-12);
+        line-height: var(--line-height-16);
+      }
+    }
+
+    &.is-horizontal.is-contain > .body {
+      > .control > .rail {
+        inset-inline: calc(var(--space-16) / 2);
+
+        > .range.at-start {
+          margin-inline-start: calc(var(--space-16) / -2);
+        }
+
+        > .range.at-end {
+          margin-inline-end: calc(var(--space-16) / -2);
+        }
+      }
+
+      > .marks {
+        padding-inline: calc(var(--space-16) / 2);
+      }
+    }
+
+    &.is-vertical > .body > .control {
+      width: var(--space-16);
+      height: 100%;
+
+      > .track,
+      > .rail > .range {
+        width: var(--space-6);
+        height: auto;
+      }
+
+      > .rail > .thumb {
+        height: var(--space-16);
+        margin-block-end: calc(var(--space-16) / -2);
+        margin-inline-start: 0;
+      }
+    }
+
+    &.is-vertical.is-contain > .body {
+      > .control > .rail {
+        inset-block: calc(var(--space-16) / 2);
+
+        > .range.at-start {
+          margin-block-end: calc(var(--space-16) / -2);
+        }
+
+        > .range.at-end {
+          margin-block-start: calc(var(--space-16) / -2);
+        }
+      }
+
+      > .marks {
+        padding-block: calc(var(--space-16) / 2);
+      }
+    }
+  }
+
+  &.size-md {
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+
+    > .body {
+      > .control {
+        height: var(--space-20);
+
+        > .track,
+        > .rail > .range {
+          height: var(--space-8);
+        }
+
+        > .rail > .thumb {
+          width: var(--space-20);
+          margin-inline-start: calc(var(--space-20) / -2);
+        }
+
+        > .rail > .thumb .handle {
+          width: var(--space-20);
+          height: var(--space-20);
+        }
+      }
+
+      > .marks {
+        font-size: var(--font-size-12);
+        line-height: var(--line-height-16);
+      }
+    }
+
+    &.is-horizontal.is-contain > .body {
+      > .control > .rail {
+        inset-inline: calc(var(--space-20) / 2);
+
+        > .range.at-start {
+          margin-inline-start: calc(var(--space-20) / -2);
+        }
+
+        > .range.at-end {
+          margin-inline-end: calc(var(--space-20) / -2);
+        }
+      }
+
+      > .marks {
+        padding-inline: calc(var(--space-20) / 2);
+      }
+    }
+
+    &.is-vertical > .body > .control {
+      width: var(--space-20);
+      height: 100%;
+
+      > .track,
+      > .rail > .range {
+        width: var(--space-8);
+        height: auto;
+      }
+
+      > .rail > .thumb {
+        height: var(--space-20);
+        margin-block-end: calc(var(--space-20) / -2);
+        margin-inline-start: 0;
+      }
+    }
+
+    &.is-vertical.is-contain > .body {
+      > .control > .rail {
+        inset-block: calc(var(--space-20) / 2);
+
+        > .range.at-start {
+          margin-block-end: calc(var(--space-20) / -2);
+        }
+
+        > .range.at-end {
+          margin-block-start: calc(var(--space-20) / -2);
+        }
+      }
+
+      > .marks {
+        padding-block: calc(var(--space-20) / 2);
+      }
+    }
+  }
+
+  &.size-lg {
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-24);
+
+    > .body {
+      > .control {
+        height: var(--space-24);
+
+        > .track,
+        > .rail > .range {
+          height: var(--space-10);
+        }
+
+        > .rail > .thumb {
+          width: var(--space-24);
+          margin-inline-start: calc(var(--space-24) / -2);
+        }
+
+        > .rail > .thumb .handle {
+          width: var(--space-24);
+          height: var(--space-24);
+        }
+      }
+
+      > .marks {
+        font-size: var(--font-size-14);
+        line-height: var(--line-height-20);
+      }
+    }
+
+    &.is-horizontal.is-contain > .body {
+      > .control > .rail {
+        inset-inline: calc(var(--space-24) / 2);
+
+        > .range.at-start {
+          margin-inline-start: calc(var(--space-24) / -2);
+        }
+
+        > .range.at-end {
+          margin-inline-end: calc(var(--space-24) / -2);
+        }
+      }
+
+      > .marks {
+        padding-inline: calc(var(--space-24) / 2);
+      }
+    }
+
+    &.is-vertical > .body > .control {
+      width: var(--space-24);
+      height: 100%;
+
+      > .track,
+      > .rail > .range {
+        width: var(--space-10);
+        height: auto;
+      }
+
+      > .rail > .thumb {
+        height: var(--space-24);
+        margin-block-end: calc(var(--space-24) / -2);
+        margin-inline-start: 0;
+      }
+    }
+
+    &.is-vertical.is-contain > .body {
+      > .control > .rail {
+        inset-block: calc(var(--space-24) / 2);
+
+        > .range.at-start {
+          margin-block-end: calc(var(--space-24) / -2);
+        }
+
+        > .range.at-end {
+          margin-block-start: calc(var(--space-24) / -2);
+        }
+      }
+
+      > .marks {
+        padding-block: calc(var(--space-24) / 2);
+      }
+    }
+  }
+}
