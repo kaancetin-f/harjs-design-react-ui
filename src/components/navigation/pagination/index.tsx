@@ -4,9 +4,9 @@ import React, { useContext, useEffect, useState } from "react";
 import IProps from "./IProps";
 import "../../../assets/css/components/navigation/pagination/styles.css";
 import { ConfigContext } from "../../../libs/core/application/contexts/Config";
-import Select from "../../form/select";
 import Button from "../../form/button";
 import Input from "../../form/input";
+import PageSize from "./PageSize";
 import { Icon } from "../../icons";
 import { Icons, Option } from "../../../libs/infrastructure/types";
 import { useTranslation } from "@harjs/translation";
@@ -14,11 +14,11 @@ import IPaginationLocale from "../../../libs/core/application/locales/pagination
 import PaginationTR from "../../../libs/core/application/locales/pagination/tr";
 import PaginationEN from "../../../libs/core/application/locales/pagination/en";
 import {
+  getPageSizeOptions,
   getPaginationRange,
   getRecordRange,
   optionFor,
   parsePageJump,
-  PER_PAGE_OPTIONS,
 } from "./helpers";
 
 const PagerButton = ({
@@ -145,26 +145,16 @@ const Pagination: React.FC<IProps> = ({
   return (
     <nav className={_navClassName.join(" ")} aria-label={t("Pagination.Label")} aria-busy={loading}>
       <div className="meta">
-        <label className="page-size">
-          <span className="page-size-label">{t("Pagination.PerPage")}</span>
-          <Select
-            variant="outlined"
-            color="gray"
-            size="sm"
-            value={selectedPerPage}
-            options={[
-              ...PER_PAGE_OPTIONS,
-              { value: totalRecords, text: allLabel },
-            ]}
-            onChange={(option) => {
-              if (!option || loading) return;
-              setSelectedPerPage(option);
-              onChange(1, option.value as number);
-            }}
-            config={{ clear: false }}
-            disabled={loading}
-          />
-        </label>
+        <PageSize
+          label={t("Pagination.PerPage")}
+          value={selectedPerPage}
+          options={getPageSizeOptions(pageSize, allLabel, totalRecords)}
+          disabled={loading}
+          onChange={(option) => {
+            setSelectedPerPage(option);
+            onChange(1, option.value as number);
+          }}
+        />
 
         {showTotal && (
           <span className="total">
