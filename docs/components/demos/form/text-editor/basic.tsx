@@ -11,6 +11,7 @@ export function TextEditorBasic() {
       placeholder="Write something"
       height={200}
       value={value}
+      config={{ locale: 'en' }}
       onChange={(next) => setValue(next ?? '')}
     />
   );

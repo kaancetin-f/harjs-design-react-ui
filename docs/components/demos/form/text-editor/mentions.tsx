@@ -30,6 +30,7 @@ export function TextEditorMentions() {
         placeholder="Write a note"
         height={200}
         value={value}
+        config={{ locale: "en" }}
         onChange={(next) => setValue(next ?? "")}
         dynamicList={{
           triggerKey: "@",

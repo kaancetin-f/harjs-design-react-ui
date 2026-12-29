@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isAllowedAttribute, isAllowedTag, isDroppedTag, isSafeUrl } from "./sanitize.ts";
+import { isAllowedAttribute, isAllowedTag, isDroppedTag, isSafeUrl, normalizeLinkUrl } from "./sanitize.ts";
 
 test("isSafeUrl script çalıştıran adresleri reddeder", () => {
   assert.equal(isSafeUrl("javascript:alert(1)"), false);
@@ -36,4 +36,15 @@ test("etiket listeleri çakışmaz", () => {
     assert.equal(isDroppedTag(tag), true, tag);
     assert.equal(isAllowedTag(tag), false, tag);
   });
+});
+
+test("normalizeLinkUrl: eksik protokol tamamlanır, güvensiz adres reddedilir", () => {
+  assert.equal(normalizeLinkUrl(" ornek.com/a "), "https://ornek.com/a");
+  assert.equal(normalizeLinkUrl("http://ornek.com"), "http://ornek.com");
+  assert.equal(normalizeLinkUrl("localhost:3000/x"), "https://localhost:3000/x");
+  assert.equal(normalizeLinkUrl("ali@ornek.com"), "mailto:ali@ornek.com");
+  assert.equal(normalizeLinkUrl("/hakkinda"), "/hakkinda");
+  assert.equal(normalizeLinkUrl("javascript:alert(1)"), undefined);
+  assert.equal(normalizeLinkUrl("iki kelime"), undefined);
+  assert.equal(normalizeLinkUrl("  "), undefined);
 });

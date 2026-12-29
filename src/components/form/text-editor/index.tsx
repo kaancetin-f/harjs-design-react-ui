@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import ReactDOM from "react-dom";
 import IProps from "./IProps";
-import "../../../assets/css/components/form/text-editor/styles.css";
-import { Icon } from "../../icons";
 import { Icons } from "../../../libs/infrastructure/types";
+import "../../../assets/css/components/form/text-editor/styles.css";
 import Button from "../button";
-import Utils from "../../../libs/infrastructure/shared/Utils";
+import Input from "../input";
 import Tooltip from "../../feedback/tooltip";
+import { Icon } from "../../icons";
+import Utils from "../../../libs/infrastructure/shared/Utils";
 import useValidationScroll from "../../../libs/core/application/hooks/useValidationScroll";
 import { useTranslation } from "@harjs/translation";
 import ITextEditorLocale from "../../../libs/core/application/locales/text-editor/ITextEditorLocale";
@@ -19,31 +20,88 @@ import {
   ALIAS_PANEL_MIN_WIDTH,
   ALIAS_VISIBLE_COUNT,
   calculateAliasPanelPosition,
+  clampEditorHeight,
   DEFAULT_TRIGGER_KEY,
+  EDITOR_DEFAULT_HEIGHT,
+  EDITOR_MIN_HEIGHT,
+  EDITOR_RESIZE_STEP,
+  escapeHtml,
   estimateAliasPanelHeight,
   filterAliasItems,
   getAliasWindow,
   getAvatarTone,
+  getCharacterCount,
   getDisplayText,
   getInitials,
   getTriggerQuery,
+  isEmptyHtml,
   resolveAliasTokenColors,
+  resolveTaggedItems,
+  resolveTools,
   scrollIndexIntoView,
   splitMatchParts,
+  TOOL_BLOCKS,
+  TOOL_COMMANDS,
   wrapIndex,
 } from "./helpers";
-import { sanitizeHtml } from "./sanitize";
+import type { TextEditorAction } from "./helpers";
+import { normalizeLinkUrl, sanitizeHtml, sanitizePaste, serializeContent } from "./sanitize";
 
-const TOOLBAR_COMMANDS = [
-  "bold",
-  "italic",
-  "underline",
-  "insertUnorderedList",
-  "insertOrderedList",
-  "justifyLeft",
-  "justifyCenter",
-  "justifyRight",
-];
+const CHANGE_DELAY = 500;
+
+const TOOL_ICONS: Record<TextEditorAction, Icons> = {
+  undo: "ArrowUUpLeft",
+  redo: "ArrowUUpRight",
+  heading1: "TextHOne",
+  heading2: "TextHTwo",
+  heading3: "TextHThree",
+  bold: "Bold",
+  italic: "Italic",
+  underline: "Underline",
+  strikethrough: "Strikethrough",
+  bulletList: "BulletList",
+  numberList: "NumberList",
+  quote: "Quotes",
+  alignLeft: "TextAlingLeft",
+  alignCenter: "TextAlingCenter",
+  alignRight: "TextAlingRight",
+  link: "LinkSimple",
+};
+
+const TOOL_LABELS: Record<TextEditorAction, keyof ITextEditorLocale> = {
+  undo: "TextEditor.Undo",
+  redo: "TextEditor.Redo",
+  heading1: "TextEditor.Heading1",
+  heading2: "TextEditor.Heading2",
+  heading3: "TextEditor.Heading3",
+  bold: "TextEditor.Bold",
+  italic: "TextEditor.Italic",
+  underline: "TextEditor.Underline",
+  strikethrough: "TextEditor.Strikethrough",
+  bulletList: "TextEditor.BulletedList",
+  numberList: "TextEditor.NumberedList",
+  quote: "TextEditor.Quote",
+  alignLeft: "TextEditor.AlignLeft",
+  alignCenter: "TextEditor.AlignCenter",
+  alignRight: "TextEditor.AlignRight",
+  link: "TextEditor.Link",
+};
+
+const TOOL_SHORTCUTS: Partial<Record<TextEditorAction, string>> = {
+  undo: "Z",
+  bold: "B",
+  italic: "I",
+  underline: "U",
+  link: "K",
+};
+
+const getSelectedElement = (doc: Document) => {
+  const node = doc.getSelection()?.anchorNode;
+  return node?.nodeType === 1 ? (node as HTMLElement) : (node?.parentElement ?? null);
+};
+
+const getTagNames = (doc: Document) =>
+  Array.from(doc.body.querySelectorAll("span[data-tag]"), (span) => span.getAttribute("data-tag") ?? "");
 
 const applyIframeTheme = (doc: Document, aliasColor?: string) => {
   if (typeof document === "undefined") return;
@@ -56,6 +114,11 @@ const applyIframeTheme = (doc: Document, aliasColor?: string) => {
   const lineHeight = token("--line-height-20", "20px");
   const paddingY = token("--space-12", "12px");
   const paddingX = token("--space-16", "16px");
+  const borderColor = token("--color-border-default", "currentColor");
+  const secondaryColor = token("--color-text-secondary", color);
+  const linkColor = token("--color-text-brand", "LinkText");
+  const heading = (size: number, line: number) =>
+    `font-size:${token(`--font-size-${size}`, `${size}px`)};line-height:${token(`--line-height-${line}`, `${line}px`)}`;
   const colorScheme = rootStyles.colorScheme?.trim() || "light";
   const aliasToken = resolveAliasTokenColors(aliasColor, (name) => rootStyles.getPropertyValue(name).trim());
   const head = doc.head ?? doc.documentElement.appendChild(doc.createElement("head"));
@@ -67,7 +130,8 @@ const applyIframeTheme = (doc: Document, aliasColor?: string) => {
     head.appendChild(tag);
   }
 
-  tag.textContent = `html{color-scheme:${colorScheme}}html,body{background-color:transparent;color:${color};caret-color:${color};font-family:${fontFamily}}body{margin:0;padding:${paddingY} ${paddingX};font-size:${fontSize};line-height:${lineHeight};letter-spacing:-0.01em;overflow-wrap:anywhere}p{margin:0 0 4px}ul,ol{margin:0;padding-left:20px}span[data-tag]{display:inline;padding:0 .4em;border-radius:4px;background-color:color-mix(in srgb,${aliasToken.accent} 14%,transparent);color:${aliasToken.text};font-weight:600;white-space:nowrap}`;
+  // letter-spacing body'ye yazılırsa tarayıcı, yapıştırılan metne satır içi stil olarak basar; öğelere verilir
+  tag.textContent = `html{color-scheme:${colorScheme}}html,body{background-color:transparent;color:${color};caret-color:${color};font-family:${fontFamily}}body{margin:0;padding:${paddingY} ${paddingX};font-size:${fontSize};line-height:${lineHeight};overflow-wrap:anywhere}body *{letter-spacing:-0.01em}p{margin:0 0 4px}ul,ol{margin:0;padding-left:20px}h1,h2,h3{margin:0 0 4px;font-weight:600}h1{${heading(24, 32)}}h2{${heading(20, 28)}}h3{${heading(16, 24)}}blockquote{margin:0 0 4px;padding-left:12px;border-left:3px solid ${borderColor};color:${secondaryColor}}a{color:${linkColor};text-decoration:underline}img{max-width:100%;height:auto}span[data-tag]{display:inline;padding:0 .4em;border-radius:4px;background-color:color-mix(in srgb,${aliasToken.accent} 14%,transparent);color:${aliasToken.text};font-weight:600;white-space:nowrap}`;
 };
 
 const TextEditor = <T extends object>({
@@ -80,7 +144,6 @@ const TextEditor = <T extends object>({
   dynamicList,
   placeholder,
   height,
-  // multilang,
   validation,
   disabled,
   toolbar = true,
@@ -91,7 +154,14 @@ const TextEditor = <T extends object>({
   const _label = useRef<HTMLLabelElement>(null);
   const _harIframe = useRef<HTMLIFrameElement>(null);
   const _onChange = useRef(onChange);
-  const _onChangeTimeOut = useRef<NodeJS.Timeout | null>(null);
+  const _onChangeTimeOut = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const _observer = useRef<MutationObserver | null>(null);
+  // Dışarıyla paylaşılan son içerik: kendi değişikliğimiz value olarak geri gelince editör yeniden yazılmaz
+  const _lastHtml = useRef("");
+  const _toolbar = useRef<HTMLDivElement>(null);
+  const _linkInput = useRef<HTMLInputElement>(null);
+  const _linkRange = useRef<Range | null>(null);
+  const _openLink = useRef<() => void>(() => undefined);
   const _disabled = useRef(disabled);
   const _dynamicList = useRef(dynamicList);
   // refs -> Alias Panel
@@ -125,7 +195,13 @@ const TextEditor = <T extends object>({
   // states
   const [iframe, setIframe] = useState<HTMLIFrameElement | null>(null);
   const [iframeDocument, setIframeDocument] = useState<Document | undefined>(undefined);
-  const [activeCommands, setActiveCommands] = useState<string[]>([]);
+  const [editorHeight, setEditorHeight] = useState<number | undefined>(undefined);
+  const [characterCount, setCharacterCount] = useState(0);
+  // states -> Toolbar
+  const [activeTools, setActiveTools] = useState<TextEditorAction[]>([]);
+  const [unavailableTools, setUnavailableTools] = useState<TextEditorAction[]>(["undo", "redo"]);
+  const [focusedTool, setFocusedTool] = useState<TextEditorAction | null>(null);
+  const [link, setLink] = useState<{ url: string; exists: boolean; invalid: boolean } | null>(null);
   // states -> Data
   const [tagged, setTagged] = useState<T[]>([]);
   // states -> Alias Panel
@@ -137,11 +213,24 @@ const TextEditor = <T extends object>({
   const [aliasReady, setAliasReady] = useState(false);
 
   // hooks
+  const validationId = useId();
   const { t } = useTranslation<ITextEditorLocale>(String(config?.locale ?? "tr"), {
     tr: { ...TextEditorTR },
     en: { ...TextEditorEN },
   });
   useValidationScroll(_container, validation);
+
+  // variables
+  const tools = resolveTools(toolbar);
+  const actions = tools.filter((tool): tool is TextEditorAction => tool !== "divider");
+  // Araç çubuğu tek Tab durağıdır; araçlar arasında ok tuşlarıyla gezilir
+  const tabStop = focusedTool && actions.includes(focusedTool) ? focusedTool : actions[0];
+  const label = placeholder || t("TextEditor.Label");
+  const counter = config?.counter;
+  const maxCharacters = typeof counter === "object" ? counter.max : undefined;
+  const isOverLimit = maxCharacters !== undefined && characterCount > maxCharacters;
+  const validationText = validation?.text;
+  const triggerKey = dynamicList?.triggerKey ?? DEFAULT_TRIGGER_KEY;
   const filteredItems = useMemo(() => {
     if (!dynamicList || filtered == null) return [] as T[];
     return filterAliasItems(dynamicList.render?.items, dynamicList.render?.display, filtered);
@@ -155,45 +244,188 @@ const TextEditor = <T extends object>({
     return list.slice(aliasWindow.start, aliasWindow.end);
   }, [filteredItems, aliasWindow.start, aliasWindow.end]);
 
-  // variables
-  const toolbarButtons: { command: string; icon: Icons; tooltip: string }[] = [
-    { command: "bold", icon: "Bold", tooltip: `${t("TextEditor.Bold")} (${Utils.GetOSShortCutIcons()} + B)` },
-    { command: "italic", icon: "Italic", tooltip: `${t("TextEditor.Italic")} (${Utils.GetOSShortCutIcons()} + I)` },
-    { command: "underline", icon: "Underline", tooltip: `${t("TextEditor.Underline")} (${Utils.GetOSShortCutIcons()} + U)` },
-    { command: "insertUnorderedList", icon: "BulletList", tooltip: t("TextEditor.BulletedList") },
-    { command: "insertOrderedList", icon: "NumberList", tooltip: t("TextEditor.NumberedList") },
-    { command: "justifyLeft", icon: "TextAlingLeft", tooltip: t("TextEditor.AlignLeft") },
-    { command: "justifyCenter", icon: "TextAlingCenter", tooltip: t("TextEditor.AlignCenter") },
-    { command: "justifyRight", icon: "TextAlingRight", tooltip: t("TextEditor.AlignRight") },
-  ];
-  const triggerKey = dynamicList?.triggerKey ?? DEFAULT_TRIGGER_KEY;
-
   _dynamicList.current = dynamicList;
   _filteredItems.current = filteredItems;
   _navigationIndex.current = navigationIndex;
 
   // methods
-  const execCommand = (command: string) => {
-    if (disabled || !_harIframe.current) return;
+  // Seçim yoksa komutlar etkisiz kalır; imleç içeriğin sonuna konur
+  const ensureSelection = (doc: Document) => {
+    const selection = doc.getSelection();
+    if (!selection || selection.rangeCount > 0) return;
 
-    const iframeDoc = _harIframe.current.contentDocument || _harIframe.current.contentWindow?.document;
-    if (!iframeDoc) return;
+    selection.selectAllChildren(doc.body);
+    selection.collapseToEnd();
+  };
 
-    iframeDoc.execCommand(command, true, undefined);
-    syncActiveCommands(iframeDoc);
+  const handleTool = (tool: TextEditorAction, keepFocus: boolean) => {
+    const doc = _harIframe.current?.contentDocument;
+    if (disabled || !doc || unavailableTools.includes(tool)) return;
+
+    if (tool === "link") {
+      if (link) closeLink();
+      else openLink();
+      return;
+    }
+
+    // Fareyle tıklamada yazmaya devam edilir; klavyede odak araç çubuğunda kalır
+    if (!keepFocus) doc.body.focus();
+    ensureSelection(doc);
+
+    const block = TOOL_BLOCKS[tool];
+    if (block) {
+      const isActive = getSelectedElement(doc)?.closest(block);
+      doc.execCommand("formatBlock", false, isActive ? "<p>" : `<${block}>`);
+    } else {
+      doc.execCommand(TOOL_COMMANDS[tool] ?? tool, false);
+    }
+
+    syncTools(doc);
+  };
+
+  const handleToolbarKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const buttons = Array.from(_toolbar.current?.querySelectorAll<HTMLButtonElement>("button[data-tool]") ?? []);
+    const current = buttons.indexOf(event.target as HTMLButtonElement);
+    if (current === -1) return;
+
+    const next = {
+      ArrowRight: wrapIndex(current + 1, buttons.length),
+      ArrowLeft: wrapIndex(current - 1, buttons.length),
+      Home: 0,
+      End: buttons.length - 1,
+    }[event.key];
+    if (next === undefined) return;
+
+    event.preventDefault();
+    buttons[next]?.focus();
+  };
+
+  // methods -> Link
+  const openLink = () => {
+    const doc = _harIframe.current?.contentDocument;
+    if (!doc || _disabled.current) return;
+
+    ensureSelection(doc);
+    const selection = doc.getSelection();
+    const anchor = getSelectedElement(doc)?.closest("a");
+    // Odak adres alanına geçince seçim kaybolabilir; uygulanacağı yer saklanır
+    const range = selection?.rangeCount ? selection.getRangeAt(0).cloneRange() : doc.createRange();
+    if (anchor) range.selectNodeContents(anchor);
+
+    _linkRange.current = range;
+    setLink({ url: anchor?.getAttribute("href") ?? "", exists: Boolean(anchor), invalid: false });
+  };
+
+  const closeLink = () => {
+    _linkRange.current = null;
+    setLink(null);
+    _harIframe.current?.contentDocument?.body.focus();
+  };
+
+  const restoreLinkRange = () => {
+    const doc = _harIframe.current?.contentDocument;
+    const range = _linkRange.current;
+    if (!doc || !range) return null;
+
+    doc.body.focus();
+    const selection = doc.getSelection();
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+    return { doc, range };
+  };
+
+  const applyLink = () => {
+    if (!link) return;
+
+    const url = normalizeLinkUrl(link.url);
+    if (!url) {
+      setLink({ ...link, invalid: true });
+      return;
+    }
+
+    const target = restoreLinkRange();
+    if (!target) return;
+
+    if (target.range.collapsed) {
+      const text = escapeHtml(link.url.trim());
+      target.doc.execCommand("insertHTML", false, `<a href="${escapeHtml(url)}">${text}</a>`);
+    } else {
+      target.doc.execCommand("createLink", false, url);
+    }
+
+    closeLink();
+  };
+
+  const removeLink = () => {
+    restoreLinkRange()?.doc.execCommand("unlink", false);
+    closeLink();
+  };
+
+  const handleLinkKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key !== "Enter" && event.key !== "Escape") return;
+
+    // Editör bir form ya da modal içindeyse form gönderilmesin, modal kapanmasın
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.key === "Enter") applyLink();
+    else closeLink();
+  };
+
+  // methods -> Content
+  const emitChange = (doc: Document) => {
+    if (_onChangeTimeOut.current) clearTimeout(_onChangeTimeOut.current);
+    _onChangeTimeOut.current = null;
+
+    const content = serializeContent(doc.body);
+    const html = isEmptyHtml(content) ? "" : content;
+    if (html === _lastHtml.current) return;
+
+    _lastHtml.current = html;
+    _onChange.current(html || undefined);
+  };
+
+  const syncContent = (doc: Document) => {
+    setCharacterCount(getCharacterCount(doc.body.textContent));
+
+    const list = _dynamicList.current;
+    if (!list) return;
+    // Etiketler içerikten okunur; böylece başlangıç değeri, geri alma ve kesme de listeye yansır
+    setTagged((prev) => resolveTaggedItems(getTagNames(doc), list.render?.items, list.render?.display, prev));
+  };
+
+  const handlePaste = (event: ClipboardEvent) => {
+    const doc = _harIframe.current?.contentDocument;
+    const html = event.clipboardData?.getData("text/html");
+    // Düz metin ve görsel dosyası yapıştırmayı tarayıcı doğru yönetir
+    if (!doc || !html || _disabled.current) return;
+
+    event.preventDefault();
+    doc.execCommand("insertHTML", false, sanitizePaste(html));
   };
 
   // Figma Text Editor: seçili araç, imlecin bulunduğu metnin biçiminden türetilir
-  const syncActiveCommands = (doc: Document) => {
-    const next = TOOLBAR_COMMANDS.filter((command) => {
+  const syncTools = (doc: Document) => {
+    const element = getSelectedElement(doc);
+    const query = (method: "queryCommandState" | "queryCommandEnabled", command: string) => {
       try {
-        return doc.queryCommandState(command);
+        return doc[method](command);
       } catch {
         return false;
       }
-    });
+    };
 
-    setActiveCommands((prev) => (prev.join() === next.join() ? prev : next));
+    const active = (Object.keys(TOOL_ICONS) as TextEditorAction[]).filter((tool) => {
+      if (tool === "undo" || tool === "redo") return false;
+      // Bağlantının kendi alt çizgisi "altı çizili" biçimi sayılmaz
+      if (tool === "underline" && element?.closest("a")) return Boolean(element.closest("u"));
+
+      const selector = tool === "link" ? "a" : TOOL_BLOCKS[tool];
+      return selector ? Boolean(element?.closest(selector)) : query("queryCommandState", TOOL_COMMANDS[tool] ?? tool);
+    });
+    const unavailable = (["undo", "redo"] as const).filter((tool) => !query("queryCommandEnabled", tool));
+
+    setActiveTools((prev) => (prev.join() === active.join() ? prev : active));
+    setUnavailableTools((prev) => (prev.join() === unavailable.join() ? prev : unavailable));
   };
 
   const handleFocus = () => _harIframe.current?.classList.add("focused");
@@ -213,19 +445,28 @@ const TextEditor = <T extends object>({
 
     window.addEventListener("mousemove", handleResize);
 
-    window.addEventListener("mouseup", () => {
-      resizeItem.remove();
-      window.removeEventListener("mousemove", handleResize);
-    });
+    window.addEventListener(
+      "mouseup",
+      () => {
+        resizeItem.remove();
+        window.removeEventListener("mousemove", handleResize);
+      },
+      { once: true },
+    );
   };
 
-  const handleResize = (event: MouseEvent) => {
-    if (_harIframe.current) {
-      const rect = _harIframe.current.getBoundingClientRect();
-      const height = (rect.height += event.movementY);
+  const resizeBy = (delta: number) => {
+    const current = _harIframe.current?.offsetHeight ?? height ?? EDITOR_DEFAULT_HEIGHT;
+    setEditorHeight((prev) => clampEditorHeight((prev ?? current) + delta));
+  };
 
-      _harIframe.current.style.height = `${height}px`;
-    }
+  const handleResize = (event: MouseEvent) => resizeBy(event.movementY);
+
+  const handleResizeKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (disabled || (event.key !== "ArrowDown" && event.key !== "ArrowUp")) return;
+
+    event.preventDefault();
+    resizeBy(event.key === "ArrowDown" ? EDITOR_RESIZE_STEP : -EDITOR_RESIZE_STEP);
   };
 
   const closeAliasPanel = useCallback(() => {
@@ -264,33 +505,21 @@ const TextEditor = <T extends object>({
       const range = selection.getRangeAt(0).cloneRange();
       range.setStart(node, match.atIndex);
       range.setEnd(node, match.atIndex + trigger.length + match.query.length);
-      range.deleteContents();
 
       const itemText = getDisplayText(item, list.render.display);
-      const span = iframeDoc.createElement("span");
-      const spaceNode = iframeDoc.createTextNode(" \u200B");
+      const tag = escapeHtml(itemText);
 
-      span.setAttribute("data-tag", itemText);
-      span.className = "har-alias-token";
-      span.textContent = `${trigger}${itemText}`;
-
-      const fragment = iframeDoc.createDocumentFragment();
-      fragment.appendChild(span);
-      fragment.appendChild(spaceNode);
-      range.insertNode(fragment);
-
-      const next = iframeDoc.createRange();
-      next.setStart(spaceNode, spaceNode.length);
-      next.collapse(true);
       selection.removeAllRanges();
-      selection.addRange(next);
-      (iframeDoc.activeElement as HTMLElement | null)?.focus();
+      selection.addRange(range);
+      // DOM'a doğrudan yazmak tarayıcının geri alma geçmişini bozar; komutla eklenir
+      iframeDoc.execCommand(
+        "insertHTML",
+        false,
+        `<span data-tag="${tag}" class="har-alias-token">${escapeHtml(trigger)}${tag}</span> \u200B`,
+      );
+      iframeDoc.body.focus();
 
       closeAliasPanel();
-      setTagged((prev) => {
-        if (prev.some((entry) => getDisplayText(entry, list.render.display) === itemText)) return prev;
-        return [...prev, item];
-      });
     },
     [closeAliasPanel, iframeDocument],
   );
@@ -356,6 +585,7 @@ const TextEditor = <T extends object>({
     }
   }, [closeAliasPanel]);
 
+  _openLink.current = openLink;
   _insertAliasItem.current = insertAliasItem;
   _closeAliasPanel.current = closeAliasPanel;
   _syncAliasPanel.current = syncAliasPanel;
@@ -373,6 +603,14 @@ const TextEditor = <T extends object>({
   // methods -> Alias Panel
   const handleEditorKeydown = (event: KeyboardEvent) => {
     if (event.isComposing) return;
+
+    if ((event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === "k") {
+      // Araç gösterilmiyorsa kısayol tarayıcıya bırakılır
+      if (!_toolbar.current?.querySelector('[data-tool="link"]')) return;
+      event.preventDefault();
+      _openLink.current();
+      return;
+    }
 
     const list = _dynamicList.current;
     if (_aliasOpen.current) {
@@ -404,6 +642,18 @@ const TextEditor = <T extends object>({
       }
     }
 
+    if (event.key === "Enter" && !event.shiftKey) {
+      const doc = _harIframe.current?.contentDocument;
+      const quote = doc && getSelectedElement(doc)?.closest("blockquote");
+
+      // Listelerdeki gibi: boş alıntı satırında Enter alıntıdan çıkar
+      if (quote && isEmptyHtml(quote.innerHTML)) {
+        event.preventDefault();
+        doc.execCommand("formatBlock", false, "<p>");
+        return;
+      }
+    }
+
     if (!list) return;
 
     const key = event.key;
@@ -412,57 +662,34 @@ const TextEditor = <T extends object>({
     const selection = _harIframe.current?.contentDocument?.getSelection();
     if (!selection || selection.rangeCount === 0) return;
 
-    const range = selection.getRangeAt(0);
-    const contents = range.cloneContents();
-    const multiSpans = contents.querySelectorAll("span[data-tag]");
-    const display = list.render.display;
+    // Seçili metnin silinmesini tarayıcı yönetir; etiket listesi içerikten güncellenir
+    if (!selection.isCollapsed) return;
 
-    if (multiSpans.length > 0) {
-      event.preventDefault();
+    const container = selection.anchorNode?.parentElement;
+    if (container?.tagName !== "SPAN" || !container.dataset.tag) return;
 
-      const tagsToRemove: string[] = [];
-      multiSpans.forEach((span) => {
-        const tag = span.getAttribute("data-tag");
-        if (tag) tagsToRemove.push(tag);
-      });
-
-      range.deleteContents();
-      setTagged((prev) => prev.filter((item) => !tagsToRemove.includes(getDisplayText(item, display))));
-      return;
-    }
-
-    const node = selection.anchorNode;
-    const container = (node as HTMLElement | null)?.parentElement;
-
-    if (container?.tagName === "SPAN" && container.dataset.tag) {
-      event.preventDefault();
-      const tag = container.dataset.tag ?? "";
-      container.remove();
-      setTagged((prev) => prev.filter((item) => getDisplayText(item, display) !== tag));
-    }
+    // İmleç etiketin içindeyken tek harf değil etiketin tamamı silinir
+    event.preventDefault();
+    const range = container.ownerDocument.createRange();
+    range.selectNode(container);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    container.ownerDocument.execCommand("delete", false);
   };
 
   // useEffects
   useEffect(() => {
-    // Iframe Document yüklendikten sonra çalışacaktır.
-    if (!iframeDocument) return;
+    // Dışarıdan gelen value'yu editöre yazar; kendi yayınladığımız içerik için çalışmaz
+    if (!iframeDocument || (value ?? "") === _lastHtml.current) return;
 
-    const selection = iframeDocument.getSelection();
-    let range: Range | null = null;
-
-    // Eğer bir seçim (caret) varsa, konumunu kaydet
-    if (selection && selection.rangeCount > 0) range = selection.getRangeAt(0);
-
-    // Eğer içeriği kendimiz değiştirmedikse ve gelen value farklıysa, içeriği güncelle
-    if (iframeDocument.body.innerHTML !== value) {
-      iframeDocument.body.replaceChildren(...Array.from(sanitizeHtml(value ?? "").childNodes));
-    }
-
-    // Cursor (caret) konumunu geri yükle
-    if (range) {
-      selection?.removeAllRanges();
-      selection?.addRange(range);
-    }
+    if (_onChangeTimeOut.current) clearTimeout(_onChangeTimeOut.current);
+    _onChangeTimeOut.current = null;
+    _lastHtml.current = value ?? "";
+    iframeDocument.body.replaceChildren(...Array.from(sanitizeHtml(value ?? "").childNodes));
+    // Bu yazma kullanıcı değişikliği değildir, onChange tetiklememeli
+    _observer.current?.takeRecords();
+    syncContent(iframeDocument);
+    syncTools(iframeDocument);
   }, [value, iframeDocument]);
 
   useEffect(() => {
@@ -483,25 +710,38 @@ const TextEditor = <T extends object>({
 
     setIframeDocument(_iframeDocument);
     _iframeDocument.designMode = _disabled.current ? "off" : "on";
+    // Enter ile açılan satırlar <div> yerine <p> olur
+    _iframeDocument.execCommand("defaultParagraphSeparator", false, "p");
     applyIframeTheme(_iframeDocument, _dynamicList.current?.color);
 
     // Herhangi bir değişikliği izlemek için MutationObserver kullan
-    const observer = new MutationObserver(() => {
+    const observer = new MutationObserver((records) => {
+      // body'nin kendi nitelikleri (aria-label vb.) içerik değildir
+      if (records.every((record) => record.type === "attributes" && record.target === _iframeDocument.body)) return;
+
+      syncContent(_iframeDocument);
       if (_disabled.current) return;
       if (_onChangeTimeOut.current) clearTimeout(_onChangeTimeOut.current);
-
-      _onChangeTimeOut.current = setTimeout(() => {
-        _iframeDocument.body.innerHTML === "<br>"
-          ? _onChange.current(undefined)
-          : _onChange.current(_iframeDocument.body.innerHTML);
-      }, 500);
+      _onChangeTimeOut.current = setTimeout(() => emitChange(_iframeDocument), CHANGE_DELAY);
     });
+    _observer.current = observer;
+
+    // Bekleyen değişikliği hemen yayınla: kaydet düğmesine basan kullanıcı son yazdığını kaybetmesin
+    const flushChange = () => {
+      if (_onChangeTimeOut.current) emitChange(_iframeDocument);
+    };
 
     // İmleç ya da seçim değiştiğinde araç çubuğundaki seçili biçimleri güncelle
-    const handleSelectionFormat = () => syncActiveCommands(_iframeDocument);
+    const handleSelectionFormat = () => syncTools(_iframeDocument);
 
     // Observer'ı body üzerinde başlat
-    observer.observe(_iframeDocument.body, { childList: true, subtree: true, characterData: true });
+    observer.observe(_iframeDocument.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      // Hizalama ve bağlantı adresi yalnızca nitelik değiştirir
+      attributes: true,
+    });
 
     _iframeDocument.body.addEventListener("focus", handleFocus);
     _iframeDocument.body.addEventListener("blur", handleBlur);
@@ -509,9 +749,14 @@ const TextEditor = <T extends object>({
     _iframeDocument.addEventListener("selectionchange", scheduleAliasSync);
     _iframeDocument.addEventListener("selectionchange", handleSelectionFormat);
     _iframeDocument.body.addEventListener("keydown", handleEditorKeydown);
+    _iframeDocument.body.addEventListener("blur", flushChange);
+    _iframeDocument.body.addEventListener("input", handleSelectionFormat);
+    _iframeDocument.body.addEventListener("paste", handlePaste);
 
     return () => {
+      flushChange();
       observer.disconnect();
+      _observer.current = null;
 
       _iframeDocument.body.removeEventListener("focus", handleFocus);
       _iframeDocument.body.removeEventListener("blur", handleBlur);
@@ -519,6 +764,9 @@ const TextEditor = <T extends object>({
       _iframeDocument.removeEventListener("selectionchange", scheduleAliasSync);
       _iframeDocument.removeEventListener("selectionchange", handleSelectionFormat);
       _iframeDocument.body.removeEventListener("keydown", handleEditorKeydown);
+      _iframeDocument.body.removeEventListener("blur", flushChange);
+      _iframeDocument.body.removeEventListener("input", handleSelectionFormat);
+      _iframeDocument.body.removeEventListener("paste", handlePaste);
 
       if (_aliasFrame.current) {
         window.cancelAnimationFrame(_aliasFrame.current);
@@ -530,7 +778,33 @@ const TextEditor = <T extends object>({
   useEffect(() => {
     if (!iframeDocument) return;
     iframeDocument.designMode = disabled ? "off" : "on";
+    if (disabled) setLink(null);
   }, [disabled, iframeDocument]);
+
+  useEffect(() => {
+    if (!iframeDocument) return;
+
+    // iframe içinden dışarıdaki etikete id ile bağlanılamaz; ad ve hata metni doğrudan yazılır
+    const { body, documentElement } = iframeDocument;
+    documentElement.lang = document.documentElement.lang;
+    body.setAttribute("role", "textbox");
+    body.setAttribute("aria-multiline", "true");
+    body.setAttribute("aria-label", label);
+    body.setAttribute("aria-disabled", String(Boolean(disabled)));
+    body.setAttribute("aria-invalid", String(Boolean(validationText)));
+    if (validationText) body.setAttribute("aria-description", validationText);
+    else body.removeAttribute("aria-description");
+  }, [iframeDocument, label, disabled, validationText]);
+
+  useEffect(() => {
+    // Mention listesi sonradan yüklenirse mevcut etiketleri öğelerle eşle
+    if (iframeDocument) syncContent(iframeDocument);
+  }, [iframeDocument, dynamicList?.render?.items]);
+
+  useEffect(() => {
+    // Bağlantı alanı açılınca doğrudan adres yazılabilsin
+    if (link) _linkInput.current?.focus();
+  }, [link !== null]);
 
   useEffect(() => {
     if (!iframeDocument) return;
@@ -576,12 +850,6 @@ const TextEditor = <T extends object>({
 
     setIframe(_harIframe.current);
 
-    return () => {
-      if (iframeDocument) {
-        iframeDocument.body.removeEventListener("focus", handleFocus);
-        iframeDocument.body.removeEventListener("blur", handleBlur);
-      }
-    };
   }, []);
 
   useEffect(() => {
@@ -651,40 +919,127 @@ const TextEditor = <T extends object>({
   }, [atRect, filteredItems.length]);
 
   return (
-    <div ref={_container} className={_wrapperClassName.join(" ")}>
+    <div
+      ref={_container}
+      className={_wrapperClassName.join(" ")}
+    >
       <div className="har-text-editor">
         {placeholder && (
-          <label ref={_label}>
+          <label ref={_label} onClick={() => iframeDocument?.body.focus()}>
             {validation && "* "}
             {placeholder}
           </label>
         )}
 
         <div className="field">
-          <div className="toolbar" hidden={!toolbar}>
-            {toolbar &&
-              toolbarButtons.map(({ command, icon, tooltip }, index) => (
-                <Tooltip key={`${command}-${index}`} text={tooltip}>
-                  <Button
-                    type="button"
-                    variant="borderless"
-                    color="gray"
-                    size="sm"
-                    shape="square"
-                    aria-label={tooltip}
-                    aria-pressed={activeCommands.includes(command)}
-                    className={activeCommands.includes(command) ? "is-active" : undefined}
-                    icon={{ element: <Icon icon={icon} fill="currentColor" /> }}
-                    onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => execCommand(command)}
-                  />
-                </Tooltip>
-              ))}
-          </div>
+          {actions.length > 0 && (
+            <div
+              ref={_toolbar}
+              className="toolbar"
+              role="toolbar"
+              aria-label={t("TextEditor.Toolbar")}
+              aria-disabled={disabled || undefined}
+              onKeyDown={handleToolbarKeyDown}
+            >
+              {tools.map((tool, index) => {
+                if (tool === "divider") {
+                  return <span key={`divider-${tools[index - 1]}`} className="divider" aria-hidden="true" />;
+                }
 
-          <iframe ref={_harIframe} name={name} height={height} />
+                const isHistory = tool === "undo" || tool === "redo";
+                const isActive = tool === "link" ? link !== null || activeTools.includes(tool) : activeTools.includes(tool);
+                const shortcut = TOOL_SHORTCUTS[tool];
+                const toolLabel = t(TOOL_LABELS[tool]);
+                const tooltip = shortcut ? `${toolLabel} (${Utils.GetOSShortCutIcons()} + ${shortcut})` : toolLabel;
 
-          <div className="resize" onMouseDown={handleMouseDown}></div>
+                return (
+                  <Tooltip key={tool} text={tooltip}>
+                    <Button
+                      type="button"
+                      variant="borderless"
+                      color="gray"
+                      size="sm"
+                      shape="square"
+                      data-tool={tool}
+                      tabIndex={!disabled && tool === tabStop ? 0 : -1}
+                      aria-label={toolLabel}
+                      aria-pressed={isHistory ? undefined : isActive}
+                      aria-disabled={disabled || unavailableTools.includes(tool) || undefined}
+                      className={isActive ? "is-active" : undefined}
+                      icon={{ element: <Icon icon={TOOL_ICONS[tool]} fill="currentColor" /> }}
+                      onFocus={() => setFocusedTool(tool)}
+                      onMouseDown={(event) => event.preventDefault()}
+                      // detail, klavyeyle tetiklenen tıklamada 0'dır
+                      onClick={(event) => handleTool(tool, event.detail === 0)}
+                    />
+                  </Tooltip>
+                );
+              })}
+            </div>
+          )}
+
+          {link && (
+            <div className="link-bar" role="group" aria-label={t("TextEditor.Link")}>
+              <div className="link-input">
+                <Input
+                  ref={_linkInput}
+                  size="sm"
+                  placeholder={t("TextEditor.Link.Url")}
+                  aria-label={t("TextEditor.Link.Url")}
+                  aria-invalid={link.invalid}
+                  aria-describedby={link.invalid ? `${validationId}-link` : undefined}
+                  color={link.invalid ? "red" : "gray"}
+                  value={link.url}
+                  onChange={(event) => setLink({ ...link, url: event.target.value, invalid: false })}
+                  onKeyDown={handleLinkKeyDown}
+                />
+              </div>
+              <Button type="button" size="sm" onClick={applyLink}>
+                {t("TextEditor.Link.Apply")}
+              </Button>
+              {link.exists && (
+                <Button type="button" size="sm" variant="borderless" color="red" onClick={removeLink}>
+                  {t("TextEditor.Link.Remove")}
+                </Button>
+              )}
+              <Button type="button" size="sm" variant="borderless" color="gray" onClick={closeLink}>
+                {t("TextEditor.Link.Cancel")}
+              </Button>
+              {link.invalid && (
+                <span id={`${validationId}-link`} className="har-validation-text" role="alert">
+                  {t("TextEditor.Link.Invalid")}
+                </span>
+              )}
+            </div>
+          )}
+
+          <iframe
+            ref={_harIframe}
+            name={name}
+            title={label}
+            height={height}
+            style={editorHeight === undefined ? undefined : { height: editorHeight }}
+          />
+
+          {counter && (
+            <div className={isOverLimit ? "counter is-over" : "counter"}>
+              {maxCharacters === undefined
+                ? t("TextEditor.Counter", characterCount)
+                : t("TextEditor.Counter.Max", characterCount, maxCharacters)}
+            </div>
+          )}
+
+          <div
+            className="resize"
+            role="separator"
+            aria-orientation="horizontal"
+            aria-label={t("TextEditor.Resize")}
+            aria-valuemin={EDITOR_MIN_HEIGHT}
+            aria-valuenow={editorHeight ?? height ?? EDITOR_DEFAULT_HEIGHT}
+            tabIndex={disabled ? -1 : 0}
+            onMouseDown={handleMouseDown}
+            onKeyDown={handleResizeKeyDown}
+          ></div>
         </div>
 
         {validation?.text && <span className="har-validation-text">{validation.text}</span>}
@@ -801,4 +1156,5 @@ const TextEditor = <T extends object>({
 };
 
 TextEditor.displayName = "TextEditor";
+
 export default TextEditor;

@@ -65,6 +65,8 @@ export type {
   SplitterSize,
 } from "../../../components/layout/splitter/IProps";
 
+export type { TextEditorTool } from "../../../components/form/text-editor/IProps";
+
 // ============================================================================
 // 1. GLOBAL DESIGN SYSTEM TOKENS (Shared Types)
 // ============================================================================
@@ -486,4 +488,10 @@ export type Icons =
   | "ShieldWarning"
   | "UsersThree"
   | "Star-Fill"
-  | "Heart-Fill";
+  | "Heart-Fill"
+  | "ArrowUUpLeft"
+  | "ArrowUUpRight"
+  | "TextHOne"
+  | "TextHTwo"
+  | "TextHThree"
+  | "Quotes";

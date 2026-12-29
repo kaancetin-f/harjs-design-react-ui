@@ -227,3 +227,140 @@ export const calculateAliasPanelPosition = ({
     placement,
   };
 };
+
+/* -------------------------------------------------------------------------- */
+/* Araç çubuğu                                                                */
+/* -------------------------------------------------------------------------- */
+
+export type TextEditorTool =
+  | "undo"
+  | "redo"
+  | "heading1"
+  | "heading2"
+  | "heading3"
+  | "bold"
+  | "italic"
+  | "underline"
+  | "strikethrough"
+  | "bulletList"
+  | "numberList"
+  | "quote"
+  | "alignLeft"
+  | "alignCenter"
+  | "alignRight"
+  | "link"
+  | "divider";
+
+export type TextEditorAction = Exclude<TextEditorTool, "divider">;
+
+export const DEFAULT_TOOLS: TextEditorTool[] = [
+  "bold",
+  "italic",
+  "underline",
+  "bulletList",
+  "numberList",
+  "alignLeft",
+  "alignCenter",
+  "alignRight",
+];
+
+// Açma/kapama durumu tarayıcıdan sorgulanabilen araçlar
+export const TOOL_COMMANDS: Partial<Record<TextEditorAction, string>> = {
+  undo: "undo",
+  redo: "redo",
+  bold: "bold",
+  italic: "italic",
+  underline: "underline",
+  strikethrough: "strikeThrough",
+  bulletList: "insertUnorderedList",
+  numberList: "insertOrderedList",
+  alignLeft: "justifyLeft",
+  alignCenter: "justifyCenter",
+  alignRight: "justifyRight",
+};
+
+export const TOOL_BLOCKS: Partial<Record<TextEditorAction, string>> = {
+  heading1: "h1",
+  heading2: "h2",
+  heading3: "h3",
+  quote: "blockquote",
+};
+
+export const resolveTools = (toolbar: boolean | TextEditorTool[] | undefined): TextEditorTool[] => {
+  if (toolbar === false) return [];
+  if (!Array.isArray(toolbar)) return DEFAULT_TOOLS;
+
+  // Aynı araç iki kez çizilmez; baştaki, sondaki ve art arda gelen ayırıcılar atılır
+  const seen = new Set<TextEditorTool>();
+  const tools: TextEditorTool[] = [];
+
+  toolbar.forEach((tool) => {
+    if (tool === "divider") {
+      if (tools.length > 0 && tools[tools.length - 1] !== "divider") tools.push(tool);
+      return;
+    }
+    if (seen.has(tool)) return;
+    seen.add(tool);
+    tools.push(tool);
+  });
+
+  if (tools[tools.length - 1] === "divider") tools.pop();
+  return tools;
+};
+
+/* -------------------------------------------------------------------------- */
+/* İçerik                                                                     */
+/* -------------------------------------------------------------------------- */
+
+export const EDITOR_MIN_HEIGHT = 120;
+export const EDITOR_DEFAULT_HEIGHT = 150;
+export const EDITOR_RESIZE_STEP = 16;
+
+export const clampEditorHeight = (height: number) => Math.max(EDITOR_MIN_HEIGHT, Math.round(height));
+
+export const escapeHtml = (text: string) =>
+  text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+/** Metin ya da kendi başına anlam taşıyan öğe (görsel, çizgi, tablo) yoksa içerik boştur. */
+export const isEmptyHtml = (html: string | null | undefined) => {
+  if (!html) return true;
+  if (/<(img|hr|table|video|audio)\b/i.test(html)) return false;
+
+  return (
+    html
+      .replace(/<[^>]*>/g, "")
+      .replace(/&nbsp;|&#160;|&#xa0;/gi, " ")
+      .replace(/[\u200B\uFEFF]/g, "")
+      .trim() === ""
+  );
+};
+
+export const getCharacterCount = (text: string | null | undefined) =>
+  Array.from((text ?? "").replace(/[\u200B\uFEFF\r\n]/g, "")).length;
+
+/**
+ * İçerikteki etiket adlarını öğelere eşler. Listeden düşmüş ama daha önce
+ * etiketlenmiş öğeler korunur; sonuç değişmediyse önceki dizi döner.
+ */
+export const resolveTaggedItems = <T extends object>(
+  names: string[],
+  items: T[] | null | undefined,
+  display: keyof T | undefined,
+  previous: T[],
+): T[] => {
+  const source = asAliasItems(items);
+  const next: T[] = [];
+
+  new Set(names).forEach((name) => {
+    const matches = (item: T) => getDisplayText(item, display) === name;
+    const item = previous.find(matches) ?? source.find(matches);
+    if (item) next.push(item);
+  });
+
+  return next.length === previous.length && next.every((item, index) => item === previous[index]) ? previous : next;
+};

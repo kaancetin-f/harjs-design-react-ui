@@ -95,3 +95,107 @@ export const sanitizeHtml = (html: string): HTMLElement => {
   sanitizeChildren(body);
   return body;
 };
+
+/** Kullanıcının yazdığı adresi bağlantıya çevirir; güvenli değilse `undefined` döner. */
+export const normalizeLinkUrl = (input: string): string | undefined => {
+  const url = input.trim();
+  if (!url || /\s/.test(url)) return undefined;
+  if (/^[^\s@/:]+@[^\s@/:]+\.[^\s@/:]+$/.test(url)) return `mailto:${url}`;
+  if (/^(\/|#|\?|\.\.?\/)/.test(url)) return url;
+  // "localhost:3000" gibi port içeren adresler protokol sayılmaz
+  if (/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(url)) return isSafeUrl(url) ? url : undefined;
+  return `https://${url}`;
+};
+
+// Yapıştırılan içerikte biçim değil yapı korunur
+const PASTE_ATTRIBUTES = new Set(["alt", "colspan", "href", "rowspan", "src", "start"]);
+
+/** Google Docs ve Word kalın/italik bilgisini etiketle değil span stiliyle taşır; etikete çevrilir. */
+const getInlineTags = (element: HTMLElement) => {
+  const { fontWeight, fontStyle, textDecoration, textDecorationLine } = element.style;
+  const decoration = `${textDecoration} ${textDecorationLine}`;
+  const tags: string[] = [];
+
+  if (fontWeight === "bold" || Number(fontWeight) >= 600) tags.push("b");
+  if (fontStyle === "italic") tags.push("i");
+  if (decoration.includes("underline")) tags.push("u");
+  if (decoration.includes("line-through")) tags.push("s");
+  return tags;
+};
+
+const cleanPastedChildren = (parent: Element) => {
+  Array.from(parent.children).forEach((child) => {
+    const element = child as HTMLElement;
+    const tag = element.localName;
+    const isMention = tag === "span" && element.hasAttribute("data-tag");
+    const isWrapper = tag === "font" || (tag === "span" && !isMention);
+    // Google Docs tüm içeriği <b style="font-weight:normal"> ile sarar
+    const isFakeBold = (tag === "b" || tag === "strong") && /^(normal|400)$/.test(element.style.fontWeight);
+
+    cleanPastedChildren(element);
+
+    if (isWrapper || isFakeBold) {
+      let content: Node[] = Array.from(element.childNodes);
+      if (isWrapper && element.textContent?.trim()) {
+        getInlineTags(element).forEach((name) => {
+          const inline = element.ownerDocument.createElement(name);
+          inline.append(...content);
+          content = [inline];
+        });
+      }
+      element.replaceWith(...content);
+      return;
+    }
+
+    const { textAlign } = element.style;
+    Array.from(element.attributes).forEach(({ name }) => {
+      if (PASTE_ATTRIBUTES.has(name) || (isMention && (name === "data-tag" || name === "class"))) return;
+      element.removeAttribute(name);
+    });
+    if (textAlign) element.style.textAlign = textAlign;
+    if (tag === "img" && !element.hasAttribute("src")) element.remove();
+  });
+};
+
+/** Word, Google Docs ve web sayfalarından yapıştırılan HTML'i temizler; stil ve sınıflar atılır. */
+export const sanitizePaste = (html: string): string => {
+  const body = sanitizeHtml(html);
+  cleanPastedChildren(body);
+  return body.innerHTML.trim();
+};
+
+const BLOCK_SELECTOR = "ul,ol,blockquote,h1,h2,h3,h4,h5,h6,p,div,table,hr,pre";
+
+/**
+ * Editör içeriğini dışarı verilecek HTML'e çevirir. Tarayıcı, paragraftan yapılan listeyi
+ * <p> içinde bırakır; bu geçersiz HTML yeniden okununca boş paragraflar oluşturur.
+ * Geri alma geçmişi bozulmasın diye editörün kendisi değil kopyası düzeltilir.
+ */
+export const serializeContent = (body: HTMLElement) => {
+  if (!body.querySelector("p > ul, p > ol")) return body.innerHTML;
+
+  const copy = body.cloneNode(true) as HTMLElement;
+  copy.querySelectorAll("p").forEach((paragraph) => {
+    const children = Array.from(paragraph.childNodes);
+    const isBlock = (node: Node) => node.nodeType === 1 && (node as Element).matches(BLOCK_SELECTOR);
+    if (!children.some(isBlock)) return;
+
+    const parts: Node[] = [];
+    let inline: HTMLElement | null = null;
+    children.forEach((child) => {
+      if (isBlock(child)) {
+        parts.push(child);
+        inline = null;
+        return;
+      }
+      if (!inline) {
+        inline = paragraph.cloneNode(false) as HTMLElement;
+        parts.push(inline);
+      }
+      inline.append(child);
+    });
+    paragraph.replaceWith(...parts);
+  });
+
+  return copy.innerHTML;
+};
