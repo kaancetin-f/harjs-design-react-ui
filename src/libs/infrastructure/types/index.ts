@@ -12,6 +12,14 @@ export type {
   TransferListSide,
 } from "../../../components/data-display/transfer-list/IProps";
 
+export type {
+  ITreeViewConfig,
+  ITreeViewRenderInfo,
+  ITreeViewTexts,
+  TreeViewKey,
+  TreeViewSize,
+} from "../../../components/data-display/tree-view/Props";
+
 // ============================================================================
 // 1. GLOBAL DESIGN SYSTEM TOKENS (Shared Types)
 // ============================================================================

@@ -40,6 +40,7 @@ import Table from "./components/data-display/table";
 import Tabs from "./components/data-display/tabs";
 import Tour from "./components/data-display/tour";
 import TransferList from "./components/data-display/transfer-list";
+import TreeView from "./components/data-display/tree-view";
 import Typography from "./components/data-display/typography";
 
 // Feedback
@@ -117,6 +118,7 @@ export {
   Tabs,
   Tour,
   TransferList,
+  TreeView,
   Typography,
 
   // Feedback

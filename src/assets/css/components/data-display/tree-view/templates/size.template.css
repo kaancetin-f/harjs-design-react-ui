@@ -1,0 +1,34 @@
+&.size-__SIZE__ {
+  font-size: var(__FONT_SIZE__);
+  line-height: var(__LINE_HEIGHT__);
+
+  .node > .item {
+    gap: __GAP__;
+    min-height: __HEIGHT__;
+    padding: __PAD_Y__ __PAD_X__;
+
+    > .expander,
+    > .expander-space {
+      width: __STEP__;
+      height: __STEP__;
+    }
+  }
+
+  .message {
+    padding: __PAD_Y__ __PAD_X__;
+  }
+
+  &.has-indent .node > .item {
+    padding-inline-start: calc(__PAD_X__ + var(--_level) * __STEP__);
+  }
+
+  /* Mesaj, bir alt seviyedeki satırların metniyle hizalanır */
+  &.has-indent .message {
+    padding-inline-start: calc(__PAD_X__ + (var(--_level) + 2) * __STEP__ + __GAP__);
+  }
+
+  /* Kılavuz çizgisi açılan grubun okunun ortasından iner */
+  &.has-guide .node > .subitems::before {
+    inset-inline-start: calc(__PAD_X__ + (var(--_level) + 0.5) * __STEP__);
+  }
+}

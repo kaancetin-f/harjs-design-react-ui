@@ -187,6 +187,22 @@ import { TransferListIcons } from '@/components/demos/data-display/transfer-list
 import { TransferListVisibility } from '@/components/demos/data-display/transfer-list/visibility';
 import { TransferListDisabled } from '@/components/demos/data-display/transfer-list/disabled';
 import { TransferListTexts } from '@/components/demos/data-display/transfer-list/texts';
+import { TreeViewBasic } from '@/components/demos/data-display/tree-view/basic';
+import { TreeViewSizes } from '@/components/demos/data-display/tree-view/sizes';
+import { TreeViewVariants } from '@/components/demos/data-display/tree-view/variants';
+import { TreeViewColors } from '@/components/demos/data-display/tree-view/colors';
+import { TreeViewDisabled } from '@/components/demos/data-display/tree-view/disabled';
+import { TreeViewControlled } from '@/components/demos/data-display/tree-view/controlled';
+import { TreeViewExpandOn } from '@/components/demos/data-display/tree-view/expand-on';
+import { TreeViewIcons } from '@/components/demos/data-display/tree-view/icons';
+import { TreeViewIndent } from '@/components/demos/data-display/tree-view/indent';
+import { TreeViewAsync } from '@/components/demos/data-display/tree-view/async';
+import { TreeViewSearch } from '@/components/demos/data-display/tree-view/search';
+import { TreeViewExpandAll } from '@/components/demos/data-display/tree-view/expand-all';
+import { TreeViewLinks } from '@/components/demos/data-display/tree-view/links';
+import { TreeViewMultiple } from '@/components/demos/data-display/tree-view/multiple';
+import { TreeViewCheckbox } from '@/components/demos/data-display/tree-view/checkbox';
+import { TreeViewMutation } from '@/components/demos/data-display/tree-view/mutation';
 import { AlertBasic } from '@/components/demos/feedback/alert/basic';
 import { AlertStatus } from '@/components/demos/feedback/alert/status';
 import { AlertHeading } from '@/components/demos/feedback/alert/heading';
@@ -567,6 +583,22 @@ export const mdxComponents = {
   TransferListVisibility,
   TransferListDisabled,
   TransferListTexts,
+  TreeViewBasic,
+  TreeViewSizes,
+  TreeViewVariants,
+  TreeViewColors,
+  TreeViewDisabled,
+  TreeViewControlled,
+  TreeViewExpandOn,
+  TreeViewIcons,
+  TreeViewIndent,
+  TreeViewAsync,
+  TreeViewSearch,
+  TreeViewExpandAll,
+  TreeViewLinks,
+  TreeViewMultiple,
+  TreeViewCheckbox,
+  TreeViewMutation,
   AlertBasic,
   AlertStatus,
   AlertHeading,
