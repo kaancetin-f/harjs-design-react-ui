@@ -25,7 +25,7 @@ const Code: CodeComponent = ({
   const html = highlight ? highlight(source, lang) : highlightToHtml(source, lang);
 
   return (
-    <pre {...attributes} className={_codeClassName.map((c) => c).join(" ")}>
+    <pre {...attributes} className={_codeClassName.join(" ")}>
       <code dangerouslySetInnerHTML={{ __html: html }} />
     </pre>
   );

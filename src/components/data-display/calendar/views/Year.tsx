@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useMemo } from "react";
 import { CalendarViewProps } from "../IProps";
 import {
@@ -13,13 +15,17 @@ import {
 import Button from "../../../form/button";
 
 const Year = function <T>({ data, states, config }: CalendarViewProps<T>) {
+  // variables
   const locale = config?.locale ?? "tr";
   const weekStartsOn = config?.weekStartsOn ?? DEFAULT_WEEK_STARTS_ON;
   const year = states.currentDate.get.getFullYear();
   const today = new Date();
+
+  // hooks
   const months = useMemo(() => Array.from({ length: 12 }, (_, month) => new Date(year, month, 1)), [year]);
   const weekdays = useMemo(() => getWeekDays(new Date(year, 0, 4), weekStartsOn), [year, weekStartsOn]);
 
+  // methods
   const openMonth = (month: Date) => {
     states.currentDate.set(startOfDay(month));
     states.view.set("Month");

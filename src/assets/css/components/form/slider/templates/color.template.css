@@ -1,0 +1,52 @@
+&.__COLOR__ {
+  > .body > .control {
+    > .rail {
+      > .range {
+        background-color: var(__SOLID__);
+      }
+
+      > .mark.is-filled {
+        background-color: var(__ON_SOLID__);
+      }
+
+      > .thumb .handle {
+        border-color: var(__LINE__);
+        color: var(__ICON__);
+      }
+
+      > .thumb:is(:hover, .is-active):not(:focus-visible) .handle {
+        outline: var(--space-4) solid var(__A12__);
+      }
+    }
+  }
+
+  &.filled > .body > .control {
+    > .track {
+      background-color: var(__A12__);
+    }
+
+    > .rail > .thumb {
+      .handle {
+        border-color: transparent;
+        background-color: var(__SOLID__);
+        color: var(__ON_SOLID__);
+      }
+
+      &:hover .handle {
+        background-color: var(__SOLID_HOVER__);
+      }
+
+      &.is-active .handle {
+        background-color: var(__SOLID_PRESSED__);
+      }
+    }
+  }
+
+  &:is(.is-disabled, .is-readonly) > .body > .control > .rail > .thumb:not(:focus-visible) .handle {
+    outline: none;
+  }
+
+  &.filled:is(.is-disabled, .is-readonly) > .body > .control > .rail > .thumb .handle {
+    background-color: var(__SOLID__);
+  }
+}

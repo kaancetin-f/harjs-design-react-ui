@@ -8,6 +8,7 @@ import Dropzone from "./Dropzone";
 import Button from "../button";
 import List from "./List";
 import Utils from "../../../libs/infrastructure/shared/Utils";
+import useValidationScroll from "../../../libs/core/application/hooks/useValidationScroll";
 import { areSameFiles } from "./helpers";
 import { Icon } from "../../icons";
 import { useTranslation } from "@harjs/translation";
@@ -34,9 +35,9 @@ const Upload: React.FC<Props> = ({
   config,
 }) => {
   // refs
-  const inputRef = useRef<HTMLInputElement>(null);
-  const uploadRef = useRef<HTMLDivElement>(null);
-  const requestedFiles = useRef<Set<string>>(new Set());
+  const _input = useRef<HTMLInputElement>(null);
+  const _upload = useRef<HTMLDivElement>(null);
+  const _requestedFiles = useRef<Set<string>>(new Set());
 
   // states
   const [className, setClassName] = useState<string[]>(["button"]);
@@ -49,6 +50,7 @@ const Upload: React.FC<Props> = ({
     tr: { ...UploadTR },
     en: { ...UploadEN },
   });
+  useValidationScroll(_upload, validation);
 
   // variables
   const progress: UploadProgress = { ...internalProgress, ...controlledProgress };
@@ -64,7 +66,7 @@ const Upload: React.FC<Props> = ({
   // methods
   const openFilePicker = useCallback(() => {
     if (disabled) return;
-    inputRef.current?.click();
+    _input.current?.click();
   }, [disabled]);
 
   const handleFileChange = useCallback(
@@ -80,13 +82,13 @@ const Upload: React.FC<Props> = ({
         return [...prev, ...uniqueIncoming];
       });
 
-      if (inputRef.current) inputRef.current.value = "";
+      if (_input.current) _input.current.value = "";
     },
     [multiple],
   );
 
   const handleFileRemove = useCallback((fileToRemove: File) => {
-    requestedFiles.current.delete(fileToRemove.name);
+    _requestedFiles.current.delete(fileToRemove.name);
 
     setInternalProgress((prev) => {
       const next = { ...prev };
@@ -122,7 +124,8 @@ const Upload: React.FC<Props> = ({
 
       return { errors, invalidNames: Array.from(new Set(invalidNames)) };
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- t yalnızca locale değişince değişir, config.locale bağımlılığı yeterli
+    // t yalnızca locale değişince değişir, config.locale bağımlılığı yeterli
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [allowedTypes, maxSize, config?.locale],
   );
 
@@ -145,9 +148,9 @@ const Upload: React.FC<Props> = ({
 
   const runCustomRequest = useCallback(
     (file: File) => {
-      if (!onRequest || requestedFiles.current.has(file.name)) return;
+      if (!onRequest || _requestedFiles.current.has(file.name)) return;
 
-      requestedFiles.current.add(file.name);
+      _requestedFiles.current.add(file.name);
 
       setInternalProgress((prev) => ({
         ...prev,
@@ -235,9 +238,9 @@ const Upload: React.FC<Props> = ({
     if (!Utils.IsNullOrEmpty(validation?.text)) classes.push("invalid");
 
     return (
-      <div ref={uploadRef} className={classes.filter(Boolean).join(" ")}>
+      <div ref={_upload} className={classes.filter(Boolean).join(" ")}>
         <input
-          ref={inputRef}
+          ref={_input}
           type="file"
           accept={allowedTypes?.join(",")}
           onChange={(event) => handleFileChange(event.target.files)}
@@ -263,18 +266,18 @@ const Upload: React.FC<Props> = ({
 
       setValidationErrors(errors);
 
-      if (!inputRef.current) return;
+      if (!_input.current) return;
 
       if (selectedFiles.length === 0) {
-        inputRef.current.files = dataTransfer.files;
+        _input.current.files = dataTransfer.files;
         onChange(fileFormData, [], [], false);
         setInternalProgress({});
-        requestedFiles.current.clear();
+        _requestedFiles.current.clear();
         return;
       }
 
       selectedFiles.forEach((file) => dataTransfer.items.add(file));
-      inputRef.current.files = dataTransfer.files;
+      _input.current.files = dataTransfer.files;
 
       const validFiles = selectedFiles.filter((file) => !invalidNames.includes(file.name));
       validFiles.forEach((file) => fileFormData.append("file", file));

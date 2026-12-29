@@ -18,6 +18,7 @@ interface IProps {
 }
 
 const Header = ({ states, title, titleId, description, actions, extra, tools, search, locale }: IProps) => {
+  // variables
   const hasTitle = Boolean(title || description);
   const hasToolbar = Boolean(extra || tools || actions || search);
 

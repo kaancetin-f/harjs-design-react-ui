@@ -17,12 +17,14 @@ import Rating from "./components/form/rating";
 import SearchField from "./components/form/search-field";
 import SegmentedControl from "./components/form/segmented-control";
 import Select from "./components/form/select";
+import Slider from "./components/form/slider";
 import Switch from "./components/form/switch";
 import TextEditor from "./components/form/text-editor";
 import Upload from "./components/form/upload";
 
 // Charts
 import Gantt from "./components/charts/gantt";
+import Pie from "./components/charts/pie";
 
 // Data Display
 import Accordion from "./components/data-display/accordion";
@@ -39,8 +41,10 @@ import KanbanBoard from "./components/data-display/kanban-board";
 import Paper from "./components/data-display/paper";
 import Table from "./components/data-display/table";
 import Tabs from "./components/data-display/tabs";
+import Timeline from "./components/data-display/timeline";
 import Tour from "./components/data-display/tour";
 import TransferList from "./components/data-display/transfer-list";
+import TreeView from "./components/data-display/tree-view";
 import Typography from "./components/data-display/typography";
 
 // Feedback
@@ -67,6 +71,7 @@ import Steps from "./components/navigation/steps";
 // Layout
 import GridSystem from "./components/layout/grid-system";
 import Layout from "./components/layout/layout";
+import Splitter, { useSplitter } from "./components/layout/splitter";
 
 import Icon from "./components/icons";
 
@@ -96,12 +101,14 @@ export {
   SearchField,
   SegmentedControl,
   Select,
+  Slider,
   Switch,
   TextEditor,
   Upload,
 
   // Charts
   Gantt,
+  Pie,
 
   // Data Display
   Accordion,
@@ -118,8 +125,10 @@ export {
   Paper,
   Table,
   Tabs,
+  Timeline,
   Tour,
   TransferList,
+  TreeView,
   Typography,
 
   // Feedback
@@ -146,6 +155,7 @@ export {
   // Layout
   GridSystem,
   Layout,
+  Splitter,
 
   // Icons
   Icon,
@@ -158,4 +168,5 @@ export {
   useNotification,
   useConfirm,
   useLoading,
+  useSplitter,
 };

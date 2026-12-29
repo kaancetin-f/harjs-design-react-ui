@@ -1,0 +1,7 @@
+&.radius-__RADIUS__ > .body > .control {
+  > .track,
+  > .rail > .range,
+  > .rail > .thumb .handle {
+    border-radius: var(--radius-__RADIUS__);
+  }
+}

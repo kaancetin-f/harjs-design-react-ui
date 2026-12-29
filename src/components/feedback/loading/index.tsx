@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import "../../../assets/css/components/feedback/loading/loading.css";
+import "../../../assets/css/components/feedback/loading/styles.css";
 import Spinner from "../spinner";
 
 // Figma Loading Overlay: Background/Transparent/Overlay üzerinde Lg Spinner (Icon/on-dark).

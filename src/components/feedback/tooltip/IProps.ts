@@ -12,6 +12,8 @@ interface IProps extends IChildrenProps {
    * @default "top"
    */
   direction?: TooltipDirection;
+  /** Controlled visibility. When set, hover, focus and Escape no longer open or close the tooltip. */
+  open?: boolean;
 }
 
 export default IProps;

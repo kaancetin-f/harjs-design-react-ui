@@ -1,6 +1,7 @@
-import { Dispatch, memo, SetStateAction, useState } from "react";
+"use client";
+
+import React, { Dispatch, memo, SetStateAction, useState } from "react";
 import { Actions } from "../IProps";
-import React from "react";
 import GridSystem from "../../../layout/grid-system";
 import Popover from "../../../feedback/popover";
 import Upload from "../../../form/upload";
@@ -46,6 +47,7 @@ const ActionTrigger = ({
   tooltip: string;
   onClick?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
 }) => {
+  // variables
   const button = (
     <Button
       variant="outlined"
@@ -63,6 +65,8 @@ const ActionTrigger = ({
   return labeled ? button : <Tooltip text={tooltip}>{button}</Tooltip>;
 };
 
+ActionTrigger.displayName = "Table.ActionTrigger";
+
 const ActionButtons = ({ states, actions, locale }: IProps) => {
   // states
   const [files, setFiles] = useState<File[]>([]);
@@ -75,6 +79,7 @@ const ActionButtons = ({ states, actions, locale }: IProps) => {
     en: { ...TableEN },
   });
 
+  // variables
   const labeled = (actions.appearance ?? "labeled") === "labeled";
 
   return (
@@ -201,4 +206,5 @@ const ActionButtons = ({ states, actions, locale }: IProps) => {
   );
 };
 
+ActionButtons.displayName = "Table.ActionButtons";
 export default memo(ActionButtons);

@@ -8,13 +8,13 @@ import Item from "./Item";
 import {
   collectLeaves,
   flattenRows,
-  getDefaultSearchText,
   getEnabledKeys,
   getSelectionSummary,
   resolveSide,
   searchTree,
 } from "./helpers";
 import type { TransferListKey, TransferListNode, TransferListRow, TransferListSide } from "./helpers";
+import { getDefaultSearchText, normalizeText } from "../../../libs/infrastructure/shared/SEARCH";
 import ITransferListLocale from "../../../libs/core/application/locales/transfer-list/ITransferListLocale";
 
 interface IPanelProps<T extends object> extends Pick<
@@ -55,16 +55,14 @@ const Panel = <T extends object>({
   const locale = String(config?.locale ?? "tr");
   const hasSearch = resolveSide(config?.search, side);
   const searching = hasSearch && search.trim().length > 0;
-  const result = useMemo(
-    () =>
-      searchTree(
-        nodes,
-        searching ? search : "",
-        (node) => searchText?.(node.item) ?? getDefaultSearchText(node.item, node.key),
-        locale,
-      ),
-    [nodes, search, searching, searchText, locale],
-  );
+  const result = useMemo(() => {
+    if (!searching) return { nodes, opened: new Set<TransferListKey>() };
+
+    const needle = normalizeText(search.trim(), locale);
+    return searchTree(nodes, ({ item, key }) =>
+      normalizeText(searchText?.(item) ?? getDefaultSearchText(item, key), locale).includes(needle),
+    );
+  }, [nodes, search, searching, searchText, locale]);
 
   // variables
   const panel = config?.[side];

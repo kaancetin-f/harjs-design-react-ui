@@ -1,0 +1,133 @@
+.har-splitter {
+  &.primary > .handle:not(.is-disabled):is(:hover, :focus-visible, .is-active) {
+    &::before {
+      background-color: var(--color-border-brand);
+    }
+
+    > .grip {
+      border-color: var(--color-border-brand);
+      color: var(--color-border-brand);
+    }
+  }
+
+  &.gray > .handle:not(.is-disabled):is(:hover, :focus-visible, .is-active) {
+    &::before {
+      background-color: var(--color-border-strong);
+    }
+
+    > .grip {
+      border-color: var(--color-border-strong);
+      color: var(--color-border-strong);
+    }
+  }
+
+  &.red > .handle:not(.is-disabled):is(:hover, :focus-visible, .is-active) {
+    &::before {
+      background-color: var(--color-border-danger);
+    }
+
+    > .grip {
+      border-color: var(--color-border-danger);
+      color: var(--color-border-danger);
+    }
+  }
+
+  &.blue > .handle:not(.is-disabled):is(:hover, :focus-visible, .is-active) {
+    &::before {
+      background-color: light-dark(var(--blue-700), var(--blue-400));
+    }
+
+    > .grip {
+      border-color: light-dark(var(--blue-700), var(--blue-400));
+      color: light-dark(var(--blue-700), var(--blue-400));
+    }
+  }
+
+  &.purple > .handle:not(.is-disabled):is(:hover, :focus-visible, .is-active) {
+    &::before {
+      background-color: light-dark(var(--purple-700), var(--purple-400));
+    }
+
+    > .grip {
+      border-color: light-dark(var(--purple-700), var(--purple-400));
+      color: light-dark(var(--purple-700), var(--purple-400));
+    }
+  }
+
+  &.pink > .handle:not(.is-disabled):is(:hover, :focus-visible, .is-active) {
+    &::before {
+      background-color: light-dark(var(--pink-700), var(--pink-400));
+    }
+
+    > .grip {
+      border-color: light-dark(var(--pink-700), var(--pink-400));
+      color: light-dark(var(--pink-700), var(--pink-400));
+    }
+  }
+
+  &.orange > .handle:not(.is-disabled):is(:hover, :focus-visible, .is-active) {
+    &::before {
+      background-color: light-dark(var(--orange-700), var(--orange-400));
+    }
+
+    > .grip {
+      border-color: light-dark(var(--orange-700), var(--orange-400));
+      color: light-dark(var(--orange-700), var(--orange-400));
+    }
+  }
+
+  &.yellow > .handle:not(.is-disabled):is(:hover, :focus-visible, .is-active) {
+    &::before {
+      background-color: light-dark(var(--yellow-700), var(--yellow-400));
+    }
+
+    > .grip {
+      border-color: light-dark(var(--yellow-700), var(--yellow-400));
+      color: light-dark(var(--yellow-700), var(--yellow-400));
+    }
+  }
+
+  &.green > .handle:not(.is-disabled):is(:hover, :focus-visible, .is-active) {
+    &::before {
+      background-color: light-dark(var(--green-700), var(--green-400));
+    }
+
+    > .grip {
+      border-color: light-dark(var(--green-700), var(--green-400));
+      color: light-dark(var(--green-700), var(--green-400));
+    }
+  }
+
+  &.teal > .handle:not(.is-disabled):is(:hover, :focus-visible, .is-active) {
+    &::before {
+      background-color: light-dark(var(--teal-700), var(--teal-400));
+    }
+
+    > .grip {
+      border-color: light-dark(var(--teal-700), var(--teal-400));
+      color: light-dark(var(--teal-700), var(--teal-400));
+    }
+  }
+
+  &.cyan > .handle:not(.is-disabled):is(:hover, :focus-visible, .is-active) {
+    &::before {
+      background-color: light-dark(var(--cyan-700), var(--cyan-400));
+    }
+
+    > .grip {
+      border-color: light-dark(var(--cyan-700), var(--cyan-400));
+      color: light-dark(var(--cyan-700), var(--cyan-400));
+    }
+  }
+
+  &.white > .handle:not(.is-disabled):is(:hover, :focus-visible, .is-active) {
+    &::before {
+      background-color: var(--color-border-default);
+    }
+
+    > .grip {
+      border-color: var(--color-border-default);
+      color: var(--color-border-default);
+    }
+  }
+}

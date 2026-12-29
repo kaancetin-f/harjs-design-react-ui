@@ -1,0 +1,301 @@
+.har-timeline {
+  &.filled > .item.primary > .axis > .indicator {
+    border-color: var(--color-background-brand-default);
+    background-color: var(--color-background-brand-default);
+    color: var(--color-text-on-dark);
+  }
+
+  &.surface > .item.primary > .axis > .indicator {
+    border-color: light-dark(var(--primary-300), var(--primary-700));
+    background-color: var(--color-background-brand-weakest);
+    color: var(--color-text-brand);
+  }
+
+  &.outlined > .item.primary > .axis > .indicator {
+    border-color: var(--color-border-brand);
+    color: var(--color-text-brand);
+  }
+
+  &.borderless > .item.primary > .axis > .indicator {
+    color: var(--color-text-brand);
+
+    &.is-dot {
+      background-color: var(--color-text-brand);
+    }
+  }
+
+  &.filled > .item.gray > .axis > .indicator {
+    border-color: var(--color-background-neutral-default);
+    background-color: var(--color-background-neutral-default);
+    color: var(--color-text-on-dark);
+  }
+
+  &.surface > .item.gray > .axis > .indicator {
+    border-color: var(--color-border-default);
+    background-color: var(--color-background-neutral-weaker);
+    color: var(--color-text-secondary);
+  }
+
+  &.outlined > .item.gray > .axis > .indicator {
+    border-color: var(--color-border-strong);
+    color: var(--color-text-secondary);
+  }
+
+  &.borderless > .item.gray > .axis > .indicator {
+    color: var(--color-text-secondary);
+
+    &.is-dot {
+      background-color: var(--color-text-secondary);
+    }
+  }
+
+  &.filled > .item.red > .axis > .indicator {
+    border-color: var(--color-background-danger-default);
+    background-color: var(--color-background-danger-default);
+    color: var(--color-text-on-dark);
+  }
+
+  &.surface > .item.red > .axis > .indicator {
+    border-color: var(--color-border-danger-weaker);
+    background-color: var(--color-background-danger-weakest);
+    color: var(--color-text-danger);
+  }
+
+  &.outlined > .item.red > .axis > .indicator {
+    border-color: var(--color-border-danger);
+    color: var(--color-text-danger);
+  }
+
+  &.borderless > .item.red > .axis > .indicator {
+    color: var(--color-text-danger);
+
+    &.is-dot {
+      background-color: var(--color-text-danger);
+    }
+  }
+
+  &.filled > .item.blue > .axis > .indicator {
+    border-color: var(--blue-600);
+    background-color: var(--blue-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.surface > .item.blue > .axis > .indicator {
+    border-color: light-dark(var(--blue-300), var(--blue-700));
+    background-color: light-dark(var(--blue-50), var(--blue-950));
+    color: light-dark(var(--blue-700), var(--blue-400));
+  }
+
+  &.outlined > .item.blue > .axis > .indicator {
+    border-color: light-dark(var(--blue-700), var(--blue-400));
+    color: light-dark(var(--blue-700), var(--blue-400));
+  }
+
+  &.borderless > .item.blue > .axis > .indicator {
+    color: light-dark(var(--blue-700), var(--blue-400));
+
+    &.is-dot {
+      background-color: light-dark(var(--blue-700), var(--blue-400));
+    }
+  }
+
+  &.filled > .item.purple > .axis > .indicator {
+    border-color: var(--purple-600);
+    background-color: var(--purple-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.surface > .item.purple > .axis > .indicator {
+    border-color: light-dark(var(--purple-300), var(--purple-700));
+    background-color: light-dark(var(--purple-50), var(--purple-950));
+    color: light-dark(var(--purple-700), var(--purple-400));
+  }
+
+  &.outlined > .item.purple > .axis > .indicator {
+    border-color: light-dark(var(--purple-700), var(--purple-400));
+    color: light-dark(var(--purple-700), var(--purple-400));
+  }
+
+  &.borderless > .item.purple > .axis > .indicator {
+    color: light-dark(var(--purple-700), var(--purple-400));
+
+    &.is-dot {
+      background-color: light-dark(var(--purple-700), var(--purple-400));
+    }
+  }
+
+  &.filled > .item.pink > .axis > .indicator {
+    border-color: var(--pink-600);
+    background-color: var(--pink-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.surface > .item.pink > .axis > .indicator {
+    border-color: light-dark(var(--pink-300), var(--pink-700));
+    background-color: light-dark(var(--pink-50), var(--pink-950));
+    color: light-dark(var(--pink-700), var(--pink-400));
+  }
+
+  &.outlined > .item.pink > .axis > .indicator {
+    border-color: light-dark(var(--pink-700), var(--pink-400));
+    color: light-dark(var(--pink-700), var(--pink-400));
+  }
+
+  &.borderless > .item.pink > .axis > .indicator {
+    color: light-dark(var(--pink-700), var(--pink-400));
+
+    &.is-dot {
+      background-color: light-dark(var(--pink-700), var(--pink-400));
+    }
+  }
+
+  &.filled > .item.orange > .axis > .indicator {
+    border-color: var(--orange-600);
+    background-color: var(--orange-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.surface > .item.orange > .axis > .indicator {
+    border-color: light-dark(var(--orange-300), var(--orange-700));
+    background-color: light-dark(var(--orange-50), var(--orange-950));
+    color: light-dark(var(--orange-700), var(--orange-400));
+  }
+
+  &.outlined > .item.orange > .axis > .indicator {
+    border-color: light-dark(var(--orange-700), var(--orange-400));
+    color: light-dark(var(--orange-700), var(--orange-400));
+  }
+
+  &.borderless > .item.orange > .axis > .indicator {
+    color: light-dark(var(--orange-700), var(--orange-400));
+
+    &.is-dot {
+      background-color: light-dark(var(--orange-700), var(--orange-400));
+    }
+  }
+
+  &.filled > .item.yellow > .axis > .indicator {
+    border-color: var(--yellow-600);
+    background-color: var(--yellow-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.surface > .item.yellow > .axis > .indicator {
+    border-color: light-dark(var(--yellow-300), var(--yellow-700));
+    background-color: light-dark(var(--yellow-50), var(--yellow-950));
+    color: light-dark(var(--yellow-700), var(--yellow-400));
+  }
+
+  &.outlined > .item.yellow > .axis > .indicator {
+    border-color: light-dark(var(--yellow-700), var(--yellow-400));
+    color: light-dark(var(--yellow-700), var(--yellow-400));
+  }
+
+  &.borderless > .item.yellow > .axis > .indicator {
+    color: light-dark(var(--yellow-700), var(--yellow-400));
+
+    &.is-dot {
+      background-color: light-dark(var(--yellow-700), var(--yellow-400));
+    }
+  }
+
+  &.filled > .item.green > .axis > .indicator {
+    border-color: var(--green-600);
+    background-color: var(--green-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.surface > .item.green > .axis > .indicator {
+    border-color: light-dark(var(--green-300), var(--green-700));
+    background-color: light-dark(var(--green-50), var(--green-950));
+    color: light-dark(var(--green-700), var(--green-400));
+  }
+
+  &.outlined > .item.green > .axis > .indicator {
+    border-color: light-dark(var(--green-700), var(--green-400));
+    color: light-dark(var(--green-700), var(--green-400));
+  }
+
+  &.borderless > .item.green > .axis > .indicator {
+    color: light-dark(var(--green-700), var(--green-400));
+
+    &.is-dot {
+      background-color: light-dark(var(--green-700), var(--green-400));
+    }
+  }
+
+  &.filled > .item.teal > .axis > .indicator {
+    border-color: var(--teal-600);
+    background-color: var(--teal-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.surface > .item.teal > .axis > .indicator {
+    border-color: light-dark(var(--teal-300), var(--teal-700));
+    background-color: light-dark(var(--teal-50), var(--teal-950));
+    color: light-dark(var(--teal-700), var(--teal-400));
+  }
+
+  &.outlined > .item.teal > .axis > .indicator {
+    border-color: light-dark(var(--teal-700), var(--teal-400));
+    color: light-dark(var(--teal-700), var(--teal-400));
+  }
+
+  &.borderless > .item.teal > .axis > .indicator {
+    color: light-dark(var(--teal-700), var(--teal-400));
+
+    &.is-dot {
+      background-color: light-dark(var(--teal-700), var(--teal-400));
+    }
+  }
+
+  &.filled > .item.cyan > .axis > .indicator {
+    border-color: var(--cyan-600);
+    background-color: var(--cyan-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.surface > .item.cyan > .axis > .indicator {
+    border-color: light-dark(var(--cyan-300), var(--cyan-700));
+    background-color: light-dark(var(--cyan-50), var(--cyan-950));
+    color: light-dark(var(--cyan-700), var(--cyan-400));
+  }
+
+  &.outlined > .item.cyan > .axis > .indicator {
+    border-color: light-dark(var(--cyan-700), var(--cyan-400));
+    color: light-dark(var(--cyan-700), var(--cyan-400));
+  }
+
+  &.borderless > .item.cyan > .axis > .indicator {
+    color: light-dark(var(--cyan-700), var(--cyan-400));
+
+    &.is-dot {
+      background-color: light-dark(var(--cyan-700), var(--cyan-400));
+    }
+  }
+
+  &.filled > .item.white > .axis > .indicator {
+    border-color: var(--color-border-default);
+    background-color: var(--color-background-floating);
+    color: var(--color-text-primary);
+  }
+
+  &.surface > .item.white > .axis > .indicator {
+    border-color: var(--color-border-subtle);
+    background-color: var(--color-background-default);
+    color: var(--color-text-primary);
+  }
+
+  &.outlined > .item.white > .axis > .indicator {
+    border-color: var(--color-border-default);
+    color: var(--color-text-primary);
+  }
+
+  &.borderless > .item.white > .axis > .indicator {
+    color: var(--color-text-primary);
+
+    &.is-dot {
+      background-color: var(--color-text-primary);
+    }
+  }
+}

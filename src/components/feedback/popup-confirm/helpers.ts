@@ -1,8 +1,7 @@
-import { Color, Icons } from "../../../libs/infrastructure/types";
-import { Status } from "../../../libs/core/application/contexts/Notification";
-import { normalizeStatus } from "../notification/helpers";
+import type { Color, Icons } from "../../../libs/infrastructure/types";
+import type { Status } from "../../../libs/core/application/contexts/Notification";
 
-export type PopupConfirmStatus = Status | "save" | "delete" | number;
+export type PopupConfirmStatus = PopupConfirmKind | number;
 export type PopupConfirmKind = Status | "save" | "delete";
 
 export type PopupConfirmConfig = {
@@ -52,9 +51,8 @@ const CONFIG: Record<PopupConfirmKind, PopupConfirmConfig> = {
 };
 
 export const getPopupConfirmConfig = (
-  status: PopupConfirmStatus,
+  status: PopupConfirmKind,
 ): PopupConfirmConfig => {
-  if (typeof status === "number") return CONFIG[normalizeStatus(status)];
   if (status in CONFIG) return CONFIG[status];
   return {
     kind: "information",

@@ -1,15 +1,16 @@
 "use client";
 
 import React, { useEffect, useRef, useState, useMemo } from "react";
+import ReactDOM from "react-dom";
 import { Props } from "./Props";
-import Input from "../input";
 import "../../../assets/css/components/form/select/styles.css";
+import Input from "../input";
 import Chip from "../../data-display/chip";
 import Checkbox from "../checkbox";
 import { Option } from "../../../libs/infrastructure/types/index";
 import Utils from "../../../libs/infrastructure/shared/Utils";
-import ReactDOM from "react-dom";
 import { Icon } from "../../icons";
+import useValidationScroll from "../../../libs/core/application/hooks/useValidationScroll";
 import { useTranslation } from "@harjs/translation";
 import ISelectLocale from "../../../libs/core/application/locales/select/ISelectLocale";
 import SelectTR from "../../../libs/core/application/locales/select/tr";
@@ -19,6 +20,7 @@ import SelectEN from "../../../libs/core/application/locales/select/en";
 const OPTIONS_GAP = 4;
 
 const Select: React.FC<Props> = (props) => {
+  // variables
   const selectionCount = props.multiple === true && props.selectionCount === true;
   const {
     variant = "outlined",
@@ -69,12 +71,12 @@ const Select: React.FC<Props> = (props) => {
 
   // hooks
   // options referans kararlılığı için JSON key
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const optionsKey = useMemo(() => JSON.stringify(options), [options]);
   const { t } = useTranslation<ISelectLocale>(String(config?.locale ?? "tr"), {
     tr: { ...SelectTR },
     en: { ...SelectEN },
   });
+  useValidationScroll(_arSelect, validation);
 
   // variables
   _selectionClassName.push(
@@ -83,6 +85,8 @@ const Select: React.FC<Props> = (props) => {
   if (disabled) _selectionClassName.push("disabled");
 
   // methods
+  const handleBlur = () => setOptionsOpen(false);
+
   const handleClickOutSide = (event: MouseEvent) => {
     const target = event.target as Node | null;
     if (!target) return;
@@ -249,6 +253,7 @@ const Select: React.FC<Props> = (props) => {
       (options ?? []).some((option) => option.text.toLocaleLowerCase() === searchText.toLocaleLowerCase()),
     );
     // optionsKey kullanarak referans karşılaştırması yerine içerik karşılaştırması yapıyoruz
+    // options içeriği optionsKey ile, arama metni kendi effect'iyle izlenir
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [optionsKey]);
 
@@ -288,6 +293,7 @@ const Select: React.FC<Props> = (props) => {
       document.removeEventListener("click", handleClickOutSide);
       document.removeEventListener("keydown", handleKeys);
     };
+    // Yalnız açılıp kapanırken çalışmalı; seçim değişince dinleyiciler yeniden kurulmaz
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [optionsOpen]);
 
@@ -316,24 +322,29 @@ const Select: React.FC<Props> = (props) => {
     optionItems[_navigationIndex.current]?.classList.add("navigate-with-arrow-keys");
 
     setTimeout(() => handlePosition(), 0);
+    // options değişimini optionsKey effect'i karşılar; burada yalnız arama metni izlenir
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchText]);
 
   // klavye navigasyonu highlight
   useEffect(() => {
-    _optionItems.current
-      .filter((item) => item !== null)
-      .forEach((item, index) => {
-        if (index === navigationIndex) {
-          item?.classList.add("navigate-with-arrow-keys");
-          item.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        } else {
-          item?.classList.remove("navigate-with-arrow-keys");
-        }
-      });
+    _optionItems.current.forEach((item, index) => {
+      item?.classList.toggle("navigate-with-arrow-keys", index === navigationIndex);
+      if (index === navigationIndex) item?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
   }, [navigationIndex]);
 
-  const handleBlur = () => setOptionsOpen(false);
+  // Arama listeyi daraltınca satırlar yer değiştirir; vurgu yeni sıraya göre taşınır
+  useEffect(() => {
+    if (!optionsOpen) return;
+
+    _optionItems.current.length = filteredOptions.length;
+    _optionItems.current.forEach((item, index) =>
+      item?.classList.toggle("navigate-with-arrow-keys", index === _navigationIndex.current),
+    );
+    // Yalnız liste değişince gerekir; açılış ve ok tuşlarını diğer effect'ler yönetir
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filteredOptions]);
 
   // variables
   const selectedFilteredCount = multiple
@@ -360,7 +371,7 @@ const Select: React.FC<Props> = (props) => {
       {/* :Begin: Select and Multiple Select Field */}
       <div ref={_multipleInput} className="har-select">
         {multiple ? (
-          <div className={_mWrapperClassName.map((c) => c).join(" ")}>
+          <div className={_mWrapperClassName.join(" ")}>
             <div
               {...(value.length > 0 && !label
                 ? {
@@ -390,9 +401,9 @@ const Select: React.FC<Props> = (props) => {
                   ? value.length > 0 && (
                       <span className="selection-count">{t("Select.SelectionCount.Text", value.length)}</span>
                     )
-                  : value.map((_value, index) => (
+                  : value.map((_value) => (
                       <Chip
-                        key={index}
+                        key={`${_value.value}-${_value.text}`}
                         variant={status?.selected?.variant || "outlined"}
                         color={status?.selected?.color || "primary"}
                         text={_value.text}
@@ -563,7 +574,7 @@ const Select: React.FC<Props> = (props) => {
 
                   return (
                     <li
-                      key={index}
+                      key={`${option.value}-${option.text}`}
                       ref={(element) => {
                         if (!element) return;
                         _optionItems.current[index] = element;

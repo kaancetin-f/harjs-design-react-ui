@@ -1,9 +1,10 @@
 "use client";
 
 import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from "react";
-import "../../../assets/css/components/form/switch/styles.css";
 import IProps from "./IProps";
+import "../../../assets/css/components/form/switch/styles.css";
 import Utils from "../../../libs/infrastructure/shared/Utils";
+import useValidationScroll from "../../../libs/core/application/hooks/useValidationScroll";
 
 const Switch = forwardRef<HTMLInputElement, IProps>(
   (
@@ -24,6 +25,7 @@ const Switch = forwardRef<HTMLInputElement, IProps>(
     // refs
     const _switchInput = useRef<HTMLInputElement>(null);
     const _switch = useRef<HTMLSpanElement>(null);
+    const _wrapper = useRef<HTMLDivElement>(null);
     const _inputClassName: string[] = [];
     const _switchClassName: string[] = ["har-switch"];
 
@@ -55,6 +57,7 @@ const Switch = forwardRef<HTMLInputElement, IProps>(
     // hooks
     const descriptionId = useId();
     useImperativeHandle(ref, () => _switchInput.current as HTMLInputElement);
+    useValidationScroll(_wrapper, validation);
 
     // variables
     const describedBy =
@@ -62,7 +65,7 @@ const Switch = forwardRef<HTMLInputElement, IProps>(
       undefined;
 
     return (
-      <div className="har-switch-wrapper">
+      <div ref={_wrapper} className="har-switch-wrapper">
         <label>
           <input
             ref={_switchInput}

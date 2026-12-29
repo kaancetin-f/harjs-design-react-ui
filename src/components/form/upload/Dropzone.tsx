@@ -203,4 +203,5 @@ const Dropzone = ({ selectedFiles, validationErrors = [], progress, locale, hand
   ) : null;
 };
 
+Dropzone.displayName = "Upload.Dropzone";
 export default memo(Dropzone);

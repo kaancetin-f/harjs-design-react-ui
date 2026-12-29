@@ -6,7 +6,7 @@ const Content: React.FC<ILayoutContentProps> = ({ children, className, style }) 
   const _contentClassName: string[] = ["har-content", className].filter(Boolean) as string[];
 
   return (
-    <main className={_contentClassName.map((c) => c).join(" ")} style={style}>
+    <main className={_contentClassName.join(" ")} style={style}>
       {children}
     </main>
   );

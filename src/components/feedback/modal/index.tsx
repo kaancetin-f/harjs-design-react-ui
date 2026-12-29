@@ -9,6 +9,10 @@ import Button from "../../form/button";
 import Popover from "../popover";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import { Icon } from "../../icons";
+import { useTranslation } from "@harjs/translation";
+import IModalLocale from "../../../libs/core/application/locales/modal/IModalLocale";
+import ModalTR from "../../../libs/core/application/locales/modal/tr";
+import ModalEN from "../../../libs/core/application/locales/modal/en";
 
 const { Title, Paragraph } = Typography;
 
@@ -85,6 +89,10 @@ const Modal: React.FC<IProps> = ({
 
   // hooks
   const uid = useId();
+  const { t } = useTranslation<IModalLocale>(String(config?.locale ?? "tr"), {
+    tr: { ...ModalTR },
+    en: { ...ModalEN },
+  });
 
   // variables
   const keepMounted = config?.keepMounted ?? false;
@@ -201,22 +209,17 @@ const Modal: React.FC<IProps> = ({
   const present = open.get || !exited || keepMounted;
   if (!mounted || !present) return null;
 
-  const wrapperClass = [
-    "har-modal-wrapper",
-    open.get || !exited ? "opened" : "closed",
-    entered ? "is-entered" : undefined,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  // refs -> Class names
+  const _wrapperClassName: string[] = ["har-modal-wrapper", open.get || !exited ? "opened" : "closed"];
+  if (entered) _wrapperClassName.push("is-entered");
 
-  const classNames = [
+  const _modalClassName: string[] = [
     "har-modal",
     `size-${size}`,
     ...Utils.GetClassName(undefined, undefined, undefined, border, undefined, undefined, className),
-  ]
-    .filter(Boolean)
-    .join(" ");
+  ];
 
+  // variables
   const closeControl = (
     <Button
       className="close"
@@ -224,14 +227,14 @@ const Modal: React.FC<IProps> = ({
       color="gray"
       size="sm"
       shape="square"
-      aria-label="Close"
+      aria-label={t("Modal.Close")}
       icon={{ element: <Icon icon="X" size={20} /> }}
       onClick={closePopover ? undefined : close}
     />
   );
 
   const node = (
-    <div className={wrapperClass} aria-hidden={!open.get} style={{ zIndex: BASE_Z + depth * 10 }}>
+    <div className={_wrapperClassName.join(" ")} aria-hidden={!open.get} style={{ zIndex: BASE_Z + depth * 10 }}>
       <div
         className="har-modal-bg"
         onMouseDown={() => {
@@ -243,7 +246,7 @@ const Modal: React.FC<IProps> = ({
       <div
         {...attributes}
         ref={_modal}
-        className={classNames}
+        className={_modalClassName.join(" ")}
         style={style}
         role={role ?? "dialog"}
         aria-modal={open.get || undefined}

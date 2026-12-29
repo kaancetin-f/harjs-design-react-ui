@@ -40,4 +40,5 @@ const GroupRow = ({ groups, hasDnd, hasSelection, hasSubrow }: Props) => {
   );
 };
 
+GroupRow.displayName = "Table.GroupRow";
 export default memo(GroupRow);

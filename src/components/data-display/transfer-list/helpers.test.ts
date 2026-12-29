@@ -5,17 +5,16 @@ import {
   collectLeaves,
   flattenRows,
   getActiveSelection,
-  getDefaultSearchText,
   getEnabledKeys,
   getSelectionSummary,
   getSideNodes,
-  normalizeText,
   resolveSide,
   searchTree,
   toggleKeys,
   toItems,
   transferKeys,
 } from "./helpers.ts";
+import { getDefaultSearchText, normalizeText } from "../../../libs/infrastructure/shared/SEARCH.ts";
 import type { TransferListKey, TransferListNode } from "./helpers.ts";
 
 type Unit = { id: string; title: string; locked?: boolean; subitems?: Unit[] };
@@ -52,7 +51,7 @@ const tree = buildTree(data, (item) => item.id, (item) => Boolean(item.locked));
 const keysOf = (nodes: TransferListNode<Unit>[]) => nodes.map((node) => node.key);
 const leafKeysOf = (nodes: TransferListNode<Unit>[]) => keysOf(collectLeaves(nodes));
 const set = (...keys: TransferListKey[]) => new Set<TransferListKey>(keys);
-const searchFor = (text: string) => searchTree(tree, text, (node) => node.item.title, "tr");
+const searchFor = (text: string) => searchTree(tree, (node) => normalizeText(node.item.title, "tr").includes(normalizeText(text.trim(), "tr")));
 
 test("tree: only items without subitems are leaves", () => {
   assert.deepEqual(leafKeysOf(tree), ["cankaya", "kecioren", "mamak", "kadikoy", "uskudar", "besiktas", "merkez"]);
@@ -113,7 +112,7 @@ test("search: a matching group keeps all subitems and stays closed", () => {
 });
 
 test("search: blank text returns everything, unknown text returns nothing", () => {
-  assert.equal(searchFor("   ").nodes, tree);
+  assert.deepEqual(searchFor("   ").nodes, tree);
   assert.deepEqual(searchFor("yok").nodes, []);
 });
 

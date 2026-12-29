@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Props from "./Props";
 import "../../../../assets/css/components/form/button-group/styles.css";
 import Alert from "../../../feedback/alert";
-import Props from "./Props";
 import IButtonProps from "../IProps";
 
 const ButtonGroup: React.FC<Props> = ({

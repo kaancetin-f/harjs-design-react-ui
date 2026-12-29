@@ -46,6 +46,9 @@ interface IProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
    * and the last `maxItems - 1` crumbs. Ignored when `maxItems < 2`.
    */
   maxItems?: number;
+  config?: {
+    locale?: Intl.LocalesArgument;
+  };
 }
 
 export default IProps;

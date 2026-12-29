@@ -1,3 +1,5 @@
+"use client";
+
 import React, { JSX, memo } from "react";
 import { Icon } from "../../../icons";
 import Checkbox from "../../../form/checkbox";
@@ -88,4 +90,5 @@ function SelectFilters<T extends object>({ states, methods, config }: ISelectFil
   });
 }
 
+SelectFilters.displayName = "KanbanBoard.SelectFilters";
 export default memo(SelectFilters) as <T extends object>(props: ISelectFiltersProps<T>) => JSX.Element;

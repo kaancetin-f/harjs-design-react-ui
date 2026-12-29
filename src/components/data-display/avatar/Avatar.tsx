@@ -42,7 +42,7 @@ const Avatar: React.FC<IProps> = ({
   const statusLabel = status ? t(`Avatar.Status.${status}`) : undefined;
   const label = [name ?? text, statusLabel].filter(Boolean).join(", ");
 
-  // refs
+  // refs -> Class names
   const _avatarClassName: string[] = [
     "har-avatar",
     ...Utils.GetClassName(undefined, undefined, content === "photo" ? "gray" : color, undefined, size, undefined, undefined),

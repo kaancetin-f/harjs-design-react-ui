@@ -1,3 +1,5 @@
+"use client";
+
 import React, { JSX, memo } from "react";
 import DatePicker from "../../../form/date-picker";
 import { Icon } from "../../../icons";
@@ -95,4 +97,5 @@ function DateFilters<T extends object>({ states, methods, config }: IDateFilters
   });
 }
 
+DateFilters.displayName = "KanbanBoard.DateFilters";
 export default memo(DateFilters) as <T extends object>(props: IDateFiltersProps<T>) => JSX.Element;

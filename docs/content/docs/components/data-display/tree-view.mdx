@@ -1,0 +1,216 @@
+---
+title: Tree View
+description: Show hierarchical data in rows that expand and collapse.
+---
+
+Pass `data`, `itemKey` and `renderItem`, as you would to a Transfer List. Nested items live under `subitems`: an item that has the field is a group, even when the array is empty. Everything you can turn on, off or restyle inside the tree is under `config`.
+
+## Import
+
+```tsx
+import { TreeView } from "@harjs/react-ui";
+```
+
+```tsx
+type Department = { id: string; title: string; subitems?: Department[] };
+
+<TreeView
+  data={departments}
+  itemKey={(item) => item.id}
+  renderItem={(item, { group }) => (
+    <>
+      <Icon icon={group ? "UsersThree" : "User"} />
+      {item.title}
+    </>
+  )}
+/>
+```
+
+## Usage
+
+Clicking a row selects it, and opens it when it is a group. What `renderItem` returns is laid out in a row with a gap, so an icon and a text need no wrapper.
+
+<Example>
+  <TreeViewBasic />
+</Example>
+
+## Examples
+
+### Sizes
+
+`size` sets the row height, text and indentation together.
+
+<Example>
+  <TreeViewSizes />
+</Example>
+
+### Variants
+
+`surface` tints the selected row, `filled` paints it with the solid color.
+
+<Example>
+  <TreeViewVariants />
+</Example>
+
+### Colors
+
+`color` changes the selected row and the checkboxes.
+
+<Example>
+  <TreeViewColors />
+</Example>
+
+### Disabled items
+
+`itemDisabled` blocks selection. A disabled group disables its subitems but can still be opened. `disabled` locks selection in the whole tree.
+
+<Example>
+  <TreeViewDisabled />
+</Example>
+
+### Controlled
+
+Use `expanded` with `onExpand` for the open groups, and `value` with `onChange` for the selection. Pass `null` as `value` when nothing is selected. Here the button opens a group and selects a row in it.
+
+<Example>
+  <TreeViewControlled />
+</Example>
+
+### Expand from the icon
+
+With `config.expandOn: "icon"`, clicking a row only selects it and the arrow opens the group. Use it when a group is a choice of its own, like a product category.
+
+<Example>
+  <TreeViewExpandOn />
+</Example>
+
+### Icons
+
+`config.icons` replaces the arrow. Without `collapse`, the `expand` icon rotates when a group opens. Item icons come from `renderItem`, so each item can have its own.
+
+<Example>
+  <TreeViewIcons />
+</Example>
+
+### Indentation
+
+`config.guide` hides the vertical line and `config.indent` removes the indentation. `config.animation: false` opens groups instantly.
+
+<Example>
+  <TreeViewIndent />
+</Example>
+
+### Async loading
+
+`itemLazy` marks the groups whose subitems arrive later, and `loadItems` is called when one is first opened. The tree keeps the result. If the promise rejects, the group shows an error with a retry button.
+
+<Example>
+  <TreeViewAsync />
+</Example>
+
+### Search
+
+`config.search` adds a search field. Matches keep their parents, and a matching group keeps all its subitems. `searchText` decides what is searched, here the country and its capital. Closing the search restores the groups you had open.
+
+<Example>
+  <TreeViewSearch />
+</Example>
+
+### Expand all
+
+`config.expandAll` adds a button that opens or closes every group. Pass an object to change its look, and use `config.texts` to change its label. Groups that are not loaded yet stay closed.
+
+<Example>
+  <TreeViewExpandAll />
+</Example>
+
+### Links
+
+Return an `a` element from `renderItem` and it fills the row. Give it `tabIndex={-1}`: the row takes the focus and `Enter` follows the link.
+
+<Example>
+  <TreeViewLinks />
+</Example>
+
+### Multiple selection
+
+With `multiple`, hold `Ctrl` or `⌘` to add a row and `Shift` to select a range. `value` becomes an array.
+
+<Example>
+  <TreeViewMultiple />
+</Example>
+
+### Checkboxes
+
+Add `config.checkbox` to `multiple`. Checking a group checks its subitems, and `value` holds only the items at the ends of the tree, never a group that has subitems. A disabled item keeps its state when its group is checked or cleared.
+
+<Example>
+  <TreeViewCheckbox />
+</Example>
+
+### Adding and removing items
+
+The tree follows `data`, so change your own state. Buttons inside a row keep their own click.
+
+<Example>
+  <TreeViewMutation />
+</Example>
+
+## Accessibility
+
+The tree has a single tab stop and rows expose `aria-level`, `aria-expanded` and `aria-selected`. With checkboxes, rows use `aria-checked` instead, which is `mixed` when a group is partly checked. Its name comes from `config.title`, `aria-label` or `aria-labelledby`. Loading results are announced in a live region.
+
+| Key | Action |
+| --- | --- |
+| `↑` `↓` `Home` `End` | Move between rows |
+| `→` | Expand a group, then go to its first subitem |
+| `←` | Collapse a group, or go to its parent |
+| `Enter` | Select, and expand or collapse a group. Follows a link |
+| `Space` | Select or check. With `multiple`, adds or removes the row |
+| `Shift` + `↑` `↓` | Extend the selection (`multiple`) |
+| `Ctrl` / `⌘` + `A` | Select all visible rows (`multiple`) |
+| A letter | Go to the next row starting with it |
+
+## Best practices
+
+- Keep `itemKey` unique across the whole tree, not only among siblings.
+- Prefer checkboxes on touch screens. Without them, multiple selection needs a modifier key.
+- Search looks only at loaded items.
+- A lazy group checked before loading puts its own key in `value`. Once loaded, its subitems count as checked.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | `T[]` | — |
+| `itemKey` | `(item: T) => string \| number` | — |
+| `renderItem` | `(item: T, info: ITreeViewRenderInfo<T>) => ReactNode` | — |
+| `variant` | `"surface" \| "filled"` | `"surface"` |
+| `color` | `Color` | `"primary"` |
+| `size` | `"xs" \| "sm" \| "md" \| "lg"` | `"md"` |
+| `border` | `{ radius }` | `{ radius: "6" }` |
+| `multiple` | `boolean` | `false` |
+| `value` | `string \| number \| null`, an array with `multiple` | — |
+| `defaultValue` | same as `value` | — |
+| `onChange` | `(value, item) => void`, `(value[], items[]) => void` with `multiple` | — |
+| `expanded` | `(string \| number)[]` | — |
+| `defaultExpanded` | `boolean \| (string \| number)[]` | `false` |
+| `onExpand` | `(expanded: (string \| number)[]) => void` | — |
+| `itemLazy` | `(item: T) => boolean` | — |
+| `loadItems` | `(item: T) => Promise<T[]>` | — |
+| `itemDisabled` | `(item: T) => boolean` | — |
+| `searchText` | `(item: T) => string` | text and number fields |
+| `disabled` | `boolean` | `false` |
+| `config.title` | `ReactNode` | — |
+| `config.checkbox` | `boolean` (needs `multiple`) | `false` |
+| `config.search` | `boolean` | `false` |
+| `config.expandAll` | `boolean \| { variant, color, border, size }` | `false` |
+| `config.expandOn` | `"row" \| "icon"` | `"row"` |
+| `config.indent` | `boolean` | `true` |
+| `config.guide` | `boolean` | `true` |
+| `config.animation` | `boolean` | `true` |
+| `config.icons` | `{ expand, collapse, search }` | built-in icons |
+| `config.texts` | `{ search, expandAll, collapseAll, empty, noResults, groupEmpty, loadError, retry }` | from locale |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+
+`data`, `itemKey` and `renderItem` are required.

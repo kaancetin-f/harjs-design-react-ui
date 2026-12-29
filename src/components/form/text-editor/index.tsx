@@ -1,14 +1,19 @@
 "use client";
 
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import ReactDOM from "react-dom";
+import IProps from "./IProps";
 import "../../../assets/css/components/form/text-editor/styles.css";
 import { Icon } from "../../icons";
 import { Icons } from "../../../libs/infrastructure/types";
 import Button from "../button";
-import IProps from "./IProps";
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Utils from "../../../libs/infrastructure/shared/Utils";
-import ReactDOM from "react-dom";
 import Tooltip from "../../feedback/tooltip";
+import useValidationScroll from "../../../libs/core/application/hooks/useValidationScroll";
+import { useTranslation } from "@harjs/translation";
+import ITextEditorLocale from "../../../libs/core/application/locales/text-editor/ITextEditorLocale";
+import TextEditorTR from "../../../libs/core/application/locales/text-editor/tr";
+import TextEditorEN from "../../../libs/core/application/locales/text-editor/en";
 import {
   ALIAS_ITEM_HEIGHT,
   ALIAS_PANEL_MIN_WIDTH,
@@ -27,6 +32,7 @@ import {
   splitMatchParts,
   wrapIndex,
 } from "./helpers";
+import { sanitizeHtml } from "./sanitize";
 
 const TOOLBAR_COMMANDS = [
   "bold",
@@ -78,6 +84,7 @@ const TextEditor = <T extends object>({
   validation,
   disabled,
   toolbar = true,
+  config,
 }: IProps<T>) => {
   // refs
   const _container = useRef<HTMLDivElement>(null);
@@ -100,6 +107,20 @@ const TextEditor = <T extends object>({
   const _insertAliasItem = useRef<(item: T) => void>(() => undefined);
   const _closeAliasPanel = useRef<() => void>(() => undefined);
   const _syncAliasPanel = useRef<() => void>(() => undefined);
+  // refs -> Class names
+  const _wrapperClassName: string[] = [
+    "har-text-editor-wrapper",
+    ...Utils.GetClassName(
+      variant,
+      undefined,
+      !Utils.IsNullOrEmpty(validation?.text) ? "red" : color,
+      border,
+      undefined,
+      undefined,
+      undefined,
+    ),
+  ];
+  if (disabled) _wrapperClassName.push("disabled");
 
   // states
   const [iframe, setIframe] = useState<HTMLIFrameElement | null>(null);
@@ -115,18 +136,12 @@ const TextEditor = <T extends object>({
   const [aliasPos, setAliasPos] = useState<{ top: number; left: number; placement: "top" | "bottom" } | null>(null);
   const [aliasReady, setAliasReady] = useState(false);
 
-  // variables
-  const toolbarButtons: { command: string; icon: Icons; tooltip: string }[] = [
-    { command: "bold", icon: "Bold", tooltip: `Bold (${Utils.GetOSShortCutIcons()} + B)` },
-    { command: "italic", icon: "Italic", tooltip: `Italic (${Utils.GetOSShortCutIcons()} + I)` },
-    { command: "underline", icon: "Underline", tooltip: `Underline (${Utils.GetOSShortCutIcons()} + U)` },
-    { command: "insertUnorderedList", icon: "BulletList", tooltip: "Bulleted List" },
-    { command: "insertOrderedList", icon: "NumberList", tooltip: "Numbered List" },
-    { command: "justifyLeft", icon: "TextAlingLeft", tooltip: "Align Left" },
-    { command: "justifyCenter", icon: "TextAlingCenter", tooltip: "Align Center" },
-    { command: "justifyRight", icon: "TextAlingRight", tooltip: "Align Right" },
-  ];
-  const triggerKey = dynamicList?.triggerKey ?? DEFAULT_TRIGGER_KEY;
+  // hooks
+  const { t } = useTranslation<ITextEditorLocale>(String(config?.locale ?? "tr"), {
+    tr: { ...TextEditorTR },
+    en: { ...TextEditorEN },
+  });
+  useValidationScroll(_container, validation);
   const filteredItems = useMemo(() => {
     if (!dynamicList || filtered == null) return [] as T[];
     return filterAliasItems(dynamicList.render?.items, dynamicList.render?.display, filtered);
@@ -139,19 +154,19 @@ const TextEditor = <T extends object>({
     const list = Array.isArray(filteredItems) ? filteredItems : [];
     return list.slice(aliasWindow.start, aliasWindow.end);
   }, [filteredItems, aliasWindow.start, aliasWindow.end]);
-  const _wrapperClassName: string[] = ["har-text-editor-wrapper"];
-  _wrapperClassName.push(
-    ...Utils.GetClassName(
-      variant,
-      undefined,
-      !Utils.IsNullOrEmpty(validation?.text) ? "red" : color,
-      border,
-      undefined,
-      undefined,
-      undefined,
-    ),
-  );
-  if (disabled) _wrapperClassName.push("disabled");
+
+  // variables
+  const toolbarButtons: { command: string; icon: Icons; tooltip: string }[] = [
+    { command: "bold", icon: "Bold", tooltip: `${t("TextEditor.Bold")} (${Utils.GetOSShortCutIcons()} + B)` },
+    { command: "italic", icon: "Italic", tooltip: `${t("TextEditor.Italic")} (${Utils.GetOSShortCutIcons()} + I)` },
+    { command: "underline", icon: "Underline", tooltip: `${t("TextEditor.Underline")} (${Utils.GetOSShortCutIcons()} + U)` },
+    { command: "insertUnorderedList", icon: "BulletList", tooltip: t("TextEditor.BulletedList") },
+    { command: "insertOrderedList", icon: "NumberList", tooltip: t("TextEditor.NumberedList") },
+    { command: "justifyLeft", icon: "TextAlingLeft", tooltip: t("TextEditor.AlignLeft") },
+    { command: "justifyCenter", icon: "TextAlingCenter", tooltip: t("TextEditor.AlignCenter") },
+    { command: "justifyRight", icon: "TextAlingRight", tooltip: t("TextEditor.AlignRight") },
+  ];
+  const triggerKey = dynamicList?.triggerKey ?? DEFAULT_TRIGGER_KEY;
 
   _dynamicList.current = dynamicList;
   _filteredItems.current = filteredItems;
@@ -440,8 +455,7 @@ const TextEditor = <T extends object>({
 
     // Eğer içeriği kendimiz değiştirmedikse ve gelen value farklıysa, içeriği güncelle
     if (iframeDocument.body.innerHTML !== value) {
-      // iframeDocument.body.innerHTML = value || `<p>${placeholder ?? ""}</p>`;
-      iframeDocument.body.innerHTML = value ?? "";
+      iframeDocument.body.replaceChildren(...Array.from(sanitizeHtml(value ?? "").childNodes));
     }
 
     // Cursor (caret) konumunu geri yükle
@@ -637,10 +651,7 @@ const TextEditor = <T extends object>({
   }, [atRect, filteredItems.length]);
 
   return (
-    <div
-      ref={_container}
-      className={_wrapperClassName.map((c) => c).join(" ")}
-    >
+    <div ref={_container} className={_wrapperClassName.join(" ")}>
       <div className="har-text-editor">
         {placeholder && (
           <label ref={_label}>
@@ -692,7 +703,7 @@ const TextEditor = <T extends object>({
               .filter(Boolean)
               .join(" ")}
             role="listbox"
-            aria-label="Mentions"
+            aria-label={t("TextEditor.Mentions")}
             aria-activedescendant={filteredItems[navigationIndex] ? `har-alias-option-${navigationIndex}` : undefined}
             style={{
               top: aliasPos?.top ?? 0,
@@ -774,13 +785,13 @@ const TextEditor = <T extends object>({
                 </div>
               </div>
             ) : (
-              <div className="har-alias-panel__empty">No matches</div>
+              <div className="har-alias-panel__empty">{t("TextEditor.Mentions.Empty")}</div>
             )}
 
             <div className="har-alias-panel__hint">
-              <span>↑↓ Navigate</span>
-              <span>↵ Select</span>
-              <span>esc Close</span>
+              <span>↑↓ {t("TextEditor.Mentions.Navigate")}</span>
+              <span>↵ {t("TextEditor.Mentions.Select")}</span>
+              <span>esc {t("TextEditor.Mentions.Close")}</span>
             </div>
           </div>,
           document.body,
@@ -789,4 +800,5 @@ const TextEditor = <T extends object>({
   );
 };
 
+TextEditor.displayName = "TextEditor";
 export default TextEditor;

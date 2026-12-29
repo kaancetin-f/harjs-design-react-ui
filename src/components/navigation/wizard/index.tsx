@@ -1,15 +1,15 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import IProps, { IWizardDrawerProps } from "./IProps";
+import "../../../assets/css/components/navigation/wizard/styles.css";
 import { useTranslation } from "@harjs/translation";
 import Typography from "../../data-display/typography";
-import "../../../assets/css/components/navigation/wizard/styles.css";
 import { Errors, ValidationProps } from "../../../libs/infrastructure/types";
 import Button from "../../form/button";
 import { useValidation } from "../../../libs/core/application/hooks";
 import Flex from "../../layout/grid-system/flex/Flex";
 import Drawer from "../../feedback/drawer";
-import IProps, { IWizardDrawerProps } from "./IProps";
 import { Icon } from "../../icons";
 import IWizardLocale from "../../../libs/core/application/locales/wizard/IWizardLocale";
 import WizardTR from "../../../libs/core/application/locales/wizard/tr";

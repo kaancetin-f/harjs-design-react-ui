@@ -1,0 +1,41 @@
+.har-tree-view {
+  &.radius-0 .node > .item {
+    border-radius: var(--radius-0);
+  }
+
+  &.radius-2 .node > .item {
+    border-radius: var(--radius-2);
+  }
+
+  &.radius-4 .node > .item {
+    border-radius: var(--radius-4);
+  }
+
+  &.radius-6 .node > .item {
+    border-radius: var(--radius-6);
+  }
+
+  &.radius-8 .node > .item {
+    border-radius: var(--radius-8);
+  }
+
+  &.radius-12 .node > .item {
+    border-radius: var(--radius-12);
+  }
+
+  &.radius-16 .node > .item {
+    border-radius: var(--radius-16);
+  }
+
+  &.radius-20 .node > .item {
+    border-radius: var(--radius-20);
+  }
+
+  &.radius-40 .node > .item {
+    border-radius: var(--radius-40);
+  }
+
+  &.radius-full .node > .item {
+    border-radius: var(--radius-full);
+  }
+}

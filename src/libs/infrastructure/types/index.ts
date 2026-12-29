@@ -1,6 +1,18 @@
 import React from "react";
 
 export type {
+  ISliderConfig,
+  ISliderMark,
+  ISliderTexts,
+  ISliderThumb,
+  SliderCollision,
+  SliderOrientation,
+  SliderOrigin,
+  SliderSize,
+  SliderThumbAlignment,
+} from "../../../components/form/slider/Props";
+
+export type {
   IRatingConfig,
   IRatingTexts,
   RatingHighlight,
@@ -13,6 +25,13 @@ export type {
   ToggleTipDirection,
   ToggleTipSize,
 } from "../../../components/feedback/toggle-tip/IProps";
+  ITimelineConfig,
+  ITimelineItemConfig,
+  ITimelineItemProps,
+  TimelineConnectorType,
+  TimelineSide,
+  TimelineSize,
+} from "../../../components/data-display/timeline/IProps";
 
 export type {
   ITransferListChange,
@@ -25,6 +44,24 @@ export type {
   TransferListMode,
   TransferListSide,
 } from "../../../components/data-display/transfer-list/IProps";
+
+export type {
+  ITreeViewConfig,
+  ITreeViewRenderInfo,
+  ITreeViewTexts,
+  TreeViewKey,
+  TreeViewSize,
+} from "../../../components/data-display/tree-view/Props";
+
+export type {
+  ISplitterConfig,
+  ISplitterHandle,
+  ISplitterPanelConfig,
+  ISplitterPanelProps,
+  ISplitterTexts,
+  SplitterOrientation,
+  SplitterSize,
+} from "../../../components/layout/splitter/IProps";
 
 // ============================================================================
 // 1. GLOBAL DESIGN SYSTEM TOKENS (Shared Types)
@@ -228,6 +265,10 @@ export interface ValidationProps<T> {
   /** Optional scrolling strategy configuration to target invalid nodes. */
   scrollTo?: boolean;
 }
+
+/** Reason a tag was not accepted by `Input.Tags`. */
+export type InputTagRejectReason = "max" | "duplicate" | "invalid";
+export type InputTagRejection = { value: string; reason: InputTagRejectReason };
 
 /** Error state feedback tracking mapped dynamically across data schemas. */
 export type Errors<TData> = Partial<{ [key in keyof TData]: string }>;

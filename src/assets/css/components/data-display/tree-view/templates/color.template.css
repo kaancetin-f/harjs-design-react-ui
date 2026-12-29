@@ -1,0 +1,25 @@
+&.__COLOR__ .node > .item[aria-selected="true"] {
+  background-color: var(__A12__);
+  color: var(__TEXT__);
+
+  > .expander {
+    color: var(__TEXT__);
+  }
+}
+
+&.__COLOR__.filled .node > .item[aria-selected="true"] {
+  background-color: var(__SOLID__);
+  color: var(__ON_SOLID__);
+
+  &:hover {
+    background-color: var(__SOLID_HOVER__);
+  }
+
+  &:active {
+    background-color: var(__SOLID_PRESSED__);
+  }
+
+  > .expander {
+    color: var(__ON_SOLID__);
+  }
+}

@@ -127,5 +127,6 @@ A toast slides in from its edge and fades in. The status ring stays still while 
 | `direction` | `"top-left" \| "top-right" \| "bottom-left" \| "bottom-right"` | `"bottom-left"` |
 | `trigger` | `boolean` | `false` |
 | `duration` | `number` | `3000` |
+| `config.locale` | `Intl.LocalesArgument` (name of the close button: `tr`, `en`) | `"tr"` |
 
-`useNotification()` returns `{ show, success, error, warning, information, promise }`. It throws outside `NotificationProvider`. Confirmations use [useConfirm](/docs/components/feedback/popup-confirm).
+`useNotification()` returns `{ show, success, error, warning, information, promise }`. It throws outside `NotificationProvider`. The provider takes `direction`, `duration` and `locale`; `locale` sets the language of the close button and of the default confirm buttons. Confirmations use [useConfirm](/docs/components/feedback/popup-confirm).

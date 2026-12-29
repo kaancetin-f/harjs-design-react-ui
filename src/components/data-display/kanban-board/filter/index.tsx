@@ -107,4 +107,5 @@ function Filter<T extends object>({ states, config }: IFilterProps<T>) {
   );
 }
 
+Filter.displayName = "KanbanBoard.Filter";
 export default Filter;

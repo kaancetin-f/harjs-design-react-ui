@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
-import Utils from "../../../../libs/infrastructure/shared/Utils";
-import IProps from "./Props";
+import React, { useRef, useState } from "react";
+import IProps from "./IProps";
 import "../../../../assets/css/components/form/checkbox-card/styles.css";
+import Utils from "../../../../libs/infrastructure/shared/Utils";
 import Checkbox from "../../checkbox/Checkbox";
 import { useRadioGroup } from "../group/context";
 import Title from "../../../data-display/typography/title/Title";
 import Paragraph from "../../../data-display/typography/paragraph/Paragraph";
+import useValidationScroll from "../../../../libs/core/application/hooks/useValidationScroll";
 
 const RadioCard: React.FC<IProps> = ({
   title,
@@ -22,31 +23,35 @@ const RadioCard: React.FC<IProps> = ({
   className,
   ...attributes
 }) => {
-  const group = useRadioGroup();
-  const resolvedName = attributes.name ?? group?.name;
-
   // refs
+  const _wrapper = useRef<HTMLDivElement>(null);
   const _cardClassName: string[] = ["har-checkbox-card"];
   const _contentClassName: string[] = ["content"];
 
   // states
   const [internalChecked, setInternalChecked] = useState<boolean>(attributes.defaultChecked ?? false);
 
+  // hooks
+  useValidationScroll(_wrapper, validation);
+  const group = useRadioGroup();
+
+  // variables
+  const resolvedName = attributes.name ?? group?.name;
   const isControlled = attributes.checked !== undefined;
   const isChecked = isControlled ? (attributes.checked ?? false) : internalChecked;
 
-  const _radioVariant = attributes.disabled
+  const radioVariant = attributes.disabled
     ? "surface-borderless"
     : color === "white" || variant === "filled" || variant === "surface" || variant === "surface-borderless"
       ? "filled"
       : variant;
 
-  let _radioColor = color;
-  if (validation?.text) _radioColor = "red";
-  else if (attributes.disabled) _radioColor = "gray";
-  else if (variant === "filled" && color !== "white") _radioColor = "white";
+  let radioColor = color;
+  if (validation?.text) radioColor = "red";
+  else if (attributes.disabled) radioColor = "gray";
+  else if (variant === "filled" && color !== "white") radioColor = "white";
   // Nötr (white) kart tasarım sistemindeki gibi standart Brand kontrolü kullanır
-  else if (color === "white") _radioColor = "primary";
+  else if (color === "white") radioColor = "primary";
 
   _contentClassName.push(orientation === "horizontal" ? "horizontal" : "vertical");
   _cardClassName.push(isChecked ? "checked" : "unchecked");
@@ -80,9 +85,9 @@ const RadioCard: React.FC<IProps> = ({
   };
 
   return (
-    <div className="har-checkbox-card-wrapper">
+    <div ref={_wrapper} className="har-checkbox-card-wrapper">
       <div
-        className={_cardClassName.map((c) => c).join(" ")}
+        className={_cardClassName.join(" ")}
         role="radio"
         aria-checked={isChecked}
         aria-disabled={attributes.disabled || undefined}
@@ -95,7 +100,7 @@ const RadioCard: React.FC<IProps> = ({
           handleSelect();
         }}
       >
-        <div className={_contentClassName.map((c) => c).join(" ")}>
+        <div className={_contentClassName.join(" ")}>
           {icon && <span className="icon">{icon}</span>}
           {title && (
             <Title size="md" fontWeight="600">
@@ -108,8 +113,8 @@ const RadioCard: React.FC<IProps> = ({
         <Checkbox
           type="radio"
           border={{ radius: "full" }}
-          variant={_radioVariant}
-          color={_radioColor}
+          variant={radioVariant}
+          color={radioColor}
           size={size}
           checked={isChecked}
           disabled={attributes.disabled}

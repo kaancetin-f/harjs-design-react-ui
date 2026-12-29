@@ -54,6 +54,10 @@ import { InputPin } from '@/components/demos/form/input/pin';
 import { InputDecimal } from '@/components/demos/form/input/decimal';
 import { InputFormattedDecimal } from '@/components/demos/form/input/formatted-decimal';
 import { InputPhone } from '@/components/demos/form/input/phone';
+import { InputTags } from '@/components/demos/form/input/tags';
+import { InputTagsLimit } from '@/components/demos/form/input/tags-limit';
+import { InputTagsValidate } from '@/components/demos/form/input/tags-validate';
+import { InputTagsBlur } from '@/components/demos/form/input/tags-blur';
 import { InputDisabled } from '@/components/demos/form/input/disabled';
 import { RadioBasic } from '@/components/demos/form/radio/basic';
 import { RadioSizes } from '@/components/demos/form/radio/sizes';
@@ -87,6 +91,27 @@ import { SelectMultiple } from '@/components/demos/form/select/multiple';
 import { SelectSelectionCount } from '@/components/demos/form/select/selection-count';
 import { SelectDisabled } from '@/components/demos/form/select/disabled';
 import { SelectValidation } from '@/components/demos/form/select/validation';
+import { SliderBasic } from '@/components/demos/form/slider/basic';
+import { SliderSizes } from '@/components/demos/form/slider/sizes';
+import { SliderVariants } from '@/components/demos/form/slider/variants';
+import { SliderColors } from '@/components/demos/form/slider/colors';
+import { SliderValue } from '@/components/demos/form/slider/value';
+import { SliderRange } from '@/components/demos/form/slider/range';
+import { SliderMinSteps } from '@/components/demos/form/slider/min-steps';
+import { SliderCollisions } from '@/components/demos/form/slider/collision';
+import { SliderThumbIcon } from '@/components/demos/form/slider/thumb-icon';
+import { SliderControlled } from '@/components/demos/form/slider/controlled';
+import { SliderChangeEnd } from '@/components/demos/form/slider/change-end';
+import { SliderDisabled } from '@/components/demos/form/slider/disabled';
+import { SliderValidation } from '@/components/demos/form/slider/validation';
+import { SliderSteps } from '@/components/demos/form/slider/steps';
+import { SliderAlignment } from '@/components/demos/form/slider/alignment';
+import { SliderOrigins } from '@/components/demos/form/slider/origin';
+import { SliderMarks } from '@/components/demos/form/slider/marks';
+import { SliderMarkLabels } from '@/components/demos/form/slider/mark-labels';
+import { SliderVertical } from '@/components/demos/form/slider/vertical';
+import { SliderTooltip } from '@/components/demos/form/slider/tooltip';
+import { SliderForm } from '@/components/demos/form/slider/form';
 import { SwitchBasic } from '@/components/demos/form/switch/basic';
 import { SwitchDisabled } from '@/components/demos/form/switch/disabled';
 import { SwitchLabel } from '@/components/demos/form/switch/label';
@@ -190,6 +215,18 @@ import { TabsVariants } from '@/components/demos/data-display/tabs/variants';
 import { TabsVertical } from '@/components/demos/data-display/tabs/vertical';
 import { TabsDisabled } from '@/components/demos/data-display/tabs/disabled';
 import { TabsResponsive } from '@/components/demos/data-display/tabs/responsive';
+import { TimelineBasic } from '@/components/demos/data-display/timeline/basic';
+import { TimelineSizes } from '@/components/demos/data-display/timeline/sizes';
+import { TimelineVariants } from '@/components/demos/data-display/timeline/variants';
+import { TimelineColors } from '@/components/demos/data-display/timeline/colors';
+import { TimelineRadius } from '@/components/demos/data-display/timeline/radius';
+import { TimelineOpposite } from '@/components/demos/data-display/timeline/opposite';
+import { TimelineSide } from '@/components/demos/data-display/timeline/side';
+import { TimelineAlternate } from '@/components/demos/data-display/timeline/alternate';
+import { TimelineItemSide } from '@/components/demos/data-display/timeline/item-side';
+import { TimelineConnector } from '@/components/demos/data-display/timeline/connector';
+import { TimelineLastConnector } from '@/components/demos/data-display/timeline/last-connector';
+import { TimelineComposition } from '@/components/demos/data-display/timeline/composition';
 import { TourBasic } from '@/components/demos/data-display/tour/basic';
 import { TourOnce } from '@/components/demos/data-display/tour/once';
 import { TourMissing } from '@/components/demos/data-display/tour/missing';
@@ -202,6 +239,22 @@ import { TransferListIcons } from '@/components/demos/data-display/transfer-list
 import { TransferListVisibility } from '@/components/demos/data-display/transfer-list/visibility';
 import { TransferListDisabled } from '@/components/demos/data-display/transfer-list/disabled';
 import { TransferListTexts } from '@/components/demos/data-display/transfer-list/texts';
+import { TreeViewBasic } from '@/components/demos/data-display/tree-view/basic';
+import { TreeViewSizes } from '@/components/demos/data-display/tree-view/sizes';
+import { TreeViewVariants } from '@/components/demos/data-display/tree-view/variants';
+import { TreeViewColors } from '@/components/demos/data-display/tree-view/colors';
+import { TreeViewDisabled } from '@/components/demos/data-display/tree-view/disabled';
+import { TreeViewControlled } from '@/components/demos/data-display/tree-view/controlled';
+import { TreeViewExpandOn } from '@/components/demos/data-display/tree-view/expand-on';
+import { TreeViewIcons } from '@/components/demos/data-display/tree-view/icons';
+import { TreeViewIndent } from '@/components/demos/data-display/tree-view/indent';
+import { TreeViewAsync } from '@/components/demos/data-display/tree-view/async';
+import { TreeViewSearch } from '@/components/demos/data-display/tree-view/search';
+import { TreeViewExpandAll } from '@/components/demos/data-display/tree-view/expand-all';
+import { TreeViewLinks } from '@/components/demos/data-display/tree-view/links';
+import { TreeViewMultiple } from '@/components/demos/data-display/tree-view/multiple';
+import { TreeViewCheckbox } from '@/components/demos/data-display/tree-view/checkbox';
+import { TreeViewMutation } from '@/components/demos/data-display/tree-view/mutation';
 import { AlertBasic } from '@/components/demos/feedback/alert/basic';
 import { AlertStatus } from '@/components/demos/feedback/alert/status';
 import { AlertHeading } from '@/components/demos/feedback/alert/heading';
@@ -389,6 +442,8 @@ import { GanttResourcePlanning } from '@/components/demos/charts/gantt/resource-
 import { GanttDependencies } from '@/components/demos/charts/gantt/dependencies';
 import { GanttPlannedVsActual } from '@/components/demos/charts/gantt/planned-vs-actual';
 import { GanttLargeDataset } from '@/components/demos/charts/gantt/large-dataset';
+import { PieBasic } from '@/components/demos/charts/pie/basic';
+import { PieSize } from '@/components/demos/charts/pie/size';
 import { LayoutBasic } from '@/components/demos/layout/layout/basic';
 import { LayoutStructureTop, LayoutStructureHeaderSider, LayoutStructureHeaderSiderRight, LayoutStructureSide } from '@/components/demos/layout/layout/structures';
 import { LayoutHeaderContentFooter } from '@/components/demos/layout/layout/header-content-footer';
@@ -403,6 +458,22 @@ import { LayoutResponsive } from '@/components/demos/layout/layout/responsive';
 import { LayoutFixedHeader } from '@/components/demos/layout/layout/fixed-header';
 import { LayoutFixedSider } from '@/components/demos/layout/layout/fixed-sider';
 import { LayoutFullWidth } from '@/components/demos/layout/layout/full-width';
+import { SplitterBasic } from '@/components/demos/layout/splitter/basic';
+import { SplitterVertical } from '@/components/demos/layout/splitter/vertical';
+import { SplitterMultiple } from '@/components/demos/layout/splitter/multiple';
+import { SplitterLimits } from '@/components/demos/layout/splitter/limits';
+import { SplitterUnits } from '@/components/demos/layout/splitter/units';
+import { SplitterCollapsible } from '@/components/demos/layout/splitter/collapsible';
+import { SplitterControlled } from '@/components/demos/layout/splitter/controlled';
+import { SplitterNested } from '@/components/demos/layout/splitter/nested';
+import { SplitterHandle } from '@/components/demos/layout/splitter/handle';
+import { SplitterColors } from '@/components/demos/layout/splitter/colors';
+import { SplitterDisabled } from '@/components/demos/layout/splitter/disabled';
+import { SplitterReset } from '@/components/demos/layout/splitter/reset';
+import { SplitterStorage } from '@/components/demos/layout/splitter/storage';
+import { SplitterConditional } from '@/components/demos/layout/splitter/conditional';
+import { SplitterDynamic } from '@/components/demos/layout/splitter/dynamic';
+import { SplitterWorkspace } from '@/components/demos/layout/splitter/workspace';
 
 export const mdxComponents = {
   pre: CodeBlock,
@@ -461,6 +532,10 @@ export const mdxComponents = {
   InputDecimal,
   InputFormattedDecimal,
   InputPhone,
+  InputTags,
+  InputTagsLimit,
+  InputTagsValidate,
+  InputTagsBlur,
   InputDisabled,
   RadioBasic,
   RadioSizes,
@@ -496,6 +571,27 @@ export const mdxComponents = {
   SelectSelectionCount,
   SelectDisabled,
   SelectValidation,
+  SliderBasic,
+  SliderSizes,
+  SliderVariants,
+  SliderColors,
+  SliderValue,
+  SliderRange,
+  SliderMinSteps,
+  SliderCollisions,
+  SliderThumbIcon,
+  SliderControlled,
+  SliderChangeEnd,
+  SliderDisabled,
+  SliderValidation,
+  SliderSteps,
+  SliderAlignment,
+  SliderOrigins,
+  SliderMarks,
+  SliderMarkLabels,
+  SliderVertical,
+  SliderTooltip,
+  SliderForm,
   SwitchBasic,
   SwitchDisabled,
   SwitchLabel,
@@ -599,6 +695,18 @@ export const mdxComponents = {
   TabsVertical,
   TabsDisabled,
   TabsResponsive,
+  TimelineBasic,
+  TimelineSizes,
+  TimelineVariants,
+  TimelineColors,
+  TimelineRadius,
+  TimelineOpposite,
+  TimelineSide,
+  TimelineAlternate,
+  TimelineItemSide,
+  TimelineConnector,
+  TimelineLastConnector,
+  TimelineComposition,
   TourBasic,
   TourOnce,
   TourMissing,
@@ -611,6 +719,22 @@ export const mdxComponents = {
   TransferListVisibility,
   TransferListDisabled,
   TransferListTexts,
+  TreeViewBasic,
+  TreeViewSizes,
+  TreeViewVariants,
+  TreeViewColors,
+  TreeViewDisabled,
+  TreeViewControlled,
+  TreeViewExpandOn,
+  TreeViewIcons,
+  TreeViewIndent,
+  TreeViewAsync,
+  TreeViewSearch,
+  TreeViewExpandAll,
+  TreeViewLinks,
+  TreeViewMultiple,
+  TreeViewCheckbox,
+  TreeViewMutation,
   AlertBasic,
   AlertStatus,
   AlertHeading,
@@ -797,6 +921,8 @@ export const mdxComponents = {
   GanttDependencies,
   GanttPlannedVsActual,
   GanttLargeDataset,
+  PieBasic,
+  PieSize,
   LayoutBasic,
   LayoutStructureTop,
   LayoutStructureHeaderSider,
@@ -814,4 +940,20 @@ export const mdxComponents = {
   LayoutFixedHeader,
   LayoutFixedSider,
   LayoutFullWidth,
+  SplitterBasic,
+  SplitterVertical,
+  SplitterMultiple,
+  SplitterLimits,
+  SplitterUnits,
+  SplitterCollapsible,
+  SplitterControlled,
+  SplitterNested,
+  SplitterHandle,
+  SplitterColors,
+  SplitterDisabled,
+  SplitterReset,
+  SplitterStorage,
+  SplitterConditional,
+  SplitterDynamic,
+  SplitterWorkspace,
 };

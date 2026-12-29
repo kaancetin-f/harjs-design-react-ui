@@ -64,16 +64,19 @@ type Props = {
   children: ReactNode;
   direction?: Direction;
   duration?: number;
+  /** Bildirim ve onay penceresindeki düğme metinlerinin dili. */
+  locale?: Intl.LocalesArgument;
 };
 
 const NotificationProvider = ({
   children,
   direction = "bottom-left",
   duration = 3000,
+  locale,
 }: Props) => {
   // refs
-  const commandRev = useRef(0);
-  const confirmResolver = useRef<((value: boolean) => void) | null>(null);
+  const _commandRev = useRef(0);
+  const _confirmResolver = useRef<((value: boolean) => void) | null>(null);
 
   // states
   const [command, setCommand] = useState<NotificationCommand | null>(null);
@@ -86,22 +89,22 @@ const NotificationProvider = ({
   // methods
   const dispatchToast = useCallback((next: Omit<NotificationCommand, "rev">) => {
     // Aynı id'li güncellemede rerender için rev artır.
-    commandRev.current += 1;
-    setCommand({ ...next, rev: commandRev.current });
+    _commandRev.current += 1;
+    setCommand({ ...next, rev: _commandRev.current });
   }, []);
 
   const settleConfirm = useCallback((value: boolean) => {
-    confirmResolver.current?.(value);
-    confirmResolver.current = null;
+    _confirmResolver.current?.(value);
+    _confirmResolver.current = null;
     setConfirm((current) => ({ ...current, open: false }));
   }, []);
 
   const askConfirm = useCallback((payload: ConfirmAskPayload) => {
     // Üst üste ask gelirse önceki promise'i false ile kapat.
-    confirmResolver.current?.(false);
+    _confirmResolver.current?.(false);
     setConfirm({ ...payload, open: true });
     return new Promise<boolean>((resolve) => {
-      confirmResolver.current = resolve;
+      _confirmResolver.current = resolve;
     });
   }, []);
 
@@ -132,7 +135,7 @@ const NotificationProvider = ({
     <NotificationContext.Provider value={value}>
       {children}
 
-      <Notification direction={direction} duration={duration} command={command} />
+      <Notification direction={direction} duration={duration} command={command} config={{ locale }} />
       <PopupConfirm
         title={confirm.title}
         message={confirm.message}
@@ -140,9 +143,12 @@ const NotificationProvider = ({
         isOpen={confirm.open}
         buttons={confirm.buttons}
         onConfirm={settleConfirm}
+        config={{ locale }}
       />
     </NotificationContext.Provider>
   );
 };
+
+NotificationProvider.displayName = "NotificationProvider";
 
 export { NotificationContext, NotificationProvider };
