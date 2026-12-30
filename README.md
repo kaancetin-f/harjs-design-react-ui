@@ -41,10 +41,4 @@ export default function App() {
 
 ## Documentation
 
-Local docs site (Fumadocs + Next.js):
-
-```bash
-npm run docs:dev
-```
-
-Open [http://localhost:3001](http://localhost:3001). Content lives in `docs/content/docs`.
+The docs site is [harjs.design](https://harjs.design). Its source lives in the [harjs-docs](https://github.com/kaancetin-f/harjs-docs) repository, together with the docs for `@harjs/vue-ui`.

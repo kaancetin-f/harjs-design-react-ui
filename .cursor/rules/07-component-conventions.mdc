@@ -18,4 +18,4 @@ Short version:
 - Generated CSS (`color.css`, `radius.css`, `size.css`) is never edited by hand: change `templates/*.template.css` and run `node css.cjs` in that folder.
 - Prop file: `IProps.ts` with `interface IProps extends ...` when the contract is pure interface inheritance; `Props.ts` with `type Props = {...} & ...` when it needs intersection/union (single/multiple discriminated union, `Omit<OtherProps>` composition).
 - Shared prop types come from `IGlobalProps.ts`; component-specific settings go under `config`; no `any`.
-- Docs: `docs/content/docs/components/<category>/<name>.mdx` (Import → Usage → Examples → Props) + one demo file per example in `docs/components/demos/<category>/<name>/`, registered in `docs/lib/ui.ts`, `docs/lib/navigation.ts` and `docs/components/mdx.tsx`.
+- Docs live in the separate `harjs-docs` repository: after the npm release, open a PR there (see `CLAUDE.md` §9).
