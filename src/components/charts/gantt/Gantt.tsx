@@ -12,6 +12,7 @@ import {
   canRedo as historyCanRedo,
   canUndo as historyCanUndo,
   cloneSnapshot,
+  collectCollapsedIds,
   collectDependencies,
   computeCriticalTaskIds,
   createHistory,
@@ -30,6 +31,7 @@ import {
   preserveFocalScroll,
   pushCommand,
   redo as historyRedo,
+  resolveDropResourceId,
   snapDate,
   clampToWorkingTimeSameDay,
   undo as historyUndo,
@@ -61,6 +63,10 @@ const STATUS_KEY: Record<GanttTaskStatus, keyof IGanttLocale> = {
 };
 
 const FILTER_STATUSES = ["planned", "in-progress", "completed", "delayed"] as const;
+
+const isEditable = (target: EventTarget | null) =>
+  target instanceof HTMLElement &&
+  (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
 
 type DragMode = "pan" | "move" | "resize-start" | "resize-end" | null;
 
@@ -138,6 +144,7 @@ const Gantt: React.FC<IProps> = ({
   const _rafId = useRef<number | null>(null);
   const _isPressedCtrl = useRef(false);
   const _drag = useRef<DragState | null>(null);
+  const _dragPreview = useRef<{ start: Date; end: Date } | null>(null);
   const _timelineRef = useRef<HTMLDivElement>(null);
   const _svgRef = useRef<SVGSVGElement>(null);
   const _timeGroupRef = useRef<SVGGElement>(null);
@@ -150,7 +157,7 @@ const Gantt: React.FC<IProps> = ({
   const [internalSearch, setInternalSearch] = useState("");
   const [internalFilters, setInternalFilters] = useState<GanttFilterState>({});
   const [showFilters, setShowFilters] = useState(false);
-  const [collapsedIds, setCollapsedIds] = useState<Set<string>>(new Set());
+  const [toggledIds, setToggledIds] = useState<Set<string>>(new Set());
   const [scrollX, setScrollX] = useState(0);
   const [scrollY, setScrollY] = useState(0);
   const [viewport, setViewport] = useState({ width: 0, height: 0 });
@@ -212,11 +219,15 @@ const Gantt: React.FC<IProps> = ({
     return expandAncestorsForMatches(tasks, matchIds);
   }, [mergedFilters.query, pagedTasks, tasks]);
 
-  const effectiveCollapsed = useMemo(() => {
-    const next = new Set(collapsedIds);
-    for (const id of autoExpandIds) next.delete(id);
-    return next;
-  }, [collapsedIds, autoExpandIds]);
+  const effectiveCollapsed = useMemo(
+    () =>
+      collectCollapsedIds(
+        viewMode === "resource" && resources?.length ? resources : pagedTasks,
+        toggledIds,
+        autoExpandIds,
+      ),
+    [viewMode, resources, pagedTasks, toggledIds, autoExpandIds],
+  );
 
   const rows: FlatRow[] = useMemo(() => {
     if (viewMode === "resource" && resources?.length) {
@@ -381,7 +392,7 @@ const Gantt: React.FC<IProps> = ({
         onTaskChange?.(payload);
         if (meta.reason === "move") onTaskMove?.(payload);
         if (meta.reason === "resize-start" || meta.reason === "resize-end") onTaskResize?.(payload);
-        if (meta.reason === "resource") onResourceChange?.(task, task.resourceId);
+        if (previous.resourceId !== task.resourceId) onResourceChange?.(task, task.resourceId);
       }
     },
     [dependenciesProp, isTasksControlled, onTaskChange, onTaskMove, onTaskResize, onResourceChange],
@@ -392,27 +403,25 @@ const Gantt: React.FC<IProps> = ({
       if (!isTasksControlled) setInternalTasks(snapshot.tasks);
       for (const task of snapshot.tasks) {
         const previous = _latestTasks.current.find((t) => String(t.id) === String(task.id));
-        if (previous) onTaskChange?.({ task, previous, reason: "update" });
+        if (!previous) continue;
+        onTaskChange?.({ task, previous, reason: "update" });
+        if (previous.resourceId !== task.resourceId) onResourceChange?.(task, task.resourceId);
       }
     },
-    [isTasksControlled, onTaskChange],
+    [isTasksControlled, onTaskChange, onResourceChange],
   );
 
   const handleUndo = useCallback(() => {
-    setHistory((h) => {
-      const result = historyUndo(h);
-      if (result.snapshot) applySnapshot(result.snapshot);
-      return result.state;
-    });
-  }, [applySnapshot]);
+    const result = historyUndo(history);
+    setHistory(result.state);
+    if (result.snapshot) applySnapshot(result.snapshot);
+  }, [history, applySnapshot]);
 
   const handleRedo = useCallback(() => {
-    setHistory((h) => {
-      const result = historyRedo(h);
-      if (result.snapshot) applySnapshot(result.snapshot);
-      return result.state;
-    });
-  }, [applySnapshot]);
+    const result = historyRedo(history);
+    setHistory(result.state);
+    if (result.snapshot) applySnapshot(result.snapshot);
+  }, [history, applySnapshot]);
 
 
   const syncTimeGroup = useCallback((x: number) => {
@@ -513,6 +522,16 @@ const Gantt: React.FC<IProps> = ({
       onTaskSelect?.(task, event);
     },
     [selectedIds, taskRows, setSelected, onTaskSelect],
+  );
+
+  // Fareyle tıklamada seçim mousedown'da yapılır; ikinci kez yapılırsa Ctrl ile eklenen görev geri çıkar.
+  // Yardımcı teknolojinin tetiklediği tıklamada mousedown olmaz (detail 0), seçim burada yapılır.
+  const handleTaskClick = useCallback(
+    (task: Task, event: React.MouseEvent) => {
+      if (event.detail === 0) updateSelection(task, event);
+      onTaskClick?.(task, event);
+    },
+    [updateSelection, onTaskClick],
   );
 
   const beginTaskDrag = useCallback(
@@ -633,51 +652,42 @@ const Gantt: React.FC<IProps> = ({
         nextEnd = new Date(nextStart.getTime() + minDurationMs);
       }
 
-      setDragPreview(new Map([[drag.taskId, { start: nextStart, end: nextEnd }]]));
+      _dragPreview.current = { start: nextStart, end: nextEnd };
+      setDragPreview(new Map([[drag.taskId, _dragPreview.current]]));
     };
 
     const onUp = (event: MouseEvent) => {
       const drag = _drag.current;
+      const finalPreview = _dragPreview.current;
       _drag.current = null;
-      if (!drag || drag.mode === "pan" || !drag.taskId) {
-        setDragPreview(new Map());
-        return;
-      }
+      _dragPreview.current = null;
+      setDragPreview(new Map());
+      if (!drag || drag.mode === "pan" || !drag.taskId || !finalPreview) return;
 
-      setDragPreview((current) => {
-        const finalPreview = current.get(drag.taskId!);
-        if (!finalPreview) return new Map();
+      const previous = _latestTasks.current;
+      const nextTasks = previous.map((task) => {
+        if (String(task.id) !== drag.taskId) return task;
 
-        const previous = _latestTasks.current;
-        const nextTasks = previous.map((task) => {
-          if (String(task.id) !== drag.taskId) return task;
-
-          let resourceId = task.resourceId;
-          if (viewMode === "resource" && resources?.length && drag.mode === "move") {
-            const rect = _timelineRef.current?.getBoundingClientRect();
-            if (rect) {
-              const y = event.clientY - rect.top + _scrollY.current;
-              const rowIndex = Math.floor(y / rowHeight);
-              const row = rows[rowIndex];
-              if (row?.resource) resourceId = row.resource.id;
-              else if (row?.task?.resourceId) resourceId = row.task.resourceId;
-            }
+        let resourceId = task.resourceId;
+        if (viewMode === "resource" && resources?.length && drag.mode === "move") {
+          const rect = _timelineRef.current?.getBoundingClientRect();
+          if (rect) {
+            const y = event.clientY - rect.top - HEADER_BAND + _scrollY.current;
+            resourceId = resolveDropResourceId(task, rows[Math.floor(y / rowHeight)]);
           }
+        }
 
-          return {
-            ...task,
-            start: finalPreview.start.toISOString(),
-            end: finalPreview.end.toISOString(),
-            resourceId,
-          };
-        });
-
-        const reason =
-          drag.mode === "move" ? "move" : drag.mode === "resize-start" ? "resize-start" : "resize-end";
-        const type = drag.mode === "move" ? "move-task" : "resize-task";
-        commitTasks(nextTasks, { type, previous, reason });
-        return new Map();
+        return {
+          ...task,
+          start: finalPreview.start.toISOString(),
+          end: finalPreview.end.toISOString(),
+          resourceId,
+        };
       });
+
+      const reason = drag.mode === "move" ? "move" : drag.mode === "resize-start" ? "resize-start" : "resize-end";
+      const type = drag.mode === "move" ? "move-task" : "resize-task";
+      commitTasks(nextTasks, { type, previous, reason });
     };
 
     window.addEventListener("mousemove", onMove);
@@ -704,6 +714,8 @@ const Gantt: React.FC<IProps> = ({
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (["Control", "Meta"].includes(event.key)) _isPressedCtrl.current = true;
+      // Metin alanında geri alma tarayıcıya aittir
+      if (isEditable(event.target)) return;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "z") {
         event.preventDefault();
         if (event.shiftKey) handleRedo();
@@ -881,7 +893,7 @@ const Gantt: React.FC<IProps> = ({
             setScrollY(next);
           }}
           onToggleCollapse={(id) => {
-            setCollapsedIds((prev) => {
+            setToggledIds((prev) => {
               const next = new Set(prev);
               if (next.has(id)) next.delete(id);
               else next.add(id);
@@ -1131,10 +1143,7 @@ const Gantt: React.FC<IProps> = ({
                                 className="har-gantt-task har-gantt-milestone"
                                 transform={`translate(${cx}, ${cy})`}
                                 onMouseDown={(e) => beginTaskDrag(bar.task, "move", e)}
-                                onClick={(e) => {
-                                  updateSelection(bar.task, e);
-                                  onTaskClick?.(bar.task, e);
-                                }}
+                                onClick={(e) => handleTaskClick(bar.task, e)}
                                 onDoubleClick={(e) => onTaskDoubleClick?.(bar.task, e)}
                                 onContextMenu={(e) => {
                                   e.preventDefault();
@@ -1170,10 +1179,7 @@ const Gantt: React.FC<IProps> = ({
                                 }
                               }}
                               onMouseDown={(e) => beginTaskDrag(bar.task, "move", e)}
-                              onClick={(e) => {
-                                updateSelection(bar.task, e);
-                                onTaskClick?.(bar.task, e);
-                              }}
+                              onClick={(e) => handleTaskClick(bar.task, e)}
                               onDoubleClick={(e) => onTaskDoubleClick?.(bar.task, e)}
                               onContextMenu={(e) => {
                                 e.preventDefault();

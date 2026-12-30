@@ -1,6 +1,23 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { resolveGanttLanguage, toLocaleTag } from "./helpers.ts";
+import {
+  buildResourceRows,
+  buildTaskTreeRows,
+  collectCollapsedIds,
+  createTimelineGeometry,
+  layoutTaskBars,
+  resolveDropResourceId,
+  resolveGanttLanguage,
+  toLocaleTag,
+} from "./helpers.ts";
+
+const task = (id: string, rest = {}) => ({
+  id,
+  name: id,
+  start: "2026-01-02T08:00:00.000Z",
+  end: "2026-01-03T08:00:00.000Z",
+  ...rest,
+});
 
 test("toLocaleTag maps short language codes", () => {
   assert.equal(toLocaleTag(), "tr-TR");
@@ -19,4 +36,42 @@ test("resolveGanttLanguage keeps Turkish tags on the tr dictionary", () => {
   assert.equal(resolveGanttLanguage("TR"), "tr");
   assert.equal(resolveGanttLanguage("en"), "en");
   assert.equal(resolveGanttLanguage("en-US"), "en");
+});
+
+test("collapsed: true is only the starting state", () => {
+  const items = [{ id: 1, collapsed: true }, { id: 2 }];
+  assert.deepEqual([...collectCollapsedIds(items, new Set(), new Set())], ["1"]);
+  assert.deepEqual([...collectCollapsedIds(items, new Set(["1", "2"]), new Set())], ["2"]);
+  assert.deepEqual([...collectCollapsedIds(items, new Set(), new Set(["1"]))], []);
+
+  const tasks = [task("p", { collapsed: true }), task("c", { parentId: "p" })];
+  assert.equal(buildTaskTreeRows(tasks, new Set(["p"])).length, 1);
+  assert.equal(buildTaskTreeRows(tasks, new Set()).length, 2);
+});
+
+test("tasks inside a collapsed group get no bar", () => {
+  const tasks = [task("1", { resourceId: "A" }), task("2", { resourceId: "B" })];
+  const rows = buildResourceRows([{ id: "A", name: "A" }, { id: "B", name: "B" }], tasks, new Set(["A"]));
+  const bars = layoutTaskBars({
+    tasks,
+    rowIndexByTaskId: new Map(rows.flatMap((row, index) => (row.task ? [[String(row.task.id), index] as const] : []))),
+    geometry: createTimelineGeometry({
+      timelineStart: new Date("2026-01-01T00:00:00.000Z"),
+      timelineEnd: new Date("2026-01-10T00:00:00.000Z"),
+      zoom: "day",
+    }),
+    rowHeight: 40,
+  });
+  assert.deepEqual(bars.map((bar) => [bar.id, bar.rowIndex]), [["2", 2]]);
+});
+
+test("dropping a task resolves the resource of the target row", () => {
+  const resource = { id: "B", name: "B" };
+  const resourceRow = { id: "resource:B", kind: "resource" as const, depth: 0, resource, label: "B" };
+  const taskRow = { id: "2", kind: "task" as const, depth: 1, task: task("2", { machineId: "B" }), label: "2" };
+
+  assert.equal(resolveDropResourceId(task("1", { resourceId: "A" }), resourceRow), "B");
+  assert.equal(resolveDropResourceId(task("1", { resourceId: "A" }), taskRow), "B");
+  assert.equal(resolveDropResourceId(task("1", { resourceId: "A" }), undefined), "A");
+  assert.equal(resolveDropResourceId(task("1", { machineId: "B" }), resourceRow), undefined);
 });
