@@ -14,7 +14,6 @@ node --test $(find src -name '*.test.ts')      # helper birim testleri (Node 22+
 npm run lint:css                               # CSS'te ham değer (px, hex, weight) kalmadığını denetler
 npm run tokens                                 # tokens.json'dan core token CSS'ini yeniden üretir
 npm run test:compat -- vite                    # uyumluluk smoke testi
-npm run docs:dev                               # docs sitesi (localhost:3001)
 ```
 
 Bir değişiklik bitmeden önce tip kontrolü, birim testleri ve `lint:css` geçmelidir.
@@ -224,7 +223,7 @@ export default Button;
   | Ölçek (Figma dışı kararlar) | `scale.css` | `--size-control-md`, `--size-icon-sm`, `--size-360`, `--z-index-popup`, `--motion-duration-220` |
 
 - `tokens/` altındaki dosyalar `src/scripts/tokens/tokens.json` kaynağından `npm run tokens` ile üretilir ve elle düzenlenmez. Figma'da bir değişken değiştiğinde önce `tokens.json` güncellenir.
-- Yalnız docs'taki Colors sayfasındaki renkler kullanılır: primitive palet (`tokens/primitives.css`, `--<aile>-<ton>` ör. `--blue-600`) ve Figma semantic token'ları (`tokens/semantic.css`, `--color-*`). Kütüphane bunların dışında renk değişkeni üretmez ve tanımlamaz; `core/tokens` altında olmayan bir `--color-*` adı `npm run lint:css` ile yakalanır.
+- Yalnız docs sitesindeki Colors sayfasında yer alan renkler kullanılır: primitive palet (`tokens/primitives.css`, `--<aile>-<ton>` ör. `--blue-600`) ve Figma semantic token'ları (`tokens/semantic.css`, `--color-*`). Kütüphane bunların dışında renk değişkeni üretmez ve tanımlamaz; `core/tokens` altında olmayan bir `--color-*` adı `npm run lint:css` ile yakalanır.
 - Temaya göre değişmesi gereken zemin, metin, ikon ve çerçeve renklerinde semantic token kullanılır (`--color-text-*`, `--color-icon-*`, `--color-background-*`, `--color-border-*`). Kullanıcının seçtiği palet renkleri (`color="blue"`) primitive tonu doğrudan kullanır (`--blue-600`). Primitive tonlar temaya göre değişmez; dark'ta farklı bir ton gerekiyorsa yeni değişken yazılmaz, `light-dark(var(--blue-700), var(--blue-400))` kullanılır (`color-scheme` semantic.css'teki `data-theme` seçicilerinden miras alınır). Karartma katmanı `--color-transparent-overlay`, dolu zemin ya da görsel üstü metin `--color-text-on-dark` ile yazılır; daha açık bir ton ya da saydam bir palet tonu gerekiyorsa `color-mix(in srgb, var(--blue-500) 8%, transparent)` kullanılır.
 - Tema `<html data-theme="light|dark">` ile seçilir; nitelik yoksa sistem tercihi (`prefers-color-scheme`) uygulanır.
 - Boşluk ve küçük ölçüler (≤ 80px) `--space-*`, daha büyük genişlik/yükseklikler `--size-*`, kontrol yükseklikleri `--size-control-*`, ikonlar `--size-icon-*` ile yazılır. Ölçekte olmayan bir değer gerekiyorsa en yakın token seçilir; gerçekten ölçek dışı bir sınır (ör. çizim tuvali) gerekiyorsa bileşen kökünde `--_<ad>-<amaç>: 8000px;` olarak tanımlanır ve kullanımda `var()` ile çağrılır.
@@ -243,39 +242,12 @@ export default Button;
 
 ## 9. Docs
 
-Her yeni bileşen için iki parça yazılır:
+Docs sitesi ayrı repodadır: [harjs-docs](https://github.com/kaancetin-f/harjs-docs). Site bu paketi npm'den kurar; bu yüzden sıra şöyledir:
 
-1. `docs/content/docs/components/<kategori>/<ad>.mdx`
+1. Bileşen bu repoda tamamlanır ve yeni sürüm npm'e yayınlanır.
+2. `harjs-docs` reposunda paketin yeni sürümüne geçen, sayfayı (Props tablosu dahil), demoları ve kayıtları ekleyen bir PR açılır. Yazım düzeni o reponun `CLAUDE.md` dosyasındadır.
 
-   ```mdx
-   ---
-   title: Xyz
-   description: Tek cümlede ne işe yaradığı.
-   ---
-
-   Kısa tanım paragrafı: ana prop'lar ve ne zaman kullanılacağı.
-
-   ## Import
-   ## Usage          (varsayılanlar + <Example><XyzBasic /></Example>)
-   ## Examples
-   ### <Özellik>     (bir cümle açıklama + <Example>)
-   ## Accessibility  (isteğe bağlı)
-   ## Best practices (isteğe bağlı)
-   ## Props          (| Prop | Type | Default | tablosu; iç içe alanlar `config.bar` biçiminde)
-   ```
-
-2. Her örnek için ayrı bir demo dosyası `docs/components/demos/<kategori>/<ad>/<örnek>.tsx`:
-
-   ```tsx
-   'use client';
-   import { Xyz } from '@/lib/ui';
-   export function XyzBasic() { return <Xyz ... />; }
-   ```
-
-3. Kayıtlar:
-   - `docs/lib/ui.ts`: `export { default as Xyz } from "../../src/components/<kategori>/<ad>";`
-   - `docs/lib/navigation.ts`: `{ title: "Xyz", slug: "<kategori>/<ad>" }`
-   - `docs/components/mdx.tsx`: her demo fonksiyonu import edilip MDX bileşenleri listesine eklenir.
+Prop'u, varsayılan değeri ya da davranışı değişen mevcut bileşenlerin docs sayfası da aynı yolla güncellenir.
 
 ## 10. Yeni bileşen kontrol listesi
 
@@ -286,5 +258,5 @@ Her yeni bileşen için iki parça yazılır:
 - [ ] Metinler locale dosyalarında (tr + en)
 - [ ] Saf mantık `helpers.ts` içinde ve `helpers.test.ts` ile test edildi
 - [ ] `src/index.ts` export'u eklendi
-- [ ] Docs sayfası (Props tablosu dahil), demo dosyaları ve docs kayıtları (`ui.ts`, `navigation.ts`, `mdx.tsx`) yazıldı
+- [ ] Yayından sonra `harjs-docs` reposunda docs PR'ı açıldı (§9)
 - [ ] `npx tsc --noEmit` ve birim testleri geçti

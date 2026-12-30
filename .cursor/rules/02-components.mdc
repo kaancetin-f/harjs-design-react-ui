@@ -129,10 +129,6 @@ In overlays, this repo:
 - Focus restore + body scroll lock:
   - `src/components/feedback/modal/index.tsx`
 
-Demo usage (open setter/get):
-
-- `docs/components/demos/feedback/modal/basic.tsx`
-
 ### Popover
 
 - Popover trigger is the child element; ARIA information is injected via `React.cloneElement`

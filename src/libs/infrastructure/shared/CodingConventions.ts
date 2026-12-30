@@ -5,9 +5,7 @@
  * `"component body order refs states"`. Do not re-ask the user.
  *
  * Canonical implementations: Button, Select, Modal, Popover, Steps, Kanban.
- * Docs (`docs/components`, `docs/lib`, `docs/app`) follow the same TSX
- * section order and nested CSS. Demo files under `docs/components/demos/`
- * stay presentational; do not churn them just to add empty sections.
+ * The docs site lives in the separate `harjs-docs` repository.
  */
 
 /** Component function body section order. Omit a section if it is empty. */
@@ -62,10 +60,9 @@ export const COMPONENT_SECTION_COMMENTS: Record<ComponentSection, string> = {
 export const COMPONENT_SECTION_RULES = COMPONENT_SECTION_COMMENTS;
 
 /**
- * CSS nesting rules for `src/assets/css` and `docs/app/globals.css`.
+ * CSS nesting rules for `src/assets/css`.
  *
  * - One root per file (library): `.har-<component>` or `.har-<component>-wrapper`.
- * - Docs chrome roots: `.docs-root`, `.shell`, `.example`, `.prose`, `.landing`.
  * - Direct children: `> .header`, `> .content`.
  * - Self modifiers: `&.opened`, `&.filled`, `&.is-ready`.
  * - Nest descendants under the parent they belong to.
@@ -78,31 +75,8 @@ export const COMPONENT_SECTION_RULES = COMPONENT_SECTION_COMMENTS;
  */
 export const CSS_NESTING_RULES = {
   root: ".har-<component>",
-  docsRoot: ".docs-root",
   child: ">",
   modifier: "&",
-} as const;
-
-/**
- * Docs site (`docs/`) — keep the stack small.
- *
- * MDX: `next-mdx-remote` + `remark-gfm`. Live TSX compile: `sucrase`.
- * Do not re-add gray-matter, github-slugger, rehype-slug, rehype-pretty-code,
- * rehype-autolink-headings, or shiki. Frontmatter, heading ids, and code
- * highlight live in `docs/lib/frontmatter.ts`, `docs/lib/slug.ts`,
- * and `Typography.Code` (`src/components/data-display/typography/code`).
- * Docs re-export the tokenizer from `docs/lib/highlight.ts`.
- *
- * Examples: demo files in `docs/components/demos/` are the single source.
- * Register in `docs/components/mdx.tsx`. MDX uses `<Example><ButtonBasic /></Example>`.
- */
-export const DOCS_STACK = {
-  mdx: "next-mdx-remote",
-  gfm: "remark-gfm",
-  liveCompile: "sucrase",
-  frontmatter: "docs/lib/frontmatter.ts",
-  slug: "docs/lib/slug.ts",
-  highlight: "src/components/data-display/typography/code/highlight.ts",
 } as const;
 
 /** Shared prop mixins. Do not invent parallel variant types. */

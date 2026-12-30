@@ -12,7 +12,6 @@ This rule set provides a permanent and sustainable **AI development context / ar
 Repo root:
 
 - `src/` : actual library source code
-- `docs/` : docs site (MDX + demo/example pages)
 - `dist/` : build output (for package publishing)
 
 ## Main source directory
@@ -130,15 +129,7 @@ Important: There is no unit test script in package scripts; `helpers.test.ts` fi
 
 ## Story/demo infrastructure
 
-Docs site:
-
-- Demo sources: `docs/components/demos/**`
-- MDX component map: `docs/components/mdx.tsx` (e.g., registers exports like `ButtonBasic`, `ModalBasic`)
-
-Example references:
-
-- `docs/components/mdx.tsx`
-- `docs/components/demos/feedback/modal/basic.tsx`
+The docs site (MDX pages + demos) lives in a separate repository, `harjs-docs`, and installs this package from npm.
 
 ## Public exports / export graph
 

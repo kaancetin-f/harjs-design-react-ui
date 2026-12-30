@@ -48,10 +48,6 @@
     "clean": "rm -rf dist/",
     "tokens": "node src/scripts/tokens/generate.mjs",
     "lint:css": "node src/scripts/lint-css.mjs",
-    "docs:dev": "npm run dev --prefix docs",
-    "docs:build": "npm run build --prefix docs",
-    "docs:start": "npm run start --prefix docs",
-    "docs:docker": "docker build -t harjs-design ./docs && docker run --rm -p 3000:3000 --name harjs-design harjs-design",
     "test": "node --test \"src/**/*.test.ts\"",
     "test:compat": "node src/scripts/compatibility/verify.mjs"
   },
