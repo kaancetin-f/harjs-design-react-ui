@@ -6,6 +6,7 @@ import {
   collectCollapsedIds,
   createTimelineGeometry,
   layoutTaskBars,
+  resolveDraggedRange,
   resolveDropResourceId,
   resolveGanttLanguage,
   toLocaleTag,
@@ -74,4 +75,33 @@ test("dropping a task resolves the resource of the target row", () => {
   assert.equal(resolveDropResourceId(task("1", { resourceId: "A" }), taskRow), "B");
   assert.equal(resolveDropResourceId(task("1", { resourceId: "A" }), undefined), "A");
   assert.equal(resolveDropResourceId(task("1", { machineId: "B" }), resourceRow), undefined);
+});
+
+test("moving a task keeps its duration across days off", () => {
+  const HOUR = 3_600_000;
+  // 1 Ocak 2026 perşembe
+  const base = { start: new Date(2026, 0, 1, 11), end: new Date(2026, 0, 2, 11), snap: "15min" as const, minDurationMs: 15 * 60_000 };
+
+  const starts = [1, 2, 3, 4].map((days) => {
+    const range = resolveDraggedRange({ ...base, mode: "move", deltaMs: days * 24 * HOUR });
+    assert.equal(range.end.getTime() - range.start.getTime(), 24 * HOUR);
+    return range.start.getDate();
+  });
+  assert.deepEqual(starts, [2, 5, 5, 5]);
+
+  const milestone = resolveDraggedRange({ ...base, end: base.start, mode: "move", deltaMs: 24 * HOUR });
+  assert.equal(milestone.end.getTime(), milestone.start.getTime());
+});
+
+test("resizing changes only the dragged edge", () => {
+  const HOUR = 3_600_000;
+  const base = { start: new Date(2026, 0, 3, 11), end: new Date(2026, 0, 6, 11), snap: "15min" as const, minDurationMs: HOUR };
+
+  const grown = resolveDraggedRange({ ...base, mode: "resize-end", deltaMs: 24 * HOUR });
+  assert.equal(grown.start.getTime(), base.start.getTime());
+  assert.equal(grown.end.getTime(), new Date(2026, 0, 7, 11).getTime());
+
+  const shrunk = resolveDraggedRange({ ...base, mode: "resize-start", deltaMs: 30 * 24 * HOUR });
+  assert.equal(shrunk.end.getTime(), base.end.getTime());
+  assert.equal(shrunk.start.getTime(), base.end.getTime() - HOUR);
 });
