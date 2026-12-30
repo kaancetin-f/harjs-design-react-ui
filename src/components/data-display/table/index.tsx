@@ -109,6 +109,10 @@ const Table = forwardRef(
     const _filterCheckboxItems = useRef<(HTMLInputElement | null)[]>([]);
     const _searchTextInputs = useRef<(HTMLInputElement | null)[]>([]);
     const _searchTimeOut = useRef<NodeJS.Timeout | null>(null);
+    // Sunucuya gönderilmeyi bekleyen aramalar; başka sütunda yazmak öncekini düşürmez
+    const _pendingSearch = useRef<{ [key: string]: FilterValue }>({});
+    // Temizle'ye basılınca artar; gönderilmeden silinen değer sayı alanlarında kalmasın diye alanlar yenilenir
+    const _filterClearCount = useRef(0);
     const _filterButton = useRef<(HTMLButtonElement | null)[]>([]);
     const _globalSearchInput = useRef<HTMLInputElement>(null);
     const _selectionItems = useRef<T[]>([]);
@@ -291,6 +295,13 @@ const Table = forwardRef(
       [filterPopupOption, config.isServerSide, appliedSearch, searchedText],
     );
 
+    const takePendingSearch = () => {
+      if (_searchTimeOut.current) clearTimeout(_searchTimeOut.current);
+      const pending = _pendingSearch.current;
+      _pendingSearch.current = {};
+      return pending;
+    };
+
     const handleSearch = useCallback(
       (
         name: string,
@@ -309,12 +320,12 @@ const Table = forwardRef(
 
         if (config.isServerSide) {
           if (_searchTimeOut.current) clearTimeout(_searchTimeOut.current);
+          _pendingSearch.current[name] = { value: value, operator: operator };
           _searchTimeOut.current = setTimeout(
             () => {
-              setAppliedSearch((prev) => ({
-                ...prev,
-                [name]: { value: value, operator: operator },
-              }));
+              const pending = takePendingSearch();
+              if (Object.keys(pending).length === 0) return;
+              setAppliedSearch((prev) => ({ ...prev, ...pending }));
               if (pagination) pagination.onChange?.(1, selectedPerPage);
             },
             dataType === "date" ||
@@ -384,6 +395,8 @@ const Table = forwardRef(
       const operator = getTextOperator(name);
       const isValueless = dataType === "string" && VALUELESS_OPERATORS.includes(operator);
       const text = typeof filterValue === "object" ? "" : String(filterValue ?? "");
+      // Henüz sunucuya gitmemiş değer varsa sonraki değişiklik onun üstüne yazılır
+      const getLatestValue = () => _pendingSearch.current[name]?.value ?? filterValue;
 
       // Panel başlığındaki Clear, yalnız bu kolonun filtresini sıfırlar
       const handleClear = () => {
@@ -400,6 +413,8 @@ const Table = forwardRef(
         }
 
         if (config.isServerSide) {
+          delete _pendingSearch.current[name];
+          _filterClearCount.current++;
           setAppliedSearch((prev) => {
             const _state = { ...prev };
             delete _state[name];
@@ -438,8 +453,10 @@ const Table = forwardRef(
                     const nextOperator = next.value as FilterOperator;
                     setFilterPopupOption({ key: name, option: next });
                     // Yazılı bir arama varsa ya da eski/yeni koşul metin istemiyorsa hemen yeniden uygula
-                    if (text || isValueless || VALUELESS_OPERATORS.includes(nextOperator)) {
-                      handleSearch(name, text, dataType, nextOperator);
+                    const latest = getLatestValue();
+                    const latestText = typeof latest === "object" ? "" : String(latest ?? "");
+                    if (latestText || isValueless || VALUELESS_OPERATORS.includes(nextOperator)) {
+                      handleSearch(name, latestText, dataType, nextOperator);
                     }
                   }}
                   placeholder={t("Table.Filters.Where.Input.Placeholder")}
@@ -463,13 +480,16 @@ const Table = forwardRef(
 
             const handleRange = (edge: "min" | "max", text: string) => {
               const number = text.trim() === "" ? undefined : Number(text);
-              const next: NumberRangeValue = { ...range, [edge]: Number.isNaN(number) ? undefined : number };
+              const latest = getLatestValue();
+              const base = typeof latest === "object" && !("start" in latest) ? latest : range;
+              const next: NumberRangeValue = { ...base, [edge]: Number.isNaN(number) ? undefined : number };
               handleSearch(name, next, dataType);
             };
 
             render = (
               <Flex gap="var(--space-8)" alignItems="center" className="number-range">
                 <Input
+                  key={`min-${_filterClearCount.current}`}
                   type="number"
                   inputMode="decimal"
                   value={range.min ?? ""}
@@ -481,6 +501,7 @@ const Table = forwardRef(
                   –
                 </span>
                 <Input
+                  key={`max-${_filterClearCount.current}`}
                   type="number"
                   inputMode="decimal"
                   value={range.max ?? ""}
@@ -758,8 +779,8 @@ const Table = forwardRef(
     useEffect(() => {
       if (!checkboxSelectedParams) return;
       if (config.isServerSide) {
-        if (_searchTimeOut.current) clearTimeout(_searchTimeOut.current);
-        setAppliedSearch((prev) => ({ ...prev, ...checkboxSelectedParams }));
+        const pending = takePendingSearch();
+        setAppliedSearch((prev) => ({ ...prev, ...pending, ...checkboxSelectedParams }));
       } else {
         setSearchedText((prev) => ({ ...prev, ...checkboxSelectedParams }));
       }
@@ -885,6 +906,7 @@ const Table = forwardRef(
     };
 
     const handleClearFilters = useCallback(() => {
+      takePendingSearch();
       setSearchedText(null);
       setAppliedSearch(null);
       setCheckboxSelectedParams(null);
