@@ -679,7 +679,9 @@ export const layoutTaskBars = (options: {
     if (!start || !end) return;
 
     const idKey = String(task.id);
-    const rowIndex = options.rowIndexByTaskId.get(idKey) ?? index;
+    const rowIndex = options.rowIndexByTaskId.get(idKey);
+    // Satırı olmayan görev (ör. kapalı grubun içindeki) başka bir satıra çizilmez
+    if (rowIndex === undefined) return;
     const x = options.geometry.dateToX(start);
     const width = Math.max(options.geometry.durationToWidth(end.getTime() - start.getTime()), 2);
     const y = rowToY(rowIndex, options.rowHeight, (options.rowHeight - barHeight) / 2);
@@ -924,7 +926,7 @@ export const buildTaskTreeRows = (
   const walk = (task: Task, depth: number) => {
     const id = String(task.id);
     const children = byParent.get(id) ?? [];
-    const collapsed = collapsedIds.has(id) || task.collapsed === true;
+    const collapsed = collapsedIds.has(id);
     rows.push({
       id,
       kind: "task",
@@ -953,6 +955,33 @@ export const buildTaskTreeRows = (
   return rows;
 };
 
+/**
+ * Kapalı satırlar. `collapsed: true` yalnız başlangıç durumudur; kullanıcının açıp kapattığı
+ * satırlar (`toggledIds`) onu tersine çevirir, arama sonucu taşıyan satırlar (`openIds`) hep açıktır.
+ */
+export const collectCollapsedIds = (
+  items: Array<{ id: string | number; collapsed?: boolean }>,
+  toggledIds: Set<string>,
+  openIds: Set<string>,
+): Set<string> =>
+  new Set(
+    items
+      .filter((item) => (item.collapsed === true) !== toggledIds.has(String(item.id)))
+      .map((item) => String(item.id))
+      .filter((id) => !openIds.has(id)),
+  );
+
+/** Görevin kaynak görünümünde hangi kaynağın altında durduğu. */
+export const getTaskResourceId = (task: Task): string | number | undefined =>
+  task.resourceId ?? task.machineId ?? task.workCenterId;
+
+/** Bırakılan satırın kaynağını verir; satır yoksa ya da kaynak aynıysa görevin `resourceId` değeri değişmez. */
+export const resolveDropResourceId = (task: Task, row: FlatRow | undefined): string | number | undefined => {
+  const target = row?.resource?.id ?? (row?.task ? getTaskResourceId(row.task) : undefined);
+  if (target === undefined || String(target) === String(getTaskResourceId(task))) return task.resourceId;
+  return target;
+};
+
 export const buildResourceRows = (
   resources: GanttResource[],
   tasks: Task[],
@@ -973,7 +1002,7 @@ export const buildResourceRows = (
 
   const tasksByResource = new Map<string, Task[]>();
   for (const task of tasks) {
-    const rid = task.resourceId ?? task.machineId ?? task.workCenterId;
+    const rid = getTaskResourceId(task);
     if (rid === undefined) continue;
     const key = String(rid);
     if (!tasksByResource.has(key)) tasksByResource.set(key, []);
@@ -986,7 +1015,7 @@ export const buildResourceRows = (
     const id = String(resource.id);
     const children = byParent.get(id) ?? [];
     const assigned = tasksByResource.get(id) ?? [];
-    const collapsed = collapsedIds.has(id) || resource.collapsed === true;
+    const collapsed = collapsedIds.has(id);
     const expandable = children.length > 0 || assigned.length > 0;
 
     rows.push({
