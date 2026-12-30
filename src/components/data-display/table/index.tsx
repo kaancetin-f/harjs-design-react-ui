@@ -12,6 +12,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { flushSync } from "react-dom";
 import IProps, { FilterValue, NumberRangeValue, SearchedParam, Sort } from "./IProps";
 import "../../../assets/css/components/data-display/table/styles.css";
 import Button from "../../form/button";
@@ -32,7 +33,7 @@ import { FilterOperator } from "../../../libs/infrastructure/shared/Enums";
 import Select from "../../form/select";
 import THeadCell from "./THeadCell";
 import { getTableSelectionState } from "./selection";
-import { CountActiveSearches, MatchesGlobalSearch } from "./search";
+import { CountActiveSearches, MatchesGlobalSearch, SerializeSearchValue } from "./search";
 import {
   ExtractKey,
   GetColumnValue,
@@ -68,6 +69,9 @@ import DatePicker from "../../form/date-picker";
 import GridSystem from "../../layout/grid-system";
 
 const { Flex } = GridSystem;
+
+/** Aranacak metin istemeyen koşullar. */
+const VALUELESS_OPERATORS: readonly FilterOperator[] = [FilterOperator.Blank, FilterOperator.NotBlank];
 
 const Table = forwardRef(
   <T extends object>(
@@ -273,6 +277,20 @@ const Table = forwardRef(
     });
 
     // methods
+    // Sütunun metin koşulu: menüde seçilen, yoksa daha önce uygulanmış olan
+    const getTextOperator = useCallback(
+      (name: string): FilterOperator => {
+        if (filterPopupOption?.key === name && filterPopupOption.option) {
+          return filterPopupOption.option.value as FilterOperator;
+        }
+
+        const param = (config.isServerSide ? appliedSearch : searchedText)?.[name];
+        if (!param || Array.isArray(param) || param.operator === FilterOperator.Between) return FilterOperator.Contains;
+        return param.operator;
+      },
+      [filterPopupOption, config.isServerSide, appliedSearch, searchedText],
+    );
+
     const handleSearch = useCallback(
       (
         name: string,
@@ -287,11 +305,7 @@ const Table = forwardRef(
           (value as NumberRangeValue).max === undefined;
         const operator = isNumberRange
           ? FilterOperator.Between
-          : operatorOverride !== undefined
-            ? operatorOverride
-            : filterPopupOption?.key === name
-              ? (filterPopupOption.option?.value as FilterOperator)
-              : FilterOperator.Contains;
+          : (operatorOverride ?? getTextOperator(name));
 
         if (config.isServerSide) {
           if (_searchTimeOut.current) clearTimeout(_searchTimeOut.current);
@@ -313,7 +327,7 @@ const Table = forwardRef(
         } else {
           setSearchedText((prev) => {
             const _state = { ...prev };
-            if (value === "" || isEmptyNumberRange) {
+            if ((value === "" && !VALUELESS_OPERATORS.includes(operator)) || isEmptyNumberRange) {
               delete _state[name];
             } else {
               _state[name] = { value: value, operator: operator };
@@ -323,7 +337,7 @@ const Table = forwardRef(
         }
         setCurrentPage(1);
       },
-      [filterPopupOption, config.isServerSide, pagination, selectedPerPage],
+      [getTextOperator, config.isServerSide, pagination, selectedPerPage],
     );
 
     const handleCheckboxChange = useCallback(async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -352,14 +366,12 @@ const Table = forwardRef(
       const key: keyof T | null = ExtractKey(c.key);
       if (!key) return;
 
-      const value = Array.isArray(searchedText?.[key]) ? "" : ((searchedText?.[key] as FilterValue)?.value as string);
-
-      const handleChange = (val: string) => {
+      const handleChange = (val: string, operator?: FilterOperator) => {
         // Kolon arama satırı açıksa oradaki input da aynı değeri göstersin
         const input = _searchTextInputs.current[index ?? 0];
         if (input) input.value = val;
 
-        handleSearch(key as string, val, dataType);
+        handleSearch(name, val, dataType, operator);
       };
 
       const name = typeof c.key !== "object" ? String(c.key) : String(c.key.field);
@@ -368,6 +380,10 @@ const Table = forwardRef(
       const checkedFilters = Array.isArray(checkboxSelectedParams?.[name])
         ? (checkboxSelectedParams?.[name] as FilterValue[])
         : [];
+
+      const operator = getTextOperator(name);
+      const isValueless = dataType === "string" && VALUELESS_OPERATORS.includes(operator);
+      const text = typeof filterValue === "object" ? "" : String(filterValue ?? "");
 
       // Panel başlığındaki Clear, yalnız bu kolonun filtresini sıfırlar
       const handleClear = () => {
@@ -378,7 +394,8 @@ const Table = forwardRef(
         }
 
         if (dataType === "string") {
-          handleChange("");
+          setFilterPopupOption({ key: name, option: filterOption[0] });
+          handleChange("", FilterOperator.Contains);
           return;
         }
 
@@ -401,11 +418,9 @@ const Table = forwardRef(
       const hasValue =
         dataType === "object" || dataType === "boolean"
           ? checkedFilters.length > 0
-          : filterValue !== undefined && filterValue !== "";
+          : isValueless || (filterValue !== undefined && filterValue !== "");
 
-      const selectedOperator =
-        filterOption.find((x) => x.value === filterPopupOption?.option?.value && filterPopupOption.key === c.key) ??
-        filterOption[0];
+      const selectedOperator = filterOption.find((x) => x.value === operator) ?? filterOption[0];
 
       setFilterPopupContent(() => {
         let render: React.ReactNode = null;
@@ -420,9 +435,12 @@ const Table = forwardRef(
                   onChange={(option) => {
                     // Çarpı operatörü temizler: varsayılana (İçerir) döner
                     const next = option ?? filterOption[0];
-                    setFilterPopupOption({ key: c.key as string, option: next });
-                    // Yazılı bir arama varsa yeni operatörle hemen yeniden uygula
-                    if (value) handleSearch(name, value, dataType, next.value as FilterOperator);
+                    const nextOperator = next.value as FilterOperator;
+                    setFilterPopupOption({ key: name, option: next });
+                    // Yazılı bir arama varsa ya da eski/yeni koşul metin istemiyorsa hemen yeniden uygula
+                    if (text || isValueless || VALUELESS_OPERATORS.includes(nextOperator)) {
+                      handleSearch(name, text, dataType, nextOperator);
+                    }
                   }}
                   placeholder={t("Table.Filters.Where.Input.Placeholder")}
                   // Varsayılan operatör seçiliyken temizlenecek bir şey yok, çarpı gösterilmez
@@ -430,9 +448,10 @@ const Table = forwardRef(
                 />
 
                 <Input
-                  value={value ?? ""}
+                  value={text}
                   onChange={(event) => handleChange(event.target.value)}
                   placeholder={t("Table.Filters.Search.Input.Placeholder")}
+                  disabled={isValueless}
                 />
               </Flex>
             );
@@ -717,11 +736,7 @@ const Table = forwardRef(
           if (Array.isArray(value)) {
             searchRecord[key] = value.map((v) => v.value).join(",");
           } else if (value && typeof value === "object") {
-            searchRecord[key] = Object.entries(value.value)
-              .map(([_, value]) => {
-                return `${value}`;
-              })
-              .join("|");
+            searchRecord[key] = SerializeSearchValue(value.value);
           }
         });
 
@@ -828,7 +843,7 @@ const Table = forwardRef(
         const params = config.isServerSide ? appliedSearch : searchedText;
         const param = params?.[key];
         // Huni yalnız filtre menüsünden gelen bir koşul varken vurgulanır; düz metin araması sayılmaz.
-        if (!param || CountActiveSearches({ [key]: param }) === 0) return false;
+        if (!param || CountActiveSearches({ [key]: param }, VALUELESS_OPERATORS) === 0) return false;
         return (
           Array.isArray(param) ||
           typeof param.value === "object" ||
@@ -890,7 +905,10 @@ const Table = forwardRef(
       return node as HTMLTableElementWithCustomAttributes;
     }, [handleClearFilters]);
 
-    const activeSearchCount = CountActiveSearches(config.isServerSide ? appliedSearch : searchedText);
+    const activeSearchCount = CountActiveSearches(
+      config.isServerSide ? appliedSearch : searchedText,
+      VALUELESS_OPERATORS,
+    );
     const hasHiddenColumns = Object.values(columnsVisibility).some((visible) => visible === false);
 
     return (
@@ -1131,13 +1149,23 @@ const Table = forwardRef(
                           .filter(Boolean)
                           .join(" - ")
                       : "";
+                    const range = (
+                      !isDate && filterValue && typeof filterValue === "object" ? filterValue : {}
+                    ) as NumberRangeValue;
+                    const numberRange = range.min !== undefined || range.max !== undefined;
+                    const numberRangeDisplay = numberRange ? `${range.min ?? ""} – ${range.max ?? ""}`.trim() : "";
                     const inputDisplayValue = isDate
                       ? dateFilterDisplay
-                      : booleanFilterDisplay || ((filterValue as string) ?? "");
-                    // Seçenekli ve tarih aralıklı sütunlarda değer filtre menüsünden gelir, input yalnız gösterir.
-                    const isReadOnlySearch = Boolean((c.filters && c.filters.length > 0) || isDate);
+                      : numberRange
+                        ? numberRangeDisplay
+                        : booleanFilterDisplay || (typeof filterValue === "object" ? "" : String(filterValue ?? ""));
+                    // Seçenekli, tarih ve sayı aralıklı sütunlarda değer filtre menüsünden gelir, input yalnız gösterir.
+                    const isReadOnlySearch = Boolean((c.filters && c.filters.length > 0) || isDate || numberRange);
                     const inputTitle =
-                      (hasActiveBooleanFilter && booleanFilterDisplay) || dateFilterDisplay || undefined;
+                      (hasActiveBooleanFilter && booleanFilterDisplay) ||
+                      dateFilterDisplay ||
+                      numberRangeDisplay ||
+                      undefined;
 
                     if (c.config?.sticky) _className.push(`sticky sticky-${c.config.sticky}`);
                     if (c.config?.alignContent) _className.push(`align-content-${c.config.alignContent}`);
@@ -1205,6 +1233,8 @@ const Table = forwardRef(
                               ) : (
                                 <div className="search-wrap">
                                   <input
+                                    // Aralık gösterimi controlled, yazılan metin uncontrolled: geçişte alan yenilenir
+                                    key={numberRange ? "range" : "text"}
                                     ref={(element) => {
                                       _searchTextInputs.current[cIndex] = element;
                                     }}
@@ -1228,7 +1258,7 @@ const Table = forwardRef(
                                       handleSearch(event.currentTarget.name, event.currentTarget.value)
                                     }
                                   />
-                                  {inputDisplayValue && !isReadOnlySearch && (
+                                  {inputDisplayValue && (!isReadOnlySearch || numberRange) && (
                                     <button
                                       type="button"
                                       className="search-clear"
@@ -1238,9 +1268,10 @@ const Table = forwardRef(
                                       onMouseDown={(event) => event.preventDefault()}
                                       onClick={() => {
                                         const input = _searchTextInputs.current[cIndex];
-                                        if (input) input.value = "";
-                                        handleSearch(key, "");
-                                        input?.focus();
+                                        if (input && !numberRange) input.value = "";
+                                        // Aralık silinince alan yenilenir; odak yeni alana verilsin diye önce uygulanır
+                                        flushSync(() => handleSearch(key, ""));
+                                        _searchTextInputs.current[cIndex]?.focus();
                                       }}
                                     >
                                       <Icon icon="X" size={16} />

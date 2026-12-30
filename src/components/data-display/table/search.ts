@@ -20,13 +20,17 @@ const NextSortDirection = (current: SortDirection | undefined): SortDirection =>
   return "asc";
 };
 
-/** Aktif sütun araması ve filtre sayısı (araç çubuğundaki rozet). */
-const CountActiveSearches = (params: Record<string, unknown> | null | undefined): number => {
+/** Aktif sütun araması ve filtre sayısı (araç çubuğundaki rozet). Değer istemeyen operatörler boşken de sayılır. */
+const CountActiveSearches = (
+  params: Record<string, unknown> | null | undefined,
+  valuelessOperators: readonly number[] = [],
+): number => {
   if (!params) return 0;
   return Object.values(params).filter((value) => {
     if (Array.isArray(value)) return value.length > 0;
     if (value && typeof value === "object" && "value" in value) {
-      const inner = (value as { value: unknown }).value;
+      const { value: inner, operator } = value as { value: unknown; operator?: number };
+      if (operator !== undefined && valuelessOperators.includes(operator)) return true;
       if (inner && typeof inner === "object") return Object.values(inner).some((v) => v !== "" && v != null);
       return inner !== "" && inner != null;
     }
@@ -51,4 +55,13 @@ const InNumberRange = (value: unknown, range: { min?: number; max?: number }): b
   return true;
 };
 
-export { CountActiveSearches, InNumberRange, MatchesGlobalSearch, NextSortDirection };
+/** Tek bir arama değerini adres sorgusuna yazar; aralığın uçları `|` ile ayrılır, boş uç boş kalır. */
+const SerializeSearchValue = (value: unknown): string => {
+  if (value === null || typeof value !== "object") return String(value ?? "");
+
+  const range = value as Record<string, unknown>;
+  const edges = "min" in range || "max" in range ? ["min", "max"] : ["start", "end"];
+  return edges.map((edge) => String(range[edge] ?? "")).join("|");
+};
+
+export { CountActiveSearches, InNumberRange, MatchesGlobalSearch, NextSortDirection, SerializeSearchValue };
