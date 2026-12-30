@@ -971,6 +971,36 @@ export const collectCollapsedIds = (
       .filter((id) => !openIds.has(id)),
   );
 
+/**
+ * Sürüklenen görevin yeni aralığı. Taşımada başlangıç ızgaraya ve çalışma saatine oturur, süre korunur;
+ * boyutlandırmada yalnız tutulan kenar değişir.
+ */
+export const resolveDraggedRange = (options: {
+  mode: "move" | "resize-start" | "resize-end";
+  start: Date;
+  end: Date;
+  deltaMs: number;
+  snap: GanttSnapUnit;
+  minDurationMs: number;
+  calendar?: GanttWorkingCalendar;
+}): { start: Date; end: Date } => {
+  const { mode, start, end, deltaMs, snap, minDurationMs, calendar } = options;
+
+  if (mode === "resize-start") {
+    const next = clampToWorkingTimeSameDay(snapDate(addMs(start, deltaMs), snap), calendar, "start");
+    const latest = addMs(end, -minDurationMs);
+    return { start: next > latest ? latest : next, end };
+  }
+
+  if (mode === "resize-end") {
+    const next = clampToWorkingTimeSameDay(snapDate(addMs(end, deltaMs), snap), calendar, "end");
+    return enforceMinDuration(start, next, minDurationMs);
+  }
+
+  const next = clampToWorkingTimeSameDay(snapDate(addMs(start, deltaMs), snap), calendar, "start");
+  return { start: next, end: addMs(next, end.getTime() - start.getTime()) };
+};
+
 /** Görevin kaynak görünümünde hangi kaynağın altında durduğu. */
 export const getTaskResourceId = (task: Task): string | number | undefined =>
   task.resourceId ?? task.machineId ?? task.workCenterId;

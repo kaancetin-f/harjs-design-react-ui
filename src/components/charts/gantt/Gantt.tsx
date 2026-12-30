@@ -18,7 +18,6 @@ import {
   createHistory,
   createTimelineGeometry,
   DENSITY_ROW_HEIGHT,
-  enforceMinDuration,
   expandAncestorsForMatches,
   filterTasks,
   formatGanttDateTime,
@@ -31,9 +30,8 @@ import {
   preserveFocalScroll,
   pushCommand,
   redo as historyRedo,
+  resolveDraggedRange,
   resolveDropResourceId,
-  snapDate,
-  clampToWorkingTimeSameDay,
   undo as historyUndo,
   visibleRowRange,
   visibleUnitRange,
@@ -631,28 +629,15 @@ const Gantt: React.FC<IProps> = ({
 
       const deltaX = event.clientX - drag.startClientX + (_scrollX.current - drag.originScrollX);
       const deltaMs = geometry.widthToDuration(deltaX);
-      let nextStart = new Date(drag.originStartMs);
-      let nextEnd = new Date(drag.originEndMs);
-
-      if (drag.mode === "move") {
-        nextStart = new Date(drag.originStartMs + deltaMs);
-        nextEnd = new Date(drag.originEndMs + deltaMs);
-      } else if (drag.mode === "resize-start") {
-        nextStart = new Date(drag.originStartMs + deltaMs);
-      } else if (drag.mode === "resize-end") {
-        nextEnd = new Date(drag.originEndMs + deltaMs);
-      }
-
-      nextStart = snapDate(nextStart, snap);
-      nextEnd = snapDate(nextEnd, snap);
-      const enforced = enforceMinDuration(nextStart, nextEnd, minDurationMs);
-      nextStart = clampToWorkingTimeSameDay(enforced.start, calendar, "start");
-      nextEnd = clampToWorkingTimeSameDay(enforced.end, calendar, "end");
-      if (nextEnd.getTime() <= nextStart.getTime()) {
-        nextEnd = new Date(nextStart.getTime() + minDurationMs);
-      }
-
-      _dragPreview.current = { start: nextStart, end: nextEnd };
+      _dragPreview.current = resolveDraggedRange({
+        mode: drag.mode,
+        start: new Date(drag.originStartMs),
+        end: new Date(drag.originEndMs),
+        deltaMs,
+        snap,
+        minDurationMs,
+        calendar,
+      });
       setDragPreview(new Map([[drag.taskId, _dragPreview.current]]));
     };
 
