@@ -697,7 +697,7 @@
     &.filled {
       background-color: var(--color-background-default);
       border-color: transparent;
-      color: var(--color-text-on-dark);
+      color: var(--color-text-primary);
     }
 
     &:is(.outlined, .dashed) {
