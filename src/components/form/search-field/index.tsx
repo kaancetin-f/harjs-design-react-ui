@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import IProps from "./IProps";
 import "../../../assets/css/components/form/search-field/styles.css";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import { Icon } from "../../icons";
 import ISearchFieldLocale from "../../../libs/core/application/locales/search-field/ISearchFieldLocale";
 import SearchFieldTR from "../../../libs/core/application/locales/search-field/tr";

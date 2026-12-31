@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../../libs/core/application/hooks/useTranslation";
 import type { GanttZoomLevel } from "../IProps";
 import { resolveGanttLanguage, ZOOM_ORDER } from "../helpers";
 import Button from "../../../form/button";

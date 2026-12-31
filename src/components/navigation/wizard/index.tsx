@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import IProps, { IWizardDrawerProps } from "./IProps";
 import "../../../assets/css/components/navigation/wizard/styles.css";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import Typography from "../../data-display/typography";
 import { Errors, ValidationProps } from "../../../libs/infrastructure/types";
 import Button from "../../form/button";

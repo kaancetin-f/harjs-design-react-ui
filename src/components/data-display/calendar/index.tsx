@@ -3,7 +3,7 @@
 import React, { SetStateAction, useState } from "react";
 import IProps from "./IProps";
 import "../../../assets/css/components/data-display/calendar/styles.css";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import Body from "./Body";
 import Header from "./Header";
 import { View } from "../../../libs/infrastructure/types";

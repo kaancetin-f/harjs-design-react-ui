@@ -14,7 +14,7 @@ import IProps, { BreadcrumbItem } from "./IProps";
 import "../../../assets/css/components/navigation/breadcrumb/styles.css";
 import Button from "../../form/button";
 import { Icon } from "../../icons";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import IBreadcrumbLocale from "../../../libs/core/application/locales/breadcrumb/IBreadcrumbLocale";
 import BreadcrumbTR from "../../../libs/core/application/locales/breadcrumb/tr";
 import BreadcrumbEN from "../../../libs/core/application/locales/breadcrumb/en";

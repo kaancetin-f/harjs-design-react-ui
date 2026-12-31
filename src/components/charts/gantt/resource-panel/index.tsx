@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../../libs/core/application/hooks/useTranslation";
 import type { FlatRow, GanttColumn, GanttTaskStatus } from "../IProps";
 import { formatGanttDateTime, parseGanttDate, resolveGanttLanguage } from "../helpers";
 import IGanttLocale from "../../../../libs/core/application/locales/gantt/IGanttLocale";

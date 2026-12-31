@@ -11,7 +11,7 @@ import Tooltip from "../../feedback/tooltip";
 import { Icon } from "../../icons";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import useValidationScroll from "../../../libs/core/application/hooks/useValidationScroll";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import ITextEditorLocale from "../../../libs/core/application/locales/text-editor/ITextEditorLocale";
 import TextEditorTR from "../../../libs/core/application/locales/text-editor/tr";
 import TextEditorEN from "../../../libs/core/application/locales/text-editor/en";

@@ -9,7 +9,7 @@ import React, {
   useState,
 } from "react";
 import { LAYOUT_MOBILE_QUERY, persistSiderPinned } from "./helpers";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import ILayoutLocale from "../../../libs/core/application/locales/layout/ILayoutLocale";
 import LayoutTR from "../../../libs/core/application/locales/layout/tr";
 import LayoutEN from "../../../libs/core/application/locales/layout/en";

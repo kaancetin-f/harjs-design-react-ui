@@ -9,7 +9,7 @@ import Button from "../../form/button";
 import Popover from "../popover";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import { Icon } from "../../icons";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import IModalLocale from "../../../libs/core/application/locales/modal/IModalLocale";
 import ModalTR from "../../../libs/core/application/locales/modal/tr";
 import ModalEN from "../../../libs/core/application/locales/modal/en";

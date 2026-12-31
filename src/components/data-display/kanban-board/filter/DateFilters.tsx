@@ -6,7 +6,7 @@ import { Icon } from "../../../icons";
 import Button from "../../../form/button";
 import Divider from "../../divider";
 import { IDateFiltersProps } from "./types";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../../libs/core/application/hooks/useTranslation";
 import IKanbanBoardLocale from "../../../../libs/core/application/locales/kanban-board/IKanbanBoardLocale";
 import KanbanBoardTR from "../../../../libs/core/application/locales/kanban-board/tr";
 import KanbanBoardEN from "../../../../libs/core/application/locales/kanban-board/en";

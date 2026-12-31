@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import IProps from "./IProps";
 import "../../../assets/css/components/data-display/avatar/styles.css";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import { Icon } from "../../icons";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import IAvatarLocale from "../../../libs/core/application/locales/avatar/IAvatarLocale";

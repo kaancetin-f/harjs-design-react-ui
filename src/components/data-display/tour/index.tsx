@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState
 import { createPortal } from "react-dom";
 import IProps from "./IProps";
 import "../../../assets/css/components/data-display/tour/styles.css";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import Button from "../../form/button";
 import Typography from "../typography";
 import ITourLocale from "../../../libs/core/application/locales/tour/ITourLocale";

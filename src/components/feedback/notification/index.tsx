@@ -9,7 +9,7 @@ import Spinner from "../spinner";
 import Button from "../../form/button";
 import { Icon } from "../../icons";
 import { Icons } from "../../../libs/infrastructure/types";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import INotificationLocale from "../../../libs/core/application/locales/notification/INotificationLocale";
 import NotificationTR from "../../../libs/core/application/locales/notification/tr";
 import NotificationEN from "../../../libs/core/application/locales/notification/en";

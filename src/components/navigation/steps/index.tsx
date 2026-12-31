@@ -3,7 +3,7 @@
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import IProps from "./IProps";
 import "../../../assets/css/components/navigation/steps/styles.css";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import Button from "../../form/button";
 import { Icon } from "../../icons";
 import { useValidation } from "../../../libs/core/application/hooks";

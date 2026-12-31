@@ -14,7 +14,7 @@ import IProps from "./IProps";
 import "../../../assets/css/components/form/input/styles.css";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import { Icon } from "../../icons";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import IInputLocale from "../../../libs/core/application/locales/input/IInputLocale";
 import InputTR from "../../../libs/core/application/locales/input/tr";
 import InputEN from "../../../libs/core/application/locales/input/en";

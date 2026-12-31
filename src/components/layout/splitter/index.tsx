@@ -21,7 +21,7 @@ import {
 } from "./helpers";
 import type { SplitterMetrics, SplitterPanelState, SplitterSize } from "./helpers";
 import Utils from "../../../libs/infrastructure/shared/Utils";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import ISplitterLocale from "../../../libs/core/application/locales/splitter/ISplitterLocale";
 import SplitterTR from "../../../libs/core/application/locales/splitter/tr";
 import SplitterEN from "../../../libs/core/application/locales/splitter/en";

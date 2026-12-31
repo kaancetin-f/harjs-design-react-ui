@@ -9,7 +9,7 @@ import Tooltip from "../../feedback/tooltip";
 import { Icon } from "../../icons";
 import { EdgeData, NodeData } from "../../../libs/infrastructure/types";
 import { Interaction, LinkDrag, PortSide, Position } from "./types";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import IDiagramLocale from "../../../libs/core/application/locales/diagram/IDiagramLocale";
 import DiagramTR from "../../../libs/core/application/locales/diagram/tr";
 import DiagramEN from "../../../libs/core/application/locales/diagram/en";

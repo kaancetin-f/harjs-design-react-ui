@@ -11,7 +11,7 @@ import { Option } from "../../../libs/infrastructure/types/index";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import { Icon } from "../../icons";
 import useValidationScroll from "../../../libs/core/application/hooks/useValidationScroll";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import ISelectLocale from "../../../libs/core/application/locales/select/ISelectLocale";
 import SelectTR from "../../../libs/core/application/locales/select/tr";
 import SelectEN from "../../../libs/core/application/locales/select/en";

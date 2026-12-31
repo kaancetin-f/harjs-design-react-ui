@@ -14,7 +14,7 @@ import "../../../assets/css/components/feedback/popover/styles.css";
 import Button from "../../form/button";
 import Typography from "../../data-display/typography";
 import { calculatePopoverPosition } from "./position";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import IPopoverLocale from "../../../libs/core/application/locales/popover/IPopoverLocale";
 import PopoverTR from "../../../libs/core/application/locales/popover/tr";
 import PopoverEN from "../../../libs/core/application/locales/popover/en";

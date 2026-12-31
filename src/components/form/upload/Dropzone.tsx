@@ -8,7 +8,7 @@ import Buttons from "./Buttons";
 import FileProgress from "./FileProgress";
 import { FileIcon, WarningDiamondIcon } from "./FileIcon";
 import { formatFileSize } from "./helpers";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import IUploadLocale from "../../../libs/core/application/locales/upload/IUploadLocale";
 import UploadTR from "../../../libs/core/application/locales/upload/tr";
 import UploadEN from "../../../libs/core/application/locales/upload/en";

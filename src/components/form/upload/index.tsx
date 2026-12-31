@@ -11,7 +11,7 @@ import Utils from "../../../libs/infrastructure/shared/Utils";
 import useValidationScroll from "../../../libs/core/application/hooks/useValidationScroll";
 import { areSameFiles } from "./helpers";
 import { Icon } from "../../icons";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import IUploadLocale from "../../../libs/core/application/locales/upload/IUploadLocale";
 import UploadTR from "../../../libs/core/application/locales/upload/tr";
 import UploadEN from "../../../libs/core/application/locales/upload/en";

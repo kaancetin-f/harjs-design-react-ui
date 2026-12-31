@@ -9,7 +9,7 @@ import Input from "../../form/input";
 import PageSize from "./PageSize";
 import { Icon } from "../../icons";
 import { Icons, Option } from "../../../libs/infrastructure/types";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import IPaginationLocale from "../../../libs/core/application/locales/pagination/IPaginationLocale";
 import PaginationTR from "../../../libs/core/application/locales/pagination/tr";
 import PaginationEN from "../../../libs/core/application/locales/pagination/en";

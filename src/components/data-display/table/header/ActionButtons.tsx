@@ -9,7 +9,7 @@ import Tooltip from "../../../feedback/tooltip";
 import Button from "../../../form/button";
 import { Icon } from "../../../icons";
 import Flex from "../../../layout/grid-system/flex/Flex";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../../libs/core/application/hooks/useTranslation";
 import ITableLocale from "../../../../libs/core/application/locales/table/ITableLocale";
 import TableTR from "../../../../libs/core/application/locales/table/tr";
 import TableEN from "../../../../libs/core/application/locales/table/en";
