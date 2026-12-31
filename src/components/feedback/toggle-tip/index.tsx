@@ -9,7 +9,7 @@ import { calculateTooltipPosition, type TooltipDirection } from "../tooltip/posi
 import Button from "../../form/button";
 import { Icon } from "../../icons";
 import Utils from "../../../libs/infrastructure/shared/Utils";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import IToggleTipLocale from "../../../libs/core/application/locales/toggle-tip/IToggleTipLocale";
 import ToggleTipTR from "../../../libs/core/application/locales/toggle-tip/tr";
 import ToggleTipEN from "../../../libs/core/application/locales/toggle-tip/en";

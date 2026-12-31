@@ -6,7 +6,7 @@ import "../../../assets/css/components/form/rating/styles.css";
 import { clampRating, getCount, getItemFill, getItemValues, getNextRating } from "./helpers";
 import { Icon } from "../../icons";
 import Utils from "../../../libs/infrastructure/shared/Utils";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import IRatingLocale from "../../../libs/core/application/locales/rating/IRatingLocale";
 import RatingTR from "../../../libs/core/application/locales/rating/tr";
 import RatingEN from "../../../libs/core/application/locales/rating/en";

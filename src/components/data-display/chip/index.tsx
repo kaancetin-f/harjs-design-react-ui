@@ -5,7 +5,7 @@ import IProps, { ChipImage } from "./IProps";
 import "../../../assets/css/components/data-display/chip/styles.css";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import { Icon } from "../../icons";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import IChipLocale from "../../../libs/core/application/locales/chip/IChipLocale";
 import ChipTR from "../../../libs/core/application/locales/chip/tr";
 import ChipEN from "../../../libs/core/application/locales/chip/en";

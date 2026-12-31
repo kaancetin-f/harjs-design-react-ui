@@ -23,7 +23,7 @@ import {
 import type { TreeViewKey, TreeViewNode } from "./helpers";
 import { getDefaultSearchText, normalizeText } from "../../../libs/infrastructure/shared/SEARCH";
 import Utils from "../../../libs/infrastructure/shared/Utils";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import ITreeViewLocale from "../../../libs/core/application/locales/tree-view/ITreeViewLocale";
 import TreeViewTR from "../../../libs/core/application/locales/tree-view/tr";
 import TreeViewEN from "../../../libs/core/application/locales/tree-view/en";

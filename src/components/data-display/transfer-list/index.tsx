@@ -9,7 +9,7 @@ import { Icon } from "../../icons";
 import Panel from "./Panel";
 import { buildTree, getActiveSelection, getEnabledKeys, getSideNodes, toggleKeys, toItems, transferKeys } from "./helpers";
 import type { TransferListDirection, TransferListKey, TransferListSide } from "./helpers";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import ITransferListLocale from "../../../libs/core/application/locales/transfer-list/ITransferListLocale";
 import TransferListTR from "../../../libs/core/application/locales/transfer-list/tr";
 import TransferListEN from "../../../libs/core/application/locales/transfer-list/en";

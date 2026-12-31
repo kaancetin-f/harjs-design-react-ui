@@ -2,7 +2,7 @@
   &.filled {
     background-color: var(__SOLID__);
     border-color: transparent;
-    color: var(--color-text-on-dark);
+    color: var(__ON_SOLID__);
   }
 
   &:is(.outlined, .dashed) {

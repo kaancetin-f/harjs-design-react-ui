@@ -17,7 +17,7 @@ import {
 } from "./helpers";
 import type { SliderCollision } from "./helpers";
 import Utils from "../../../libs/infrastructure/shared/Utils";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import ISliderLocale from "../../../libs/core/application/locales/slider/ISliderLocale";
 import SliderTR from "../../../libs/core/application/locales/slider/tr";
 import SliderEN from "../../../libs/core/application/locales/slider/en";

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../../libs/core/application/hooks/useTranslation";
 import { CalendarViewProps } from "../IProps";
 import HoverTooltip from "../HoverTooltip";
 import {

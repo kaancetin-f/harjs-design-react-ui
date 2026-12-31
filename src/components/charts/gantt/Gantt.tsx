@@ -42,7 +42,7 @@ import type { GanttHistoryState, GanttTaskStatus } from "./IProps";
 import GanttToolbar from "./toolbar";
 import ResourcePanel from "./resource-panel";
 import Checkbox from "../../form/checkbox";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import IGanttLocale from "../../../libs/core/application/locales/gantt/IGanttLocale";
 import GanttTR from "../../../libs/core/application/locales/gantt/tr";
 import GanttEN from "../../../libs/core/application/locales/gantt/en";

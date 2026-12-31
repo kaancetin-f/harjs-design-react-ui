@@ -17,7 +17,7 @@ import Typography from "../../data-display/typography";
 import { getPopupConfirmConfig } from "./helpers";
 import { normalizeStatus } from "../notification/helpers";
 import { Icon } from "../../icons";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import IPopupConfirmLocale from "../../../libs/core/application/locales/popup-confirm/IPopupConfirmLocale";
 import PopupConfirmTR from "../../../libs/core/application/locales/popup-confirm/tr";
 import PopupConfirmEN from "../../../libs/core/application/locales/popup-confirm/en";

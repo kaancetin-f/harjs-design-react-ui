@@ -12,7 +12,7 @@ import { TableColumnProps } from "../../../libs/infrastructure/types";
 import ITableLocale from "../../../libs/core/application/locales/table/ITableLocale";
 import TableTR from "../../../libs/core/application/locales/table/tr";
 import TableEN from "../../../libs/core/application/locales/table/en";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 
 interface IProps<T extends object> {
   refs: {

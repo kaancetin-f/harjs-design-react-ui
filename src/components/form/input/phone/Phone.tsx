@@ -52,7 +52,7 @@ const Phone: React.FC<IProps> = ({
       {...(!options ? { style: { borderRadius: "var(--radius-4)" } } : {})}
       variant={variant}
       color={color}
-      value={PHONE.FormatByMask(selected?.value as string, innerValue as string)}
+      value={PHONE.FormatByMask(selected?.value as string, String(innerValue ?? ""))}
       type="tel"
       inputMode="decimal"
       onChange={(event) => {

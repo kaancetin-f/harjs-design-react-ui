@@ -1,7 +1,7 @@
 "use client";
 
 import React, { memo } from "react";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import Button from "../button";
 import { openFilePreview } from "./helpers";
 import { Icon } from "../../icons";

@@ -5,7 +5,7 @@ import IProps from "./IProps";
 import "../../../assets/css/components/data-display/tabs/styles.css";
 import Button from "../../form/button";
 import { Icon } from "../../icons";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import ITabsLocale from "../../../libs/core/application/locales/tabs/ITabsLocale";
 import TabsTR from "../../../libs/core/application/locales/tabs/tr";
 import TabsEN from "../../../libs/core/application/locales/tabs/en";

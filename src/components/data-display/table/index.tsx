@@ -59,7 +59,7 @@ import { Icon } from "../../icons";
 import useStickyColumns from "./state/useStickyColumns";
 import useTableQuery from "./state/useTableQuery";
 import useTableDnd from "./dnd/useTableDnd";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import TableTR from "../../../libs/core/application/locales/table/tr";
 import TableEN from "../../../libs/core/application/locales/table/en";
 import ITableLocale from "../../../libs/core/application/locales/table/ITableLocale";

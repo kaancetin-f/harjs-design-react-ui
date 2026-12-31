@@ -23,6 +23,7 @@ const role = (hue) => ({
   solid: `--color-background-${hue}-default`,
   solidHover: `--color-background-${hue}-strong`,
   solidPressed: `--color-background-${hue}-stronger`,
+  onSolid: "--color-text-on-dark",
   tone: `--color-text-${hue}`,
   border: `--color-border-${hue}`,
   a0: `--color-transparent-${hue}-0`,
@@ -50,6 +51,7 @@ const colors = {
     solid: "--color-background-default",
     solidHover: "--color-background-neutral-weakest",
     solidPressed: "--color-background-neutral-weaker",
+    onSolid: "--color-text-primary",
     tone: "--color-text-primary",
     border: "--color-border-default",
     subtle: "--color-background-default",
@@ -77,6 +79,7 @@ const renderColor = ([name, t]) =>
     .replace(/__SOLID_HOVER__/g, t.solidHover)
     .replace(/__SOLID_PRESSED__/g, t.solidPressed)
     .replace(/__SOLID__/g, t.solid)
+    .replace(/__ON_SOLID__/g, t.onSolid)
     .replace(/__TONE__/g, t.tone)
     .replace(/__BORDER__/g, t.border)
     .replace(/__A0__/g, t.a0)

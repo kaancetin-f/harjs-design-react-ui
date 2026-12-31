@@ -11,7 +11,7 @@ import { useValidation } from "../../../libs/core/application/hooks";
 import { TabProps, ValidationProps } from "../../../libs/infrastructure/types";
 import Utils from "../../../libs/infrastructure/shared/Utils";
 import { Icon } from "../../icons";
-import { useTranslation } from "@harjs/translation";
+import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import IDrawerLocale from "../../../libs/core/application/locales/drawer/IDrawerLocale";
 import DrawerTR from "../../../libs/core/application/locales/drawer/tr";
 import DrawerEN from "../../../libs/core/application/locales/drawer/en";
