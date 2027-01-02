@@ -36,7 +36,8 @@
     "*.css"
   ],
   "files": [
-    "dist/"
+    "dist/",
+    "THIRD_PARTY_LICENSES.md"
   ],
   "homepage": "https://harjs.design",
   "bugs": {
